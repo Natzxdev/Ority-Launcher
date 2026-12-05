@@ -15,11 +15,11 @@
 </p>
 
 <p align="center">
-  <a href="#features">Features</a> 路
-  <a href="#installation">Installation</a> 路
-  <a href="#ority-server">Server</a> 路
-  <a href="#documentation">Wiki</a> 路
-  <a href="#building-from-source">Build</a> 路
+  <a href="#features">Features</a> •
+  <a href="#installation">Installation</a> •
+  <a href="#ority-server">Server</a> •
+  <a href="#documentation">Wiki</a> •
+  <a href="#building-from-source">Build</a> •
   <a href="#credits">Credits</a>
 </p>
 
