@@ -5,7 +5,7 @@
 <h1 align="center">Ority Launcher</h1>
 
 <p align="center">
-  A beautiful, light Minecraft: Java Edition launcher for Android with gradient themes, a clean liquid glass look and a home screen you can make your own.
+  A light and beautiful Minecraft: Java Edition launcher for Android: no blur, no heavy effects, plus gradient themes, clean liquid glass and a home screen you can make your own.
 </p>
 
 <p align="center">
@@ -15,11 +15,11 @@
 </p>
 
 <p align="center">
-  <a href="#features">Features</a> ·
-  <a href="#installation">Installation</a> ·
-  <a href="#ority-server">Server</a> ·
-  <a href="#documentation">Wiki</a> ·
-  <a href="#building-from-source">Build</a> ·
+  <a href="#features">Features</a> 路
+  <a href="#installation">Installation</a> 路
+  <a href="#ority-server">Server</a> 路
+  <a href="#documentation">Wiki</a> 路
+  <a href="#building-from-source">Build</a> 路
   <a href="#credits">Credits</a>
 </p>
 
@@ -28,8 +28,8 @@
 
 ## Highlights
 
+- **Light**: no blur anywhere, short and cheap animations, lazy lists, downscaled images, a cached game classpath and a minified release build
 - **Beautiful**: gradient themes, a clean liquid glass look and a home screen you can make your own
-- **Light**: no blur, short animations, lazy lists and a cached game classpath
 - **Free and open source**: GPL-3.0, no ads
 
 ## Features
