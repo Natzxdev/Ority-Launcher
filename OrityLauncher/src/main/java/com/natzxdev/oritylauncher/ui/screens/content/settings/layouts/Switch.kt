@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.natzxdev.oritylauncher.setting.unit.BooleanSettingUnit
 import com.natzxdev.oritylauncher.ui.components.DefaultSwitch
 import com.natzxdev.oritylauncher.ui.components.TitleAndSummary
@@ -42,13 +43,13 @@ fun SwitchSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
-    innerShape: Dp = 4.dp,
+    outerShape: Dp = 16.dp,
+    innerShape: Dp = 10.dp,
     summary: String? = null,
     enabled: Boolean = true,
     verticalAlignment: Alignment.Vertical = Alignment.CenterVertically,
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall,
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 13.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
     trailingIcon: @Composable (RowScope.() -> Unit)? = null,
     columnLayout: @Composable (ColumnScope.() -> Unit)? = null,
 ) {
@@ -63,7 +64,7 @@ fun SwitchSettingsCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(all = 16.dp),
+                .padding(all = 12.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -107,13 +108,13 @@ fun SwitchSettingsCard(
     onCheckedChange: (Boolean) -> Unit = {},
     title: String,
     position: CardPosition,
-    outerShape: Dp = 28.dp,
-    innerShape: Dp = 4.dp,
+    outerShape: Dp = 16.dp,
+    innerShape: Dp = 10.dp,
     summary: String? = null,
     enabled: Boolean = true,
     verticalAlignment: Alignment.Vertical = Alignment.CenterVertically,
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall,
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 13.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
     trailingIcon: @Composable (RowScope.() -> Unit)? = null,
     columnLayout: @Composable (ColumnScope.() -> Unit)? = null,
 ) {

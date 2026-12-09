@@ -34,6 +34,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.natzxdev.oritylauncher.setting.unit.IntSettingUnit
 import com.natzxdev.oritylauncher.setting.unit.NullableIntSettingUnit
 import com.natzxdev.oritylauncher.setting.unit.min
@@ -48,8 +49,8 @@ fun IntSliderSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
-    innerShape: Dp = 4.dp,
+    outerShape: Dp = 16.dp,
+    innerShape: Dp = 10.dp,
     summary: String? = null,
     valueRange: ClosedFloatingPointRange<Float>,
     steps: Int = 0,
@@ -59,8 +60,8 @@ fun IntSliderSettingsCard(
     enabled: Boolean = true,
     shorter: Boolean = true,
     fineTuningControl: Boolean = false,
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall,
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 13.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
     appendContent: @Composable () -> Unit = {},
     previewContent: @Composable ColumnScope.() -> Unit = {}
 ) {
@@ -75,7 +76,7 @@ fun IntSliderSettingsCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(all = 16.dp),
+                .padding(all = 12.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Column(
@@ -128,8 +129,8 @@ fun IntSliderSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
-    innerShape: Dp = 4.dp,
+    outerShape: Dp = 16.dp,
+    innerShape: Dp = 10.dp,
     summary: String? = null,
     valueRange: ClosedFloatingPointRange<Float>,
     steps: Int = 0,
@@ -137,8 +138,8 @@ fun IntSliderSettingsCard(
     enabled: Boolean = true,
     shorter: Boolean = true,
     fineTuningControl: Boolean = false,
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall,
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 13.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
     appendContent: @Composable () -> Unit = {},
     previewContent: @Composable ColumnScope.() -> Unit = {}
 ) {
@@ -175,8 +176,8 @@ fun IntSliderSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
-    innerShape: Dp = 4.dp,
+    outerShape: Dp = 16.dp,
+    innerShape: Dp = 10.dp,
     summary: String? = null,
     valueRange: ClosedFloatingPointRange<Float>,
     steps: Int = 0,
@@ -184,8 +185,8 @@ fun IntSliderSettingsCard(
     enabled: Boolean = true,
     shorter: Boolean = true,
     fineTuningControl: Boolean = false,
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall,
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 13.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
     appendContent: @Composable () -> Unit = {},
     previewContent: @Composable ColumnScope.() -> Unit = {}
 ) {

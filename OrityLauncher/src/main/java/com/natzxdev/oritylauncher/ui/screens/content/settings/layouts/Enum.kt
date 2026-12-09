@@ -36,6 +36,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.natzxdev.oritylauncher.setting.unit.EnumSettingUnit
 import com.natzxdev.oritylauncher.ui.components.TitleAndSummary
 import com.natzxdev.oritylauncher.ui.screens.content.elements.DisabledAlpha
@@ -49,14 +50,14 @@ fun <E: Enum<E>> EnumSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
-    innerShape: Dp = 4.dp,
+    outerShape: Dp = 16.dp,
+    innerShape: Dp = 10.dp,
     summary: String? = null,
     getRadioText: @Composable (E) -> String,
     getRadioEnable: (E) -> Boolean,
     maxItemsInEachRow: Int = Int.MAX_VALUE,
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall,
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 13.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
     onRadioClick: (E) -> Unit = {},
 ) {
     SettingsCard(
@@ -68,7 +69,7 @@ fun <E: Enum<E>> EnumSettingsCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(all = 16.dp),
+                .padding(all = 12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             TitleAndSummary(
@@ -116,14 +117,14 @@ fun <E: Enum<E>> EnumSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 28.dp,
-    innerShape: Dp = 4.dp,
+    outerShape: Dp = 16.dp,
+    innerShape: Dp = 10.dp,
     summary: String? = null,
     getRadioText: @Composable (E) -> String,
     getRadioEnable: (E) -> Boolean,
     maxItemsInEachRow: Int = Int.MAX_VALUE,
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall,
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 13.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
     onRadioClick: (E) -> Unit = {},
     onValueChange: (E) -> Unit = {},
 ) = EnumSettingsCard(

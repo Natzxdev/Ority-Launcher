@@ -54,6 +54,16 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import com.natzxdev.oritylauncher.ority.ui.OrityAboutMenu
+import com.natzxdev.oritylauncher.ority.ui.OrityChangelogPage
+import com.natzxdev.oritylauncher.ority.ui.OrityLicensePage
 import com.natzxdev.oritylauncher.BuildConfig
 import com.natzxdev.oritylauncher.BuildKeys
 import com.natzxdev.oritylauncher.R
@@ -95,11 +105,27 @@ fun AboutInfoScreen(
         Triple(key, mainScreenKey, false),
         Triple(NormalNavKey.Settings.AboutInfo, settingsScreenKey, false)
     ) { isVisible ->
-        AnimatedLazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            isVisible = isVisible,
-            contentPadding = PaddingValues(all = 12.dp)
-        ) { scope ->
+        var tab by rememberSaveable { mutableIntStateOf(0) }
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            OrityAboutMenu(
+                selected = tab,
+                onSelect = { tab = it },
+                modifier = Modifier
+                    .width(220.dp)
+                    .fillMaxHeight()
+            )
+            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
+                when (tab) {
+                    0 -> AnimatedLazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        isVisible = isVisible,
+                        contentPadding = PaddingValues(0.dp)
+                    ) { scope ->
             //Ority: identity, server promo and donation links
             animatedItem(scope) { yOffset ->
                 OrityAboutSection(
@@ -251,6 +277,13 @@ fun AboutInfoScreen(
                 }
             }
 
+                    }
+                    1 -> OrityChangelogPage(modifier = Modifier.fillMaxSize())
+                    2 -> AnimatedLazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        isVisible = isVisible,
+                        contentPadding = PaddingValues(0.dp)
+                    ) { scope ->
             //额外依赖库板块
             animatedItem(scope) { yOffset ->
                 ChunkLayout(
@@ -278,6 +311,10 @@ fun AboutInfoScreen(
                             }
                         }
                     }
+                }
+            }
+                    }
+                    else -> OrityLicensePage(modifier = Modifier.fillMaxSize())
                 }
             }
         }

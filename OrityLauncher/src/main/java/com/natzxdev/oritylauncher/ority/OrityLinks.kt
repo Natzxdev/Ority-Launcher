@@ -25,10 +25,10 @@ package com.natzxdev.oritylauncher.ority
 /** All external links used by Ority-specific UI. Plain https only. */
 object OrityLinks {
     const val SERVER_ADDRESS = "ority.xyz:19244"
-    const val SERVER_WEBSITE = "https://web.ority.xyz"
+    const val SERVER_WEBSITE = "https://ority.site"
 
     /** Donations (works for everyone, including international supporters) */
-    const val DONATE = "https://sociabuzz.com/itzmeraxz/give"
+    const val DONATE = "https://sociabuzz.com/natzxdev/give"
 
     const val SOURCE = "https://github.com/Natzxdev/Ority-Launcher"
     const val WIKI = "https://github.com/Natzxdev/Ority-Launcher/wiki"

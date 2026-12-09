@@ -97,9 +97,10 @@ import com.natzxdev.oritylauncher.game.version.installed.Version
 import com.natzxdev.oritylauncher.game.version.installed.VersionsManager
 import com.natzxdev.oritylauncher.ui.base.BaseScreen
 import com.natzxdev.oritylauncher.ui.components.BackgroundCard
-import com.natzxdev.oritylauncher.ority.ui.OrityChangelogCard
-import com.natzxdev.oritylauncher.ority.ui.OrityGameLogCard
-import com.natzxdev.oritylauncher.ority.ui.OrityImagePanel
+import com.natzxdev.oritylauncher.ority.ui.OrityAccountPill
+import com.natzxdev.oritylauncher.ority.ui.OrityInfoButton
+import com.natzxdev.oritylauncher.ority.ui.OrityLatestLogChip
+import com.natzxdev.oritylauncher.ui.screens.navigateOnce
 import com.natzxdev.oritylauncher.ui.components.MarkdownView
 import com.natzxdev.oritylauncher.ui.components.MarqueeText
 import com.natzxdev.oritylauncher.ui.components.ScalingActionButton
@@ -140,39 +141,37 @@ fun LauncherScreen(
         screenKey = NormalNavKey.LauncherMain,
         currentKey = backStackViewModel.mainScreen.currentKey
     ) { isVisible ->
-        var showAboutDialog by remember { mutableStateOf(false) }
-        var performanceSettingsState by remember { mutableStateOf<PerformanceSettingsOperation>(PerformanceSettingsOperation.None) }
-
-        if (showAboutDialog) {
-            AboutDialog(onDismissRequest = { showAboutDialog = false })
+        val account by AccountsManager.currentAccountFlow.collectAsStateWithLifecycle()
+        val toAccountManageScreen: () -> Unit = {
+            backStackViewModel.mainScreen.navigateTo(
+                screenKey = NormalNavKey.AccountManager(FirstLoginMenu.NONE)
+            )
+        }
+        val toVersionManageScreen: () -> Unit = {
+            backStackViewModel.mainScreen.removeAndNavigateTo(
+                remove = NestedNavKey.VersionSettings::class,
+                screenKey = NormalNavKey.VersionsManager
+            )
+        }
+        val toVersionSettingsScreen: () -> Unit = {
+            VersionsManager.currentVersion.value?.let { version ->
+                navigateToVersions(version)
+            }
+        }
+        val toAboutScreen: () -> Unit = {
+            backStackViewModel.settingsScreen.navigateOnce(NormalNavKey.Settings.AboutInfo)
+            backStackViewModel.settingsScreen.currentKey = NormalNavKey.Settings.AboutInfo
+            backStackViewModel.mainScreen.removeAndNavigateTo(
+                removes = backStackViewModel.clearBeforeNavKeys,
+                screenKey = backStackViewModel.settingsScreen
+            )
         }
 
-        PerformanceSettingsDialog(
-            operation = performanceSettingsState,
-            onDismissRequest = { performanceSettingsState = PerformanceSettingsOperation.None }
-        )
-
-        Row(
-            modifier = Modifier.fillMaxSize()
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(12.dp)
         ) {
-            SideBar(
-                modifier = Modifier
-                    .padding(start = 12.dp, top = 12.dp, bottom = 12.dp),
-                isVisible = isVisible,
-                onFpsClick = {
-                    performanceSettingsState = PerformanceSettingsOperation.Fps
-                },
-                onVersionsClick = {
-                    backStackViewModel.mainScreen.removeAndNavigateTo(
-                        remove = NestedNavKey.VersionSettings::class,
-                        screenKey = NormalNavKey.VersionsManager
-                    )
-                },
-                onInfoClick = {
-                    showAboutDialog = true
-                }
-            )
-
             CompositionLocalProvider(
                 LocalUriHandler provides object : UriHandler {
                     override fun openUri(uri: String) {
@@ -181,39 +180,36 @@ fun LauncherScreen(
                 }
             ) {
                 ContentMenu(
-                    modifier = Modifier.weight(7f),
-                    isVisible = isVisible,
-                    onHomePageEvent = onHomePageEvent,
-                    onNavigateToLog = onNavigateToLog
+                    modifier = Modifier.fillMaxSize(),
+                    onHomePageEvent = onHomePageEvent
                 )
             }
 
-            val toAccountManageScreen: () -> Unit = {
-                backStackViewModel.mainScreen.navigateTo(
-                    screenKey = NormalNavKey.AccountManager(FirstLoginMenu.NONE)
+            //top row: account pill on the left, Latest log + About on the right
+            Row(
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                OrityAccountPill(
+                    account = account,
+                    onClick = toAccountManageScreen
                 )
+                Spacer(modifier = Modifier.weight(1f))
+                OrityLatestLogChip(onNavigateToLog = onNavigateToLog)
+                Spacer(modifier = Modifier.width(8.dp))
+                OrityInfoButton(onClick = toAboutScreen)
             }
-            val toVersionManageScreen: () -> Unit = {
-                backStackViewModel.mainScreen.removeAndNavigateTo(
-                    remove = NestedNavKey.VersionSettings::class,
-                    screenKey = NormalNavKey.VersionsManager
-                )
-            }
-            val toVersionSettingsScreen: () -> Unit = {
-                VersionsManager.currentVersion.value?.let { version ->
-                    navigateToVersions(version)
-                }
-            }
-            RightMenu(
+
+            LaunchPanel(
                 isVisible = isVisible,
                 modifier = Modifier
-                    .weight(3f)
-                    .fillMaxHeight()
-                    .padding(top = 12.dp, end = 12.dp, bottom = 12.dp),
+                    .align(Alignment.BottomEnd)
+                    .width(300.dp),
                 onLaunchGame = onLaunchGame,
-                toAccountManageScreen = toAccountManageScreen,
                 toVersionManageScreen = toVersionManageScreen,
-                toVersionSettingsScreen = toVersionSettingsScreen,
+                toVersionSettingsScreen = toVersionSettingsScreen
             )
         }
     }
@@ -222,16 +218,9 @@ fun LauncherScreen(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun ContentMenu(
-    isVisible: Boolean,
     onHomePageEvent: (MarkdownBlock.Button.Event) -> Unit,
-    onNavigateToLog: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val yOffset by swapAnimateDpAsState(
-        targetValue = (-40).dp,
-        swapIn = isVisible
-    )
-
     val homePageViewModel = LocalHomePageViewModel.current
     val pageState by homePageViewModel.pageState.collectAsStateWithLifecycle()
     val config = defaultMarkdownConfig()
@@ -239,8 +228,7 @@ private fun ContentMenu(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .offset { IntOffset(x = 0, y = yOffset.roundToPx()) }
-            .padding(all = 12.dp),
+            .padding(top = 52.dp, bottom = 120.dp, end = 312.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         if (BuildConfig.DEBUG) {
@@ -268,12 +256,6 @@ private fun ContentMenu(
                 }
             }
         }
-
-        // Stats grid fills remaining space — no scroll
-        StatsGrid(
-            modifier = Modifier.weight(1f),
-            onNavigateToLog = onNavigateToLog
-        )
 
         // Home page content below (only shown when configured)
         when (val state = pageState) {
@@ -316,212 +298,112 @@ private fun ContentMenu(
 private const val CHANGELOGS_URL = "https://raw.githubusercontent.com/Natzxdev/Ority-Launcher/refs/heads/main/CHANGELOGS_UPDATE.md"
 private const val CHANGELOGS_UPDATE_TR = "https://raw.githubusercontent.com/Natzxdev/Ority-Launcher/refs/heads/main/CHANGELOGS_UPDATE_TR.md"
 
-@Composable
-private fun StatsGrid(
-    modifier: Modifier = Modifier,
-    onNavigateToLog: (String) -> Unit,
-) {
-    //Ority home: picture panel as the hero, log (top) and changelog (bottom) stacked beside it
-    Row(
-        modifier = modifier.fillMaxSize(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        OrityImagePanel(
-            modifier = Modifier.weight(1.1f).fillMaxHeight()
-        )
-        Column(
-            modifier = Modifier.weight(1f).fillMaxHeight(),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            OrityGameLogCard(
-                modifier = Modifier.weight(1f).fillMaxWidth(),
-                onNavigateToLog = onNavigateToLog
-            )
-            OrityChangelogCard(
-                modifier = Modifier.weight(1f).fillMaxWidth()
-            )
-        }
-    }
-}
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun RightMenuContent(
-    modifier: Modifier = Modifier,
-    onLaunchGame: (Version?) -> Unit,
-    toAccountManageScreen: () -> Unit,
-    toVersionManageScreen: () -> Unit,
-    toVersionSettingsScreen: () -> Unit,
-    launchButton: @Composable (
-        innerModifier: Modifier,
-        onClick: () -> Unit,
-        text: @Composable RowScope.() -> Unit
-    ) -> Unit,
-) {
-    val account by AccountsManager.currentAccountFlow.collectAsStateWithLifecycle()
-    val version by VersionsManager.currentVersion.collectAsStateWithLifecycle()
-    val isRefreshing by VersionsManager.isRefreshing.collectAsStateWithLifecycle()
-
-    ConstraintLayout(
-        modifier = modifier
-    ) {
-        val (accountAvatar, versionManagerLayout, launchButton) = createRefs()
-
-        AccountAvatar(
-            modifier = Modifier
-                .constrainAs(accountAvatar) {
-                    top.linkTo(parent.top)
-                    bottom.linkTo(launchButton.top, margin = 32.dp)
-                    start.linkTo(parent.start)
-                    end.linkTo(parent.end)
-                },
-            account = account,
-            onClick = toAccountManageScreen
-        )
-
-        var showList by remember { mutableStateOf(false) }
-        var versionManagerRow by remember { mutableStateOf<LayoutCoordinates?>(null) }
-        Box(
-            modifier = Modifier.constrainAs(versionManagerLayout) {
-                start.linkTo(parent.start)
-                end.linkTo(parent.end)
-                bottom.linkTo(launchButton.top)
-            },
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .onGloballyPositioned { coordinates ->
-                            versionManagerRow = coordinates
-                        }
-                ) {
-                    VersionManagerLayout(
-                        isRefreshing = isRefreshing,
-                        version = version,
-                        modifier = Modifier
-                            .padding(8.dp)
-                            .fillMaxWidth(),
-                        swapToVersionManage = toVersionManageScreen,
-                        openListMenu = { showList = true },
-                    )
-                }
-                version?.takeIf { !isRefreshing && it.isValid() }?.let {
-                    IconButton(
-                        modifier = Modifier.padding(end = 8.dp),
-                        onClick = toVersionSettingsScreen
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_settings_filled),
-                            contentDescription = stringResource(R.string.versions_manage_settings)
-                        )
-                    }
-                }
-            }
-
-            val menuAnchor = versionManagerRow
-            val menuAnchorBounds = menuAnchor?.boundsInParent()
-            val menuAnchorX = menuAnchorBounds?.left ?: 0f
-            val menuAnchorHeight = menuAnchorBounds?.height ?: 0f
-
-            DropdownMenu(
-                expanded = showList && menuAnchor != null,
-                onDismissRequest = { showList = false },
-                modifier = Modifier.width(260.dp),
-                offset = DpOffset(
-                    x = with(LocalDensity.current) { menuAnchorX.toDp() },
-                    y = with(LocalDensity.current) { (-menuAnchorHeight).toDp() } - 8.dp
-                ),
-                shape = MaterialTheme.shapes.extraLarge
-            ) {
-                val versions by VersionsManager.versions.collectAsStateWithLifecycle()
-                versions.forEach { version0 ->
-                    DropdownMenuItem(
-                        text = {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                CommonVersionInfoLayout(
-                                    modifier = Modifier.weight(1f),
-                                    version = version0,
-                                    iconSize = 28.dp
-                                )
-                                IconButton(
-                                    onClick = {
-                                        onLaunchGame(version0)
-                                        showList = false
-                                    }
-                                ) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.ic_play_arrow_filled),
-                                        contentDescription = stringResource(R.string.main_launch_game),
-                                        tint = MaterialTheme.colorScheme.primary
-                                    )
-                                }
-                            }
-                        },
-                        onClick = {
-                            if (version == version0) return@DropdownMenuItem
-                            VersionsManager.saveVersion(version0)
-                            showList = false
-                        }
-                    )
-                }
-            }
-        }
-
-        launchButton(
-            Modifier
-                .fillMaxWidth()
-                .constrainAs(launchButton) {
-                    bottom.linkTo(parent.bottom, margin = 8.dp)
-                }
-                .padding(PaddingValues(horizontal = 12.dp)),
-            {
-                onLaunchGame(null)
-            },
-            {
-                MarqueeText(text = stringResource(R.string.main_launch_game))
-            }
-        )
-    }
-}
-
-@Composable
-private fun RightMenu(
+private fun LaunchPanel(
     isVisible: Boolean,
     onLaunchGame: (Version?) -> Unit,
-    modifier: Modifier = Modifier,
-    toAccountManageScreen: () -> Unit = {},
-    toVersionManageScreen: () -> Unit = {},
-    toVersionSettingsScreen: () -> Unit = {}
+    toVersionManageScreen: () -> Unit,
+    toVersionSettingsScreen: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val xOffset by swapAnimateDpAsState(
         targetValue = 40.dp,
         swapIn = isVisible,
         isHorizontal = true
     )
+    val version by VersionsManager.currentVersion.collectAsStateWithLifecycle()
+    val isRefreshing by VersionsManager.isRefreshing.collectAsStateWithLifecycle()
+    var showList by remember { mutableStateOf(false) }
 
     BackgroundCard(
         modifier = modifier.offset { IntOffset(x = xOffset.roundToPx(), y = 0) },
         shape = MaterialTheme.shapes.extraLarge
     ) {
-        RightMenuContent(
-            modifier = Modifier.fillMaxSize(),
-            onLaunchGame = onLaunchGame,
-            toAccountManageScreen = toAccountManageScreen,
-            toVersionManageScreen = toVersionManageScreen,
-            toVersionSettingsScreen = toVersionSettingsScreen,
-        ) { innerModifier, onClick, text ->
-            ScalingActionButton(
-                modifier = innerModifier,
-                onClick = onClick,
-                content = text
-            )
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            //version icon + name + subtitle (game version + loader)
+            Box {
+                VersionManagerLayout(
+                    isRefreshing = isRefreshing,
+                    version = version,
+                    modifier = Modifier.fillMaxWidth(),
+                    swapToVersionManage = toVersionManageScreen,
+                    openListMenu = { showList = true },
+                )
+                DropdownMenu(
+                    expanded = showList,
+                    onDismissRequest = { showList = false },
+                    modifier = Modifier.width(260.dp),
+                    shape = MaterialTheme.shapes.extraLarge
+                ) {
+                    val versions by VersionsManager.versions.collectAsStateWithLifecycle()
+                    versions.forEach { version0 ->
+                        DropdownMenuItem(
+                            text = {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    CommonVersionInfoLayout(
+                                        modifier = Modifier.weight(1f),
+                                        version = version0,
+                                        iconSize = 28.dp
+                                    )
+                                    IconButton(
+                                        onClick = {
+                                            onLaunchGame(version0)
+                                            showList = false
+                                        }
+                                    ) {
+                                        Icon(
+                                            painter = painterResource(R.drawable.ic_play_arrow_filled),
+                                            contentDescription = stringResource(R.string.main_launch_game),
+                                            tint = MaterialTheme.colorScheme.primary
+                                        )
+                                    }
+                                }
+                            },
+                            onClick = {
+                                if (version == version0) return@DropdownMenuItem
+                                VersionsManager.saveVersion(version0)
+                                showList = false
+                            }
+                        )
+                    }
+                }
+            }
+
+            //settings gear on the left, wide Launch button on the right
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                version?.takeIf { !isRefreshing && it.isValid() }?.let {
+                    IconButton(onClick = toVersionSettingsScreen) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_settings_filled),
+                            contentDescription = stringResource(R.string.versions_manage_settings)
+                        )
+                    }
+                }
+                ScalingActionButton(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(52.dp),
+                    onClick = { onLaunchGame(null) }
+                ) {
+                    MarqueeText(
+                        text = stringResource(R.string.main_launch_game),
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                }
+            }
         }
     }
 }
@@ -545,52 +427,46 @@ private fun VersionManagerLayout(
                     if (version != null) openListMenu()
                 }
             )
-            .padding(PaddingValues(all = 8.dp))
+            .padding(PaddingValues(all = 4.dp)),
+        verticalAlignment = Alignment.CenterVertically
     ) {
         if (isRefreshing) {
             Box(modifier = Modifier.fillMaxWidth()) {
                 LoadingIndicator(
                     modifier = Modifier
-                        .size(24.dp)
+                        .size(28.dp)
                         .align(Alignment.Center)
                 )
             }
         } else {
             VersionIconImage(
                 version = version,
-                modifier = Modifier
-                    .size(28.dp)
-                    .align(Alignment.CenterVertically)
+                modifier = Modifier.size(40.dp)
             )
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(12.dp))
 
             if (version == null) {
                 Text(
-                    modifier = Modifier
-                        .align(Alignment.CenterVertically)
-                        .basicMarquee(iterations = Int.MAX_VALUE),
+                    modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
                     text = stringResource(R.string.versions_manage_no_versions),
-                    style = MaterialTheme.typography.labelMedium,
+                    style = MaterialTheme.typography.titleSmall,
                     maxLines = 1
                 )
             } else {
-                Column(
-                    modifier = Modifier
-                        .weight(1f)
-                        .align(Alignment.CenterVertically)
-                ) {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
                         modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
                         text = version.getVersionName(),
-                        style = MaterialTheme.typography.labelMedium,
+                        style = MaterialTheme.typography.titleMedium,
                         maxLines = 1
                     )
                     if (version.isValid()) {
                         Text(
                             modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
                             text = version.getVersionSummary(),
-                            style = MaterialTheme.typography.labelSmall,
-                            maxLines = 1
+                            style = MaterialTheme.typography.labelMedium,
+                            maxLines = 1,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }

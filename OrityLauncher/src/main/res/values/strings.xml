@@ -1685,4 +1685,10 @@
     <string name="ority_credits_text">Based on ZalithLauncher2Plus, ZalithLauncher2 and PojavLauncher. Unofficial project, not affiliated with them.</string>
     <string name="ority_changelog_title">Changelog</string>
     <string name="account_microsoft_not_configured">Microsoft login is not set up in this build. Use an offline or Ely.by account, or build with your own OAuth client ID.</string>
+    <string name="ority_latest_log">Latest log</string>
+    <string name="ority_about_tab_overview">Overview</string>
+    <string name="ority_about_tab_whats_new">What’s new</string>
+    <string name="ority_about_tab_libraries">Libraries</string>
+    <string name="ority_about_tab_license">GPL-3.0</string>
+    <string name="ority_about_unofficial_tag">UNOFFICIAL MODIFIED VERSION</string>
 </resources>

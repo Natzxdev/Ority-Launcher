@@ -103,13 +103,13 @@ Play with the community on the Ority Minecraft server (Java and Bedrock).
 
 - IP: `ority.xyz`
 - Port: `19244`
-- Website: https://web.ority.xyz
+- Website: https://ority.site
 
 ## Support the project
 
 Ority Launcher is free. If you like it, you can support development:
 
-- https://sociabuzz.com/itzmeraxz/give (works for everyone, including international supporters)
+- https://sociabuzz.com/natzxdev/give (works for everyone, including international supporters)
 
 ## Documentation
 

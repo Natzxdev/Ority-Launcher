@@ -36,6 +36,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.natzxdev.oritylauncher.ui.components.BackgroundCard
 import com.natzxdev.oritylauncher.ui.components.TitleAndSummary
 
@@ -154,8 +155,8 @@ enum class CardPosition {
 @Composable
 fun rememberSettingsCardShape(
     position: CardPosition,
-    outerShape: Dp = 28.dp,
-    innerShape: Dp = 4.dp
+    outerShape: Dp = 16.dp,
+    innerShape: Dp = 10.dp
 ): Shape {
     return remember(position, outerShape, innerShape) {
         when (position) {
@@ -205,8 +206,8 @@ fun rememberSettingsCardShape(
 fun SettingsCard(
     modifier: Modifier = Modifier,
     position: CardPosition,
-    outerShape: Dp = 28.dp,
-    innerShape: Dp = 4.dp,
+    outerShape: Dp = 16.dp,
+    innerShape: Dp = 10.dp,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val shape = rememberSettingsCardShape(position, outerShape, innerShape)
@@ -222,8 +223,8 @@ fun SettingsCard(
 fun SettingsCard(
     modifier: Modifier = Modifier,
     position: CardPosition,
-    outerShape: Dp = 28.dp,
-    innerShape: Dp = 4.dp,
+    outerShape: Dp = 16.dp,
+    innerShape: Dp = 10.dp,
     onClick: () -> Unit,
     enabled: Boolean = true,
     content: @Composable ColumnScope.() -> Unit
@@ -245,11 +246,11 @@ fun SettingsCard(
     title: String,
     modifier: Modifier = Modifier,
     summary: String? = null,
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall,
-    outerShape: Dp = 28.dp,
-    innerShape: Dp = 4.dp,
-    innerPadding: PaddingValues = PaddingValues(all = 16.dp),
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 13.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
+    outerShape: Dp = 16.dp,
+    innerShape: Dp = 10.dp,
+    innerPadding: PaddingValues = PaddingValues(all = 12.dp),
     onClick: () -> Unit,
     trailingIcon: (@Composable RowScope.() -> Unit)? = null,
     enabled: Boolean = true
@@ -292,7 +293,7 @@ fun SettingsCardColumn(
 ) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(2.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
         content = content
     )
 }

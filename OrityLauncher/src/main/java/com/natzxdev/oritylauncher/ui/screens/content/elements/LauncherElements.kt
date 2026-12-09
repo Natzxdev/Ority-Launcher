@@ -42,6 +42,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import coil3.compose.AsyncImage
+import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import coil3.request.allowHardware
 import coil3.request.crossfade
@@ -489,9 +490,12 @@ private fun BackgroundImage(
 ) {
     val context = LocalContext.current
 
-    val request = remember(refreshTrigger, imageFile) {
+    val stamp = imageFile.lastModified()
+    val request = remember(refreshTrigger, imageFile, stamp) {
         ImageRequest.Builder(context)
             .data(imageFile)
+            .memoryCacheKey("launcher_bg_${refreshTrigger}_$stamp")
+            .diskCachePolicy(CachePolicy.DISABLED)
             .allowHardware(false)
             .crossfade(false)
             .build()

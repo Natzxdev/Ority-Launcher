@@ -1270,4 +1270,10 @@
     <string name="ority_credits_text">Berbasis ZalithLauncher2Plus, ZalithLauncher2 dan PojavLauncher. Proyek tidak resmi, tidak berafiliasi dengan mereka.</string>
     <string name="ority_changelog_title">Changelog</string>
     <string name="account_microsoft_not_configured">Login Microsoft belum diatur di build ini. Gunakan akun offline atau Ely.by, atau bangun dengan OAuth client ID milikmu.</string>
+    <string name="ority_latest_log">Latest log</string>
+    <string name="ority_about_tab_overview">Ringkasan</string>
+    <string name="ority_about_tab_whats_new">Yang baru</string>
+    <string name="ority_about_tab_libraries">Pustaka</string>
+    <string name="ority_about_tab_license">GPL-3.0</string>
+    <string name="ority_about_unofficial_tag">VERSI MODIFIKASI TIDAK RESMI</string>
 </resources>
