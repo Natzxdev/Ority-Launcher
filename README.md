@@ -103,7 +103,7 @@ Play with the community on the Ority Minecraft server (Java and Bedrock).
 
 - IP: `ority.xyz`
 - Port: `19244`
-- Website: https://ority.site
+- Website: https://server.ority.site
 
 ## Support the project
 
