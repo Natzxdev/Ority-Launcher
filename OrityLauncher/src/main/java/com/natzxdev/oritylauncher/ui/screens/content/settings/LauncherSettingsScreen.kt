@@ -1034,11 +1034,9 @@ private fun CustomBackground(
                     dispatcher = Dispatchers.IO,
                     task = { task ->
                         task.updateMessage(androidText(R.string.settings_launcher_background_importing))
-                        val picked = result.firstOrNull() ?: error("No file was returned by the picker")
-                        backgroundViewModel.import(context, picked)
+                        backgroundViewModel.import(context, result[0] /* 取决于上面的allowMultiple，此处一定会是单个元素的列表 */)
                     },
                     onError = { th ->
-                        backgroundViewModel.delete()
                         submitError(
                             ErrorViewModel.ThrowableMessage(
                                 title = androidText(importErrorText),

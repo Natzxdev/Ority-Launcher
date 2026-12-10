@@ -18,6 +18,27 @@
 
 package com.natzxdev.oritylauncher.ui.upgrade
 
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.text.format.Formatter
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.window.DialogProperties
+import com.natzxdev.oritylauncher.BuildConfig
+import com.natzxdev.oritylauncher.ZLApplication
+import com.natzxdev.oritylauncher.utils.device.Architecture
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -69,64 +90,134 @@ fun UpgradeDialog(
         data.getCurrentCouldDrive(Locale.getDefault())
     }
 
+    val context = LocalContext.current
+    //download size of the APK that matches this device (falls back to the first APK)
+    val sizeText = remember(data) {
+        pickApkSizeBytes(data)?.takeIf { it > 0L }?.let { Formatter.formatFileSize(context, it) }
+    }
+    val onMobileData = remember {
+        runCatching {
+            val cm = context.getSystemService(ConnectivityManager::class.java)
+            val caps = cm.getNetworkCapabilities(cm.activeNetwork)
+            caps != null &&
+                caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) &&
+                !caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI)
+        }.getOrDefault(false)
+    }
+    val maxDialogHeight = (LocalConfiguration.current.screenHeightDp * 0.92f).dp
+
     Dialog(
-        onDismissRequest = onDismissRequest
+        onDismissRequest = onDismissRequest,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
         Surface(
-            modifier = Modifier.padding(all = 3.dp),
+            modifier = Modifier
+                .fillMaxWidth(0.92f)
+                .widthIn(max = 560.dp)
+                .heightIn(max = maxDialogHeight),
             shape = MaterialTheme.shapes.extraLarge,
             color = cardColor(false),
             contentColor = onCardColor(),
             shadowElevation = 3.dp
         ) {
             Column(
-                modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 18.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Text(
-                    modifier = Modifier
-                        .padding(horizontal = 16.dp)
-                        .padding(top = 16.dp),
-                    text = stringResource(R.string.upgrade_new)
-                )
-
-                //版本号
-                val versionStr = stringResource(R.string.upgrade_version_change, data.version)
-                //更新时间
-                val dateStr = stringResource(
-                    R.string.upgrade_version_create_at,
-                    formatDate(
-                        input = data.createdAt,
-                        pattern = stringResource(R.string.date_format)
+                //header: icon tile + title
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(14.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(46.dp)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_download),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(26.dp)
+                        )
+                    }
+                    Text(
+                        text = stringResource(R.string.upgrade_available_title),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.SemiBold
                     )
-                )
-                val markdownBody = "$versionStr  \n$dateStr  \n\n${body.markdown}"
+                }
 
-                CompositionLocalProvider(
-                    LocalUriHandler provides object : UriHandler {
-                        override fun openUri(uri: String) {
-                            onLinkClick(uri)
+                Text(
+                    text = stringResource(
+                        R.string.upgrade_available_summary,
+                        data.version,
+                        BuildConfig.VERSION_NAME
+                    ),
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                if (sizeText != null) {
+                    Text(
+                        text = stringResource(R.string.upgrade_download_size, sizeText),
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.alpha(0.75f)
+                    )
+                }
+                if (onMobileData) {
+                    Text(
+                        text = stringResource(R.string.upgrade_mobile_data_warning),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+
+                //release notes card
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f, fill = false),
+                    shape = RoundedCornerShape(20.dp),
+                    color = onCardColor().copy(alpha = 0.06f),
+                    border = BorderStroke(1.dp, onCardColor().copy(alpha = 0.14f))
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.upgrade_whats_new),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        CompositionLocalProvider(
+                            LocalUriHandler provides object : UriHandler {
+                                override fun openUri(uri: String) {
+                                    onLinkClick(uri)
+                                }
+                            }
+                        ) {
+                            MarkdownView(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .weight(1f, fill = false)
+                                    .verticalScrollWithBar(rememberScrollState()),
+                                content = body.markdown,
+                                config = defaultMarkdownConfig(),
+                            )
                         }
                     }
-                ) {
-                    MarkdownView(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f, fill = false)
-                            .padding(horizontal = 20.dp)
-                            .verticalScrollWithBar(rememberScrollState()),
-                        content = markdownBody,
-                        config = defaultMarkdownConfig(),
-                    )
                 }
 
                 //按钮
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
-                        .padding(bottom = 16.dp),
+                        .padding(top = 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -169,4 +260,22 @@ fun UpgradeDialog(
             }
         }
     }
+}
+
+/** Size of the APK that fits this device, picked by file name; falls back to the first APK. */
+private fun pickApkSizeBytes(data: RemoteData): Long? {
+    val apks = data.files.filter { it.fileName.endsWith(".apk", ignoreCase = true) }
+    if (apks.isEmpty()) return null
+    val arch = Architecture.archAsString(ZLApplication.DEVICE_ARCHITECTURE)
+    val match = apks.firstOrNull { file ->
+        val name = file.fileName.lowercase()
+        when (arch) {
+            "arm64" -> "arm64" in name
+            "arm" -> ("armeabi" in name || "arm" in name) && "arm64" !in name
+            "x86_64" -> "x86_64" in name
+            "x86" -> "x86" in name && "x86_64" !in name
+            else -> false
+        }
+    }
+    return (match ?: apks.first()).size
 }

@@ -23,6 +23,7 @@ import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
@@ -68,7 +69,7 @@ class BackgroundViewModel: ViewModel() {
     var isImage by mutableStateOf(false)
         private set
 
-    var refreshTrigger by mutableStateOf(false)
+    var refreshTrigger by mutableIntStateOf(0)
         private set
 
     private suspend fun updateState() {
@@ -83,7 +84,7 @@ class BackgroundViewModel: ViewModel() {
             isImage = isImage0
             isVideo = isVideo0
             isValid = backgroundFile.exists() && (isImage0 || isVideo0)
-            refreshTrigger = !refreshTrigger
+            refreshTrigger += 1
         }
     }
 
@@ -122,27 +123,22 @@ class BackgroundViewModel: ViewModel() {
 
     suspend fun import(context: Context, result: Uri) {
         withContext(Dispatchers.IO) {
-            val temp = File(backgroundFile.parentFile, backgroundFile.name + ".new")
+            //write to a temp file first: a failed import must never destroy the current background
+            val temp = File(backgroundFile.parentFile, backgroundFile.name + ".tmp")
             try {
-                temp.parentFile?.mkdirs()
                 FileUtils.deleteQuietly(temp)
                 context.copyLocalFile(result, temp)
                 if (!temp.isImageFile() && !temp.isVideoFile()) {
-                    //不是媒体类文件
                     error("The selected file is not an image or a video!")
                 }
-                //Only replace the current wallpaper once the new file is known to be good
                 FileUtils.deleteQuietly(backgroundFile)
                 if (!temp.renameTo(backgroundFile)) {
                     FileUtils.copyFile(temp, backgroundFile)
                 }
-                backgroundFile.setLastModified(System.currentTimeMillis())
-                //Never reinstall the bundled default after the user picked their own
-                AllSettings.orityDefaultWallpaperInstalled.save(true)
-                updateState()
             } finally {
                 FileUtils.deleteQuietly(temp)
             }
+            updateState()
         }
     }
 }

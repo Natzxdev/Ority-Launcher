@@ -37,6 +37,7 @@ object Renderers {
     private var currentRenderer: RendererInterface? = null
     private var isInitialized: Boolean = false
 
+    @Synchronized
     fun init(
         reset: Boolean = false
     ) {

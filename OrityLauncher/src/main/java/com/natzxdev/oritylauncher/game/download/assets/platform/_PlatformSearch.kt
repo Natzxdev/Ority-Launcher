@@ -38,6 +38,8 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.selects.select
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.TimeoutCancellationException
 import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
@@ -59,6 +61,9 @@ private val mirrorCurseForgeSearcher = CurseForgeSearcher(
 /**
  * 对资源平台搜索启用镜像源机制进行操作
  */
+/** How long a source may take before the next one is tried (only when a fallback exists). */
+private const val SOURCE_FAILOVER_TIMEOUT_MS = 12_000L
+
 suspend fun <E: AbstractPlatformSearcher, T> mirroredPlatformSearcher(
     searchers: List<E>,
     printLog: Boolean = true,
@@ -69,13 +74,21 @@ suspend fun <E: AbstractPlatformSearcher, T> mirroredPlatformSearcher(
     val errors = mutableListOf<Exception>()
     var lastException: Exception? = null
 
-    for (searcher in searchers) {
+    for ((index, searcher) in searchers.withIndex()) {
         try {
             if (printLog) {
                 Logger.debug(TAG, "Starting to attempt to perform the operation on source: {${searcher.source}}")
             }
-            return block(searcher)
+            //a slow source must not hold up the next one for the full 30 s request timeout
+            val hasFallback = index < searchers.lastIndex
+            return if (hasFallback) {
+                withTimeout(SOURCE_FAILOVER_TIMEOUT_MS) { block(searcher) }
+            } else {
+                block(searcher)
+            }
         } catch (e: Exception) {
+            //the user left the page / the task was cancelled: stop right away instead of trying the next source
+            if (e is CancellationException && e !is TimeoutCancellationException) throw e
             Log.w("PlatformSearcher", "Failed to perform the operation on source: {${searcher.source}}", e)
             lastException = e
 
@@ -153,7 +166,6 @@ suspend fun searchAssets(
         }
 
         var lastResult: PlatformSearchResult? = null
-        var lastError: Exception? = null
         for (query in queries) {
             try {
                 val r = when (searchPlatform) {
@@ -180,13 +192,12 @@ suspend fun searchAssets(
                 }
                 lastResult = r
                 if (r.getAssetsPage(platformClasses).data.isNotEmpty()) break
-            } catch (e: Exception) {
-                //当前关键词搜索失败，继续尝试下一个 (the real reason is kept for the error message)
-                lastError = e
+            } catch (_: Exception) {
+                //当前关键词搜索失败，继续尝试下一个
             }
         }
 
-        val result = lastResult ?: throw IOException(lastError?.message ?: "Failed to search for all queries", lastError)
+        val result = lastResult ?: throw IOException("Failed to search for all queries")
 
         onSuccess(
             if (containsChinese) result.processChineseSearchResults(searchFilter.searchName, platformClasses)

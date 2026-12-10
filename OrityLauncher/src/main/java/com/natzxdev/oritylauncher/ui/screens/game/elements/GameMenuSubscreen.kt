@@ -18,6 +18,11 @@
 
 package com.natzxdev.oritylauncher.ui.screens.game.elements
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import com.natzxdev.oritylauncher.ui.components.MenuActionTile
+import com.natzxdev.oritylauncher.ui.components.MenuSectionHeader
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
@@ -180,7 +185,10 @@ fun GameMenuSubscreen(
             Text(
                 modifier = Modifier.padding(all = 8.dp),
                 text = stringResource(R.string.game_menu_title),
-                style = MaterialTheme.typography.titleMedium
+                style = MaterialTheme.typography.titleMedium.copy(
+                    fontWeight = FontWeight.SemiBold,
+                    letterSpacing = 0.5.sp
+                )
             )
         },
         rightMenuContent = {
@@ -219,59 +227,44 @@ private fun GameActionContent(
     LazyColumn(
         modifier = modifier.lazyScrollWithBar(listState),
         state = listState,
-        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        //强制关闭
+        //three quick actions side by side: Force Close (red), Log Output, Screen Recorder
         item {
-            MenuTextButton(
+            Row(
                 modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.game_button_force_close),
-                onClick = onForceClose,
-                color = color,
-                contentColor = contentColor,
-            )
-        }
-        //日志输出
-        item {
-            MenuTextButton(
-                modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.game_menu_option_switch_log),
-                onClick = onSwitchLog,
-                color = color,
-                contentColor = contentColor,
-            )
-        }
-        //录屏
-        item {
-            MenuTextButton(
-                modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.game_menu_option_screen_recorder),
-                onClick = onStartRecording,
-                color = color,
-                contentColor = contentColor,
-            )
-        }
-
-        //加载弹出提示
-        item {
-            MenuSwitchButton(
-                modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.game_menu_option_disable_loading_popup),
-                switch = AllSettings.disableLoadingPopup.state,
-                onSwitch = { AllSettings.disableLoadingPopup.save(it) },
-                color = color,
-                contentColor = contentColor
-            )
-        }
-
-        //如果开启多人联机，则展示这个按钮
-        if (enableTerracotta) {
-            item {
-                Spacer(modifier = Modifier.height(8.dp))
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                MenuActionTile(
+                    modifier = Modifier.weight(1f),
+                    iconRes = R.drawable.ic_stop_filled,
+                    text = stringResource(R.string.game_button_force_close),
+                    onClick = onForceClose,
+                    color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.75f),
+                    contentColor = MaterialTheme.colorScheme.onErrorContainer
+                )
+                MenuActionTile(
+                    modifier = Modifier.weight(1f),
+                    iconRes = R.drawable.ic_terminal_outlined,
+                    text = stringResource(R.string.game_menu_option_switch_log),
+                    onClick = onSwitchLog,
+                    color = color,
+                    contentColor = contentColor
+                )
+                MenuActionTile(
+                    modifier = Modifier.weight(1f),
+                    iconRes = R.drawable.ic_videocam_outlined,
+                    text = stringResource(R.string.game_menu_option_screen_recorder),
+                    onClick = onStartRecording,
+                    color = color,
+                    contentColor = contentColor
+                )
             }
+        }
 
-            //打开联机菜单
+        //multiplayer menu, only when enabled
+        if (enableTerracotta) {
             item {
                 MenuTextButton(
                     modifier = Modifier.fillMaxWidth(),
@@ -279,15 +272,12 @@ private fun GameActionContent(
                     onClick = onOpenTerracottaMenu,
                     color = color,
                     contentColor = contentColor,
+                    alignStart = true
                 )
             }
         }
 
-        item {
-            Spacer(modifier = Modifier.height(8.dp))
-        }
-
-        //开启菜单悬浮窗
+        item { MenuSectionHeader(text = stringResource(R.string.ority_menu_section_overlay)) }
         item {
             MenuSwitchButton(
                 modifier = Modifier.fillMaxWidth(),
@@ -306,7 +296,6 @@ private fun GameActionContent(
                 contentColor = contentColor,
             )
         }
-        //菜单悬浮窗不透明度
         item {
             MenuSliderLayout(
                 modifier = Modifier.fillMaxWidth(),
@@ -325,7 +314,6 @@ private fun GameActionContent(
                 enabled = AllSettings.showMenuBall.state
             )
         }
-        //帧率显示
         item {
             MenuSwitchButton(
                 modifier = Modifier.fillMaxWidth(),
@@ -337,7 +325,6 @@ private fun GameActionContent(
                 enabled = AllSettings.showMenuBall.state
             )
         }
-        //内存显示
         item {
             MenuSwitchButton(
                 modifier = Modifier.fillMaxWidth(),
@@ -349,7 +336,8 @@ private fun GameActionContent(
                 enabled = AllSettings.showMenuBall.state
             )
         }
-        //游戏窗口分辨率
+
+        item { MenuSectionHeader(text = stringResource(R.string.ority_menu_section_display)) }
         item {
             MenuSliderLayout(
                 modifier = Modifier.fillMaxWidth(),
@@ -358,7 +346,6 @@ private fun GameActionContent(
                 valueRange = AllSettings.resolutionRatio.floatRange,
                 onValueChange = { value ->
                     AllSettings.resolutionRatio.updateState(value)
-//                        onRefreshWindowSize()
                 },
                 onValueChangeFinished = { value ->
                     AllSettings.resolutionRatio.save(value)
@@ -367,6 +354,16 @@ private fun GameActionContent(
                 suffix = "%",
                 color = color,
                 contentColor = contentColor,
+            )
+        }
+        item {
+            MenuSwitchButton(
+                modifier = Modifier.fillMaxWidth(),
+                text = stringResource(R.string.game_menu_option_disable_loading_popup),
+                switch = AllSettings.disableLoadingPopup.state,
+                onSwitch = { AllSettings.disableLoadingPopup.save(it) },
+                color = color,
+                contentColor = contentColor
             )
         }
     }
@@ -389,10 +386,10 @@ private fun ControlOverview(
     LazyColumn(
         modifier = modifier.lazyScrollWithBar(listState),
         state = listState,
-        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        //切换输入法
+        item { MenuSectionHeader(text = stringResource(R.string.ority_menu_section_input)) }
         item {
             MenuTextButton(
                 modifier = Modifier.fillMaxWidth(),
@@ -403,9 +400,9 @@ private fun ControlOverview(
                 },
                 color = color,
                 contentColor = contentColor,
+                alignStart = true
             )
         }
-        //发送键值
         item {
             MenuTextButton(
                 modifier = Modifier.fillMaxWidth(),
@@ -416,9 +413,11 @@ private fun ControlOverview(
                 },
                 color = color,
                 contentColor = contentColor,
+                alignStart = true
             )
         }
-        //更换控制布局
+
+        item { MenuSectionHeader(text = stringResource(R.string.ority_menu_section_layout)) }
         item {
             MenuTextButton(
                 modifier = Modifier.fillMaxWidth(),
@@ -429,9 +428,9 @@ private fun ControlOverview(
                 },
                 color = color,
                 contentColor = contentColor,
+                alignStart = true
             )
         }
-        //编辑布局
         item {
             MenuTextButton(
                 modifier = Modifier.fillMaxWidth(),
@@ -442,9 +441,24 @@ private fun ControlOverview(
                 },
                 color = color,
                 contentColor = contentColor,
+                alignStart = true
             )
         }
-        //控制布局不透明度
+        item {
+            MenuTextButton(
+                modifier = Modifier.fillMaxWidth(),
+                text = stringResource(R.string.game_styles_joystick),
+                onClick = {
+                    onManageJoystick()
+                    closeScreen()
+                },
+                color = color,
+                contentColor = contentColor,
+                alignStart = true
+            )
+        }
+
+        item { MenuSectionHeader(text = stringResource(R.string.ority_menu_section_display)) }
         item {
             MenuSliderLayout(
                 modifier = Modifier.fillMaxWidth(),
@@ -458,7 +472,18 @@ private fun ControlOverview(
                 contentColor = contentColor,
             )
         }
-        //帧率上限
+        item {
+            MenuSwitchButton(
+                modifier = Modifier.fillMaxWidth(),
+                text = stringResource(R.string.game_menu_option_hide_controls_loading),
+                switch = AllSettings.hideControlsDuringLoading.state,
+                onSwitch = { AllSettings.hideControlsDuringLoading.save(it) },
+                color = color,
+                contentColor = contentColor
+            )
+        }
+
+        item { MenuSectionHeader(text = stringResource(R.string.ority_menu_section_performance)) }
         item {
             MenuSwitchButton(
                 modifier = Modifier.fillMaxWidth(),
@@ -495,31 +520,6 @@ private fun ControlOverview(
                     contentColor = contentColor,
                 )
             }
-        }
-        //加载时隐藏控制布局
-        item {
-            MenuSwitchButton(
-                modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.game_menu_option_hide_controls_loading),
-                switch = AllSettings.hideControlsDuringLoading.state,
-                onSwitch = { AllSettings.hideControlsDuringLoading.save(it) },
-                color = color,
-                contentColor = contentColor
-            )
-        }
-
-        //管理摇杆
-        item {
-            MenuTextButton(
-                modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.game_styles_joystick),
-                onClick = {
-                    onManageJoystick()
-                    closeScreen()
-                },
-                color = color,
-                contentColor = contentColor,
-            )
         }
     }
 }

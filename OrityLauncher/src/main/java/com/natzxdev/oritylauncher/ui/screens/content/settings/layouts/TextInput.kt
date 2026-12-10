@@ -18,6 +18,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.settings.layouts
 
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -30,6 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.natzxdev.oritylauncher.R
 import com.natzxdev.oritylauncher.setting.unit.StringSettingUnit
 import com.natzxdev.oritylauncher.ui.components.OwnOutlinedTextField
@@ -42,8 +44,8 @@ fun TextInputSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 16.dp,
-    innerShape: Dp = 16.dp,
+    outerShape: Dp = 20.dp,
+    innerShape: Dp = 6.dp,
     summary: String? = null,
     onValueChange: (String) -> Unit = {},
     isError: Boolean = false,
@@ -53,8 +55,8 @@ fun TextInputSettingsCard(
     suffix: @Composable (() -> Unit)? = null,
     singleLine: Boolean = true,
     minLines: Int = 1,
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp, lineHeight = 16.sp, letterSpacing = 0.15.sp)
 ) {
     SettingsCard(
         modifier = modifier,
@@ -65,7 +67,7 @@ fun TextInputSettingsCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(all = 16.dp),
+                .padding(horizontal = 16.dp, vertical = 13.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             TitleAndSummary(
@@ -104,8 +106,8 @@ fun TextInputSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 16.dp,
-    innerShape: Dp = 16.dp,
+    outerShape: Dp = 20.dp,
+    innerShape: Dp = 6.dp,
     summary: String? = null,
     label: String? = null,
     onValueChange: (String) -> Unit = {},
@@ -115,8 +117,8 @@ fun TextInputSettingsCard(
     suffix: @Composable (() -> Unit)? = null,
     singleLine: Boolean = true,
     minLines: Int = 1,
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp, lineHeight = 16.sp, letterSpacing = 0.15.sp)
 ) {
     TextInputSettingsCard(
         modifier = modifier,

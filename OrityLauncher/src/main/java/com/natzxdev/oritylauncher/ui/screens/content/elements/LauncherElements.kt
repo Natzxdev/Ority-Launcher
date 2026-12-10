@@ -490,14 +490,14 @@ private fun BackgroundImage(
 ) {
     val context = LocalContext.current
 
-    val request = remember(refreshTrigger, imageFile) {
+    val stamp = imageFile.lastModified()
+    val request = remember(refreshTrigger, imageFile, stamp) {
         ImageRequest.Builder(context)
             .data(imageFile)
+            .memoryCacheKey("launcher_bg_${refreshTrigger}_$stamp")
+            .diskCachePolicy(CachePolicy.DISABLED)
             .allowHardware(false)
             .crossfade(false)
-            //Ority: a changed wallpaper must never show the previous cached bitmap
-            .memoryCachePolicy(CachePolicy.DISABLED)
-            .diskCachePolicy(CachePolicy.DISABLED)
             .build()
     }
 

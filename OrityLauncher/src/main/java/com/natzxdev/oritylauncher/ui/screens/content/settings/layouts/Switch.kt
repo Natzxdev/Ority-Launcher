@@ -18,6 +18,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.settings.layouts
 
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -31,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.natzxdev.oritylauncher.setting.unit.BooleanSettingUnit
 import com.natzxdev.oritylauncher.ui.components.DefaultSwitch
 import com.natzxdev.oritylauncher.ui.components.TitleAndSummary
@@ -42,13 +44,13 @@ fun SwitchSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 16.dp,
-    innerShape: Dp = 16.dp,
+    outerShape: Dp = 20.dp,
+    innerShape: Dp = 6.dp,
     summary: String? = null,
     enabled: Boolean = true,
     verticalAlignment: Alignment.Vertical = Alignment.CenterVertically,
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall,
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp, lineHeight = 16.sp, letterSpacing = 0.15.sp),
     trailingIcon: @Composable (RowScope.() -> Unit)? = null,
     columnLayout: @Composable (ColumnScope.() -> Unit)? = null,
 ) {
@@ -63,7 +65,7 @@ fun SwitchSettingsCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(all = 16.dp),
+                .padding(horizontal = 16.dp, vertical = 13.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -107,13 +109,13 @@ fun SwitchSettingsCard(
     onCheckedChange: (Boolean) -> Unit = {},
     title: String,
     position: CardPosition,
-    outerShape: Dp = 16.dp,
-    innerShape: Dp = 16.dp,
+    outerShape: Dp = 20.dp,
+    innerShape: Dp = 6.dp,
     summary: String? = null,
     enabled: Boolean = true,
     verticalAlignment: Alignment.Vertical = Alignment.CenterVertically,
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall,
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp, lineHeight = 16.sp, letterSpacing = 0.15.sp),
     trailingIcon: @Composable (RowScope.() -> Unit)? = null,
     columnLayout: @Composable (ColumnScope.() -> Unit)? = null,
 ) {

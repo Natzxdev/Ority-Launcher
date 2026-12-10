@@ -18,13 +18,19 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content
 
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Shadow
-import com.natzxdev.oritylauncher.ority.ui.OrityRoundIconButton
-import com.natzxdev.oritylauncher.ority.ui.OrityLogChip
-import com.natzxdev.oritylauncher.ority.ui.OrityAccountPill
-import com.natzxdev.oritylauncher.ui.screens.navigateOnce
-import androidx.compose.material3.LocalContentColor
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
+import com.natzxdev.oritylauncher.game.account.Account
+import kotlin.math.roundToInt
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.combinedClickable
@@ -88,6 +94,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -104,6 +112,10 @@ import com.natzxdev.oritylauncher.game.version.installed.Version
 import com.natzxdev.oritylauncher.game.version.installed.VersionsManager
 import com.natzxdev.oritylauncher.ui.base.BaseScreen
 import com.natzxdev.oritylauncher.ui.components.BackgroundCard
+import com.natzxdev.oritylauncher.ority.ui.OrityAccountPill
+import com.natzxdev.oritylauncher.ority.ui.OrityInfoButton
+import com.natzxdev.oritylauncher.ority.ui.OrityLatestLogChip
+import com.natzxdev.oritylauncher.ui.screens.navigateOnce
 import com.natzxdev.oritylauncher.ui.components.MarkdownView
 import com.natzxdev.oritylauncher.ui.components.MarqueeText
 import com.natzxdev.oritylauncher.ui.components.ScalingActionButton
@@ -144,18 +156,7 @@ fun LauncherScreen(
         screenKey = NormalNavKey.LauncherMain,
         currentKey = backStackViewModel.mainScreen.currentKey
     ) { isVisible ->
-        var showAboutDialog by remember { mutableStateOf(false) }
-        var performanceSettingsState by remember { mutableStateOf<PerformanceSettingsOperation>(PerformanceSettingsOperation.None) }
-
-        if (showAboutDialog) {
-            AboutDialog(onDismissRequest = { showAboutDialog = false })
-        }
-
-        PerformanceSettingsDialog(
-            operation = performanceSettingsState,
-            onDismissRequest = { performanceSettingsState = PerformanceSettingsOperation.None }
-        )
-
+        val account by AccountsManager.currentAccountFlow.collectAsStateWithLifecycle()
         val toAccountManageScreen: () -> Unit = {
             backStackViewModel.mainScreen.navigateTo(
                 screenKey = NormalNavKey.AccountManager(FirstLoginMenu.NONE)
@@ -172,21 +173,32 @@ fun LauncherScreen(
                 navigateToVersions(version)
             }
         }
-        //Opens Settings > About (changelog, credits, libraries and license live there)
-        val toAbout: () -> Unit = {
-            backStackViewModel.settingsScreen.backStack.navigateOnce(NormalNavKey.Settings.AboutInfo)
+        val toAboutScreen: () -> Unit = {
+            backStackViewModel.settingsScreen.navigateOnce(NormalNavKey.Settings.AboutInfo)
+            backStackViewModel.settingsScreen.currentKey = NormalNavKey.Settings.AboutInfo
             backStackViewModel.mainScreen.removeAndNavigateTo(
                 removes = backStackViewModel.clearBeforeNavKeys,
                 screenKey = backStackViewModel.settingsScreen
             )
         }
 
-        Row(
-            modifier = Modifier.fillMaxSize()
-        ) {
+        var showAboutDialog by remember { mutableStateOf(false) }
+        var performanceSettingsState by remember { mutableStateOf<PerformanceSettingsOperation>(PerformanceSettingsOperation.None) }
+
+        if (showAboutDialog) {
+            AboutDialog(onDismissRequest = { showAboutDialog = false })
+        }
+
+        PerformanceSettingsDialog(
+            operation = performanceSettingsState,
+            onDismissRequest = { performanceSettingsState = PerformanceSettingsOperation.None }
+        )
+
+        Box(modifier = Modifier.fillMaxSize()) {
+            //collapsible side panel, exactly where it was (below the 40dp top bar area)
             SideBar(
                 modifier = Modifier
-                    .padding(start = 12.dp, top = 12.dp, bottom = 12.dp),
+                    .padding(start = 12.dp, top = 52.dp, bottom = 12.dp),
                 isVisible = isVisible,
                 onFpsClick = {
                     performanceSettingsState = PerformanceSettingsOperation.Fps
@@ -197,62 +209,18 @@ fun LauncherScreen(
                 }
             )
 
-            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
-                //Soft scrim so the launch area stays readable on bright wallpapers
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .fillMaxWidth()
-                        .height(200.dp)
-                        .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0x99000000))))
-                )
-
-                CompositionLocalProvider(
-                    LocalUriHandler provides object : UriHandler {
-                        override fun openUri(uri: String) {
-                            onOpenLink(uri)
-                        }
-                    }
-                ) {
-                    ContentMenu(
-                        modifier = Modifier.fillMaxSize(),
-                        isVisible = isVisible,
-                        onHomePageEvent = onHomePageEvent
-                    )
-                }
-
-                OrityAccountPill(
-                    modifier = Modifier
-                        .align(Alignment.TopStart)
-                        .padding(start = 12.dp, top = 12.dp),
-                    onManageAccounts = toAccountManageScreen
-                )
-
-                Row(
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(end = 12.dp, top = 12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    OrityLogChip(onOpenLog = onNavigateToLog)
-                    OrityRoundIconButton(
-                        iconRes = R.drawable.ic_info_outlined,
-                        contentDescription = stringResource(R.string.settings_tab_info_about),
-                        onClick = toAbout
-                    )
-                }
-
-                RightMenu(
-                    isVisible = isVisible,
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(end = 16.dp, bottom = 16.dp),
-                    onLaunchGame = onLaunchGame,
-                    toVersionManageScreen = toVersionManageScreen,
-                    toVersionSettingsScreen = toVersionSettingsScreen,
-                )
-            }
+            HomeOverlay(
+                account = account,
+                onLaunchGame = onLaunchGame,
+                onOpenLink = onOpenLink,
+                onHomePageEvent = onHomePageEvent,
+                onNavigateToLog = onNavigateToLog,
+                toAccountManageScreen = toAccountManageScreen,
+                toVersionManageScreen = toVersionManageScreen,
+                toVersionSettingsScreen = toVersionSettingsScreen,
+                toAboutScreen = toAboutScreen,
+                toInstallScreen = { backStackViewModel.navigateToDownload() }
+            )
         }
     }
 }
@@ -260,15 +228,9 @@ fun LauncherScreen(
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun ContentMenu(
-    isVisible: Boolean,
     onHomePageEvent: (MarkdownBlock.Button.Event) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val yOffset by swapAnimateDpAsState(
-        targetValue = (-40).dp,
-        swapIn = isVisible
-    )
-
     val homePageViewModel = LocalHomePageViewModel.current
     val pageState by homePageViewModel.pageState.collectAsStateWithLifecycle()
     val config = defaultMarkdownConfig()
@@ -276,8 +238,7 @@ private fun ContentMenu(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .offset { IntOffset(x = 0, y = yOffset.roundToPx()) }
-            .padding(start = 12.dp, end = 12.dp, bottom = 12.dp, top = 68.dp),
+            .padding(all = 4.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         if (BuildConfig.DEBUG) {
@@ -344,39 +305,176 @@ private fun ContentMenu(
     }
 }
 
+private const val CHANGELOGS_URL = "https://raw.githubusercontent.com/Natzxdev/Ority-Launcher/refs/heads/main/CHANGELOGS_UPDATE.md"
+private const val CHANGELOGS_UPDATE_TR = "https://raw.githubusercontent.com/Natzxdev/Ority-Launcher/refs/heads/main/CHANGELOGS_UPDATE_TR.md"
+
+/**
+ * Home overlay, adaptive. The proportions come from the reference design (762 px tall): one unit [u] is
+ * "dp per reference pixel", derived from the real screen height, so the same layout scales to any phone or
+ * tablet. Everything is anchored to the edges (never to absolute coordinates), respects the system bars and
+ * cutouts, and keeps a minimum size so touch targets and text stay usable on small screens.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun RightMenu(
-    isVisible: Boolean,
+private fun HomeOverlay(
+    account: Account?,
     onLaunchGame: (Version?) -> Unit,
-    modifier: Modifier = Modifier,
-    toVersionManageScreen: () -> Unit = {},
-    toVersionSettingsScreen: () -> Unit = {}
+    onOpenLink: (String) -> Unit,
+    onHomePageEvent: (MarkdownBlock.Button.Event) -> Unit,
+    onNavigateToLog: (String) -> Unit,
+    toAccountManageScreen: () -> Unit,
+    toVersionManageScreen: () -> Unit,
+    toVersionSettingsScreen: () -> Unit,
+    toAboutScreen: () -> Unit,
+    toInstallScreen: () -> Unit,
 ) {
-    val xOffset by swapAnimateDpAsState(
-        targetValue = 40.dp,
-        swapIn = isVisible,
-        isHorizontal = true
-    )
+    val density = LocalDensity.current
+    val config = LocalConfiguration.current
+    val u = (config.screenHeightDp / 762f).coerceIn(0.35f, 1.1f)
+    val screenW = config.screenWidthDp.dp
+    val screenH = config.screenHeightDp.dp
+    fun r(v: Float, min: Dp = 0.dp): Dp = maxOf((v * u).dp, min)
+    fun rs(v: Float, minSp: Float): TextUnit = with(density) { maxOf((v * u).dp, minSp.dp).toSp() }
+
     val version by VersionsManager.currentVersion.collectAsStateWithLifecycle()
     val isRefreshing by VersionsManager.isRefreshing.collectAsStateWithLifecycle()
     var showList by remember { mutableStateOf(false) }
+    val hasVersion = version != null
+    val versionValid = version?.isValid() == true
 
-    CompositionLocalProvider(LocalContentColor provides Color.White) {
-        Column(
-            modifier = modifier
-                .width(380.dp)
-                .offset { IntOffset(x = xOffset.roundToPx(), y = 0) },
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            //Version: icon, name and summary (long press for the quick list)
-            Box {
-                VersionManagerLayout(
-                    isRefreshing = isRefreshing,
-                    version = version,
-                    modifier = Modifier.fillMaxWidth(),
-                    swapToVersionManage = toVersionManageScreen,
-                    openListMenu = { showList = true },
+    //soft shadow keeps the white text readable on bright wallpapers
+    val shadow = Shadow(
+        color = Color.Black.copy(alpha = 0.7f),
+        offset = Offset(0f, 3f),
+        blurRadius = 12f
+    )
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .windowInsetsPadding(
+                WindowInsets.safeDrawing.only(
+                    WindowInsetsSides.Top + WindowInsetsSides.End + WindowInsetsSides.Bottom
                 )
+            )
+    ) {
+        //custom home page blocks (only shown when configured)
+        CompositionLocalProvider(
+            LocalUriHandler provides object : UriHandler {
+                override fun openUri(uri: String) {
+                    onOpenLink(uri)
+                }
+            }
+        ) {
+            ContentMenu(
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(start = r(240f), top = r(100f))
+                    .size(
+                        width = minOf(r(820f), screenW * 0.5f),
+                        height = minOf(r(360f), screenH * 0.45f)
+                    ),
+                onHomePageEvent = onHomePageEvent
+            )
+        }
+
+        //top left: account pill
+        OrityAccountPill(
+            account = account,
+            onClick = toAccountManageScreen,
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .padding(start = r(75f), top = r(12f))
+                .height(r(70f, 40.dp))
+                .widthIn(min = r(205f, 120.dp)),
+            avatarSize = r(52f, 28.dp),
+            textSize = rs(24f, 12f),
+            arrowSize = r(30f, 18.dp)
+        )
+
+        //top right: Latest log + About
+        Row(
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(end = r(16f), top = r(8f)),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(r(24f, 8.dp))
+        ) {
+            OrityLatestLogChip(
+                onNavigateToLog = onNavigateToLog,
+                modifier = Modifier.size(width = r(175f, 104.dp), height = r(59f, 36.dp)),
+                iconSize = r(28f, 16.dp),
+                textSize = rs(22f, 12f)
+            )
+            OrityInfoButton(
+                onClick = toAboutScreen,
+                modifier = Modifier.size(r(60f, 36.dp)),
+                iconSize = r(34f, 20.dp)
+            )
+        }
+
+        //bottom right: active instance + settings gear + Launch
+        Column(
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(end = r(64f), bottom = r(20f))
+                .width(minOf(r(505f), screenW * 0.5f)),
+            horizontalAlignment = Alignment.Start
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(r(12f)))
+                    .combinedClickable(
+                        role = Role.Button,
+                        onClick = if (hasVersion) toVersionManageScreen else toInstallScreen,
+                        onLongClick = { if (hasVersion) showList = true }
+                    )
+            ) {
+                Column {
+                    Text(
+                        text = stringResource(R.string.ority_active_instance),
+                        style = TextStyle(
+                            fontSize = rs(19f, 10f),
+                            letterSpacing = rs(4f, 1.5f),
+                            fontWeight = FontWeight.Medium,
+                            shadow = shadow
+                        ),
+                        color = Color.White.copy(alpha = 0.92f),
+                        maxLines = 1
+                    )
+                    Spacer(modifier = Modifier.height(r(8f)))
+                    Text(
+                        modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
+                        text = when {
+                            isRefreshing -> ""
+                            version == null -> stringResource(R.string.versions_manage_no_versions)
+                            else -> version!!.getVersionName()
+                        },
+                        style = TextStyle(
+                            fontSize = if (hasVersion) rs(80f, 26f) else rs(44f, 18f),
+                            fontWeight = FontWeight.Medium,
+                            shadow = shadow
+                        ),
+                        color = Color.White,
+                        maxLines = 1
+                    )
+                    if (versionValid) {
+                        Text(
+                            modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
+                            text = version!!.getVersionSummary()
+                                .replace(", ", "   ")
+                                .replace(" - ", "   "),
+                            style = TextStyle(
+                                fontSize = rs(25f, 12f),
+                                fontWeight = FontWeight.SemiBold,
+                                shadow = shadow
+                            ),
+                            color = Color.White.copy(alpha = 0.85f),
+                            maxLines = 1
+                        )
+                    }
+                }
                 DropdownMenu(
                     expanded = showList,
                     onDismissRequest = { showList = false },
@@ -420,98 +518,41 @@ private fun RightMenu(
                 }
             }
 
-            //Version settings (gear) on the left, wide Launch button on the right
+            Spacer(modifier = Modifier.height(r(22f)))
+
             Row(
+                modifier = Modifier
+                    .align(Alignment.End)
+                    .padding(end = r(10f)),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                horizontalArrangement = Arrangement.spacedBy(r(14f, 6.dp))
             ) {
-                if (version?.takeIf { !isRefreshing && it.isValid() } != null) {
-                    IconButton(onClick = toVersionSettingsScreen) {
+                //settings gear (only for a valid version)
+                if (versionValid && !isRefreshing) {
+                    IconButton(
+                        onClick = toVersionSettingsScreen,
+                        modifier = Modifier.size(r(74f, 44.dp))
+                    ) {
                         Icon(
-                            modifier = Modifier.size(26.dp),
                             painter = painterResource(R.drawable.ic_settings_filled),
-                            contentDescription = stringResource(R.string.versions_manage_settings)
+                            contentDescription = stringResource(R.string.versions_manage_settings),
+                            modifier = Modifier.size(r(58f, 24.dp))
                         )
                     }
                 }
+                //Launch pill. Without any installed version it leads to the install page instead of launching.
                 ScalingActionButton(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(58.dp),
-                    onClick = { onLaunchGame(null) }
+                    modifier = Modifier.size(width = r(287f, 132.dp), height = r(72f, 44.dp)),
+                    onClick = {
+                        if (hasVersion) onLaunchGame(null) else toInstallScreen()
+                    },
+                    enabled = !isRefreshing && (!hasVersion || versionValid),
+                    shape = CircleShape,
+                    contentPadding = PaddingValues(0.dp)
                 ) {
-                    MarqueeText(text = stringResource(R.string.main_launch_game))
-                }
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun VersionManagerLayout(
-    isRefreshing: Boolean,
-    version: Version?,
-    swapToVersionManage: () -> Unit,
-    openListMenu: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    //Soft shadow keeps the big text readable on bright wallpapers
-    val shadow = Shadow(color = Color(0x99000000), offset = Offset(0f, 2f), blurRadius = 10f)
-    Column(
-        modifier = modifier
-            .clip(shape = MaterialTheme.shapes.large)
-            .combinedClickable(
-                role = Role.Button,
-                onClick = swapToVersionManage,
-                onLongClick = {
-                    if (version != null) openListMenu()
-                }
-            )
-            .padding(horizontal = 4.dp, vertical = 4.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp)
-    ) {
-        if (isRefreshing) {
-            Box(modifier = Modifier.fillMaxWidth().height(72.dp)) {
-                LoadingIndicator(
-                    modifier = Modifier
-                        .size(24.dp)
-                        .align(Alignment.Center)
-                )
-            }
-        } else {
-            Text(
-                text = stringResource(R.string.ority_instance_active).uppercase(),
-                style = MaterialTheme.typography.labelMedium.copy(shadow = shadow),
-                letterSpacing = 2.sp,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.alpha(0.85f),
-                maxLines = 1
-            )
-            if (version == null) {
-                Text(
-                    modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
-                    text = stringResource(R.string.versions_manage_no_versions),
-                    style = MaterialTheme.typography.headlineSmall.copy(shadow = shadow),
-                    maxLines = 1
-                )
-            } else {
-                Text(
-                    modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
-                    text = version.getVersionName(),
-                    style = MaterialTheme.typography.displaySmall.copy(shadow = shadow),
-                    fontSize = 38.sp,
-                    lineHeight = 42.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1
-                )
-                if (version.isValid()) {
                     Text(
-                        modifier = Modifier
-                            .basicMarquee(iterations = Int.MAX_VALUE)
-                            .alpha(0.85f),
-                        text = version.getVersionSummary(),
-                        style = MaterialTheme.typography.bodyMedium.copy(shadow = shadow),
+                        text = stringResource(if (hasVersion) R.string.main_launch_game else R.string.ority_install_version),
+                        style = TextStyle(fontSize = rs(34f, 15f), fontWeight = FontWeight.Medium),
                         maxLines = 1
                     )
                 }
@@ -519,3 +560,20 @@ private fun VersionManagerLayout(
         }
     }
 }
+
+private fun Modifier.bottomFade(edgeHeight: androidx.compose.ui.unit.Dp, targetColor: Color = Color.Transparent): Modifier = this
+    .graphicsLayer(clip = true)
+    .drawWithContent {
+        drawContent()
+        drawRect(
+            brush = Brush.verticalGradient(
+                colors = listOf(
+                    Color.Transparent,
+                    targetColor
+                ),
+                startY = size.height - edgeHeight.toPx(),
+                endY = size.height
+            ),
+            size = size
+        )
+    }
