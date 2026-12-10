@@ -1,1 +1,0 @@
-Ority Launcher is free software under GPL-3.0. Made by NatzxDev. [Source](https://github.com/Natzxdev/Ority-Launcher) · [Releases](https://github.com/Natzxdev/Ority-Launcher/releases) · [Issues](https://github.com/Natzxdev/Ority-Launcher/issues)
