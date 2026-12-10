@@ -23,4 +23,4 @@ Please do **not** open a public issue for security problems. Use GitHub's privat
 
 ## Distribution
 
-Only trust downloads from https://github.com/Natzxdev/Ority-Launcher/releases.
+Only trust downloads from https://github.com/Natzxdev/Ority-Launcher/releases and https://ority.site.
