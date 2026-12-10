@@ -18,6 +18,12 @@
 
 package com.natzxdev.oritylauncher.ui.activities
 
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.withContext
+import com.natzxdev.oritylauncher.game.plugin.PluginLoader
+import com.natzxdev.oritylauncher.game.renderer.Renderers
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -72,29 +78,52 @@ class SplashActivity : BaseAppCompatActivity() {
 
     private val backStackViewModel: SplashBackStackViewModel by viewModels()
 
+    @Volatile
+    private var checksDone = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
+        val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
 
-        initUnpackItems()
-        checkAllTask()
+        //keep the system splash on screen while the checks run (off the main thread, in parallel)
+        splash.setKeepOnScreenCondition { !checksDone }
 
-        if (checkTasksToMain()) {
-            return
+        //renderers and plugins are needed by the main screen: load them now, in parallel with the checks,
+        //instead of one after the other on the main thread later. Both calls are idempotent and synchronized,
+        //so the main screen simply waits for them if they are not done yet.
+        lifecycleScope.launch(Dispatchers.IO) {
+            Renderers.init()
+            PluginLoader.loadAllPlugins(applicationContext, false)
         }
 
-        setContent {
-            OrityLauncherTheme {
-                Surface(
-                    modifier = Modifier.fillMaxSize(),
-                    color = backgroundColor(),
-                    contentColor = onBackgroundColor()
-                ) {
-                    SplashScreen(
-                        startAllTask = { startAllTask() },
-                        unpackItems = unpackItems,
-                        screenViewModel = backStackViewModel
-                    )
+        //log only, never blocks anything
+        lifecycleScope.launch(Dispatchers.IO) {
+            listAssetsPath("runtimes").forEach { filePath ->
+                Logger.info(TAG, "The launcher contains the runtime environment: $filePath")
+            }
+        }
+
+        lifecycleScope.launch {
+            withContext(Dispatchers.IO) {
+                prepareUnpackItems()
+            }
+            checksDone = true
+
+            if (checkTasksToMain()) return@launch
+
+            setContent {
+                OrityLauncherTheme {
+                    Surface(
+                        modifier = Modifier.fillMaxSize(),
+                        color = backgroundColor(),
+                        contentColor = onBackgroundColor()
+                    ) {
+                        SplashScreen(
+                            startAllTask = { startAllTask() },
+                            unpackItems = unpackItems,
+                            screenViewModel = backStackViewModel
+                        )
+                    }
                 }
             }
         }
@@ -105,7 +134,7 @@ class SplashActivity : BaseAppCompatActivity() {
         setIntent(intent)
 
         //若依赖未完成，忽略所有外部导入
-        if (!areAllTasksFinished()) {
+        if (!checksDone || !areAllTasksFinished()) {
             Logger.info(TAG, "Import intent received but dependencies are not ready, ignoring.")
             return
         }
@@ -127,57 +156,43 @@ class SplashActivity : BaseAppCompatActivity() {
         }
     }
 
-    private fun initUnpackItems() {
-        Components.entries.forEach { component ->
-            val task = UnpackComponentsTask(this@SplashActivity, component)
-            if (!task.isCheckFailed()) {
-                unpackItems.add(
-                    InstallableItem(
-                        component.displayName,
-                        getString(component.summary),
-                        task
-                    )
-                )
+    /**
+     * Builds the list of things to unpack and checks the state of each of them.
+     * Every task does its own file/asset checks, so they run in parallel.
+     */
+    private suspend fun prepareUnpackItems() = coroutineScope {
+        val componentItems = Components.entries.map { component ->
+            async {
+                val task = UnpackComponentsTask(this@SplashActivity, component)
+                if (task.isCheckFailed()) null
+                else InstallableItem(component.displayName, getString(component.summary), task)
             }
         }
-        Jre.entries.forEach { jre ->
-            val task = UnpackJreTask(this@SplashActivity, jre)
-            if (!task.isCheckFailed()) {
-                unpackItems.add(
-                    InstallableItem(
-                        jre.jreName,
-                        getString(jre.summary),
-                        task
-                    )
-                )
+        val jreItems = Jre.entries.map { jre ->
+            async {
+                val task = UnpackJreTask(this@SplashActivity, jre)
+                if (task.isCheckFailed()) null
+                else InstallableItem(jre.jreName, getString(jre.summary), task)
             }
         }
-        val jnaTask = UnpackJnaTask(this@SplashActivity)
-        if (!jnaTask.isCheckFailed()) {
-            unpackItems.add(
-                InstallableItem(
-                    "JNA",
-                    getString(R.string.unpack_screen_jna),
-                    jnaTask
-                )
-            )
+        val jnaItem = async {
+            val task = UnpackJnaTask(this@SplashActivity)
+            if (task.isCheckFailed()) null
+            else InstallableItem("JNA", getString(R.string.unpack_screen_jna), task)
         }
+
+        unpackItems.addAll((componentItems + jreItems + listOf(jnaItem)).awaitAll().filterNotNull())
         unpackItems.sort()
-    }
 
-    private fun checkAllTask() {
-        //检查应用 assets 目录
-        listAssetsPath("runtimes").forEach { filePath ->
-            Logger.info(TAG, "The launcher contains the runtime environment: $filePath")
-        }
-
-        unpackItems.forEach { item ->
-            val state = item.task.checkState()
-            item.updateState(state)
-            if (state == InstallableItem.State.FINISHED) {
-                finishedTaskCount.incrementAndGet()
+        unpackItems.map { item ->
+            async {
+                val state = item.task.checkState()
+                item.updateState(state)
+                if (state == InstallableItem.State.FINISHED) {
+                    finishedTaskCount.incrementAndGet()
+                }
             }
-        }
+        }.awaitAll()
     }
 
     private fun listAssetsPath(root: String): List<String> {

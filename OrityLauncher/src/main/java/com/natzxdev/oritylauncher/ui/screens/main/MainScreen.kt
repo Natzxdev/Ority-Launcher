@@ -244,17 +244,48 @@ fun MainScreen(
                 }
             )
 
-            Column(
+            Box(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight()
             ) {
-            //Ority: the home screen draws its own top row (account, log, about), so no title bar there
-            if (!inLauncherScreen) {
+                //on the home screen the content starts at the very top (account, log and info buttons live there)
+                val topInset by androidx.compose.animation.core.animateDpAsState(
+                    targetValue = if (inLauncherScreen) 0.dp else 40.dp,
+                    label = "TopInset"
+                )
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = topInset)
+                ) {
+                NavigationUI(
+                    modifier = Modifier.fillMaxSize(),
+                    screenBackStackModel = screenBackStackModel,
+                    toMainScreen = toMainScreen,
+                    eventViewModel = eventViewModel,
+                    modpackImportViewModel = modpackImportViewModel,
+                    submitError = submitError
+                )
+
+                TaskMenu(
+                    tasks = tasks,
+                    isExpanded = isTaskMenuExpanded,
+                    modifier = Modifier
+                        .fillMaxHeight()
+                        .fillMaxWidth(0.3f)
+                        .align(Alignment.CenterStart)
+                        .padding(all = 6.dp)
+                ) {
+                    changeTasksExpandedState()
+                }
+                }
+
             TopBar(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(40.dp),
+                    .height(40.dp)
+                    .align(Alignment.TopStart),
                 mainScreenKey = mainScreenKey,
                 inLauncherScreen = inLauncherScreen,
                 taskRunning = tasks.isEmpty(),
@@ -294,34 +325,7 @@ fun MainScreen(
                     changeTasksExpandedState()
                 },
             )
-            }
 
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-            ) {
-                NavigationUI(
-                    modifier = Modifier.fillMaxSize(),
-                    screenBackStackModel = screenBackStackModel,
-                    toMainScreen = toMainScreen,
-                    eventViewModel = eventViewModel,
-                    modpackImportViewModel = modpackImportViewModel,
-                    submitError = submitError
-                )
-
-                TaskMenu(
-                    tasks = tasks,
-                    isExpanded = isTaskMenuExpanded,
-                    modifier = Modifier
-                        .fillMaxHeight()
-                        .fillMaxWidth(0.3f)
-                        .align(Alignment.CenterStart)
-                        .padding(all = 6.dp)
-                ) {
-                    changeTasksExpandedState()
-                }
-            }
             }
         }
     }
@@ -425,31 +429,7 @@ private fun <E: TitledNavKey> TopBar(
                 val maxLines = 1
 
                 if (parent == null) {
-                    Column(
-                        verticalArrangement = Arrangement.Center
-                    ) {
-                        if (festivals.isEmpty()) {
-                            Text(
-                                text = BuildKeys.LAUNCHER_IDENTIFIER,
-                                style = style,
-                                softWrap = softWarp,
-                                maxLines = maxLines
-                            )
-                        } else {
-                            FestivalTitleText(
-                                festivals = festivals,
-                                style = style,
-                                maxLines = maxLines
-                            )
-                        }
-                        Text(
-                            modifier = Modifier.alpha(0.6f),
-                            text = stringResource(R.string.launcher_fork_subtitle),
-                            style = MaterialTheme.typography.labelSmall,
-                            softWrap = softWarp,
-                            maxLines = 1
-                        )
-                    }
+                    //home: no title text, the account pill lives on the home screen itself
                 } else {
                     val titleText = if (child != null) {
                         androidText(parent, androidText(" - "), child)

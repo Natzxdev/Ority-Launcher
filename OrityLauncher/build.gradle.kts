@@ -115,6 +115,16 @@ android {
     }
 
     packaging {
+        resources {
+            excludes += setOf(
+                "**/DebugProbesKt.bin",
+                "kotlin-tooling-metadata.json",
+                "META-INF/DEPENDENCIES",
+                "META-INF/INDEX.LIST",
+                "META-INF/AL2.0",
+                "META-INF/LGPL2.1"
+            )
+        }
         jniLibs {
             useLegacyPackaging = true
             pickFirsts += listOf("**/libbytehook.so", "**/libopenal.so")

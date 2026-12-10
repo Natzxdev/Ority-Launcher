@@ -41,6 +41,8 @@ const val ORITY_BLUR_ENABLED = false
 
 /** Glass card fill: nearly clear white. */
 private val GLASS_FILL = Color(0x10FFFFFF)
+/** Outside glass mode surfaces stay clearly more solid, so the two modes look different. */
+private const val SOLID_MIN_ALPHA = 0.62f
 /** Glass card edge. */
 private val GLASS_EDGE = Color(0x40FFFFFF)
 
@@ -50,7 +52,7 @@ private val GLASS_EDGE = Color(0x40FFFFFF)
  */
 @Composable
 fun orityGlassFill(color: Color): Color =
-    if (LocalOrityGlass.current) GLASS_FILL else color
+    if (LocalOrityGlass.current) GLASS_FILL else color.copy(alpha = maxOf(color.alpha, SOLID_MIN_ALPHA))
 
 /** 1dp light edge, brighter at the top-left like light catching glass. `null` when glass is off. */
 @Composable

@@ -18,6 +18,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.settings.layouts
 
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -34,6 +35,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.natzxdev.oritylauncher.setting.unit.IntSettingUnit
 import com.natzxdev.oritylauncher.setting.unit.NullableIntSettingUnit
 import com.natzxdev.oritylauncher.setting.unit.min
@@ -48,8 +50,8 @@ fun IntSliderSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 16.dp,
-    innerShape: Dp = 16.dp,
+    outerShape: Dp = 20.dp,
+    innerShape: Dp = 6.dp,
     summary: String? = null,
     valueRange: ClosedFloatingPointRange<Float>,
     steps: Int = 0,
@@ -59,8 +61,8 @@ fun IntSliderSettingsCard(
     enabled: Boolean = true,
     shorter: Boolean = true,
     fineTuningControl: Boolean = false,
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall,
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp, lineHeight = 16.sp, letterSpacing = 0.15.sp),
     appendContent: @Composable () -> Unit = {},
     previewContent: @Composable ColumnScope.() -> Unit = {}
 ) {
@@ -75,7 +77,7 @@ fun IntSliderSettingsCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(all = 16.dp),
+                .padding(horizontal = 16.dp, vertical = 13.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Column(
@@ -128,8 +130,8 @@ fun IntSliderSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 16.dp,
-    innerShape: Dp = 16.dp,
+    outerShape: Dp = 20.dp,
+    innerShape: Dp = 6.dp,
     summary: String? = null,
     valueRange: ClosedFloatingPointRange<Float>,
     steps: Int = 0,
@@ -137,8 +139,8 @@ fun IntSliderSettingsCard(
     enabled: Boolean = true,
     shorter: Boolean = true,
     fineTuningControl: Boolean = false,
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall,
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp, lineHeight = 16.sp, letterSpacing = 0.15.sp),
     appendContent: @Composable () -> Unit = {},
     previewContent: @Composable ColumnScope.() -> Unit = {}
 ) {
@@ -175,8 +177,8 @@ fun IntSliderSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 16.dp,
-    innerShape: Dp = 16.dp,
+    outerShape: Dp = 20.dp,
+    innerShape: Dp = 6.dp,
     summary: String? = null,
     valueRange: ClosedFloatingPointRange<Float>,
     steps: Int = 0,
@@ -184,8 +186,8 @@ fun IntSliderSettingsCard(
     enabled: Boolean = true,
     shorter: Boolean = true,
     fineTuningControl: Boolean = false,
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall,
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp, lineHeight = 16.sp, letterSpacing = 0.15.sp),
     appendContent: @Composable () -> Unit = {},
     previewContent: @Composable ColumnScope.() -> Unit = {}
 ) {
