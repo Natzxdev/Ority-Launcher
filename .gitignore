@@ -24,3 +24,5 @@ keystore.properties
 # Local keys for builds (never commit)
 .oauth_client_id.txt
 .curseforge_api.txt
+Ority-Launcher.wiki/
+wiki-files/
