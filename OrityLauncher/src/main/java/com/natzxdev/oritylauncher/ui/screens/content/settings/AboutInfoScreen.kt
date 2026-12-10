@@ -18,21 +18,6 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.settings
 
-import com.natzxdev.oritylauncher.ority.ui.OrityChangelogContent
-import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.key
-import androidx.compose.runtime.getValue
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.border
-import androidx.compose.foundation.background
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -69,6 +54,16 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import com.natzxdev.oritylauncher.ority.ui.OrityAboutMenu
+import com.natzxdev.oritylauncher.ority.ui.OrityChangelogPage
+import com.natzxdev.oritylauncher.ority.ui.OrityLicensePage
 import com.natzxdev.oritylauncher.BuildConfig
 import com.natzxdev.oritylauncher.BuildKeys
 import com.natzxdev.oritylauncher.R
@@ -114,30 +109,23 @@ fun AboutInfoScreen(
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(all = 12.dp),
+                .padding(12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Column(
+            OrityAboutMenu(
+                selected = tab,
+                onSelect = { tab = it },
                 modifier = Modifier
-                    .width(190.dp)
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                AboutTabButton(tab == 0, R.drawable.ic_info_outlined, stringResource(R.string.ority_about_tab_summary)) { tab = 0 }
-                AboutTabButton(tab == 1, R.drawable.ic_update, stringResource(R.string.ority_about_tab_whatsnew)) { tab = 1 }
-                AboutTabButton(tab == 2, R.drawable.ic_extension_outlined, stringResource(R.string.ority_about_tab_libraries) + " (${libraryData.size})") { tab = 2 }
-                AboutTabButton(tab == 3, R.drawable.ic_description_outlined, stringResource(R.string.ority_about_tab_license)) { tab = 3 }
-            }
-            key(tab) {
-                AnimatedLazyColumn(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                    isVisible = isVisible,
-                    contentPadding = PaddingValues(all = 0.dp)
-                ) { scope ->
+                    .width(220.dp)
+                    .fillMaxHeight()
+            )
+            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
                 when (tab) {
-                    0 -> {
+                    0 -> AnimatedLazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        isVisible = isVisible,
+                        contentPadding = PaddingValues(0.dp)
+                    ) { scope ->
             //Ority: identity, server promo and donation links
             animatedItem(scope) { yOffset ->
                 OrityAboutSection(
@@ -290,17 +278,12 @@ fun AboutInfoScreen(
             }
 
                     }
-
-                    1 -> animatedItem(scope) { yOffset ->
-                        ChunkLayout(
-                            modifier = Modifier.offset { IntOffset(x = 0, y = yOffset.roundToPx()) },
-                            title = stringResource(R.string.ority_about_tab_whatsnew)
-                        ) {
-                            OrityChangelogContent()
-                        }
-                    }
-
-                    2 -> {
+                    1 -> OrityChangelogPage(modifier = Modifier.fillMaxSize())
+                    2 -> AnimatedLazyColumn(
+                        modifier = Modifier.fillMaxSize(),
+                        isVisible = isVisible,
+                        contentPadding = PaddingValues(0.dp)
+                    ) { scope ->
             //额外依赖库板块
             animatedItem(scope) { yOffset ->
                 ChunkLayout(
@@ -331,29 +314,7 @@ fun AboutInfoScreen(
                 }
             }
                     }
-
-                    else -> animatedItem(scope) { yOffset ->
-                        ChunkLayout(
-                            modifier = Modifier.offset { IntOffset(x = 0, y = yOffset.roundToPx()) },
-                            title = stringResource(R.string.ority_about_tab_license)
-                        ) {
-                            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                Text(
-                                    text = stringResource(R.string.ority_about_license_text),
-                                    style = MaterialTheme.typography.bodyMedium
-                                )
-                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Button(onClick = { openLink("https://www.gnu.org/licenses/gpl-3.0.html") }) {
-                                        Text(stringResource(R.string.ority_about_license_btn))
-                                    }
-                                    Button(onClick = { openLink(OrityLinks.SOURCE) }) {
-                                        Text(stringResource(R.string.ority_source_code))
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                    else -> OrityLicensePage(modifier = Modifier.fillMaxSize())
                 }
             }
         }
@@ -662,46 +623,5 @@ private fun LibraryInfoItem(
                 )
             }
         }
-    }
-}
-
-/** Left menu entry of the About page: gradient when selected, thin glass outline otherwise. */
-@Composable
-private fun AboutTabButton(
-    selected: Boolean,
-    iconRes: Int,
-    text: String,
-    onClick: () -> Unit
-) {
-    val gradient = LocalOrityGradient.current
-    val shape = RoundedCornerShape(16.dp)
-    val tint = if (selected) gradient.onGradient else MaterialTheme.colorScheme.onSurface
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(48.dp)
-            .clip(shape)
-            .then(
-                if (selected) Modifier.background(gradient.horizontal(), shape)
-                else Modifier.border(1.dp, Color(0x33FFFFFF), shape)
-            )
-            .clickable(onClick = onClick)
-            .padding(horizontal = 14.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            painter = painterResource(iconRes),
-            contentDescription = null,
-            tint = tint,
-            modifier = Modifier.size(20.dp)
-        )
-        Text(
-            text = text,
-            color = tint,
-            style = MaterialTheme.typography.labelLarge,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
     }
 }

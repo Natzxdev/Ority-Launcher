@@ -46,6 +46,7 @@ object PluginLoader {
 
     @JvmStatic
     @SuppressLint("QueryPermissionsNeeded")
+    @Synchronized
     fun loadAllPlugins(context: Context, force: Boolean = false) {
         if (isInitialized && !force) return
         isInitialized = true

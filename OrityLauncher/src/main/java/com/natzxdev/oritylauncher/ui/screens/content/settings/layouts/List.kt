@@ -18,6 +18,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.settings.layouts
 
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.expandVertically
@@ -52,6 +53,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.natzxdev.oritylauncher.R
 import com.natzxdev.oritylauncher.setting.unit.EnumSettingUnit
 import com.natzxdev.oritylauncher.setting.unit.StringListSettingUnit
@@ -71,15 +73,15 @@ private fun <E> BaseListSettingsCard(
     position: CardPosition,
     itemLayout: @Composable (E) -> Unit,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 16.dp,
-    innerShape: Dp = 16.dp,
+    outerShape: Dp = 20.dp,
+    innerShape: Dp = 6.dp,
     summary: String? = null,
     middleLayout: (@Composable ColumnScope.() -> Unit)? = null,
     trailingIcon: (@Composable RowScope.() -> Unit)? = null,
     enabled: Boolean = true,
     itemListPadding: PaddingValues = PaddingValues(start = 8.dp, end = 8.dp, bottom = 8.dp),
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp, lineHeight = 16.sp, letterSpacing = 0.15.sp)
 ) {
     require(items.isNotEmpty()) { "Items list cannot be empty" }
 
@@ -105,7 +107,7 @@ private fun <E> BaseListSettingsCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable(enabled = enabled) { onExpandChange(!expanded) }
-                        .padding(all = 16.dp)
+                        .padding(horizontal = 16.dp, vertical = 13.dp)
                 ) {
                     Column(
                         modifier = Modifier.weight(1f),
@@ -175,8 +177,8 @@ fun <E> ListSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 16.dp,
-    innerShape: Dp = 16.dp,
+    outerShape: Dp = 20.dp,
+    innerShape: Dp = 6.dp,
     summary: String? = null,
     getItemText: @Composable (E) -> String,
     getItemId: (E) -> String,
@@ -187,8 +189,8 @@ fun <E> ListSettingsCard(
     autoCollapse: Boolean = true,
     itemListPadding: PaddingValues = PaddingValues(start = 8.dp, end = 8.dp, bottom = 8.dp),
     onValueChange: (E) -> Unit = {},
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp, lineHeight = 16.sp, letterSpacing = 0.15.sp)
 ) {
     require(items.isNotEmpty()) { "Items list cannot be empty" }
 
@@ -253,8 +255,8 @@ fun <E> ListSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 16.dp,
-    innerShape: Dp = 16.dp,
+    outerShape: Dp = 20.dp,
+    innerShape: Dp = 6.dp,
     summary: String? = null,
     getItemText: @Composable (E) -> String,
     getItemId: (E) -> String,
@@ -265,8 +267,8 @@ fun <E> ListSettingsCard(
     autoCollapse: Boolean = true,
     itemListPadding: PaddingValues = PaddingValues(start = 8.dp, end = 8.dp, bottom = 8.dp),
     onValueChange: (E) -> Unit = {},
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp, lineHeight = 16.sp, letterSpacing = 0.15.sp)
 ) {
     ListSettingsCard(
         modifier = modifier,
@@ -302,8 +304,8 @@ fun <E: Enum<E>> ListSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 16.dp,
-    innerShape: Dp = 16.dp,
+    outerShape: Dp = 20.dp,
+    innerShape: Dp = 6.dp,
     summary: String? = null,
     getItemText: @Composable (E) -> String,
     getItemSummary: (@Composable (E) -> Unit)? = null,
@@ -311,8 +313,8 @@ fun <E: Enum<E>> ListSettingsCard(
     autoCollapse: Boolean = true,
     itemListPadding: PaddingValues = PaddingValues(start = 8.dp, end = 8.dp, bottom = 8.dp),
     onValueChange: (E) -> Unit = {},
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp, lineHeight = 16.sp, letterSpacing = 0.15.sp)
 ) {
     ListSettingsCard(
         modifier = modifier,
@@ -347,8 +349,8 @@ fun <E> StringListSettingsCard(
     title: String,
     position: CardPosition,
     modifier: Modifier = Modifier,
-    outerShape: Dp = 16.dp,
-    innerShape: Dp = 16.dp,
+    outerShape: Dp = 20.dp,
+    innerShape: Dp = 6.dp,
     summary: String? = null,
     getItemID: (E) -> String,
     getItemText: @Composable (E) -> String,
@@ -357,8 +359,8 @@ fun <E> StringListSettingsCard(
     trailingIcon: (@Composable RowScope.() -> Unit)? = null,
     enabled: Boolean = true,
     itemListPadding: PaddingValues = PaddingValues(start = 8.dp, end = 8.dp, bottom = 8.dp),
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp, lineHeight = 16.sp, letterSpacing = 0.15.sp)
 ) {
     require(items.isNotEmpty()) { "Items list cannot be empty" }
 

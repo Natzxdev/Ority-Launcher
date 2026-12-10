@@ -18,6 +18,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.settings.layouts
 
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -36,6 +37,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.natzxdev.oritylauncher.ui.components.BackgroundCard
 import com.natzxdev.oritylauncher.ui.components.TitleAndSummary
 
@@ -151,11 +153,19 @@ enum class CardPosition {
 /**
  * 根据 UI 组件在组中的位置决定的形状
  */
+/** Cards of one group sit together; a new group starts with a little air above it. */
+private fun CardPosition.startsGroup(): Boolean =
+    this == CardPosition.Top || this == CardPosition.TopStart ||
+        this == CardPosition.TopEnd || this == CardPosition.Single
+
+private fun Modifier.sectionGap(position: CardPosition): Modifier =
+    if (position.startsGroup()) this.padding(top = 12.dp) else this
+
 @Composable
 fun rememberSettingsCardShape(
     position: CardPosition,
-    outerShape: Dp = 16.dp,
-    innerShape: Dp = 16.dp
+    outerShape: Dp = 20.dp,
+    innerShape: Dp = 6.dp
 ): Shape {
     return remember(position, outerShape, innerShape) {
         when (position) {
@@ -205,14 +215,14 @@ fun rememberSettingsCardShape(
 fun SettingsCard(
     modifier: Modifier = Modifier,
     position: CardPosition,
-    outerShape: Dp = 16.dp,
-    innerShape: Dp = 16.dp,
+    outerShape: Dp = 20.dp,
+    innerShape: Dp = 6.dp,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val shape = rememberSettingsCardShape(position, outerShape, innerShape)
 
     BackgroundCard(
-        modifier = modifier.padding(vertical = 3.dp),
+        modifier = modifier.sectionGap(position),
         shape = shape,
         content = content
     )
@@ -222,8 +232,8 @@ fun SettingsCard(
 fun SettingsCard(
     modifier: Modifier = Modifier,
     position: CardPosition,
-    outerShape: Dp = 16.dp,
-    innerShape: Dp = 16.dp,
+    outerShape: Dp = 20.dp,
+    innerShape: Dp = 6.dp,
     onClick: () -> Unit,
     enabled: Boolean = true,
     content: @Composable ColumnScope.() -> Unit
@@ -231,7 +241,7 @@ fun SettingsCard(
     val shape = rememberSettingsCardShape(position, outerShape, innerShape)
 
     BackgroundCard(
-        modifier = modifier.padding(vertical = 3.dp),
+        modifier = modifier.sectionGap(position),
         shape = shape,
         onClick = onClick,
         enabled = enabled,
@@ -245,11 +255,11 @@ fun SettingsCard(
     title: String,
     modifier: Modifier = Modifier,
     summary: String? = null,
-    titleStyle: TextStyle = MaterialTheme.typography.titleSmall,
-    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall,
-    outerShape: Dp = 16.dp,
-    innerShape: Dp = 16.dp,
-    innerPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+    titleStyle: TextStyle = MaterialTheme.typography.titleSmall.copy(fontSize = 14.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.1.sp),
+    summaryStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 11.5.sp, lineHeight = 16.sp, letterSpacing = 0.15.sp),
+    outerShape: Dp = 20.dp,
+    innerShape: Dp = 6.dp,
+    innerPadding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 13.dp),
     onClick: () -> Unit,
     trailingIcon: (@Composable RowScope.() -> Unit)? = null,
     enabled: Boolean = true
@@ -257,7 +267,7 @@ fun SettingsCard(
     val shape = rememberSettingsCardShape(position, outerShape, innerShape)
 
     BackgroundCard(
-        modifier = modifier.padding(vertical = 3.dp),
+        modifier = modifier.sectionGap(position),
         shape = shape,
         onClick = onClick,
         enabled = enabled

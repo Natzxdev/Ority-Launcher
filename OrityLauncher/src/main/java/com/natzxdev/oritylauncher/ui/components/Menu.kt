@@ -18,6 +18,9 @@
 
 package com.natzxdev.oritylauncher.ui.components
 
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
@@ -123,7 +126,7 @@ enum class MenuState {
 fun MenuSubscreen(
     state: MenuState,
     closeScreen: () -> Unit,
-    shape: Shape = RoundedCornerShape(21.0.dp),
+    shape: Shape = RoundedCornerShape(26.dp),
     backgroundColor: Color = Color.Black.copy(alpha = 0.25f),
     content: @Composable ColumnScope.() -> Unit
 ) {
@@ -183,7 +186,7 @@ fun MenuSubscreen(
 fun DualMenuSubscreen(
     state: MenuState,
     closeScreen: () -> Unit,
-    shape: Shape = RoundedCornerShape(21.0.dp),
+    shape: Shape = RoundedCornerShape(26.dp),
     backgroundColor: Color = Color.Black.copy(alpha = 0.25f),
     titleHeight: Dp = 48.dp,
     leftMenuTitle: (@Composable BoxScope.() -> Unit)? = null,
@@ -316,10 +319,11 @@ fun MenuTextButton(
     text: String,
     enabled: Boolean = true,
     influencedByBackground: Boolean = false,
-    shape: Shape = MaterialTheme.shapes.medium,
+    shape: Shape = RoundedCornerShape(16.dp),
     color: Color = itemColor(influencedByBackground),
     contentColor: Color = onItemColor(),
     appendLayout: (@Composable () -> Unit)? = null,
+    alignStart: Boolean = false,
     onClick: () -> Unit = {}
 ) {
     MenuButtonLayout(
@@ -329,12 +333,12 @@ fun MenuTextButton(
         contentColor = contentColor,
         enabled = enabled,
         onClick = onClick,
-        horizontalArrangement = Arrangement.Center,
+        horizontalArrangement = if (alignStart) Arrangement.Start else Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
         MarqueeText(
             modifier = Modifier
-                .padding(horizontal = 14.dp, vertical = 11.dp)
+                .padding(horizontal = if (alignStart) 16.dp else 14.dp, vertical = 12.dp)
                 .alpha(if (enabled) 1f else DisabledAlpha)
                 .weight(1f),
             text = text,
@@ -353,7 +357,7 @@ fun MenuSwitchButton(
     onSwitch: (Boolean) -> Unit,
     enabled: Boolean = true,
     influencedByBackground: Boolean = false,
-    shape: Shape = MaterialTheme.shapes.medium,
+    shape: Shape = RoundedCornerShape(16.dp),
     color: Color = itemColor(influencedByBackground),
     contentColor: Color = onItemColor(),
 ) {
@@ -405,7 +409,7 @@ fun <E> MenuListLayout(
     enabled: Boolean = true,
     maxListHeight: Dp = 200.dp,
     influencedByBackground: Boolean = false,
-    shape: Shape = MaterialTheme.shapes.medium,
+    shape: Shape = RoundedCornerShape(16.dp),
     color: Color = itemColor(influencedByBackground),
     contentColor: Color = onItemColor(),
 ) {
@@ -565,7 +569,7 @@ fun MenuSliderLayout(
     suffix: String? = null,
     influencedByBackground: Boolean = false,
     colors: SliderColors = SliderDefaults.colors(),
-    shape: Shape = MaterialTheme.shapes.medium,
+    shape: Shape = RoundedCornerShape(16.dp),
     color: Color = itemColor(influencedByBackground),
     contentColor: Color = onItemColor(),
 ) {
@@ -645,7 +649,7 @@ fun MenuSliderLayout(
     decimalFormat: String = "#0.00",
     influencedByBackground: Boolean = false,
     colors: SliderColors = SliderDefaults.colors(),
-    shape: Shape = MaterialTheme.shapes.medium,
+    shape: Shape = RoundedCornerShape(16.dp),
     color: Color = itemColor(influencedByBackground),
     contentColor: Color = onItemColor(),
 ) {
@@ -719,7 +723,7 @@ fun MenuButtonLayout(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     influencedByBackground: Boolean = false,
-    shape: Shape = MaterialTheme.shapes.medium,
+    shape: Shape = RoundedCornerShape(16.dp),
     color: Color = itemColor(influencedByBackground),
     contentColor: Color = onItemColor(),
     blur: Int = AllSettings.backgroundBlur.state,
@@ -749,5 +753,67 @@ fun MenuButtonLayout(
             verticalAlignment = verticalAlignment,
             content = content
         )
+    }
+}
+
+/** Small spaced-caps label that starts a group of menu items. */
+@Composable
+fun MenuSectionHeader(
+    text: String,
+    modifier: Modifier = Modifier
+) {
+    Text(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(start = 6.dp, top = 8.dp, bottom = 0.dp),
+        text = text.uppercase(),
+        style = MaterialTheme.typography.labelSmall.copy(
+            letterSpacing = 1.5.sp,
+            fontWeight = FontWeight.SemiBold
+        ),
+        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.9f),
+        maxLines = 1
+    )
+}
+
+/** Square action tile: icon on top, short label below. */
+@Composable
+fun MenuActionTile(
+    iconRes: Int,
+    text: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    color: Color = itemColor(false),
+    contentColor: Color = onItemColor(),
+    enabled: Boolean = true
+) {
+    Surface(
+        modifier = modifier,
+        onClick = onClick,
+        enabled = enabled,
+        shape = RoundedCornerShape(16.dp),
+        color = color,
+        contentColor = contentColor
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 4.dp, vertical = 12.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Icon(
+                painter = painterResource(iconRes),
+                contentDescription = null,
+                modifier = Modifier.size(22.dp)
+            )
+            Text(
+                text = text,
+                style = MaterialTheme.typography.labelSmall,
+                textAlign = TextAlign.Center,
+                maxLines = 2,
+                minLines = 2
+            )
+        }
     }
 }

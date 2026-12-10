@@ -30,7 +30,7 @@
 ## Highlights
 
 - **Light**: no blur anywhere, short and cheap animations, lazy lists, downscaled images, a cached game classpath and a minified release build
-- **Beautiful**: gradient themes, a clean liquid glass look and a calm home screen where the wallpaper does the talking
+- **Beautiful**: gradient themes, a clean liquid glass look and a home screen you can make your own
 - **Free and open source**: GPL-3.0, no ads
 
 ## Features
@@ -44,7 +44,7 @@ Ority keeps the full feature set of the launcher it is built on and changes how 
 | **Icon side rail** | A slim rail on the left (Home, Download, Files, Recordings, Multiplayer, Settings). The active item is marked with your gradient. |
 | **Gradient themes** | Blue (default), Pink, Purple, Green, Yellow, or three colors of your own. Main buttons and the active menu item follow the gradient. |
 | **Liquid glass mode** | Almost clear cards with a thin white edge and **no blur**, so your wallpaper stays sharp. |
-| **Clean home screen** | Your wallpaper stays in front: an account pill, the active instance in big type with one wide Launch button, and a Latest log chip. |
+| **Clean home screen** | An account pill, a Latest log button and a big Launch panel over your wallpaper. The changelog lives in About. |
 | **Settings as top tabs** | Renderer, Game, Control, Launcher and the other categories sit in a scrollable tab row above the content. |
 | **Ority touches** | Ring loading animation tinted by your theme, black splash screen, the Ority ring as the in-game menu button, bundled default wallpaper. |
 | **Bilingual** | Indonesian and English. |
@@ -81,12 +81,10 @@ Pick one in **Settings > Launcher**. Every theme uses three colors, strong to so
 
 ## Home screen
 
-- **Account pill** (top left): your face and name. Tap it to switch account or open account management.
-- **Latest log** and **About** (top right): the log chip opens the log of the selected game version, the info button opens the About page.
-- **Active instance** (bottom right): the version name in big type, its game version and loader below, a gear for version settings and one wide **Launch** button. Long press the name for a quick version list.
+- **Account pill** (top left): tap to switch or add an account.
+- **Latest log** and **About (i)** (top right): the log of the selected version, and About with Overview, What's new, Libraries and GPL-3.0.
+- **Active instance** (bottom right): game version and loader, the version settings gear and a wide **Launch** button.
 - The Ority wallpaper is installed on first launch. Change it any time in **Settings > Launcher**.
-
-The **About** page has a side menu: Summary, What's new (the changelog), Libraries and GPL-3.0.
 
 ## Installation
 
@@ -104,7 +102,7 @@ Play with the community on the Ority Minecraft server (Java and Bedrock).
 
 - IP: `ority.xyz`
 - Port: `19244`
-- Website: https://web.ority.xyz
+- Website: https://server.ority.site
 
 ## Support the project
 
@@ -145,8 +143,8 @@ Namespace and application id: `com.natzxdev.oritylauncher`.
 
 ### Microsoft login
 
-Microsoft sign-in needs an OAuth client ID. Builds made without one show a clear "not set up" message and the
-other account types keep working.
+Microsoft sign-in is supported and works in the official releases. If you build the launcher yourself, you need your
+own OAuth client ID (other account types work without it).
 
 1. In the Microsoft Entra admin center, register an app for **personal Microsoft accounts** and enable
    **Allow public client flows**.
