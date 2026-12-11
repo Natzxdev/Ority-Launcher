@@ -75,7 +75,7 @@ object OrityFonts {
             if (file !in present) return@mapNotNull null
             val path = "fonts/$file"
             if (runCatching { Typeface.createFromAsset(assets, path) }.isFailure) return@mapNotNull null
-            Font(assets, path, weight, FontStyle.Normal)
+            Font(path, assets, weight, FontStyle.Normal)
         }
         return fonts.takeIf { it.isNotEmpty() }?.let { FontFamily(it) }
     }
