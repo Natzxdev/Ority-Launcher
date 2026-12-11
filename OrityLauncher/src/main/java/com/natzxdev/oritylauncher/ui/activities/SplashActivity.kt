@@ -268,6 +268,9 @@ class SplashActivity : BaseAppCompatActivity() {
 
     private fun swapToMain() {
         startActivity(Intent(this, MainActivity::class.java))
+        //no window animation between the two activities: it was one of the visible "blinks"
+        @Suppress("DEPRECATION")
+        overridePendingTransition(0, 0)
         finish()
     }
 

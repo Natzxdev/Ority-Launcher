@@ -84,11 +84,11 @@ private enum class EditWidgetDialogState(val alpha: Float, val buttonText: Int) 
         override fun nextByUser(): EditWidgetDialogState = SEMI_TRANSPARENT_USER
     },
     /** 半透明 */
-    SEMI_TRANSPARENT(0.3f, R.string.control_editor_edit_dialog_close_preview) {
+    SEMI_TRANSPARENT(0.55f, R.string.control_editor_edit_dialog_close_preview) {
         override fun nextByUser(): EditWidgetDialogState = OPAQUE
     },
     /** 半透明（用户主动选择） */
-    SEMI_TRANSPARENT_USER(0.3f, R.string.control_editor_edit_dialog_close_preview){
+    SEMI_TRANSPARENT_USER(0.55f, R.string.control_editor_edit_dialog_close_preview){
         override fun nextByUser(): EditWidgetDialogState = OPAQUE
     };
 
@@ -161,9 +161,15 @@ fun EditWidgetDialog(
                         .fillMaxWidth(0.75f)
                         .fillMaxHeight()
                         .padding(all = 16.dp),
-                    shadowElevation = 3.dp,
-                    color = cardColor(false),
-                    contentColor = onCardColor(),
+                    shadowElevation = 6.dp,
+                    //solid surface: the glass-style card color is nearly clear, so the buttons of the layout
+                    //behind it showed through the text and sliders
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    border = androidx.compose.foundation.BorderStroke(
+                        1.dp,
+                        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
+                    ),
                     shape = MaterialTheme.shapes.extraLarge
                 ) {
                     Column(

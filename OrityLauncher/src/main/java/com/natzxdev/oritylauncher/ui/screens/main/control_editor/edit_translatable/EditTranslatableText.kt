@@ -107,7 +107,7 @@ fun EditTranslatableTextDialog(
         Surface(
             modifier = Modifier.padding(all = 3.dp),
             shadowElevation = 3.dp,
-            color = cardColor(false),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh, //solid: the glass color let the layout show through
             contentColor = onCardColor(),
             shape = MaterialTheme.shapes.extraLarge
         ) {

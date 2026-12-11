@@ -496,6 +496,7 @@ private fun BackgroundImage(
             .data(imageFile)
             .memoryCacheKey("launcher_bg_${refreshTrigger}_$stamp")
             .diskCachePolicy(CachePolicy.DISABLED)
+            .crossfade(350)
             .allowHardware(false)
             .crossfade(false)
             .build()

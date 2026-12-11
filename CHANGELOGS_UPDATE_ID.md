@@ -1,26 +1,30 @@
-# Ority Launcher 1.0.1
+# Ority Launcher 1.1.0
 
 ### Baru
-- Menu in-game didesain ulang: Menu Game dibuka dengan tiga aksi cepat (Force Close, Log Output, Screen Recorder), sisanya dikelompokkan di Overlay dan Tampilan
-- Menu kontrol dikelompokkan ulang jadi Input, Tata letak, Tampilan, dan Performa, dengan teks rata kiri dan kartu yang lebih bulat
-- Beranda: pil akun satu baris di kiri atas (ketuk untuk ganti atau tambah akun)
-- Beranda: tombol Latest log di samping tombol Tentang (i)
-- Beranda: instance aktif tampil besar di kanan bawah dengan tombol Launch yang ringkas
+- Font Chakra Petch di seluruh launcher (log, catatan perubahan, lisensi, dan kode tetap memakai font sistem agar mudah dibaca)
+- Tampilan FPS dan RAM di dalam game didesain ulang: titik status untuk FPS dan bar RAM gradien yang tipis
+- Popup loading "game sedang berjalan" didesain ulang, tanpa memengaruhi kecepatan loading
+- Menu in-game didesain ulang: Menu Game dibuka dengan tiga aksi cepat (Force Close, Log Output, Screen Recorder), sisanya dikelompokkan di Overlay dan Tampilan; menu kontrol dikelompokkan jadi Input, Tata letak, Tampilan, dan Performa
+- Daftar akun, kategori unduhan, dan pengelola file mengikuti tema gradien, bukan warna polos
+- Beranda: pil akun di kiri atas, Latest log dan Tentang di kanan atas, instance aktif dengan tombol Launch ringkas di kanan bawah; menyesuaikan ukuran layar apa pun dan tidak menabrak status bar maupun cutout
 - Halaman Tentang dengan menu samping: Ringkasan, Yang baru, Pustaka, dan GPL-3.0
-- Pengaturan dan layar opsi lain didesain ulang: kartu berkelompok yang lebih tenang dengan pemisah tipis, sudut luar lebih bulat, hierarki ukuran dan ketebalan font yang lebih jelas, serta jarak antar kelompok yang lebih lega
 - Pemberitahuan pembaruan didesain ulang: menampilkan versi baru dan versi saat ini, ukuran unduhan, peringatan data seluler, dan catatan rilis dari GitHub
+- Pengaturan dan layar opsi lain: kartu berkelompok yang lebih tenang dengan pemisah tipis dan hierarki teks yang lebih jelas
 
 ### Diperbaiki
+- Startup tidak lagi berkedip: logo splash tetap sama ukurannya dan beranda memunculkan wallpaper dengan transisi halus
+- Tab Pengaturan kini mengikuti saklar liquid glass
+- Dialog editor kontrol kini solid, jadi tombol di belakangnya tidak lagi tembus ke teks dan slider
 - Ganti latar launcher langsung menampilkan gambar baru, dan impor yang gagal tidak menghapus latar yang sedang dipakai
-- Pesan error CurseForge tidak lagi menampilkan "%s" mentah
-- Menu samping di halaman Tentang sekarang bisa digeser
-- Beranda ditata sesuai desain dan kini menyesuaikan ukuran layar apa pun, tidak menabrak status bar dan cutout, dengan area sentuh minimum lebih besar dan teks versi yang lebih jelas
+- Teks yang belum diterjemahkan: bahasa Indonesia kini lengkap, dan layar-layar milik launcher diterjemahkan ke 14 bahasa lain
 - Tombol Latest log selalu merespons; kalau belum ada log, ada pemberitahuan
 - Tanpa versi terinstal, beranda menampilkan kondisi kosong dan tombolnya membuka halaman pasang versi, bukan menjalankan game
 - Liquid glass nonaktif sekarang tampil jelas berbeda dari saat aktif
-- Pencarian mod dan resource tidak lagi menunggu 30 detik pada sumber yang macet sebelum mencoba sumber berikutnya, dan keluar dari halaman langsung menghentikan pencarian
-- APK sedikit lebih kecil: metadata alat build yang tidak pernah dipakai saat berjalan tidak lagi disertakan
-- Startup lebih cepat: layar loading kini menjalankan pengecekannya di luar thread utama dan secara paralel, serta memuat renderer dan plugin selagi loading berjalan, bukan sesudahnya
+- Startup lebih cepat: layar loading menjalankan pengecekan di luar thread utama dan secara paralel, serta memuat renderer dan plugin selagi loading berjalan
+- Pencarian mod dan resource tidak lagi menunggu 30 detik pada sumber yang macet sebelum mencoba sumber berikutnya
+- Pesan error CurseForge tidak lagi menampilkan "%s" mentah
+- Menu samping di halaman Tentang sekarang bisa digeser
+- Cache kelas game lebih ketat: dibuang dan dibuat ulang jika ada keraguan (library berubah, jar hilang, file tidak terbaca) tanpa menampilkan error
 
 ### Unggulan
 - Ringan: tanpa blur, animasi singkat, dan classpath game yang di-cache

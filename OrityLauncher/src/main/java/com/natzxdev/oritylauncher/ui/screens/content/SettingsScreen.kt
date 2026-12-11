@@ -18,6 +18,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content
 
+import com.natzxdev.oritylauncher.ority.ui.orityPill
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -170,7 +171,7 @@ private fun TabMenu(
                     .clip(shape)
                     .then(
                         if (selected) Modifier.background(gradient.horizontal(), shape)
-                        else Modifier.border(1.dp, Color(0x33FFFFFF), shape)
+                        else Modifier.orityPill(shape)
                     )
                     .clickable { navigateTo(item.key) }
                     .padding(horizontal = 14.dp),

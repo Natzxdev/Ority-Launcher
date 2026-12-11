@@ -18,6 +18,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.main
 
+import com.natzxdev.oritylauncher.ui.theme.DefaultFontScope
 import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
@@ -564,10 +565,12 @@ private fun NavigationUI(
                     )
                 }
                 entry<NormalNavKey.License> { key ->
-                    LicenseScreen(
-                        key = key,
-                        backStackViewModel = screenBackStackModel
-                    )
+                    DefaultFontScope {
+                        LicenseScreen(
+                            key = key,
+                            backStackViewModel = screenBackStackModel
+                        )
+                    }
                 }
                 entry<NormalNavKey.AccountManager> { key ->
                     AccountManageScreen(
@@ -662,11 +665,13 @@ private fun NavigationUI(
                     )
                 }
                 entry<NormalNavKey.FileEditor> { key ->
-                    FileEditorScreen(
-                        key = key,
-                        backStackViewModel = screenBackStackModel,
-                        submitError = submitError
-                    )
+                    DefaultFontScope {
+                        FileEditorScreen(
+                            key = key,
+                            backStackViewModel = screenBackStackModel,
+                            submitError = submitError
+                        )
+                    }
                 }
                 entry<NormalNavKey.HomePageEditor> {
                     HomePageEditorScreen(
@@ -674,10 +679,12 @@ private fun NavigationUI(
                     )
                 }
                 entry<NormalNavKey.LogView> { key ->
-                    LogViewScreen(
-                        key = key,
-                        backStackViewModel = screenBackStackModel,
-                    )
+                    DefaultFontScope {
+                        LogViewScreen(
+                            key = key,
+                            backStackViewModel = screenBackStackModel,
+                        )
+                    }
                 }
                 entry<NormalNavKey.CapeGallery> { key ->
                     CapeGalleryScreen(

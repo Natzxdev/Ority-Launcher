@@ -1699,13 +1699,10 @@
     <string name="ority_menu_section_overlay">Overlay</string>
     <string name="ority_no_log_yet">No log yet. Launch a game first.</string>
     <string name="ority_install_version">Install a version</string>
-    <string name="ority_account_manage">Manage accounts</string>
-    <string name="ority_log_chip">Log</string>
-    <string name="ority_search_failed_prefix">Search failed: </string>
-    <string name="ority_search_failed_suffix">. Tap to retry.</string>
     <string name="upgrade_available_title">Update available</string>
     <string name="upgrade_available_summary">Version %1$s is available. You are using version %2$s.</string>
     <string name="upgrade_download_size">Download size: %1$s</string>
     <string name="upgrade_mobile_data_warning">You are on mobile data, this download uses your data plan.</string>
     <string name="upgrade_whats_new">What’s new</string>
+    <string name="ority_cache_checking">Checking cache…</string>
 </resources>

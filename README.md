@@ -108,7 +108,7 @@ Play with the community on the Ority Minecraft server (Java and Bedrock).
 
 Ority Launcher is free. If you like it, you can support development:
 
-- https://sociabuzz.com/natzxdev/give (works for everyone, including international supporters)
+- https://sociabuzz.com/natzxdev/tribe (works for everyone, including international supporters)
 
 ## Documentation
 

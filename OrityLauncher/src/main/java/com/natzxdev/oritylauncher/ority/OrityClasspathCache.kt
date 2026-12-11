@@ -25,20 +25,41 @@ package com.natzxdev.oritylauncher.ority
 
 import com.natzxdev.oritylauncher.game.versioninfo.models.GameManifest
 import com.natzxdev.oritylauncher.path.PathManager
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import java.io.File
 import java.security.MessageDigest
+import java.util.Random
+
+/**
+ * Small "Checking cache..." signal for the UI. It is true only while a cache check/extraction runs;
+ * the UI should show it only after a short delay (about 1 second), so quick checks never flash.
+ */
+object OrityCacheStatus {
+    private val _checking = MutableStateFlow(false)
+    val checking: StateFlow<Boolean> = _checking.asStateFlow()
+
+    internal fun begin() { _checking.value = true }
+    internal fun end() { _checking.value = false }
+}
 
 /**
  * Remembers the classpath string of a game version between launches.
  *
- * Cache entry = signature line + classpath line, stored in the launcher cache dir.
- * The signature changes whenever the version's library list or client jar changes,
- * and a hit is only trusted when the first and last jar still exist. Everything is
- * wrapped so that any failure simply means "no cache" and the normal path runs.
- * This runs on the game launch worker thread, never on the UI thread.
+ * Cache entry = signature line + classpath line, stored in the launcher cache dir (never in the game
+ * folder, so saves/ and mods/ are never touched).
+ *
+ * The signature changes whenever the version name, the version's library list, the client jar or the
+ * libraries folder (last-modified) changes. A hit is only trusted when the first jar, the last jar and
+ * three random jars of the list still exist. Any anomaly or exception deletes the cache entry and the
+ * caller falls back to the normal scan, which then writes a fresh entry. No error is ever shown.
+ *
+ * It runs on the game launch worker thread, never on the UI thread.
  */
 object OrityClasspathCache {
     private val dir: File get() = File(PathManager.DIR_CACHE, "ority_classpath")
+    private const val RANDOM_CHECKS = 3
 
     private fun fileFor(versionName: String): File {
         val safe = MessageDigest.getInstance("SHA-256")
@@ -48,25 +69,42 @@ object OrityClasspathCache {
         return File(dir, "$safe.txt")
     }
 
-    fun signature(manifest: GameManifest, clientJar: File): String = runCatching {
+    fun signature(
+        versionName: String,
+        manifest: GameManifest,
+        clientJar: File,
+        librariesDir: File
+    ): String = runCatching {
         val libs = manifest.libraries.joinToString("|") { it.name.orEmpty() }
-        val raw = "$libs#${clientJar.absolutePath}#${clientJar.length()}#${clientJar.lastModified()}"
+        val raw = "$versionName#$libs#${clientJar.absolutePath}#${clientJar.length()}#${clientJar.lastModified()}" +
+            "#${librariesDir.absolutePath}#${librariesDir.lastModified()}"
         MessageDigest.getInstance("SHA-256").digest(raw.toByteArray())
             .joinToString("") { "%02x".format(it) }
     }.getOrDefault("")
 
-    fun read(versionName: String, signature: String): String? = runCatching {
+    /** The cached classpath, or null when there is no cache or it is no longer trustworthy. */
+    fun read(versionName: String, signature: String): String? {
         if (signature.isEmpty()) return null
         val file = fileFor(versionName)
-        if (!file.isFile) return null
-        val lines = file.readLines()
-        if (lines.size < 2 || lines[0] != signature) return null
-        val classpath = lines[1]
-        if (classpath.isEmpty()) return null
-        val jars = classpath.split(":")
-        if (!File(jars.first()).exists() || !File(jars.last()).exists()) return null
-        classpath
-    }.getOrNull()
+        OrityCacheStatus.begin()
+        return try {
+            if (!file.isFile) return null
+            val lines = file.readLines()
+            val valid = lines.size >= 2 && lines[0] == signature && lines[1].isNotEmpty() &&
+                allExist(lines[1].split(":"))
+            if (valid) {
+                lines[1]
+            } else {
+                file.delete() //stale or damaged: drop it, the normal scan writes a fresh one
+                null
+            }
+        } catch (_: Throwable) {
+            runCatching { file.delete() }
+            null
+        } finally {
+            OrityCacheStatus.end()
+        }
+    }
 
     fun write(versionName: String, signature: String, classpath: String) {
         runCatching {
@@ -77,5 +115,21 @@ object OrityClasspathCache {
             tmp.writeText(signature + "\n" + classpath + "\n")
             if (!tmp.renameTo(target)) tmp.delete()
         }
+    }
+
+    /** Forget the cache of a version (for example after a failed launch). */
+    fun invalidate(versionName: String) {
+        runCatching { fileFor(versionName).delete() }
+    }
+
+    /** First, last and a few random jars must still exist. */
+    private fun allExist(jars: List<String>): Boolean {
+        if (jars.isEmpty()) return false
+        if (!File(jars.first()).exists() || !File(jars.last()).exists()) return false
+        val random = Random()
+        repeat(minOf(RANDOM_CHECKS, jars.size)) {
+            if (!File(jars[random.nextInt(jars.size)]).exists()) return false
+        }
+        return true
     }
 }
