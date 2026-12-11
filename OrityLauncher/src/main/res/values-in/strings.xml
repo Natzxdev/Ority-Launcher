@@ -1284,6 +1284,10 @@
     <string name="ority_menu_section_overlay">Overlay</string>
     <string name="ority_no_log_yet">Belum ada log. Jalankan game dulu.</string>
     <string name="ority_install_version">Pasang versi</string>
+    <string name="ority_account_manage">Kelola akun</string>
+    <string name="ority_log_chip">Log</string>
+    <string name="ority_search_failed_prefix">Pencarian gagal: </string>
+    <string name="ority_search_failed_suffix">. Ketuk untuk mencoba lagi.</string>
     <string name="upgrade_available_title">Pembaruan tersedia</string>
     <string name="upgrade_available_summary">Versi %1$s sudah tersedia. Kamu memakai versi %2$s.</string>
     <string name="upgrade_download_size">Ukuran unduhan: %1$s</string>
