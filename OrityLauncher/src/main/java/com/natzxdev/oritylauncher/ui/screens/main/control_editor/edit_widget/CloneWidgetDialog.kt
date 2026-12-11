@@ -86,7 +86,7 @@ fun SelectLayers(
                     .heightIn(max = maxHeight - 12.dp)
                     .wrapContentHeight(),
                 shape = MaterialTheme.shapes.extraLarge,
-                color = cardColor(false),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh, //solid: the glass color let the layout show through
                 contentColor = onCardColor(),
                 shadowElevation = 6.dp
             ) {

@@ -18,6 +18,11 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.elements
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Bitmap
@@ -391,7 +396,7 @@ fun AccountItem(
     modifier: Modifier = Modifier,
     currentAccount: Account?,
     account: Account,
-    avatarSize: Dp = 46.dp,
+    avatarSize: Dp = 50.dp,
     color: Color = itemColor(),
     contentColor: Color = onItemColor(),
     enabled: Boolean = true,
@@ -410,11 +415,19 @@ fun AccountItem(
     val chromaBrush = rememberChromaBrush()
     val useChroma = AllSettings.chromaMode.state != ChromaMode.NONE
 
+    val gradient = LocalOrityGradient.current
+    val cardShape = RoundedCornerShape(20.dp)
+    //selected account: soft gradient wash + gradient edge, instead of a plain radio button
+    val selectedWash = remember(gradient) {
+        Brush.horizontalGradient(gradient.colors.map { it.copy(alpha = 0.14f) })
+    }
+
     Surface(
         modifier = modifier.graphicsLayer(scaleY = scale.value, scaleX = scale.value),
         color = color,
         contentColor = contentColor,
-        shape = MaterialTheme.shapes.large,
+        shape = cardShape,
+        border = if (selected) BorderStroke(1.5.dp, gradient.horizontal()) else null,
         onClick = {
             if (selected || !enabled) return@Surface
             onSelected(account)
@@ -424,24 +437,38 @@ fun AccountItem(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(shape = MaterialTheme.shapes.large)
-                .padding(all = 8.dp)
+                .clip(shape = cardShape)
+                .then(if (selected) Modifier.background(selectedWash) else Modifier)
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            RadioButton(
-                selected = selected,
-                onClick = {
-                    if (selected || !enabled) return@RadioButton
-                    onSelected(account)
-                },
-                enabled = enabled
-            )
+            //selection marker
+            Box(
+                modifier = Modifier
+                    .size(22.dp)
+                    .clip(CircleShape)
+                    .then(
+                        if (selected) Modifier.background(gradient.horizontal(), CircleShape)
+                        else Modifier.border(1.5.dp, contentColor.copy(alpha = 0.35f), CircleShape)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                if (selected) {
+                    Box(
+                        modifier = Modifier
+                            .size(8.dp)
+                            .background(gradient.onGradient, CircleShape)
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.width(14.dp))
             PlayerFace(
                 modifier = Modifier.align(Alignment.CenterVertically),
                 account = account,
                 avatarSize = avatarSize,
                 refreshKey = refreshKey
             )
-            Spacer(modifier = Modifier.width(18.dp))
+            Spacer(modifier = Modifier.width(14.dp))
             Column(
                 modifier = Modifier
                     .align(Alignment.CenterVertically)
@@ -449,14 +476,26 @@ fun AccountItem(
             ) {
                 Text(
                     text = account.username,
-                    style = MaterialTheme.typography.bodyLarge.copy(
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontWeight = FontWeight.SemiBold,
                         brush = if (useChroma) chromaBrush else null
+                    ),
+                    maxLines = 1
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                //account type as a small badge
+                Surface(
+                    shape = CircleShape,
+                    color = contentColor.copy(alpha = 0.10f),
+                    contentColor = contentColor.copy(alpha = 0.85f)
+                ) {
+                    Text(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp),
+                        text = getAccountTypeName(account),
+                        style = MaterialTheme.typography.labelSmall,
+                        maxLines = 1
                     )
-                )
-                Text(
-                    text = getAccountTypeName(account),
-                    style = MaterialTheme.typography.labelMedium
-                )
+                }
             }
             Row {
                 //更换皮肤/披风

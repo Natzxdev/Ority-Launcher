@@ -621,6 +621,10 @@ fun OrityLauncherTheme(
         backgroundViewModel?.ensureDefaultWallpaper(themeContext)
     }
     val orityGlass = AllSettings.orityLiquidGlass.state
+    val fontContext = androidx.compose.ui.platform.LocalContext.current
+    val appTypography = androidx.compose.runtime.remember(fontContext) {
+        OrityFonts.chakraPetch(fontContext)?.let { AppTypography.withFontFamily(it) } ?: AppTypography
+    }
 
     val context = LocalContext.current
 
@@ -698,7 +702,7 @@ fun OrityLauncherTheme(
             colorScheme = currentDisplayScheme,
             motionScheme = MotionScheme.expressive(),
             shapes = com.natzxdev.oritylauncher.ority.ui.OrityShapes,
-            typography = AppTypography,
+            typography = appTypography,
             content = content
         )
     }

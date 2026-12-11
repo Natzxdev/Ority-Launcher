@@ -1,26 +1,30 @@
-# Ority Launcher 1.0.1
+# Ority Launcher 1.1.0
 
 ### New
-- In-game menus redesigned: Game Menu opens with three quick actions (Force Close, Log Output, Screen Recorder) and groups the rest under Overlay and Display
-- Control menu regrouped into Input, Layout, Display and Performance, with left-aligned rows and rounder cards
-- Home screen: one-line account pill at the top left (tap to switch or add an account)
-- Home screen: Latest log button next to the About (i) button
-- Home screen: active instance shown big at the bottom right with a compact Launch button
+- Chakra Petch font across the launcher (logs, changelogs, licenses and code keep the plain system font so they stay easy to read)
+- In-game FPS and RAM readout redesigned: a status dot for FPS and a slim gradient RAM bar
+- The "game is running" loading popup redesigned, without any effect on loading speed
+- In-game menus redesigned: Game Menu opens with three quick actions (Force Close, Log Output, Screen Recorder) and groups the rest under Overlay and Display; the control menu is grouped into Input, Layout, Display and Performance
+- Account list, download categories and file manager follow the gradient theme instead of plain colors
+- Home screen: account pill at the top left, Latest log and About at the top right, active instance with a compact Launch button at the bottom right; it adapts to any screen size and keeps clear of the status bar and cutouts
 - About page with a side menu: Overview, What's new, Libraries and GPL-3.0
-- Settings and other option screens redesigned: calmer grouped cards with hairline separators, rounder outer corners, a clearer font size and weight hierarchy and more room between groups
 - Update notice redesigned: shows the new and current version, download size, a mobile-data warning and the release notes from GitHub
+- Settings and other option screens: calmer grouped cards with hairline separators and a clearer text hierarchy
 
 ### Fixed
+- Startup no longer blinks: the splash logo keeps the same size and the home screen fades its wallpaper in
+- Settings tabs now follow the liquid glass switch
+- Control editor dialogs are solid, so buttons behind them no longer show through the text and sliders
 - Changing the launcher background shows the new image right away, and a failed import keeps your current background
-- CurseForge error message no longer shows a raw "%s"
-- The About side menu can now be scrolled
-- Home screen laid out like the design and now adapts to any screen size, keeping clear of the status bar and cutouts, with larger minimum touch targets and clearer version text
+- Text that was missing in other languages: Indonesian is now complete, and the launcher's own screens are translated into 14 more languages
 - Latest log button always responds; without a log it tells you so
 - With no installed version the home screen shows an empty state and the button opens the install page instead of launching
 - Liquid glass off now looks clearly different from liquid glass on
-- Mod and resource search no longer waits 30 s on a stuck source before trying the next one, and leaving the page stops the search immediately
-- Slightly smaller APK: build-tool metadata that is never used at runtime is no longer packaged
-- Faster startup: the loading screen now does its checks off the main thread and in parallel, and loads renderers and plugins while it runs instead of afterwards
+- Startup is faster: the loading screen does its checks off the main thread and in parallel, and loads renderers and plugins while it runs
+- Mod and resource search no longer waits 30 s on a stuck source before trying the next one
+- CurseForge error message no longer shows a raw "%s"
+- The About side menu can now be scrolled
+- The game-class cache is stricter: it is dropped and rebuilt on any doubt (changed libraries, missing jar, unreadable file) without showing an error
 
 ### Highlights
 - Light: no blur, short animations and a cached game classpath

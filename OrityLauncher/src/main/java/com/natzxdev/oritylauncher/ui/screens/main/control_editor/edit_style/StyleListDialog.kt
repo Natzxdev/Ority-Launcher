@@ -92,7 +92,7 @@ fun StyleListDialog(
                     .heightIn(max = maxHeight - 6.dp)
                     .wrapContentHeight(),
                 shadowElevation = 3.dp,
-                color = cardColor(false),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh, //solid: the glass color let the layout show through
                 contentColor = onCardColor(),
                 shape = MaterialTheme.shapes.extraLarge
             ) {

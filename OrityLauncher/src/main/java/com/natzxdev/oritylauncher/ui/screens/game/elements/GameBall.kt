@@ -18,6 +18,8 @@
 
 package com.natzxdev.oritylauncher.ui.screens.game.elements
 
+import com.natzxdev.oritylauncher.ority.ui.OrityHudFps
+import com.natzxdev.oritylauncher.ority.ui.OrityHudMemory
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.animateContentSize
@@ -55,7 +57,6 @@ import androidx.compose.ui.unit.dp
 import com.natzxdev.oritylauncher.R
 import com.natzxdev.oritylauncher.game.recorder.RecordingState
 import com.natzxdev.oritylauncher.ui.components.FloatingBall
-import com.natzxdev.oritylauncher.ui.screens.content.elements.MemoryPreview
 
 @Composable
 fun DraggableGameBall(
@@ -223,26 +224,17 @@ private fun GameBallContent(
             CustomAnimatedVisibility(
                 visible = showFps
             ) {
-                Text(
-                    modifier = Modifier.padding(end = 4.dp),
-                    text = "FPS: ${gameFps ?: 0}",
-                    style = MaterialTheme.typography.labelMedium
+                OrityHudFps(
+                    fps = gameFps ?: 0,
+                    modifier = Modifier.padding(end = 6.dp)
                 )
             }
             //内存显示
             CustomAnimatedVisibility(
                 visible = showMemory
             ) {
-                MemoryPreview(
-                    modifier = Modifier
-                        .width(168.dp)
-                        .padding(end = 4.dp),
-                    mainColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
-                    backgroundColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
-                    textStyle = MaterialTheme.typography.labelSmall,
-                    usedText = { usedMemory, totalMemory ->
-                        "${usedMemory.toInt()}MB/${totalMemory.toInt()}MB"
-                    }
+                OrityHudMemory(
+                    modifier = Modifier.padding(end = 6.dp, top = 2.dp)
                 )
             }
             CustomAnimatedVisibility(

@@ -18,6 +18,7 @@
 
 package com.natzxdev.oritylauncher.ui.upgrade
 
+import com.natzxdev.oritylauncher.ui.theme.DefaultFontScope
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
 import android.text.format.Formatter
@@ -201,14 +202,16 @@ fun UpgradeDialog(
                                 }
                             }
                         ) {
-                            MarkdownView(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .weight(1f, fill = false)
-                                    .verticalScrollWithBar(rememberScrollState()),
-                                content = body.markdown,
-                                config = defaultMarkdownConfig(),
-                            )
+                            DefaultFontScope {
+                                MarkdownView(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .weight(1f, fill = false)
+                                        .verticalScrollWithBar(rememberScrollState()),
+                                    content = body.markdown,
+                                    config = defaultMarkdownConfig(),
+                                )
+                            }
                         }
                     }
                 }

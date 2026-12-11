@@ -1,5 +1,6 @@
 package com.natzxdev.oritylauncher.ui.screens.content
 
+import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -1243,11 +1244,7 @@ private fun SidebarNavItem(
         animationSpec = tween(220),
         label = "navBg_$label"
     )
-    val accentColor by animateColorAsState(
-        targetValue = if (selected) MaterialTheme.colorScheme.primary else Color.Transparent,
-        animationSpec = tween(220),
-        label = "navAccent_$label"
-    )
+    val gradient = LocalOrityGradient.current
     val contentColor =
         if (selected) MaterialTheme.colorScheme.primary else LocalContentColor.current
 
@@ -1266,7 +1263,7 @@ private fun SidebarNavItem(
                 .width(3.dp)
                 .height(20.dp)
                 .clip(RoundedCornerShape(50))
-                .background(accentColor)
+                .then(if (selected) Modifier.background(gradient.vertical()) else Modifier)
         )
         Spacer(Modifier.width(9.dp))
         Icon(
@@ -1414,9 +1411,9 @@ private fun FileItemLayout(
     Surface(
         modifier = modifier
             .graphicsLayer(scaleX = scale.value, scaleY = scale.value)
-            .clip(MaterialTheme.shapes.large)
+            .clip(RoundedCornerShape(20.dp))
             .combinedClickable(onClick = onClick, onLongClick = onLongClick),
-        shape = MaterialTheme.shapes.large,
+        shape = RoundedCornerShape(20.dp),
         color = itemColor(),
         contentColor = onItemColor()
     ) {

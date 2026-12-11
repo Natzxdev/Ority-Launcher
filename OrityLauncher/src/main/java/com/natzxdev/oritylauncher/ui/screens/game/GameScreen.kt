@@ -18,6 +18,13 @@
 
 package com.natzxdev.oritylauncher.ui.screens.game
 
+import com.natzxdev.oritylauncher.ority.OrityCacheStatus
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.text.font.FontWeight
+import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -917,46 +924,67 @@ private fun GameInfoBox(
         exit = fadeOut(),
         modifier = modifier
     ) {
+        val gradient = LocalOrityGradient.current
         BackgroundCard(
             modifier = modifier,
             influencedByBackground = false,
-            shape = MaterialTheme.shapes.extraLarge
+            shape = RoundedCornerShape(24.dp)
         ) {
-            Row {
-                Row(
+            Row(
+                modifier = Modifier
+                    .padding(horizontal = 20.dp, vertical = 16.dp)
+                    .height(IntrinsicSize.Min),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                //thin gradient accent
+                Box(
                     modifier = Modifier
-                        .weight(1f, fill = false)
-                        .padding(vertical = 16.dp)
-                        .padding(start = 16.dp),
-                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                        .width(3.dp)
+                        .fillMaxHeight()
+                        .background(gradient.vertical(), CircleShape)
+                )
+                OrityRingLoader()
+                Column(
+                    modifier = Modifier.weight(1f, fill = false),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    OrityRingLoader(
-                        modifier = Modifier.align(Alignment.CenterVertically)
+                    Text(
+                        text = stringResource(R.string.game_loading),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold
                     )
-
-                    //提示信息
-                    Column(
-                        modifier = Modifier.weight(1f, fill = false),
-                        verticalArrangement = Arrangement.spacedBy(2.dp)
-                    ) {
+                    Text(
+                        text = stringResource(R.string.game_loading_version_name, versionName),
+                        style = MaterialTheme.typography.labelMedium,
+                        modifier = Modifier.alpha(0.75f)
+                    )
+                    versionInfo?.let { info ->
                         Text(
-                            text = stringResource(R.string.game_loading),
-                            style = MaterialTheme.typography.bodyLarge
+                            text = stringResource(R.string.game_loading_version_info, info),
+                            style = MaterialTheme.typography.labelMedium,
+                            modifier = Modifier.alpha(0.75f)
                         )
-                        Text(
-                            text = stringResource(R.string.game_loading_version_name, versionName),
-                            style = MaterialTheme.typography.labelLarge
-                        )
-                        versionInfo?.let { info ->
-                            Text(
-                                text = stringResource(R.string.game_loading_version_info, info),
-                                style = MaterialTheme.typography.labelLarge
-                            )
+                    }
+                    //"Checking cache..." only when the check is slow (more than a second)
+                    val cacheChecking by OrityCacheStatus.checking.collectAsStateWithLifecycle()
+                    var showCacheStatus by remember { mutableStateOf(false) }
+                    LaunchedEffect(cacheChecking) {
+                        if (cacheChecking) {
+                            delay(1000L)
+                            showCacheStatus = cacheChecking
+                        } else {
+                            showCacheStatus = false
                         }
                     }
+                    if (showCacheStatus) {
+                        Text(
+                            text = stringResource(R.string.ority_cache_checking),
+                            style = MaterialTheme.typography.labelMedium,
+                            modifier = Modifier.alpha(0.75f)
+                        )
+                    }
                 }
-
-
             }
         }
     }

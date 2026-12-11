@@ -23,6 +23,9 @@
 package com.natzxdev.oritylauncher.ority.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -66,3 +69,15 @@ fun Modifier.orityGlassSheen(@Suppress("UNUSED_PARAMETER") shape: Shape): Modifi
 /** Kept for API compatibility. No colored overlay: the wallpaper must stay untouched. */
 @Composable
 fun Modifier.orityAmbient(): Modifier = this
+
+/**
+ * Outline pill used for unselected tabs. Glass mode: transparent with a thin edge.
+ * Normal mode: a clearly more solid fill and no edge.
+ */
+@Composable
+fun Modifier.orityPill(shape: Shape): Modifier =
+    if (LocalOrityGlass.current) {
+        this.border(1.dp, GLASS_EDGE, shape)
+    } else {
+        this.background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f), shape)
+    }

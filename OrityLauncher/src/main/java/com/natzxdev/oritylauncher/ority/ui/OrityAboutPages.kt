@@ -22,6 +22,7 @@
 
 package com.natzxdev.oritylauncher.ority.ui
 
+import com.natzxdev.oritylauncher.ui.theme.DefaultFontScope
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -157,7 +158,7 @@ fun OrityAboutMenu(
 
 /** "What's new": read from the bundled `ority_changelog.md`, so it works offline. */
 @Composable
-fun OrityChangelogPage(modifier: Modifier = Modifier) {
+fun OrityChangelogPage(modifier: Modifier = Modifier) = DefaultFontScope {
     val context = LocalContext.current
     val lines by produceState<List<String>>(emptyList()) {
         value = withContext(Dispatchers.IO) {
@@ -209,7 +210,7 @@ fun OrityChangelogPage(modifier: Modifier = Modifier) {
 
 /** GPL-3.0 text from the bundled raw resource. */
 @Composable
-fun OrityLicensePage(modifier: Modifier = Modifier) {
+fun OrityLicensePage(modifier: Modifier = Modifier) = DefaultFontScope {
     val context = LocalContext.current
     val text by produceState("") {
         value = withContext(Dispatchers.IO) {

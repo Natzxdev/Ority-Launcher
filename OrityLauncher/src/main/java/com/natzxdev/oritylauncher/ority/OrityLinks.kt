@@ -29,7 +29,7 @@ object OrityLinks {
     const val LAUNCHER_WEBSITE = "https://ority.site"
 
     /** Donations (works for everyone, including international supporters) */
-    const val DONATE = "https://sociabuzz.com/natzxdev/give"
+    const val DONATE = "https://sociabuzz.com/natzxdev/tribe"
 
     const val SOURCE = "https://github.com/Natzxdev/Ority-Launcher"
     const val WIKI = "https://github.com/Natzxdev/Ority-Launcher/wiki"

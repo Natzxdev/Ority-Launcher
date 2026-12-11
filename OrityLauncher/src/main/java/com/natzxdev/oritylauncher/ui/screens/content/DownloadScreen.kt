@@ -18,6 +18,15 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.draw.clip
+import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
+import com.natzxdev.oritylauncher.ority.ui.orityPill
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -143,14 +152,15 @@ private fun TabMenu(
     )
 
     val scrollState = rememberScrollState()
+    val gradient = LocalOrityGradient.current
     Column(
         modifier = modifier
             .fadeEdge(scrollState)
-            .width(IntrinsicSize.Min)
+            .width(IntrinsicSize.Max)
             .padding(start = 8.dp)
             .offset { IntOffset(x = xOffset.roundToPx(), y = 0) }
             .verticalScroll(scrollState),
-        horizontalAlignment = Alignment.CenterHorizontally
+        horizontalAlignment = Alignment.Start
     ) {
         Spacer(modifier = Modifier.height(12.dp))
         downloadsList.forEach { item ->
@@ -164,23 +174,33 @@ private fun TabMenu(
                 )
             }
 
-            NavigationRailItem(
-                selected = backScreenViewModel.downloadScreen.currentKey == item.key,
-                onClick = {
-                    backStack.navigateOnce(item.key)
-                },
-                icon = {
+            val selected = backScreenViewModel.downloadScreen.currentKey == item.key
+            val tint = if (selected) gradient.onGradient else MaterialTheme.colorScheme.onSurface
+            val pillShape = RoundedCornerShape(16.dp)
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(pillShape)
+                    .then(
+                        if (selected) Modifier.background(gradient.horizontal(), pillShape)
+                        else Modifier.orityPill(pillShape)
+                    )
+                    .clickable { backStack.navigateOnce(item.key) }
+                    .padding(horizontal = 14.dp, vertical = 11.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                CompositionLocalProvider(LocalContentColor provides tint) {
                     item.icon()
-                },
-                label = {
                     Text(
                         modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
                         text = stringResource(item.textRes),
                         maxLines = 1,
-                        style = MaterialTheme.typography.labelMedium
+                        style = MaterialTheme.typography.labelLarge,
+                        color = tint
                     )
                 }
-            )
+            }
 
             Spacer(modifier = Modifier.height(8.dp))
         }

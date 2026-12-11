@@ -296,7 +296,9 @@ class LaunchArgs(
     private fun generateLaunchClassPath(gameManifest: GameManifest): String {
         //Ority: reuse the classpath of the previous launch when nothing changed.
         //Any problem with the cache falls back to the normal scan below.
-        val signature = OrityClasspathCache.signature(gameManifest, clientJar)
+        val signature = OrityClasspathCache.signature(
+            version.getVersionName(), gameManifest, clientJar, File(getLibrariesHome())
+        )
         OrityClasspathCache.read(version.getVersionName(), signature)?.let {
             return it
         }
