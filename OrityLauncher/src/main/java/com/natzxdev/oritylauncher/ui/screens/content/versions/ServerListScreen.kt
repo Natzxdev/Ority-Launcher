@@ -18,6 +18,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.versions
 
+import androidx.compose.material3.LocalTextStyle
 import android.content.Context
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Canvas
@@ -620,7 +621,7 @@ private fun ServerListHeader(
                     hint = {
                         Text(
                             text = stringResource(R.string.generic_search),
-                            style = TextStyle(color = LocalContentColor.current).copy(fontSize = 12.sp)
+                            style = TextStyle(fontFamily = LocalTextStyle.current.fontFamily, color = LocalContentColor.current).copy(fontSize = 12.sp)
                         )
                     },
                     color = inputFieldColor,
@@ -747,7 +748,7 @@ private fun ServerItem(
 ) {
     val ot = item.operation
 
-    val scale = remember { Animatable(initialValue = 0.95f) }
+    val scale = remember { Animatable(initialValue = 1f) }
     LaunchedEffect(Unit) {
         scale.animateTo(targetValue = 1f, animationSpec = getAnimateTween())
     }

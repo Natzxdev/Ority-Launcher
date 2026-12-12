@@ -1,5 +1,7 @@
 package com.natzxdev.oritylauncher.ui.screens.content
 
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.material3.LocalTextStyle
 import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -602,6 +604,7 @@ fun BuiltInFileManagerScreen(
                                 }
                             }
                         } else {
+                            Column {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -645,13 +648,14 @@ fun BuiltInFileManagerScreen(
                                 SimpleTextInputField(
                                     modifier = Modifier
                                         .weight(1f)
+                                        .widthIn(min = 120.dp)
                                         .padding(start = 4.dp),
                                     value = searchQuery,
                                     onValueChange = { searchQuery = it },
                                     hint = {
                                         Text(
                                             text = stringResource(R.string.file_manager_search_files),
-                                            style = TextStyle(
+                                            style = TextStyle(fontFamily = LocalTextStyle.current.fontFamily, 
                                                 color = LocalContentColor.current,
                                                 fontSize = 12.sp
                                             )
@@ -687,8 +691,22 @@ fun BuiltInFileManagerScreen(
                                     }
                                 }
 
-                                Spacer(Modifier.width(6.dp))
-
+                                IconButton(onClick = { refreshCounter++ }) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_refresh),
+                                        contentDescription = stringResource(R.string.file_manager_refresh)
+                                    )
+                                }
+                            }
+                            //actions with a text label get their own row, so the search field keeps its width
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .horizontalScroll(rememberScrollState())
+                                    .padding(horizontal = 8.dp),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
                                 IconTextButton(
                                     onClick = {
                                         newFolderName = ""
@@ -707,14 +725,9 @@ fun BuiltInFileManagerScreen(
                                     painter = painterResource(R.drawable.ic_upload),
                                     text = stringResource(R.string.file_manager_import)
                                 )
-                                IconButton(onClick = { refreshCounter++ }) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.ic_refresh),
-                                        contentDescription = stringResource(R.string.file_manager_refresh)
-                                    )
-                                }
                             }
                         }
+                    }
                     }
 
                     val breadcrumbSegments = remember(currentDirectory, rootDirectory) {
@@ -1403,7 +1416,7 @@ private fun FileItemLayout(
     onProperties: () -> Unit,
     onDelete: () -> Unit
 ) {
-    val scale = remember { Animatable(initialValue = 0.95f) }
+    val scale = remember { Animatable(initialValue = 1f) }
     LaunchedEffect(Unit) {
         scale.animateTo(targetValue = 1f, animationSpec = getAnimateTween())
     }
@@ -1589,10 +1602,10 @@ private fun PropertyRow(label: String, value: String) {
 
 @Composable
 private fun formatBytesShort(bytes: Long): String = when {
-    bytes < 1_024L -> "$bytes ${stringResource(R.string.file_manager_bytes)}"
-    bytes < 1_024L * 1_024L -> "%.1f ${stringResource(R.string.file_manager_kb)}".format(bytes / 1_024.0)
-    bytes < 1_024L * 1_024L * 1_024L -> "%.1f ${stringResource(R.string.file_manager_mb)}".format(bytes / (1_024.0 * 1_024.0))
-    else -> "%.2f ${stringResource(R.string.file_manager_gb)}".format(bytes / (1_024.0 * 1_024.0 * 1_024.0))
+    bytes < 1_024L -> stringResource(R.string.file_manager_bytes, bytes)
+    bytes < 1_024L * 1_024L -> stringResource(R.string.file_manager_kb, bytes / 1_024.0)
+    bytes < 1_024L * 1_024L * 1_024L -> stringResource(R.string.file_manager_mb, bytes / (1_024.0 * 1_024.0))
+    else -> stringResource(R.string.file_manager_gb, bytes / (1_024.0 * 1_024.0 * 1_024.0))
 }
 
 private fun formatFileDate(millis: Long): String =

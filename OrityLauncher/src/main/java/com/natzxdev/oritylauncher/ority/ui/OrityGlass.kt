@@ -42,12 +42,12 @@ import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 /** Blur is disabled everywhere: wallpapers stay sharp. */
 const val ORITY_BLUR_ENABLED = false
 
-/** Glass card fill: nearly clear white. */
-private val GLASS_FILL = Color(0x10FFFFFF)
+/** Glass card fill: a soft dark blue-black veil (about 36%) so text stays readable on bright wallpapers. */
+private val GLASS_FILL = Color(0x5C0A0E1A)
 /** Outside glass mode surfaces stay clearly more solid, so the two modes look different. */
 private const val SOLID_MIN_ALPHA = 0.62f
 /** Glass card edge. */
-private val GLASS_EDGE = Color(0x40FFFFFF)
+private val GLASS_EDGE = Color(0x4DFFFFFF)
 
 /**
  * Makes a surface color see-through when liquid glass mode is on.
@@ -77,7 +77,7 @@ fun Modifier.orityAmbient(): Modifier = this
 @Composable
 fun Modifier.orityPill(shape: Shape): Modifier =
     if (LocalOrityGlass.current) {
-        this.border(1.dp, GLASS_EDGE, shape)
+        this.background(GLASS_FILL, shape).border(1.dp, GLASS_EDGE, shape)
     } else {
         this.background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f), shape)
     }

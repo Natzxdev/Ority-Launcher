@@ -18,6 +18,8 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content
 
+import com.natzxdev.oritylauncher.ority.ui.OrityRoundButton
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.only
@@ -173,6 +175,12 @@ fun LauncherScreen(
                 navigateToVersions(version)
             }
         }
+        val toMultiplayerScreen: () -> Unit = {
+            backStackViewModel.mainScreen.removeAndNavigateTo(
+                removes = backStackViewModel.clearBeforeNavKeys,
+                screenKey = NormalNavKey.Multiplayer
+            )
+        }
         val toAboutScreen: () -> Unit = {
             backStackViewModel.settingsScreen.navigateOnce(NormalNavKey.Settings.AboutInfo)
             backStackViewModel.settingsScreen.currentKey = NormalNavKey.Settings.AboutInfo
@@ -219,6 +227,7 @@ fun LauncherScreen(
                 toVersionManageScreen = toVersionManageScreen,
                 toVersionSettingsScreen = toVersionSettingsScreen,
                 toAboutScreen = toAboutScreen,
+                toMultiplayerScreen = toMultiplayerScreen,
                 toInstallScreen = { backStackViewModel.navigateToDownload() }
             )
         }
@@ -326,6 +335,7 @@ private fun HomeOverlay(
     toVersionManageScreen: () -> Unit,
     toVersionSettingsScreen: () -> Unit,
     toAboutScreen: () -> Unit,
+    toMultiplayerScreen: () -> Unit,
     toInstallScreen: () -> Unit,
 ) {
     val density = LocalDensity.current
@@ -400,6 +410,14 @@ private fun HomeOverlay(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(r(24f, 8.dp))
         ) {
+            //Terracotta multiplayer, moved here from the side rail to give the rail more room
+            OrityRoundButton(
+                iconRes = R.drawable.ic_group_filled,
+                contentDescription = stringResource(R.string.terracotta),
+                onClick = toMultiplayerScreen,
+                modifier = Modifier.size(r(60f, 36.dp)),
+                iconSize = r(34f, 20.dp)
+            )
             OrityLatestLogChip(
                 onNavigateToLog = onNavigateToLog,
                 modifier = Modifier.size(width = r(175f, 104.dp), height = r(59f, 36.dp)),
@@ -434,7 +452,7 @@ private fun HomeOverlay(
                 Column {
                     Text(
                         text = stringResource(R.string.ority_active_instance),
-                        style = TextStyle(
+                        style = TextStyle(fontFamily = LocalTextStyle.current.fontFamily, 
                             fontSize = rs(19f, 10f),
                             letterSpacing = rs(4f, 1.5f),
                             fontWeight = FontWeight.Medium,
@@ -451,7 +469,7 @@ private fun HomeOverlay(
                             version == null -> stringResource(R.string.versions_manage_no_versions)
                             else -> version!!.getVersionName()
                         },
-                        style = TextStyle(
+                        style = TextStyle(fontFamily = LocalTextStyle.current.fontFamily, 
                             fontSize = if (hasVersion) rs(80f, 26f) else rs(44f, 18f),
                             fontWeight = FontWeight.Medium,
                             shadow = shadow
@@ -465,7 +483,7 @@ private fun HomeOverlay(
                             text = version!!.getVersionSummary()
                                 .replace(", ", "   ")
                                 .replace(" - ", "   "),
-                            style = TextStyle(
+                            style = TextStyle(fontFamily = LocalTextStyle.current.fontFamily, 
                                 fontSize = rs(25f, 12f),
                                 fontWeight = FontWeight.SemiBold,
                                 shadow = shadow
@@ -552,7 +570,7 @@ private fun HomeOverlay(
                 ) {
                     Text(
                         text = stringResource(if (hasVersion) R.string.main_launch_game else R.string.ority_install_version),
-                        style = TextStyle(fontSize = rs(34f, 15f), fontWeight = FontWeight.Medium),
+                        style = TextStyle(fontFamily = LocalTextStyle.current.fontFamily, fontSize = rs(34f, 15f), fontWeight = FontWeight.Medium),
                         maxLines = 1
                     )
                 }

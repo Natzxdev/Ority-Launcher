@@ -18,6 +18,11 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.graphics.Brush
+import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
+import com.natzxdev.oritylauncher.ority.ui.orityGlassBorder
 import android.content.Context
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -573,14 +578,26 @@ private fun AccountCard(
 ) {
     val isSelected = currentAccount?.uniqueUUID == account.uniqueUUID
     val context = LocalContext.current
+    val gradient = LocalOrityGradient.current
+    val cardShape = RoundedCornerShape(24.dp)
+    val selectedWash = remember(gradient) {
+        Brush.horizontalGradient(gradient.colors.map { it.copy(alpha = 0.16f) })
+    }
 
+    //the active account is framed by the gradient and washed with it
     BackgroundCard(
         modifier = modifier,
-        shape = RoundedCornerShape(16.dp),
+        shape = cardShape,
         onClick = onSelected,
+        border = if (isSelected) BorderStroke(1.5.dp, gradient.horizontal()) else orityGlassBorder(),
         elevation = CardDefaults.cardElevation(defaultElevation = elevation)
     ) {
-        Column(modifier = Modifier.padding(12.dp).fillMaxWidth()) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .then(if (isSelected) Modifier.background(selectedWash) else Modifier)
+                .padding(horizontal = 14.dp, vertical = 12.dp)
+        ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -592,9 +609,9 @@ private fun AccountCard(
                     contentAlignment = Alignment.Center
                 ) {
                     PlayerFace(
-                        modifier = Modifier.size(44.dp),
+                        modifier = Modifier.size(54.dp),
                         account = account,
-                        avatarSize = 44.dp
+                        avatarSize = 54.dp
                     )
                 }
 
@@ -608,8 +625,8 @@ private fun AccountCard(
                     ) {
                         Text(
                             text = account.username,
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f, fill = false)
@@ -623,11 +640,17 @@ private fun AccountCard(
                             )
                         }
                     }
-                    Text(
-                        text = getAccountTypeName(context, account),
-                        style = MaterialTheme.typography.labelSmall,
-                        modifier = Modifier.alpha(0.6f)
-                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Surface(
+                        shape = CircleShape,
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f)
+                    ) {
+                        Text(
+                            text = getAccountTypeName(context, account),
+                            style = MaterialTheme.typography.labelSmall,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp)
+                        )
+                    }
                 }
 
                 // Action buttons

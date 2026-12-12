@@ -18,6 +18,12 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content
 
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import com.natzxdev.oritylauncher.ui.components.BackgroundCard
 import com.natzxdev.oritylauncher.ority.ui.orityPill
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -100,15 +106,23 @@ fun SettingsScreen(
         currentKey = backStackViewModel.mainScreen.currentKey
     ) { isVisible ->
 
-        Column(modifier = Modifier.fillMaxSize()) {
-            TabMenu(
-                modifier = Modifier.fillMaxWidth(),
+        //categories on the left as a calm side panel, the page on the right
+        Row(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(start = 12.dp, end = 12.dp, bottom = 8.dp)
+        ) {
+            SettingsSidebar(
+                modifier = Modifier
+                    .width(196.dp)
+                    .fillMaxHeight(),
                 isVisible = isVisible,
                 settingsScreenKey = backStackViewModel.settingsScreen.currentKey,
                 navigateTo = { settingKey ->
                     key.backStack.navigateOnce(settingKey)
                 }
             )
+            Spacer(modifier = Modifier.width(12.dp))
             NavigationUI(
                 key = key,
                 mainScreenKey = backStackViewModel.mainScreen.currentKey,
@@ -122,7 +136,9 @@ fun SettingsScreen(
                 },
                 eventViewModel = eventViewModel,
                 submitError = submitError,
-                modifier = Modifier.weight(1f).fillMaxWidth()
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
             )
         }
     }
@@ -140,52 +156,75 @@ private val settingItems = listOf(
 )
 
 @Composable
-private fun TabMenu(
+private fun SettingsSidebar(
     modifier: Modifier = Modifier,
     isVisible: Boolean,
     settingsScreenKey: TitledNavKey?,
     navigateTo: (TitledNavKey) -> Unit
 ) {
-    val yOffset by swapAnimateDpAsState(
+    val xOffset by swapAnimateDpAsState(
         targetValue = (-24).dp,
-        swapIn = isVisible
+        swapIn = isVisible,
+        isHorizontal = true
     )
     val gradient = LocalOrityGradient.current
-    val shape = RoundedCornerShape(14.dp)
+    val rowShape = RoundedCornerShape(14.dp)
+    val wash = remember(gradient) {
+        Brush.horizontalGradient(gradient.colors.map { it.copy(alpha = 0.18f) })
+    }
 
-    //Ority: categories as a scrollable row of pills above the content
-    Row(
-        modifier = modifier
-            .offset { IntOffset(x = 0, y = yOffset.roundToPx()) }
-            .horizontalScroll(rememberScrollState())
-            .padding(horizontal = 12.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
+    BackgroundCard(
+        modifier = modifier.offset { IntOffset(x = xOffset.roundToPx(), y = 0) },
+        shape = RoundedCornerShape(26.dp)
     ) {
-        settingItems.forEach { item ->
-            val selected = settingsScreenKey == item.key
-            val tint = if (selected) gradient.onGradient else MaterialTheme.colorScheme.onSurface
-            Row(
-                modifier = Modifier
-                    .height(40.dp)
-                    .clip(shape)
-                    .then(
-                        if (selected) Modifier.background(gradient.horizontal(), shape)
-                        else Modifier.orityPill(shape)
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(10.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            settingItems.forEach { item ->
+                if (item.division) {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f)
                     )
-                    .clickable { navigateTo(item.key) }
-                    .padding(horizontal = 14.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                CompositionLocalProvider(LocalContentColor provides tint) {
-                    item.icon()
-                    Text(
-                        text = stringResource(item.textRes),
-                        maxLines = 1,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = tint
+                }
+                val selected = settingsScreenKey == item.key
+                val tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(44.dp)
+                        .clip(rowShape)
+                        .then(if (selected) Modifier.background(wash, rowShape) else Modifier)
+                        .clickable { navigateTo(item.key) },
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    //gradient edge marks the open category
+                    Box(
+                        modifier = Modifier
+                            .padding(start = 4.dp)
+                            .width(3.dp)
+                            .height(22.dp)
+                            .clip(CircleShape)
+                            .then(if (selected) Modifier.background(gradient.vertical()) else Modifier)
                     )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    CompositionLocalProvider(LocalContentColor provides tint) {
+                        item.icon()
+                        Spacer(modifier = Modifier.width(10.dp))
+                        Text(
+                            modifier = Modifier.weight(1f),
+                            text = stringResource(item.textRes),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                            color = tint
+                        )
+                    }
                 }
             }
         }

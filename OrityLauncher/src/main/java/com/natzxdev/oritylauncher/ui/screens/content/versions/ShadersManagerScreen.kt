@@ -18,6 +18,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.versions
 
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateDpAsState
@@ -635,7 +636,7 @@ private fun ShadersActionsHeader(
                     hint = {
                         Text(
                             text = stringResource(R.string.generic_search),
-                            style = TextStyle(color = Color.Unspecified).copy(fontSize = 12.sp)
+                            style = TextStyle(fontFamily = LocalTextStyle.current.fontFamily, color = Color.Unspecified).copy(fontSize = 12.sp)
                         )
                     },
                     color = inputFieldColor,
@@ -829,7 +830,7 @@ private fun ShaderPackItem(
         if (selected) 2.dp else (-1).dp
     )
 
-    val scale = remember { Animatable(initialValue = 0.95f) }
+    val scale = remember { Animatable(initialValue = 1f) }
     LaunchedEffect(Unit) {
         scale.animateTo(targetValue = 1f, animationSpec = getAnimateTween())
     }

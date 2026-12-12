@@ -18,6 +18,17 @@
 
 package com.natzxdev.oritylauncher.ui.components
 
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.SliderState
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 import androidx.annotation.IntRange
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -118,7 +129,8 @@ fun SimpleTextSlider(
                 onValueChangeFinished = onValueChangeFinished,
                 valueRange = valueRange,
                 steps = steps,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
+                track = { OrityGradientTrack(it, enabled) }
             )
         }
         Surface(
@@ -127,11 +139,13 @@ fun SimpleTextSlider(
                 .padding(start = 12.dp)
                 .align(Alignment.CenterVertically),
             shape = MaterialTheme.shapes.medium,
-            color = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary
+            color = Color.Transparent,
+            contentColor = LocalOrityGradient.current.onGradient
         ) {
             Row(
-                modifier = Modifier.padding(PaddingValues(horizontal = 8.dp, vertical = 4.dp)),
+                modifier = Modifier
+                    .background(LocalOrityGradient.current.horizontal())
+                    .padding(PaddingValues(horizontal = 8.dp, vertical = 4.dp)),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Row(
@@ -144,7 +158,7 @@ fun SimpleTextSlider(
                 ) {
                     Text(
                         text = getTextString(value),
-                        color = MaterialTheme.colorScheme.onPrimary,
+                        color = LocalOrityGradient.current.onGradient,
                     )
                     suffix?.let { text ->
                         Text(text = text)
@@ -223,6 +237,7 @@ fun IndicatorSlider(
                 interactionSource = interactionSource,
                 steps = steps,
                 colors = colors,
+                track = { OrityGradientTrack(it, enabled) },
                 thumb = {
                     SliderDefaults.Thumb(
                         interactionSource = interactionSource,
@@ -238,6 +253,50 @@ fun IndicatorSlider(
         val newHeight = (placeable.height - sliderTopCut - sliderBottomCut).coerceAtLeast(0)
         layout(placeable.width, newHeight) {
             placeable.place(0, -sliderTopCut)
+        }
+    }
+}
+
+/** Slider track in the launcher's gradient: the filled part is the gradient, the rest is a soft neutral. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun OrityGradientTrack(
+    sliderState: SliderState,
+    enabled: Boolean = true,
+    modifier: Modifier = Modifier
+) {
+    val gradient = LocalOrityGradient.current
+    val inactive = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.16f)
+    val range = sliderState.valueRange
+    val fraction = if (range.endInclusive > range.start) {
+        ((sliderState.value - range.start) / (range.endInclusive - range.start)).coerceIn(0f, 1f)
+    } else 0f
+    val alpha = if (enabled) 1f else 0.38f
+    Canvas(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(14.dp)
+    ) {
+        val gap = 6.dp.toPx()
+        val radius = CornerRadius(size.height / 2f)
+        val x = size.width * fraction
+        if (x + gap < size.width) {
+            drawRoundRect(
+                color = inactive.copy(alpha = inactive.alpha * alpha),
+                topLeft = Offset(x + gap, 0f),
+                size = Size(size.width - (x + gap), size.height),
+                cornerRadius = radius
+            )
+        }
+        val activeWidth = (x - gap).coerceAtLeast(0f)
+        if (activeWidth > 0f) {
+            drawRoundRect(
+                brush = Brush.horizontalGradient(gradient.colors, startX = 0f, endX = size.width),
+                topLeft = Offset.Zero,
+                size = Size(activeWidth, size.height),
+                cornerRadius = radius,
+                alpha = alpha
+            )
         }
     }
 }

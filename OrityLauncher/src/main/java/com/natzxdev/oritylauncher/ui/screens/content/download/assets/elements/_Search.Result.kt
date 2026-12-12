@@ -202,9 +202,8 @@ fun ResultListLayout(
                     text = {
                         AndroidStringText(
                             text = buildAppendedText {
-                                append(R.string.ority_search_failed_prefix)
+                                append(R.string.download_assets_failed_to_get_result)
                                 append(searchState.message)
-                                append(R.string.ority_search_failed_suffix)
                             }
                         )
                     },
@@ -421,7 +420,7 @@ fun ResultProjectLayout(
 ) {
     val context = LocalContext.current
 
-    val scale = remember { Animatable(initialValue = 0.95f) }
+    val scale = remember { Animatable(initialValue = 1f) }
     LaunchedEffect(Unit) {
         scale.animateTo(targetValue = 1f, animationSpec = getAnimateTween())
     }

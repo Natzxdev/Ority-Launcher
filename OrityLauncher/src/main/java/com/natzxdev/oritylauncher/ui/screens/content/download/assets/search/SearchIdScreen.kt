@@ -412,7 +412,7 @@ private fun ResultLayout(
         //项目相关链接、截图
         if (!urls.isAllNull()) {
             item {
-                val scale = remember { Animatable(initialValue = 0.95f) }
+                val scale = remember { Animatable(initialValue = 1f) }
                 LaunchedEffect(Unit) {
                     scale.animateTo(targetValue = 1f, animationSpec = getAnimateTween())
                 }
@@ -452,7 +452,7 @@ private fun ResultLayout(
         }
 
         items(screenshots) { screenshot ->
-            val scale = remember { Animatable(initialValue = 0.95f) }
+            val scale = remember { Animatable(initialValue = 1f) }
             LaunchedEffect(Unit) {
                 scale.animateTo(targetValue = 1f, animationSpec = getAnimateTween())
             }

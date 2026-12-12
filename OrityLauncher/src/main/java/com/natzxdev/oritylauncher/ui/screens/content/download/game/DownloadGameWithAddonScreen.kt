@@ -18,6 +18,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.download.game
 
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Image
@@ -643,7 +644,7 @@ private fun ScreenHeader(
                     hint = {
                         Text(
                             text = stringResource(R.string.download_game_version_name),
-                            style = TextStyle(color = itemContentColor).copy(fontSize = 12.sp)
+                            style = TextStyle(fontFamily = LocalTextStyle.current.fontFamily, color = itemContentColor).copy(fontSize = 12.sp)
                         )
                     }
                 )

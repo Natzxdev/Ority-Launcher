@@ -18,6 +18,13 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.elements
 
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Brush
+import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
@@ -696,15 +703,21 @@ fun VersionItemLayout(
     color: Color = itemColor(),
     contentColor: Color = onItemColor()
 ) {
-    val scale = remember { Animatable(initialValue = 0.95f) }
+    val scale = remember { Animatable(initialValue = 1f) }
     LaunchedEffect(Unit) {
         scale.animateTo(targetValue = 1f, animationSpec = getAnimateTween())
+    }
+    val gradient = LocalOrityGradient.current
+    val cardShape = RoundedCornerShape(22.dp)
+    val selectedWash = remember(gradient) {
+        Brush.horizontalGradient(gradient.colors.map { it.copy(alpha = 0.14f) })
     }
     Surface(
         modifier = modifier.graphicsLayer(scaleY = scale.value, scaleX = scale.value),
         color = color,
         contentColor = contentColor,
-        shape = MaterialTheme.shapes.large,
+        shape = cardShape,
+        border = if (selected) BorderStroke(1.5.dp, gradient.horizontal()) else null,
         onClick = {
             if (selected) return@Surface
             callbacks.onSelected()
@@ -713,17 +726,31 @@ fun VersionItemLayout(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(shape = MaterialTheme.shapes.large)
-                .padding(all = 8.dp),
+                .clip(shape = cardShape)
+                .then(if (selected) Modifier.background(selectedWash) else Modifier)
+                .padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            RadioButton(
-                selected = selected,
-                onClick = {
-                    if (selected) return@RadioButton
-                    callbacks.onSelected()
+            //selection marker: the gradient dot instead of a plain radio button
+            Box(
+                modifier = Modifier
+                    .size(22.dp)
+                    .clip(CircleShape)
+                    .then(
+                        if (selected) Modifier.background(gradient.horizontal(), CircleShape)
+                        else Modifier.border(1.5.dp, contentColor.copy(alpha = 0.35f), CircleShape)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                if (selected) {
+                    Box(
+                        modifier = Modifier
+                            .size(8.dp)
+                            .background(gradient.onGradient, CircleShape)
+                    )
                 }
-            )
+            }
+            Spacer(modifier = Modifier.width(14.dp))
             CommonVersionInfoLayout(
                 modifier = Modifier.weight(1f),
                 version = version

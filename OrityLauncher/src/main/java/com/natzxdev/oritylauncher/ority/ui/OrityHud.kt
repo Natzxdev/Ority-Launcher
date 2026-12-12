@@ -30,7 +30,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -120,7 +122,7 @@ fun OrityHudMemory(
     val unit = if (totalMb >= 1024) "GB" else "MB"
 
     Column(
-        modifier = modifier,
+        modifier = modifier.width(112.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp)
     ) {
         Row(
@@ -134,8 +136,8 @@ fun OrityHudMemory(
                 modifier = Modifier.alpha(0.7f)
             )
             Text(
-                text = "${format(usedMb)} / ${format(totalMb)} $unit",
-                style = MaterialTheme.typography.labelSmall,
+                text = "${format(usedMb)}/${format(totalMb)} $unit",
+                style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1
             )
@@ -143,7 +145,7 @@ fun OrityHudMemory(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .size(width = 150.dp, height = 5.dp)
+                .height(4.dp)
                 .clip(CircleShape)
                 .background(Color.White.copy(alpha = 0.18f))
         ) {
