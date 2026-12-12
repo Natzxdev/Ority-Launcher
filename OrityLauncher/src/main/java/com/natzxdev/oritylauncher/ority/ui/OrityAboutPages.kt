@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -64,7 +65,11 @@ import com.natzxdev.oritylauncher.ui.components.BackgroundCard
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** Side menu of the About page: app card on top, then Overview / What's new / Libraries / GPL-3.0. */
+/**
+ * Tab bar of the About page: Overview / What's new / Libraries / GPL-3.0 in one compact row on top,
+ * so the content below can use the full width. On narrow panes only the selected tab shows its icon,
+ * which keeps every label fully readable.
+ */
 @Composable
 fun OrityAboutMenu(
     selected: Int,
@@ -79,78 +84,45 @@ fun OrityAboutMenu(
     )
     val gradient = LocalOrityGradient.current
 
-    Column(
-        modifier = modifier.verticalScroll(rememberScrollState()),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        BackgroundCard(shape = MaterialTheme.shapes.extraLarge) {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+    BoxWithConstraints(modifier = modifier) {
+        val compact = maxWidth < 460.dp
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            entries.forEachIndexed { index, (icon, label) ->
+                val isSelected = index == selected
+                val contentColor = if (isSelected) gradient.onGradient else MaterialTheme.colorScheme.onSurface
                 Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Image(
-                        painter = painterResource(R.drawable.img_launcher),
-                        contentDescription = null,
-                        modifier = Modifier.size(44.dp)
-                    )
-                    Column {
-                        Text(
-                            text = BuildKeys.LAUNCHER_NAME,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 1
+                    modifier = Modifier
+                        .weight(1f)
+                        .clip(CircleShape)
+                        .then(
+                            if (isSelected) Modifier.background(gradient.horizontal(), CircleShape)
+                            else Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.6f), CircleShape)
                         )
-                        Text(
-                            text = stringResource(R.string.about_launcher_version, BuildConfig.VERSION_NAME),
-                            style = MaterialTheme.typography.labelMedium,
-                            modifier = Modifier.alpha(0.75f),
-                            maxLines = 1
+                        .clickable { onSelect(index) }
+                        .padding(horizontal = 6.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally)
+                ) {
+                    if (!compact || isSelected) {
+                        Icon(
+                            painter = painterResource(icon),
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp),
+                            tint = contentColor
                         )
                     }
+                    Text(
+                        text = stringResource(label),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = contentColor,
+                        maxLines = 1,
+                        softWrap = false
+                    )
                 }
-                Text(
-                    text = stringResource(R.string.ority_about_unofficial_tag),
-                    style = MaterialTheme.typography.labelSmall,
-                    modifier = Modifier.alpha(0.6f),
-                    maxLines = 1
-                )
-            }
-        }
-
-        entries.forEachIndexed { index, (icon, label) ->
-            val isSelected = index == selected
-            val rowModifier = Modifier
-                .fillMaxWidth()
-                .clip(CircleShape)
-                .then(
-                    if (isSelected) Modifier.background(gradient.horizontal(), CircleShape)
-                    else Modifier
-                )
-                .clickable { onSelect(index) }
-                .padding(horizontal = 16.dp, vertical = 12.dp)
-            Row(
-                modifier = rowModifier,
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Icon(
-                    painter = painterResource(icon),
-                    contentDescription = null,
-                    modifier = Modifier.size(20.dp),
-                    tint = if (isSelected) gradient.onGradient else MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = stringResource(label),
-                    style = MaterialTheme.typography.labelLarge,
-                    color = if (isSelected) gradient.onGradient else MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1
-                )
             }
         }
     }

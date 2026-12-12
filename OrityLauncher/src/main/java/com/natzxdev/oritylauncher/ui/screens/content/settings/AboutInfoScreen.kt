@@ -109,20 +109,18 @@ fun AboutInfoScreen(
         Triple(NormalNavKey.Settings.AboutInfo, settingsScreenKey, false)
     ) { isVisible ->
         var tab by rememberSaveable { mutableIntStateOf(0) }
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(12.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             OrityAboutMenu(
                 selected = tab,
                 onSelect = { tab = it },
-                modifier = Modifier
-                    .width(220.dp)
-                    .fillMaxHeight()
+                modifier = Modifier.fillMaxWidth()
             )
-            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
+            Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                 when (tab) {
                     0 -> AnimatedLazyColumn(
                         modifier = Modifier.fillMaxSize(),
