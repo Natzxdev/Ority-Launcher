@@ -10,7 +10,7 @@
 - Halaman Tentang dengan menu samping: Ringkasan, Yang baru, Pustaka, dan GPL-3.0
 - Pemberitahuan pembaruan didesain ulang: menampilkan versi baru dan versi saat ini, ukuran unduhan, peringatan data seluler, dan catatan rilis dari GitHub
 - Pengaturan dan layar opsi lain: kartu berkelompok yang lebih tenang dengan pemisah tipis dan hierarki teks yang lebih jelas
-- Pengaturan kini punya panel samping yang tenang untuk kategorinya, bukan tab di atas
+- Kategori Pengaturan kini berupa baris tab bulat yang bisa digeser di atas, jadi halaman di bawahnya memakai lebar penuh
 - Daftar akun dan daftar versi: entri aktif diberi bingkai dan semburat gradien tema
 - Slider, lencana nilainya, dan tombol Run Benchmark mengikuti tema gradien
 - Tombol Multiplayer pindah dari rail samping ke kanan atas, di sebelah Latest log
@@ -29,6 +29,7 @@
 - Pencarian mod dan resource tidak lagi menunggu 30 detik pada sumber yang macet sebelum mencoba sumber berikutnya
 - Pesan error CurseForge tidak lagi menampilkan "%s" mentah
 - Menu samping di halaman Tentang sekarang bisa digeser
+- Halaman Tentang: teks dan tombol tidak lagi terhimpit jadi satu huruf per baris di layar sempit
 - Cache kelas game lebih ketat: dibuang dan dibuat ulang jika ada keraguan (library berubah, jar hilang, file tidak terbaca) tanpa menampilkan error
 - Pengelola file: kolom pencarian tidak lagi menciut jadi huruf bertumpuk, dan ukuran tidak lagi menampilkan angka dua kali
 - Tampilan RAM di dalam game kembali ringkas (sebelumnya melebar sepanjang layar)
