@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.FlowRowScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
@@ -109,18 +108,20 @@ fun AboutInfoScreen(
         Triple(NormalNavKey.Settings.AboutInfo, settingsScreenKey, false)
     ) { isVisible ->
         var tab by rememberSaveable { mutableIntStateOf(0) }
-        Column(
+        Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+                .padding(start = 12.dp, end = 12.dp, bottom = 8.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             OrityAboutMenu(
                 selected = tab,
                 onSelect = { tab = it },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .width(196.dp)
+                    .fillMaxHeight()
             )
-            Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+            Box(modifier = Modifier.weight(1f).fillMaxHeight()) {
                 when (tab) {
                     0 -> AnimatedLazyColumn(
                         modifier = Modifier.fillMaxSize(),
