@@ -22,6 +22,8 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.FlowRowScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -436,13 +438,14 @@ private fun LinkIconItem(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ButtonIconItem(
     modifier: Modifier = Modifier,
     icon: Painter,
     title: String,
     text: String,
-    button: @Composable RowScope.() -> Unit,
+    button: @Composable FlowRowScope.() -> Unit,
     color: Color = itemColor(),
     contentColor: Color = onItemColor(),
 ) {
@@ -453,37 +456,49 @@ private fun ButtonIconItem(
         shape = MaterialTheme.shapes.large,
         onClick = {}
     ) {
-        Row(
+        //Icon + text on top, buttons wrap below, so a narrow pane can never squeeze the text to zero width
+        Column(
             modifier = Modifier
                 .padding(horizontal = 14.dp, vertical = 8.dp)
                 .fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalAlignment = Alignment.CenterVertically
+            verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Image(
-                modifier = Modifier
-                    .size(34.dp)
-                    .clip(shape = RoundedCornerShape(6.dp)),
-                painter = icon,
-                contentDescription = null,
-                contentScale = ContentScale.Fit
-            )
-
-            Column(
-                modifier = Modifier.weight(1f)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleSmall
+                Image(
+                    modifier = Modifier
+                        .size(34.dp)
+                        .clip(shape = RoundedCornerShape(6.dp)),
+                    painter = icon,
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit
                 )
-                Text(
-                    modifier = Modifier.alpha(0.7f),
-                    text = text,
-                    style = MaterialTheme.typography.bodySmall
-                )
+
+                Column(
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleSmall
+                    )
+                    Text(
+                        modifier = Modifier.alpha(0.7f),
+                        text = text,
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
             }
 
-            button()
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                button()
+            }
         }
     }
 }
