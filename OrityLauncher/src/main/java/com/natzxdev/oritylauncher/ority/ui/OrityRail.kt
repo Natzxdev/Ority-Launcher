@@ -140,12 +140,6 @@ fun OrityRail(
                     label = stringResource(R.string.page_title_recordings),
                     onClick = { onSelect(OrityDestination.Recordings) }
                 )
-                RailItem(
-                    selected = selected == OrityDestination.Multiplayer,
-                    icon = painterResource(R.drawable.ic_group_filled),
-                    label = stringResource(R.string.terracotta),
-                    onClick = { onSelect(OrityDestination.Multiplayer) }
-                )
             }
 
             AnimatedVisibility(visible = showTaskIndicator) {

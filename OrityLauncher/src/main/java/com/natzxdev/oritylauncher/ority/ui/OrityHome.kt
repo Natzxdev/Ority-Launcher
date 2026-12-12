@@ -22,6 +22,7 @@
 
 package com.natzxdev.oritylauncher.ority.ui
 
+import androidx.compose.material3.LocalTextStyle
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -86,7 +87,7 @@ fun OrityAccountPill(
             }
             Text(
                 text = account?.username ?: stringResource(R.string.account_add_new_account),
-                style = TextStyle(fontSize = textSize),
+                style = TextStyle(fontFamily = LocalTextStyle.current.fontFamily, fontSize = textSize),
                 maxLines = 1
             )
             Icon(
@@ -136,8 +137,32 @@ fun OrityLatestLogChip(
             )
             Text(
                 text = stringResource(R.string.ority_latest_log),
-                style = TextStyle(fontSize = textSize),
+                style = TextStyle(fontFamily = LocalTextStyle.current.fontFamily, fontSize = textSize),
                 maxLines = 1
+            )
+        }
+    }
+}
+
+/** Round icon button (same look as the About button). */
+@Composable
+fun OrityRoundButton(
+    iconRes: Int,
+    contentDescription: String?,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    iconSize: Dp = 20.dp
+) {
+    BackgroundCard(
+        modifier = modifier,
+        shape = CircleShape,
+        onClick = onClick
+    ) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Icon(
+                painter = painterResource(iconRes),
+                contentDescription = contentDescription,
+                modifier = Modifier.size(iconSize)
             )
         }
     }
@@ -150,17 +175,11 @@ fun OrityInfoButton(
     modifier: Modifier = Modifier,
     iconSize: Dp = 20.dp
 ) {
-    BackgroundCard(
+    OrityRoundButton(
+        iconRes = R.drawable.ic_info_outlined,
+        contentDescription = stringResource(R.string.about_launcher_title),
+        onClick = onClick,
         modifier = modifier,
-        shape = CircleShape,
-        onClick = onClick
-    ) {
-        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Icon(
-                painter = painterResource(R.drawable.ic_info_outlined),
-                contentDescription = stringResource(R.string.about_launcher_title),
-                modifier = Modifier.size(iconSize)
-            )
-        }
-    }
+        iconSize = iconSize
+    )
 }

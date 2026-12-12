@@ -18,6 +18,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.settings
 
+import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -581,12 +582,9 @@ private fun RunBenchmarkPill(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val colorScheme = MaterialTheme.colorScheme
-    val gradient = remember(colorScheme) {
-        Brush.horizontalGradient(
-            listOf(colorScheme.primary, colorScheme.tertiary)
-        )
-    }
+    val orityGradient = LocalOrityGradient.current
+    val gradient = orityGradient.horizontal()
+    val onGradientColor = orityGradient.onGradient
 
     Surface(
         modifier = modifier,
@@ -605,14 +603,14 @@ private fun RunBenchmarkPill(
             Icon(
                 painter = painterResource(R.drawable.ic_rocket_launch_filled),
                 contentDescription = null,
-                tint = colorScheme.onPrimary,
+                tint = onGradientColor,
                 modifier = Modifier.size(20.dp)
             )
             Text(
                 modifier = Modifier.padding(start = 10.dp),
                 text = stringResource(R.string.benchmark_run),
                 style = MaterialTheme.typography.titleSmall,
-                color = colorScheme.onPrimary
+                color = onGradientColor
             )
         }
     }

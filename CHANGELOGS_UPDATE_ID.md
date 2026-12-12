@@ -10,6 +10,11 @@
 - Halaman Tentang dengan menu samping: Ringkasan, Yang baru, Pustaka, dan GPL-3.0
 - Pemberitahuan pembaruan didesain ulang: menampilkan versi baru dan versi saat ini, ukuran unduhan, peringatan data seluler, dan catatan rilis dari GitHub
 - Pengaturan dan layar opsi lain: kartu berkelompok yang lebih tenang dengan pemisah tipis dan hierarki teks yang lebih jelas
+- Pengaturan kini punya panel samping yang tenang untuk kategorinya, bukan tab di atas
+- Daftar akun dan daftar versi: entri aktif diberi bingkai dan semburat gradien tema
+- Slider, lencana nilainya, dan tombol Run Benchmark mengikuti tema gradien
+- Tombol Multiplayer pindah dari rail samping ke kanan atas, di sebelah Latest log
+- Liquid glass sedikit lebih gelap, jadi teks tetap mudah dibaca di wallpaper yang terang
 
 ### Diperbaiki
 - Startup tidak lagi berkedip: logo splash tetap sama ukurannya dan beranda memunculkan wallpaper dengan transisi halus
@@ -25,6 +30,10 @@
 - Pesan error CurseForge tidak lagi menampilkan "%s" mentah
 - Menu samping di halaman Tentang sekarang bisa digeser
 - Cache kelas game lebih ketat: dibuang dan dibuat ulang jika ada keraguan (library berubah, jar hilang, file tidak terbaca) tanpa menampilkan error
+- Pengelola file: kolom pencarian tidak lagi menciut jadi huruf bertumpuk, dan ukuran tidak lagi menampilkan angka dua kali
+- Tampilan RAM di dalam game kembali ringkas (sebelumnya melebar sepanjang layar)
+- Font baru kini juga dipakai di beranda, tombol, dan label yang sebelumnya masih memakai font sistem
+- Daftar terasa lebih mulus saat disentuh: animasi muncul per item yang berjalan di setiap baris dihapus
 
 ### Unggulan
 - Ringan: tanpa blur, animasi singkat, dan classpath game yang di-cache

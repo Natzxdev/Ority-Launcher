@@ -18,6 +18,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.versions
 
+import androidx.compose.material3.LocalTextStyle
 import android.content.ContentResolver
 import android.content.ContentUris
 import android.content.ContentValues
@@ -639,7 +640,7 @@ private fun ScreenshotHeader(
                     hint = {
                         Text(
                             text = stringResource(R.string.generic_search),
-                            style = TextStyle(color = LocalContentColor.current).copy(fontSize = 12.sp)
+                            style = TextStyle(fontFamily = LocalTextStyle.current.fontFamily, color = LocalContentColor.current).copy(fontSize = 12.sp)
                         )
                     },
                     color = inputFieldColor,
@@ -789,7 +790,7 @@ private fun ScreenshotItemLayout(
     shape: Shape = MaterialTheme.shapes.large,
 ) {
     val borderWidth by animateDpAsState(if (selected) 2.dp else (-1).dp)
-    val scale = remember { Animatable(initialValue = 0.95f) }
+    val scale = remember { Animatable(initialValue = 1f) }
 
     LaunchedEffect(Unit) {
         scale.animateTo(targetValue = 1f, animationSpec = getAnimateTween())

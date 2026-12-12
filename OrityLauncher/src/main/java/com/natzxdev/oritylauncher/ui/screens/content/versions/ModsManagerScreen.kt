@@ -18,6 +18,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.versions
 
+import androidx.compose.material3.LocalTextStyle
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
@@ -965,7 +966,7 @@ private fun ModsActionsHeader(
                     hint = {
                         Text(
                             text = stringResource(R.string.generic_search),
-                            style = TextStyle(color = LocalContentColor.current).copy(fontSize = 12.sp)
+                            style = TextStyle(fontFamily = LocalTextStyle.current.fontFamily, color = LocalContentColor.current).copy(fontSize = 12.sp)
                         )
                     },
                     color = inputFieldColor,
@@ -1234,7 +1235,7 @@ private fun ModItemLayout(
         else (-1).dp
     )
 
-    val scale = remember { Animatable(initialValue = 0.95f) }
+    val scale = remember { Animatable(initialValue = 1f) }
     LaunchedEffect(Unit) {
         scale.animateTo(targetValue = 1f, animationSpec = getAnimateTween())
     }
@@ -1472,7 +1473,7 @@ private fun WarningItem(
     shape: Shape = MaterialTheme.shapes.large,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val scale = remember { Animatable(initialValue = 0.95f) }
+    val scale = remember { Animatable(initialValue = 1f) }
     LaunchedEffect(Unit) {
         scale.animateTo(targetValue = 1f, animationSpec = getAnimateTween())
     }

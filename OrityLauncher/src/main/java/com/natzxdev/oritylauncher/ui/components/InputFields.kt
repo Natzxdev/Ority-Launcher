@@ -73,7 +73,7 @@ fun SimpleTextInputField(
     shape: Shape = RoundedCornerShape(percent = 50),
     blur: Int = AllSettings.backgroundBlur.state,
     contextPadding: PaddingValues = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-    textStyle: TextStyle = TextStyle(color = contentColor).copy(fontSize = 12.sp),
+    textStyle: TextStyle = TextStyle(fontFamily = LocalTextStyle.current.fontFamily, color = contentColor).copy(fontSize = 12.sp),
     cursorBrush: Brush = SolidColor(LocalTextSelectionColors.current.handleColor),
     singleLine: Boolean = false,
 ) {
@@ -130,7 +130,7 @@ fun SmallOutlinedEditField(
     colors: TextFieldColors = OutlinedTextFieldDefaults.colors(),
     contentColor: Color = MaterialTheme.colorScheme.onSurface,
     shape: Shape = OutlinedTextFieldDefaults.shape,
-    textStyle: TextStyle = TextStyle(color = contentColor).copy(fontSize = 12.sp),
+    textStyle: TextStyle = TextStyle(fontFamily = LocalTextStyle.current.fontFamily, color = contentColor).copy(fontSize = 12.sp),
     cursorBrush: Brush = SolidColor(LocalTextSelectionColors.current.handleColor),
     keyboardOptions: KeyboardOptions? = null,
     keyboardActions: KeyboardActions? = null,
