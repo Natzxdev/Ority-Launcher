@@ -22,15 +22,20 @@
 
 package com.natzxdev.oritylauncher.ority.ui
 
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.runtime.remember
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Spacer
 import com.natzxdev.oritylauncher.ui.theme.DefaultFontScope
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -57,19 +62,13 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.natzxdev.oritylauncher.BuildConfig
-import com.natzxdev.oritylauncher.BuildKeys
 import com.natzxdev.oritylauncher.R
 import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 import com.natzxdev.oritylauncher.ui.components.BackgroundCard
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/**
- * Tab bar of the About page: Overview / What's new / Libraries / GPL-3.0 in one compact row on top,
- * so the content below can use the full width. On narrow panes only the selected tab shows its icon,
- * which keeps every label fully readable.
- */
+/** Side menu of the About page: Overview / What's new / Libraries / GPL-3.0, styled like the settings categories. */
 @Composable
 fun OrityAboutMenu(
     selected: Int,
@@ -83,44 +82,59 @@ fun OrityAboutMenu(
         R.drawable.ic_description_outlined to R.string.ority_about_tab_license
     )
     val gradient = LocalOrityGradient.current
+    val rowShape = RoundedCornerShape(14.dp)
+    val wash = remember(gradient) {
+        Brush.horizontalGradient(gradient.colors.map { it.copy(alpha = 0.18f) })
+    }
 
-    BoxWithConstraints(modifier = modifier) {
-        val compact = maxWidth < 460.dp
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically
+    BackgroundCard(
+        modifier = modifier,
+        shape = RoundedCornerShape(26.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(10.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             entries.forEachIndexed { index, (icon, label) ->
                 val isSelected = index == selected
-                val contentColor = if (isSelected) gradient.onGradient else MaterialTheme.colorScheme.onSurface
+                val tint = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                 Row(
                     modifier = Modifier
-                        .weight(1f)
-                        .clip(CircleShape)
-                        .then(
-                            if (isSelected) Modifier.background(gradient.horizontal(), CircleShape)
-                            else Modifier.background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.6f), CircleShape)
-                        )
-                        .clickable { onSelect(index) }
-                        .padding(horizontal = 6.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally)
+                        .fillMaxWidth()
+                        .height(44.dp)
+                        .clip(rowShape)
+                        .then(if (isSelected) Modifier.background(wash, rowShape) else Modifier)
+                        .clickable { onSelect(index) },
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    if (!compact || isSelected) {
-                        Icon(
-                            painter = painterResource(icon),
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp),
-                            tint = contentColor
-                        )
-                    }
+                    //gradient edge marks the open tab
+                    Box(
+                        modifier = Modifier
+                            .padding(start = 4.dp)
+                            .width(3.dp)
+                            .height(22.dp)
+                            .clip(CircleShape)
+                            .then(if (isSelected) Modifier.background(gradient.vertical()) else Modifier)
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Icon(
+                        painter = painterResource(icon),
+                        contentDescription = null,
+                        modifier = Modifier.size(22.dp),
+                        tint = tint
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
                     Text(
+                        modifier = Modifier.weight(1f),
                         text = stringResource(label),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = contentColor,
                         maxLines = 1,
-                        softWrap = false
+                        overflow = TextOverflow.Ellipsis,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
+                        color = tint
                     )
                 }
             }
