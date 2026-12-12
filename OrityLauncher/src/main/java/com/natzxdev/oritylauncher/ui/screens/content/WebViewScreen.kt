@@ -159,6 +159,7 @@ fun WebViewScreen(
                             }
 
                             settings.javaScriptEnabled = true
+                            settings.domStorageEnabled = true
                             settings.cacheMode = WebSettings.LOAD_NO_CACHE
                             loadUrl(key.url)
                             webViewHolder.value = this
