@@ -85,22 +85,34 @@ fun AboutDialog(
 
                 HorizontalDivider()
 
+                //Ority Launcher itself
                 Text(
-                    text = stringResource(R.string.about_launcher_author_movtery_title),
+                    text = "Natzxdev",
                     style = MaterialTheme.typography.titleMedium
                 )
                 Text(
-                    text = stringResource(R.string.about_launcher_author_movtery_text),
+                    text = stringResource(R.string.ority_about_maker_text),
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.alpha(0.7f)
                 )
 
+                //upstream projects Ority Launcher is built on (credit kept as the GPL requires)
                 Text(
                     text = stringResource(R.string.about_launcher_author_star1xr_title),
                     style = MaterialTheme.typography.titleMedium
                 )
                 Text(
-                    text = stringResource(R.string.about_launcher_author_star1xr_text, BuildKeys.LAUNCHER_NAME),
+                    text = stringResource(R.string.about_launcher_author_star1xr_text, "Zalith Launcher 2 Plus"),
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.alpha(0.7f)
+                )
+
+                Text(
+                    text = stringResource(R.string.about_launcher_author_movtery_title),
+                    style = MaterialTheme.typography.titleMedium
+                )
+                Text(
+                    text = stringResource(R.string.about_launcher_author_movtery_text, "Zalith Launcher 2"),
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.alpha(0.7f)
                 )

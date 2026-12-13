@@ -10,7 +10,7 @@
 - About page with a side menu: Overview, What's new, Libraries and GPL-3.0
 - Update notice redesigned: shows the new and current version, download size, a mobile-data warning and the release notes from GitHub
 - Settings and other option screens: calmer grouped cards with hairline separators and a clearer text hierarchy
-- Settings categories are a scrollable bar of pill tabs at the top, so the page below uses the full width
+- Settings now has a calm side panel for its categories instead of top tabs
 - Account list and version list: the active entry is framed and washed with the theme gradient
 - Sliders, their value badges and the Run Benchmark button follow the gradient theme
 - The Multiplayer button moved from the side rail to the top right, next to Latest log
@@ -29,12 +29,12 @@
 - Mod and resource search no longer waits 30 s on a stuck source before trying the next one
 - CurseForge error message no longer shows a raw "%s"
 - The About side menu can now be scrolled
-- About page: text and buttons no longer get squeezed into one letter per line on narrow screens
 - The game-class cache is stricter: it is dropped and rebuilt on any doubt (changed libraries, missing jar, unreadable file) without showing an error
 - File manager: the search field no longer collapses into stacked letters, and sizes no longer show their number twice
 - In-game RAM readout is compact again (it had stretched across the screen)
 - The new font now also applies to the home screen, buttons and labels that were still using the system font
 - Lists feel smoother to touch: the per-item pop-in animation that ran on every row was removed
+- The credits dialog no longer says Star1xr made Ority Launcher: Natzxdev is listed as its creator, Star1xr and MovTery as authors of the Zalith Launcher versions it builds on
 
 ### Highlights
 - Light: no blur, short animations and a cached game classpath
