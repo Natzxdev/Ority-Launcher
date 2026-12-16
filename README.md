@@ -196,10 +196,10 @@ Thanks to the authors and contributors of those projects. Full attribution and t
 
 ## Developed and maintained by Ority Team.
 
-Project Founder
+**Project Founder**
 - Natzxdev
 
-Development Team
+**Development Team**
 - violetloops
 - Purplelys
 - ItsZikz
