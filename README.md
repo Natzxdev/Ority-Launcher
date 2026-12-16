@@ -194,4 +194,13 @@ Ority Launcher is an unofficial project and is not affiliated with Zalith or Poj
 Thanks to the authors and contributors of those projects. Full attribution and third-party licenses are in
 [NOTICE.md](NOTICE.md) and in **Settings > About** inside the app.
 
-<p align="center"> <strong>By Ority Launcher Team</strong>
+## Developed and maintained by Ority Team.
+
+Project Founder
+- Natzxdev
+
+Development Team
+- violetloops
+- Purplelys
+- ItsZikz
+
