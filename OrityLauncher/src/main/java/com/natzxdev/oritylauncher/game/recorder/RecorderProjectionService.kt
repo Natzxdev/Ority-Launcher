@@ -68,6 +68,7 @@ class RecorderProjectionService : Service() {
 
             val manager = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
             val projection = manager.getMediaProjection(resultCode, data)
+                ?: throw IllegalStateException("MediaProjection unavailable")
             projection.registerCallback(object : MediaProjection.Callback() {
                 override fun onStop() {
                     GameRecorder.onProjectionStopped(applicationContext)
