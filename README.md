@@ -96,14 +96,6 @@ Pick one in **Settings > Launcher**. Every theme uses three colors, strong to so
 Requirements: Android 8.0 (API 26) or newer. Large modpacks need more RAM and free storage.
 Only download Ority from this repository's Releases page.
 
-## Ority server
-
-Play with the community on the Ority Minecraft server (Java and Bedrock).
-
-- IP: `ority.xyz`
-- Port: `19244`
-- Website: https://server.ority.site
-
 ## Support the project
 
 Ority Launcher is free. If you like it, you can support development:
@@ -113,7 +105,7 @@ Ority Launcher is free. If you like it, you can support development:
 ## Documentation
 
 Website: https://ority.site
-
+Whatsapp Channel: https://channel.ority.site
 Guides and FAQ: https://github.com/Natzxdev/Ority-Launcher/wiki
 
 Found a bug or have an idea? Open an [issue](https://github.com/Natzxdev/Ority-Launcher/issues).
