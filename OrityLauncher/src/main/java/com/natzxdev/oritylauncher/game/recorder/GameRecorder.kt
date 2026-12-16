@@ -18,10 +18,17 @@
 
 package com.natzxdev.oritylauncher.game.recorder
 
+import android.annotation.SuppressLint
 import android.content.ContentValues
 import android.content.Context
 import android.graphics.Bitmap
 import android.media.MediaRecorder
+import android.media.projection.MediaProjection
+import android.graphics.Paint
+import android.graphics.Rect
+import android.os.ParcelFileDescriptor
+import com.natzxdev.oritylauncher.setting.AllSettings
+import com.natzxdev.oritylauncher.setting.enums.RecorderAudio
 import android.os.Build
 import android.os.Handler
 import android.os.HandlerThread
@@ -48,8 +55,8 @@ import java.util.Locale
 import java.util.concurrent.atomic.AtomicBoolean
 
 private const val TAG = "GameRecorder"
-private const val FRAME_RATE = 30
-private const val VIDEO_BIT_RATE = 6_000_000 // 6 Mbps
+private const val MIN_VIDEO_BIT_RATE = 1_000_000L
+private const val MAX_VIDEO_BIT_RATE = 60_000_000L
 
 object GameRecorder {
     private val _state = MutableStateFlow(RecordingState.IDLE)
@@ -71,22 +78,93 @@ object GameRecorder {
     @Volatile private var pendingUri: android.net.Uri? = null
     @Volatile private var pendingFile: File? = null
 
-    fun start(context: Context, withMic: Boolean = false) {
+    // Opsi sesi rekaman (dibaca dari pengaturan saat start)
+    @Volatile private var frameIntervalNs = 33_333_333L
+    @Volatile private var nextFrameAtNs = 0L
+    private var frameBitmap: Bitmap? = null
+    private val scalePaint = Paint(Paint.FILTER_BITMAP_FLAG)
+    @Volatile private var outputPfd: ParcelFileDescriptor? = null
+    @Volatile private var appContext: Context? = null
+
+    // Audio game (AudioPlaybackCapture via MediaProjection)
+    @Volatile private var projection: MediaProjection? = null
+    @Volatile private var pendingStartAfterProjection = false
+    @Volatile private var audioCapture: GameAudioCapture? = null
+    @Volatile private var videoTempFile: File? = null
+    @Volatile private var audioTempFile: File? = null
+
+    /** Dipanggil UI sebelum meminta izin proyeksi; rekaman otomatis mulai di [onProjectionReady]. */
+    fun markPendingStartAfterProjection() {
+        pendingStartAfterProjection = true
+    }
+
+    internal fun onProjectionReady(context: Context, mp: MediaProjection) {
+        projection = mp
+        if (pendingStartAfterProjection) {
+            pendingStartAfterProjection = false
+            start(context, RecorderAudio.GAME)
+        } else {
+            releaseProjection(context)
+        }
+    }
+
+    internal fun onProjectionFailed(context: Context) {
+        if (pendingStartAfterProjection) {
+            pendingStartAfterProjection = false
+            start(context, RecorderAudio.OFF)
+        }
+    }
+
+    internal fun onProjectionStopped(context: Context) {
+        projection = null
+        RecorderProjectionService.stop(context)
+    }
+
+    private fun releaseProjection(context: Context) {
+        val mp = projection
+        projection = null
+        runCatching { mp?.stop() }
+        RecorderProjectionService.stop(context)
+    }
+
+    private fun computeOutputSize(viewW: Int, viewH: Int): Pair<Int, Int> {
+        val target = AllSettings.recorderResolution.getValue().height
+        var w = viewW
+        var h = viewH
+        if (target > 0) {
+            h = target
+            w = (viewW.toLong() * target / viewH).toInt()
+        }
+        return Pair((w.coerceAtLeast(2) / 2) * 2, (h.coerceAtLeast(2) / 2) * 2)
+    }
+
+    fun start(context: Context, audio: RecorderAudio = AllSettings.recorderAudio.getValue()) {
         if (_state.value != RecordingState.IDLE) return
+        appContext = context.applicationContext
 
         val view = GameSurfaceRegistry.getView()
         if (view == null) {
             Log.e(TAG, "No game surface registered — cannot start recording")
+            releaseProjection(context)
             return
         }
 
-        val w = (view.width.coerceAtLeast(2) / 2) * 2
-        val h = (view.height.coerceAtLeast(2) / 2) * 2
+        val (w, h) = computeOutputSize(view.width.coerceAtLeast(2), view.height.coerceAtLeast(2))
+        val fps = AllSettings.recorderFps.getValue().fps
+        val bitRate = (w.toLong() * h * fps * AllSettings.recorderQuality.getValue().bitsPerPixel)
+            .toLong().coerceIn(MIN_VIDEO_BIT_RATE, MAX_VIDEO_BIT_RATE).toInt()
+
+        val mp = projection
+        val useGameAudio = audio == RecorderAudio.GAME &&
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && mp != null
+        val withMic = audio == RecorderAudio.MIC
 
         try {
             val (uri, file) = createOutputEntry(context)
             pendingUri = uri
             pendingFile = file
+            frameIntervalNs = 1_000_000_000L / fps
+            nextFrameAtNs = 0L
 
             val rec = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                 MediaRecorder(context)
@@ -105,11 +183,20 @@ object GameRecorder {
                 }
                 setVideoEncoder(MediaRecorder.VideoEncoder.H264)
                 setVideoSize(w, h)
-                setVideoFrameRate(FRAME_RATE)
-                setVideoEncodingBitRate(VIDEO_BIT_RATE)
-                setOutputFile(
-                    context.contentResolver.openFileDescriptor(uri, "w")!!.fileDescriptor
-                )
+                setVideoFrameRate(fps)
+                setVideoEncodingBitRate(bitRate)
+                if (useGameAudio) {
+                    // Video direkam ke file sementara; audio game digabung saat berhenti.
+                    val vf = File(context.cacheDir, "rec_video_tmp.mp4").also { it.delete() }
+                    videoTempFile = vf
+                    audioTempFile = File(context.cacheDir, "rec_audio_tmp.m4a").also { it.delete() }
+                    setOutputFile(vf.path)
+                } else {
+                    val pfd = context.contentResolver.openFileDescriptor(uri, "w")
+                        ?: throw IOException("Cannot open output for recording")
+                    outputPfd = pfd
+                    setOutputFile(pfd.fileDescriptor)
+                }
                 setOnErrorListener { _, what, extra ->
                     Log.e(TAG, "MediaRecorder error what=$what extra=$extra")
                     cleanup()
@@ -120,6 +207,12 @@ object GameRecorder {
             inputSurface = rec.surface
             recorder = rec
             rec.start()
+
+            if (useGameAudio && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                val capture = GameAudioCapture(mp!!, audioTempFile!!)
+                if (capture.start()) audioCapture = capture
+                else Log.w(TAG, "Game audio capture unavailable, recording video only")
+            }
 
             captureThread = HandlerThread("GameRecorder-Capture").also { it.start() }
             captureHandler = Handler(captureThread!!.looper)
@@ -134,7 +227,7 @@ object GameRecorder {
 
             scheduleNextFrame()
 
-            Log.i(TAG, "Recording started ${w}x${h} mic=$withMic")
+            Log.i(TAG, "Recording started ${w}x${h}@$fps ${bitRate / 1000}kbps audio=$audio")
         } catch (e: Exception) {
             Log.e(TAG, "Failed to start recording: ${e.message}")
             cleanup()
@@ -145,6 +238,7 @@ object GameRecorder {
         if (_state.value != RecordingState.RECORDING) return
         try {
             recorder?.pause()
+            audioCapture?.paused = true
             accumulatedMs += System.currentTimeMillis() - resumeTimeMs
             timerJob?.cancel()
             timerJob = null
@@ -159,6 +253,8 @@ object GameRecorder {
         if (_state.value != RecordingState.PAUSED) return
         try {
             recorder?.resume()
+            audioCapture?.paused = false
+            nextFrameAtNs = 0L
             resumeTimeMs = System.currentTimeMillis()
             startTimerTick()
             _state.value = RecordingState.RECORDING
@@ -184,7 +280,11 @@ object GameRecorder {
 
     private fun scheduleNextFrame() {
         if (!isCapturing.get() || _state.value != RecordingState.RECORDING) return
-        captureHandler?.postDelayed({ captureFrame() }, (1000L / FRAME_RATE))
+        val now = System.nanoTime()
+        if (nextFrameAtNs == 0L) nextFrameAtNs = now
+        nextFrameAtNs += frameIntervalNs
+        if (nextFrameAtNs < now) nextFrameAtNs = now // tertinggal: jangan kejar dengan burst
+        captureHandler?.postDelayed({ captureFrame() }, (nextFrameAtNs - now) / 1_000_000L)
     }
 
     private fun captureFrame() {
@@ -205,18 +305,25 @@ object GameRecorder {
     private fun captureFromSurfaceView(sv: SurfaceView, out: android.view.Surface) {
         val w = sv.width.coerceAtLeast(1)
         val h = sv.height.coerceAtLeast(1)
-        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val handler = captureHandler ?: return
+        val bmp = obtainFrameBitmap(w, h)
         PixelCopy.request(sv, bmp, { result ->
             if (result == PixelCopy.SUCCESS) drawToSurface(bmp, out)
-            bmp.recycle()
             scheduleNextFrame()
-        }, captureHandler!!)
+        }, handler)
     }
 
     private fun captureFromTextureView(tv: TextureView, out: android.view.Surface) {
-        val bmp = tv.getBitmap(tv.width.coerceAtLeast(1), tv.height.coerceAtLeast(1))
-        if (bmp != null) { drawToSurface(bmp, out); bmp.recycle() }
+        val bmp = obtainFrameBitmap(tv.width.coerceAtLeast(1), tv.height.coerceAtLeast(1))
+        if (tv.getBitmap(bmp) != null) drawToSurface(bmp, out)
         scheduleNextFrame()
+    }
+
+    /** Bitmap dipakai ulang antar frame (hanya diakses dari thread capture). */
+    private fun obtainFrameBitmap(w: Int, h: Int): Bitmap {
+        val cur = frameBitmap
+        if (cur != null && cur.width == w && cur.height == h && !cur.isRecycled) return cur
+        return Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { frameBitmap = it }
     }
 
     @Suppress("DEPRECATION")
@@ -228,7 +335,7 @@ object GameRecorder {
             } catch (_: Exception) {
                 surface.lockCanvas(null)
             }
-            canvas.drawBitmap(bmp, 0f, 0f, null)
+            canvas.drawBitmap(bmp, null, Rect(0, 0, canvas.width, canvas.height), scalePaint)
             surface.unlockCanvasAndPost(canvas)
         }.onFailure { Log.w(TAG, "drawToSurface failed: ${it.message}") }
     }
@@ -251,6 +358,8 @@ object GameRecorder {
             inputSurface?.release()
             inputSurface = null
 
+            mergeGameAudioIfNeeded(context)
+
             pendingUri?.let { uri ->
                 val values = ContentValues().apply {
                     put(MediaStore.Video.Media.IS_PENDING, 0)
@@ -265,9 +374,11 @@ object GameRecorder {
         } catch (e: Exception) {
             Log.e(TAG, "Finalise error: ${e.message}")
         } finally {
+            releaseGameAudioResources(context)
             captureThread?.quit()
             captureThread = null
             captureHandler = null
+            frameBitmap = null
             pendingUri = null
             pendingFile = null
             timerJob?.cancel()
@@ -278,8 +389,52 @@ object GameRecorder {
         }
     }
 
+    /**
+     * Mode audio game: hentikan penangkap audio, lalu gabungkan video + audio ke entri MediaStore.
+     * Jika audio/penggabungan gagal, video tanpa audio tetap disimpan agar rekaman tidak hilang.
+     */
+    @SuppressLint("NewApi")
+    private fun mergeGameAudioIfNeeded(context: Context) {
+        val videoFile = videoTempFile ?: return
+        val uri = pendingUri ?: return
+        val audioFile = audioTempFile
+        val capture = audioCapture
+        audioCapture = null
+
+        val hasAudio = capture?.stop() == true && audioFile != null && audioFile.length() > 0
+        var merged = false
+        if (hasAudio) {
+            merged = runCatching {
+                context.contentResolver.openFileDescriptor(uri, "rw")?.use {
+                    RecordingMuxer.merge(videoFile, audioFile!!, it.fileDescriptor)
+                } == true
+            }.getOrDefault(false)
+        }
+        if (!merged) {
+            Log.w(TAG, "Saving video without game audio")
+            context.contentResolver.openOutputStream(uri, "wt")?.use { out ->
+                videoFile.inputStream().use { it.copyTo(out) }
+            }
+        }
+    }
+
+    @SuppressLint("NewApi")
+    private fun releaseGameAudioResources(context: Context) {
+        runCatching { audioCapture?.stop() }
+        audioCapture = null
+        videoTempFile?.delete()
+        audioTempFile?.delete()
+        videoTempFile = null
+        audioTempFile = null
+        runCatching { outputPfd?.close() }
+        outputPfd = null
+        releaseProjection(context)
+    }
+
     private fun cleanup() {
         isCapturing.set(false)
+        appContext?.let { releaseGameAudioResources(it) }
+        frameBitmap = null
         runCatching { recorder?.stop() }
         runCatching { recorder?.release() }
         recorder = null

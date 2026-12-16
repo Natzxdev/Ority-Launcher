@@ -31,6 +31,9 @@ object OrityLinks {
     /** Donations (works for everyone, including international supporters) */
     const val DONATE = "https://sociabuzz.com/natzxdev/tribe"
 
+    /** WhatsApp channel for update info and announcements */
+    const val WHATSAPP_CHANNEL = "https://channel.ority.site"
+
     const val SOURCE = "https://github.com/Natzxdev/Ority-Launcher"
     const val WIKI = "https://github.com/Natzxdev/Ority-Launcher/wiki"
 }

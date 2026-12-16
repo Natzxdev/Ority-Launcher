@@ -175,6 +175,11 @@ fun AboutInfoScreen(
                                 ) {
                                     Text(text = stringResource(R.string.ority_about_donate))
                                 }
+                                Button(
+                                    onClick = { openLink(OrityLinks.WHATSAPP_CHANNEL) }
+                                ) {
+                                    Text(text = stringResource(R.string.ority_about_whatsapp_channel))
+                                }
                             }
                         )
 

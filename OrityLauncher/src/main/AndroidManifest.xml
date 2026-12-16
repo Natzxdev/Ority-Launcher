@@ -149,6 +149,13 @@
         </service>
 
         <service
+            android:name=".game.recorder.RecorderProjectionService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="mediaProjection"
+            android:process=":game" />
+
+        <service
             android:name=".terracotta.TerracottaVPNService"
             android:permission="android.permission.BIND_VPN_SERVICE"
             android:exported="true"

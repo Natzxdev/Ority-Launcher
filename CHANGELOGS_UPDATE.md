@@ -1,3 +1,17 @@
+# Ority Launcher 1.1.1
+
+### New
+- Screen Recorder: choose resolution (same as game, 480p, 720p, 1080p, 1440p), frame rate (24, 30, 60 FPS) and quality (low, medium, high) in Settings > Game
+- Screen Recorder can now record audio: microphone, or the game's own audio (Android 10+, asks for screen capture permission each time recording starts)
+- Crash screen now explains the cause (missing mod, wrong mod version, renderer error, out of memory, wrong Java) in your language, with a one-tap Modrinth download for missing mods (old file kept in mods_backup) and an expandable log
+- WhatsApp Channel button in About, for update info and announcements (https://channel.ority.site)
+
+### Fixed
+- Recorder no longer leaks its output file handle and reuses one frame buffer instead of allocating one per frame
+- Recorder frame pacing no longer drifts below the chosen FPS
+
+---
+
 # Ority Launcher 1.1.0
 
 ### New

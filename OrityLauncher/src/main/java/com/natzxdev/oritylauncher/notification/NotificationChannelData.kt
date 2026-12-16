@@ -40,6 +40,11 @@ enum class NotificationChannelData(
     GAME_SERVICE_CHANNEL("game.service", { it.getString(R.string.notification_jvm_running_name) }, null, IMPORTANCE_LOW),
 
     /**
+     * Layanan proyeksi untuk merekam audio game
+     */
+    RECORDER_CHANNEL("recorder.service", { it.getString(R.string.recorder_notification_channel) }, null, IMPORTANCE_LOW, false),
+
+    /**
      * 陶瓦联机 VPN 状态显示服务
      */
     TERRACOTTA_VPN_CHANNEL("terracotta_vpn_channel", { "Terracotta VPN" }, { it.getString(R.string.terracotta_terracotta) }, IMPORTANCE_LOW, false)

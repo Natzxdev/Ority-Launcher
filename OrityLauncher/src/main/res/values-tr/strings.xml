@@ -1607,6 +1607,7 @@
     <string name="ority_source_code">Kaynak kodu</string>
     <string name="ority_about_maker_text">Ority Launcher geliştiricisi</string>
     <string name="ority_about_donate">Bağış yap</string>
+    <string name="ority_about_whatsapp_channel">WhatsApp Channel</string>
     <string name="ority_credits_text">ZalithLauncher2Plus, ZalithLauncher2 ve PojavLauncher tabanlıdır. Resmî olmayan bir projedir, onlarla bağlantılı değildir.</string>
     <string name="ority_changelog_title">Değişiklik günlüğü</string>
     <string name="ority_latest_log">Son günlük</string>

@@ -1334,6 +1334,7 @@
     <string name="ority_source_code">原始碼</string>
     <string name="ority_about_maker_text">Ority Launcher 的作者</string>
     <string name="ority_about_donate">捐款</string>
+    <string name="ority_about_whatsapp_channel">WhatsApp Channel</string>
     <string name="ority_credits_text">基於 ZalithLauncher2Plus、ZalithLauncher2 與 PojavLauncher。這是非官方專案，與它們無關聯。</string>
     <string name="ority_changelog_title">更新日誌</string>
     <string name="ority_latest_log">最新日誌</string>

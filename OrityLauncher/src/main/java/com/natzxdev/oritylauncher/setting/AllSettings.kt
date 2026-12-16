@@ -37,6 +37,10 @@ import com.natzxdev.oritylauncher.setting.enums.GestureActionType
 import com.natzxdev.oritylauncher.setting.enums.HomePageType
 import com.natzxdev.oritylauncher.setting.enums.MirrorSourceType
 import com.natzxdev.oritylauncher.setting.enums.MouseControlMode
+import com.natzxdev.oritylauncher.setting.enums.RecorderAudio
+import com.natzxdev.oritylauncher.setting.enums.RecorderFps
+import com.natzxdev.oritylauncher.setting.enums.RecorderQuality
+import com.natzxdev.oritylauncher.setting.enums.RecorderResolution
 import com.natzxdev.oritylauncher.ui.control.HotbarRule
 import com.natzxdev.oritylauncher.ui.control.gamepad.JoystickMode
 import com.natzxdev.oritylauncher.ui.control.mouse.CENTER_HOTSPOT
@@ -607,6 +611,14 @@ object AllSettings : SettingsRegistry() {
      * 控制布局编辑器：控件吸附模式
      */
     val editorWidgetSnapMode = enumSetting("editorWidgetSnapMode", SnapMode.FullScreen)
+
+    /**
+     * Perekam layar: resolusi, FPS, kualitas, dan sumber audio
+     */
+    val recorderResolution = enumSetting("recorderResolution", RecorderResolution.NATIVE)
+    val recorderFps = enumSetting("recorderFps", RecorderFps.F30)
+    val recorderQuality = enumSetting("recorderQuality", RecorderQuality.MEDIUM)
+    val recorderAudio = enumSetting("recorderAudio", RecorderAudio.OFF)
 
     /**
      * 是否启用陶瓦联机

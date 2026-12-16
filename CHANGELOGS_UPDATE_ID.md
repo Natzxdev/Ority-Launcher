@@ -1,3 +1,17 @@
+# Ority Launcher 1.1.1
+
+### Baru
+- Perekam Layar: pilih resolusi (sama seperti game, 480p, 720p, 1080p, 1440p), FPS (24, 30, 60), dan kualitas (rendah, sedang, tinggi) di Pengaturan > Game
+- Perekam Layar kini bisa merekam audio: mikrofon, atau audio game itu sendiri (Android 10+, meminta izin tangkap layar setiap kali mulai merekam)
+- Layar crash kini menjelaskan penyebabnya (mod hilang, versi mod salah, error renderer, memori habis, Java salah) dalam bahasamu, dengan tombol unduh mod hilang dari Modrinth sekali tap (file lama disimpan di mods_backup) dan detail log yang bisa dibuka
+- Tombol Saluran WhatsApp di halaman Tentang untuk info pembaruan dan pengumuman (https://channel.ority.site)
+
+### Diperbaiki
+- Perekam tidak lagi membocorkan handle file keluaran dan memakai ulang satu buffer frame, bukan membuat baru tiap frame
+- Laju frame perekam tidak lagi melorot di bawah FPS yang dipilih
+
+---
+
 # Ority Launcher 1.1.0
 
 ### Baru

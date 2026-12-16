@@ -23,7 +23,31 @@ import android.content.Intent
 import android.os.Bundle
 import android.os.Parcelable
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.draw.clip
+import com.natzxdev.oritylauncher.game.crash_analysis.CrashPatternParser
+import com.natzxdev.oritylauncher.game.crash_analysis.CrashReport
+import com.natzxdev.oritylauncher.game.crash_analysis.ModAutoInstaller
+import kotlinx.coroutines.launch
+import java.net.URLEncoder
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -67,6 +91,7 @@ private const val BUNDLE_JVM_CRASH = "BUNDLE_JVM_CRASH"
 private const val BUNDLE_CAN_RESTART = "BUNDLE_CAN_RESTART"
 private const val EXIT_JVM = "EXIT_JVM"
 private const val EXIT_LAUNCHER = "EXIT_LAUNCHER"
+private const val LOG_TAIL_LINES = 120
 
 fun showExitMessage(
     context: Context,
@@ -150,6 +175,8 @@ class ErrorActivity : BaseAppCompatActivity() {
         val canRestart: Boolean = extras.getBoolean(BUNDLE_CAN_RESTART, true)
         val logExists = logFile.exists() && logFile.isFile
 
+        var crashReports: List<CrashReport> = emptyList()
+        var logTail = ""
         val crashTips = if (jvmCrash != null && logExists) {
             try {
                 val logContent = logFile.readText()
@@ -164,6 +191,12 @@ class ErrorActivity : BaseAppCompatActivity() {
                     logContent = logContent,
                     mods = mods
                 )
+                crashReports = try {
+                    CrashPatternParser.parse(crashCtx)
+                } catch (_: Exception) {
+                    emptyList()
+                }
+                logTail = logContent.lineSequence().toList().takeLast(LOG_TAIL_LINES).joinToString("\n")
                 CrashAnalyzer.analyze(crashCtx)
             } catch (_: Exception) {
                 emptyList()
@@ -171,6 +204,10 @@ class ErrorActivity : BaseAppCompatActivity() {
         } else {
             emptyList()
         }
+
+        val reports = crashReports
+        val detailLog = logTail
+        val gameHome = jvmCrash?.gameHome.orEmpty()
 
         setContent {
             OrityLauncherTheme {
@@ -230,6 +267,15 @@ class ErrorActivity : BaseAppCompatActivity() {
                             text = errorMessage.messageBody,
                             style = MaterialTheme.typography.bodyMedium
                         )
+                        if (reports.isNotEmpty()) {
+                            HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                            CrashReportsSection(
+                                reports = reports,
+                                gameHome = gameHome,
+                                logTail = detailLog,
+                                onRestart = { ProcessPhoenix.triggerRebirth(this@ErrorActivity) }
+                            )
+                        }
                         if (crashTips.isNotEmpty()) {
                             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                             CrashTipsSection(tips = crashTips)
@@ -246,6 +292,180 @@ class ErrorActivity : BaseAppCompatActivity() {
         val crashType: CrashType,
         val logFile: File
     )
+
+    private sealed interface InstallUi {
+        data object Idle : InstallUi
+        data object Working : InstallUi
+        data class Done(val text: String) : InstallUi
+        data class NotFound(val text: String) : InstallUi
+        data class Failed(val text: String) : InstallUi
+    }
+
+    @Composable
+    private fun ColumnScope.CrashReportsSection(
+        reports: List<CrashReport>,
+        gameHome: String,
+        logTail: String,
+        onRestart: () -> Unit
+    ) {
+        Text(
+            text = stringResource(R.string.crash_report_section_title),
+            style = MaterialTheme.typography.titleSmall
+        )
+        reports.forEach { report ->
+            CrashReportCard(report = report, gameHome = gameHome, onRestart = onRestart)
+        }
+        if (logTail.isNotEmpty()) {
+            CrashLogDetail(logTail)
+        }
+    }
+
+    @Composable
+    private fun CrashReportCard(report: CrashReport, gameHome: String, onRestart: () -> Unit) {
+        val scope = rememberCoroutineScope()
+        var state by remember { mutableStateOf<InstallUi>(InstallUi.Idle) }
+        val mod = report.actionMod
+
+        Surface(
+            shape = RoundedCornerShape(12.dp),
+            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 8.dp)
+        ) {
+            Column(
+                modifier = Modifier.padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = stringResource(report.titleRes),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                    report.modBadge?.let { badge ->
+                        Text(
+                            text = badge,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            maxLines = 1,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(MaterialTheme.colorScheme.secondaryContainer)
+                                .padding(horizontal = 6.dp, vertical = 2.dp)
+                        )
+                    }
+                }
+                Text(
+                    text = stringResource(report.descriptionRes, *report.descriptionArgs.toTypedArray()),
+                    style = MaterialTheme.typography.bodySmall
+                )
+                Text(
+                    text = "→ " + stringResource(report.suggestionRes, *report.suggestionArgs.toTypedArray()),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary
+                )
+
+                if (mod != null) {
+                    val curseForgeUrl = "https://www.curseforge.com/minecraft/search?search=" +
+                            URLEncoder.encode(mod.displayName, "UTF-8")
+                    val startInstall: () -> Unit = {
+                        state = InstallUi.Working
+                        scope.launch {
+                            state = when (val result = ModAutoInstaller.install(mod, gameHome)) {
+                                is ModAutoInstaller.Result.Success -> InstallUi.Done(
+                                    getString(
+                                        if (result.backedUp) R.string.crash_report_result_success_backup
+                                        else R.string.crash_report_result_success,
+                                        result.fileName
+                                    )
+                                )
+                                ModAutoInstaller.Result.NotFound -> InstallUi.NotFound(
+                                    getString(R.string.crash_report_result_not_found, mod.displayName)
+                                )
+                                is ModAutoInstaller.Result.Failed -> InstallUi.Failed(
+                                    getString(R.string.crash_report_result_failed, result.message)
+                                )
+                            }
+                        }
+                    }
+
+                    when (val current = state) {
+                        InstallUi.Idle, InstallUi.Working -> Button(
+                            onClick = startInstall,
+                            enabled = current == InstallUi.Idle
+                        ) {
+                            Text(
+                                text = if (current == InstallUi.Idle)
+                                    stringResource(R.string.crash_report_action_download, mod.displayName)
+                                else stringResource(R.string.crash_report_action_downloading)
+                            )
+                        }
+                        is InstallUi.Done -> {
+                            Text(text = current.text, style = MaterialTheme.typography.bodySmall)
+                            Button(onClick = onRestart) {
+                                Text(text = stringResource(R.string.crash_report_action_restart))
+                            }
+                        }
+                        is InstallUi.NotFound -> {
+                            Text(text = current.text, style = MaterialTheme.typography.bodySmall)
+                            Button(onClick = { openLink(curseForgeUrl) }) {
+                                Text(text = stringResource(R.string.crash_report_action_curseforge))
+                            }
+                        }
+                        is InstallUi.Failed -> {
+                            Text(
+                                text = current.text,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.error
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Button(onClick = startInstall) {
+                                    Text(text = stringResource(R.string.crash_report_action_download, mod.displayName))
+                                }
+                                TextButton(onClick = { openLink(curseForgeUrl) }) {
+                                    Text(text = stringResource(R.string.crash_report_action_curseforge))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Composable
+    private fun ColumnScope.CrashLogDetail(logTail: String) {
+        var expanded by remember { mutableStateOf(false) }
+        TextButton(onClick = { expanded = !expanded }) {
+            Text(
+                text = stringResource(
+                    if (expanded) R.string.crash_report_log_hide else R.string.crash_report_log_show
+                )
+            )
+        }
+        if (expanded) {
+            Surface(
+                shape = RoundedCornerShape(8.dp),
+                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = logTail,
+                    fontFamily = FontFamily.Monospace,
+                    fontSize = 10.sp,
+                    lineHeight = 14.sp,
+                    modifier = Modifier
+                        .heightIn(max = 220.dp)
+                        .verticalScroll(rememberScrollState())
+                        .padding(8.dp)
+                )
+            }
+        }
+    }
 
     @Composable
     private fun ColumnScope.CrashTipsSection(tips: List<CrashTip>) {

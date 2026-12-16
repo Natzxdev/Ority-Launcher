@@ -56,6 +56,11 @@ import com.natzxdev.oritylauncher.ui.screens.NormalNavKey
 import com.natzxdev.oritylauncher.ui.screens.TitledNavKey
 import com.natzxdev.oritylauncher.ui.screens.content.elements.MemoryPreview
 import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.CardPosition
+import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.EnumSettingsCard
+import com.natzxdev.oritylauncher.setting.enums.RecorderAudio
+import com.natzxdev.oritylauncher.setting.enums.RecorderFps
+import com.natzxdev.oritylauncher.setting.enums.RecorderQuality
+import com.natzxdev.oritylauncher.setting.enums.RecorderResolution
 import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.IntSliderSettingsCard
 import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.ListSettingsCard
 import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.SettingsCard
@@ -289,6 +294,66 @@ fun GameSettingsScreen(
                         valueRange = AllSettings.logBufferFlushInterval.floatRange,
                         suffix = "ms",
                         fineTuningControl = true
+                    )
+                }
+            }
+
+            AnimatedItem(scope) { yOffset ->
+                SettingsCardColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .offset { IntOffset(x = 0, y = yOffset.roundToPx()) }
+                ) {
+                    EnumSettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Top,
+                        unit = AllSettings.recorderResolution,
+                        title = stringResource(R.string.settings_game_recorder_resolution_title),
+                        summary = stringResource(R.string.settings_game_recorder_resolution_summary),
+                        entries = RecorderResolution.entries,
+                        getRadioEnable = { true },
+                        getRadioText = { enum -> if (enum == RecorderResolution.NATIVE) stringResource(R.string.settings_game_recorder_resolution_native) else "${enum.height}p" }
+                    )
+
+                    EnumSettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Middle,
+                        unit = AllSettings.recorderFps,
+                        title = stringResource(R.string.settings_game_recorder_fps_title),
+                        summary = stringResource(R.string.settings_game_recorder_fps_summary),
+                        entries = RecorderFps.entries,
+                        getRadioEnable = { true },
+                        getRadioText = { enum -> "${enum.fps} FPS" }
+                    )
+
+                    EnumSettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Middle,
+                        unit = AllSettings.recorderQuality,
+                        title = stringResource(R.string.settings_game_recorder_quality_title),
+                        summary = stringResource(R.string.settings_game_recorder_quality_summary),
+                        entries = RecorderQuality.entries,
+                        getRadioEnable = { true },
+                        getRadioText = { enum -> when (enum) {
+                            RecorderQuality.LOW -> stringResource(R.string.settings_game_recorder_quality_low)
+                            RecorderQuality.MEDIUM -> stringResource(R.string.settings_game_recorder_quality_medium)
+                            RecorderQuality.HIGH -> stringResource(R.string.settings_game_recorder_quality_high)
+                        } }
+                    )
+
+                    EnumSettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Bottom,
+                        unit = AllSettings.recorderAudio,
+                        title = stringResource(R.string.settings_game_recorder_audio_title),
+                        summary = stringResource(R.string.settings_game_recorder_audio_summary),
+                        entries = RecorderAudio.entries,
+                        getRadioEnable = { true },
+                        getRadioText = { enum -> when (enum) {
+                            RecorderAudio.OFF -> stringResource(R.string.settings_game_recorder_audio_off)
+                            RecorderAudio.MIC -> stringResource(R.string.settings_game_recorder_audio_mic)
+                            RecorderAudio.GAME -> stringResource(R.string.settings_game_recorder_audio_game)
+                        } }
                     )
                 }
             }

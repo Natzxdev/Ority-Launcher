@@ -13,6 +13,16 @@ object ModScanner {
             ?: emptyList()
     }
 
+    /** Jar di folder mods yang id modnya cocok dengan salah satu [modIds] (tanpa membedakan huruf besar/kecil). */
+    fun findJarsForMod(gameHome: String, modIds: Set<String>): List<File> {
+        val modsDir = File(gameHome, "mods")
+        if (!modsDir.isDirectory) return emptyList()
+        val wanted = modIds.map { it.lowercase() }.toSet()
+        return modsDir.listFiles { f -> f.extension == "jar" }
+            ?.filter { f -> parseModJar(f)?.id?.lowercase() in wanted }
+            ?: emptyList()
+    }
+
     private fun parseModJar(file: File): ModInfo? {
         return try {
             JarFile(file).use { jar ->

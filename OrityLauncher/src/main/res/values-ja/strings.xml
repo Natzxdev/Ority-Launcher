@@ -1208,6 +1208,7 @@
     <string name="ority_source_code">ソースコード</string>
     <string name="ority_about_maker_text">Ority Launcher の作者</string>
     <string name="ority_about_donate">寄付</string>
+    <string name="ority_about_whatsapp_channel">WhatsApp Channel</string>
     <string name="ority_credits_text">ZalithLauncher2Plus、ZalithLauncher2、PojavLauncher をベースにしています。非公式プロジェクトであり、これらとは無関係です。</string>
     <string name="ority_changelog_title">変更履歴</string>
     <string name="ority_latest_log">最新ログ</string>

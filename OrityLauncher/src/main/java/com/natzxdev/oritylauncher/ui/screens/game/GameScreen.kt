@@ -28,7 +28,17 @@ import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import android.Manifest
+import android.app.Activity
+import android.content.pm.PackageManager
+import android.media.projection.MediaProjectionManager
+import android.os.Build
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
+import com.natzxdev.oritylauncher.game.recorder.RecorderProjectionService
+import com.natzxdev.oritylauncher.setting.enums.RecorderAudio
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -552,6 +562,44 @@ fun GameScreen(
     val editorViewModel = rememberEditorViewModel("ControlEditor_Times=${viewModel.editorRefresh}")
     val recordingState by GameRecorder.state.collectAsStateWithLifecycle()
     val elapsedMs by GameRecorder.elapsedMs.collectAsStateWithLifecycle()
+    val recorderToast: (Int) -> Unit = { res ->
+        eventViewModel.sendToast(androidText(res), Toast.LENGTH_SHORT)
+    }
+    val projectionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val data = result.data
+        if (result.resultCode == Activity.RESULT_OK && data != null) {
+            RecorderProjectionService.start(context, result.resultCode, data)
+        } else {
+            recorderToast(R.string.recorder_audio_denied)
+            GameRecorder.start(context, RecorderAudio.OFF)
+        }
+    }
+    val startWithAudio: (RecorderAudio) -> Unit = { mode ->
+        when {
+            mode == RecorderAudio.GAME && Build.VERSION.SDK_INT < Build.VERSION_CODES.Q -> {
+                recorderToast(R.string.recorder_game_audio_unsupported)
+                GameRecorder.start(context, RecorderAudio.OFF)
+            }
+            mode == RecorderAudio.GAME -> {
+                GameRecorder.markPendingStartAfterProjection()
+                val manager = context.getSystemService(MediaProjectionManager::class.java)
+                projectionLauncher.launch(manager.createScreenCaptureIntent())
+            }
+            else -> GameRecorder.start(context, mode)
+        }
+    }
+    val audioPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            startWithAudio(AllSettings.recorderAudio.getValue())
+        } else {
+            recorderToast(R.string.recorder_audio_denied)
+            GameRecorder.start(context, RecorderAudio.OFF)
+        }
+    }
     val cursorMode by ZLBridgeStates.cursorMode.collectAsStateWithLifecycle()
     val isGrabbing = remember(cursorMode) {
         cursorMode == CURSOR_DISABLED
@@ -756,7 +804,15 @@ fun GameScreen(
             onStartRecording = {
                 viewModel.gameMenuState = MenuState.HIDE
                 if (recordingState == RecordingState.IDLE) {
-                    GameRecorder.start(context)
+                    val mode = AllSettings.recorderAudio.getValue()
+                    val hasPermission = ContextCompat.checkSelfPermission(
+                        context, Manifest.permission.RECORD_AUDIO
+                    ) == PackageManager.PERMISSION_GRANTED
+                    if (mode != RecorderAudio.OFF && !hasPermission) {
+                        audioPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+                    } else {
+                        startWithAudio(mode)
+                    }
                     eventViewModel.sendToast(
                         androidText(R.string.recorder_started),
                         android.widget.Toast.LENGTH_SHORT
