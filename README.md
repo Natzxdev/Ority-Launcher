@@ -104,9 +104,9 @@ Ority Launcher is free. If you like it, you can support development:
 
 ## Documentation
 
-Website: https://ority.site
-Whatsapp Channel: https://channel.ority.site
-Guides and FAQ: https://github.com/Natzxdev/Ority-Launcher/wiki
+- Website: https://ority.site
+- Whatsapp Channel: https://channel.ority.site
+- Guides and FAQ: https://github.com/Natzxdev/Ority-Launcher/wiki
 
 Found a bug or have an idea? Open an [issue](https://github.com/Natzxdev/Ority-Launcher/issues).
 See [CONTRIBUTING.md](CONTRIBUTING.md) before sending a pull request.
