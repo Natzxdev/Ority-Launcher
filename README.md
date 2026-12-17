@@ -18,7 +18,6 @@
   <a href="https://ority.site">Website</a> ·
   <a href="#features">Features</a> ·
   <a href="#installation">Installation</a> ·
-  <a href="#ority-server">Server</a> ·
   <a href="#documentation">Wiki</a> ·
   <a href="#building-from-source">Build</a> ·
   <a href="#credits">Credits</a>
@@ -43,6 +42,7 @@ Ority keeps the full feature set of the launcher it is built on and changes how 
 |---|---|
 | **Icon side rail** | A slim rail on the left (Home, Download, Files, Recordings, Multiplayer, Settings). The active item is marked with your gradient. |
 | **Gradient themes** | Blue (default), Pink, Purple, Green, Yellow, or three colors of your own. Main buttons and the active menu item follow the gradient. |
+| **Gradient controls** | Switches, radio buttons, checkboxes and selection chips are filled with your gradient when on, and follow liquid glass mode when off. The pre-record dialog uses the same look. |
 | **Liquid glass mode** | Almost clear cards with a thin white edge and **no blur**, so your wallpaper stays sharp. |
 | **Clean home screen** | An account pill, a Latest log button and a big Launch panel over your wallpaper. The changelog lives in About. |
 | **Settings as top tabs** | Renderer, Game, Control, Launcher and the other categories sit in a scrollable tab row above the content. |

@@ -1597,10 +1597,6 @@
     <string name="ority_about_unofficial">Zalith Launcher 2 Plus (Zalith Launcher 2 tabanlıdır) üzerine kurulu resmî olmayan sürüm. Mojang, Microsoft veya Zalith Launcher ekibiyle bağlantılı değildir ve onlarca onaylanmamıştır.</string>
     <string name="ority_about_author">Geliştirici: NatzxDev</string>
     <string name="ority_about_license">GPL-3.0 altında özgür yazılım</string>
-    <string name="ority_server_title">Ority sunucusunda oyna</string>
-    <string name="ority_server_text">Java ve Bedrock için Minecraft sunucusu.</string>
-    <string name="ority_server_website">Web sitesi</string>
-    <string name="ority_server_copy">IP\'yi kopyala</string>
     <string name="ority_donate_title">Geliştirmeyi destekle</string>
     <string name="ority_donate_text">Ority Launcher ücretsizdir. Beğendiysen bir bağış güncel kalmasına yardımcı olur.</string>
     <string name="ority_wiki">Wiki</string>

@@ -747,10 +747,6 @@
     <string name="ority_about_unofficial">Zalith Launcher 2 Plus(Zalith Launcher 2에서 파생)를 기반으로 한 비공식 빌드입니다. Mojang, Microsoft, Zalith Launcher 팀과 제휴하거나 승인받지 않았습니다.</string>
     <string name="ority_about_author">제작: NatzxDev</string>
     <string name="ority_about_license">GPL-3.0 자유 소프트웨어</string>
-    <string name="ority_server_title">Ority 서버에서 플레이하세요</string>
-    <string name="ority_server_text">Java 에디션과 베드락을 지원하는 마인크래프트 서버입니다.</string>
-    <string name="ority_server_website">웹사이트</string>
-    <string name="ority_server_copy">IP 복사</string>
     <string name="ority_donate_title">개발 후원하기</string>
     <string name="ority_donate_text">Ority Launcher는 무료입니다. 마음에 드셨다면 후원이 업데이트를 이어가는 데 도움이 됩니다.</string>
     <string name="ority_wiki">위키</string>

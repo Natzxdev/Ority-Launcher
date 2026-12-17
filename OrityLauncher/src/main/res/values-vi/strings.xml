@@ -1658,10 +1658,6 @@
     <string name="ority_about_unofficial">Bản dựng không chính thức dựa trên Zalith Launcher 2 Plus (bản phái sinh của Zalith Launcher 2). Không liên kết hay được Mojang, Microsoft hoặc nhóm Zalith Launcher xác nhận.</string>
     <string name="ority_about_author">Tạo bởi NatzxDev</string>
     <string name="ority_about_license">Phần mềm tự do theo giấy phép GPL-3.0</string>
-    <string name="ority_server_title">Chơi trên máy chủ Ority</string>
-    <string name="ority_server_text">Máy chủ Minecraft cho Java và Bedrock.</string>
-    <string name="ority_server_website">Trang web</string>
-    <string name="ority_server_copy">Sao chép IP</string>
     <string name="ority_donate_title">Ủng hộ phát triển</string>
     <string name="ority_donate_text">Ority Launcher miễn phí. Nếu bạn thích, một khoản ủng hộ sẽ giúp duy trì cập nhật.</string>
     <string name="ority_wiki">Wiki</string>

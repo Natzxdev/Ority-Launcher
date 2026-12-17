@@ -259,10 +259,6 @@
     <string name="ority_about_unofficial">Hindi opisyal na build na batay sa Zalith Launcher 2 Plus (hango sa Zalith Launcher 2). Walang kaugnayan o pag-endorso mula sa Mojang, Microsoft, o sa Zalith Launcher team.</string>
     <string name="ority_about_author">Ginawa ni NatzxDev</string>
     <string name="ority_about_license">Libreng software sa ilalim ng GPL-3.0</string>
-    <string name="ority_server_title">Maglaro sa Ority server</string>
-    <string name="ority_server_text">Minecraft server para sa Java at Bedrock.</string>
-    <string name="ority_server_website">Website</string>
-    <string name="ority_server_copy">Kopyahin ang IP</string>
     <string name="ority_donate_title">Suportahan ang development</string>
     <string name="ority_donate_text">Libre ang Ority Launcher. Kung nagustuhan mo, makakatulong ang donasyon para manatili itong updated.</string>
     <string name="ority_wiki">Wiki</string>

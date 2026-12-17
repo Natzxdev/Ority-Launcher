@@ -538,10 +538,6 @@
     <string name="ority_about_unofficial">إصدار غير رسمي مبني على Zalith Launcher 2 Plus (المشتق من Zalith Launcher 2). غير تابع لـ Mojang أو Microsoft أو فريق Zalith Launcher ولا معتمد منهم.</string>
     <string name="ority_about_author">من تطوير NatzxDev</string>
     <string name="ority_about_license">برنامج حر بموجب رخصة GPL-3.0</string>
-    <string name="ority_server_title">العب على سيرفر Ority</string>
-    <string name="ority_server_text">سيرفر ماينكرافت لإصدارَي Java وBedrock.</string>
-    <string name="ority_server_website">الموقع</string>
-    <string name="ority_server_copy">نسخ IP</string>
     <string name="ority_donate_title">ادعم التطوير</string>
     <string name="ority_donate_text">Ority Launcher مجاني. إذا أعجبك، فالتبرع يساعد على استمرار تحديثه.</string>
     <string name="ority_wiki">ويكي</string>

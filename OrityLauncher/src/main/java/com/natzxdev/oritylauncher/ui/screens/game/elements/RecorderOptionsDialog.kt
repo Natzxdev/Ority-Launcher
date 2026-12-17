@@ -22,12 +22,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,6 +33,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.natzxdev.oritylauncher.R
+import com.natzxdev.oritylauncher.ority.ui.Button
+import com.natzxdev.oritylauncher.ority.ui.FilterChip
+import com.natzxdev.oritylauncher.ority.ui.GlassButton
+import com.natzxdev.oritylauncher.ority.ui.OrityDialog
 import com.natzxdev.oritylauncher.setting.AllSettings
 import com.natzxdev.oritylauncher.setting.enums.RecorderAudio
 import com.natzxdev.oritylauncher.setting.enums.RecorderFps
@@ -59,83 +57,9 @@ fun RecorderOptionsDialog(
     var quality by remember { mutableStateOf(AllSettings.recorderQuality.getValue()) }
     var audio by remember { mutableStateOf(AllSettings.recorderAudio.getValue()) }
 
-    AlertDialog(
+    OrityDialog(
         onDismissRequest = onDismiss,
-        title = {
-            Text(
-                text = stringResource(R.string.game_menu_option_screen_recorder),
-                style = MaterialTheme.typography.titleLarge
-            )
-        },
-        text = {
-            Column(
-                modifier = Modifier.verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                OptionGroup(stringResource(R.string.settings_game_recorder_resolution_title)) {
-                    RecorderResolution.entries.forEach { item ->
-                        FilterChip(
-                            selected = resolution == item,
-                            onClick = { resolution = item },
-                            label = {
-                                Text(
-                                    if (item == RecorderResolution.NATIVE)
-                                        stringResource(R.string.settings_game_recorder_resolution_native)
-                                    else "${item.height}p"
-                                )
-                            }
-                        )
-                    }
-                }
-                OptionGroup(stringResource(R.string.settings_game_recorder_fps_title)) {
-                    RecorderFps.entries.forEach { item ->
-                        FilterChip(
-                            selected = fps == item,
-                            onClick = { fps = item },
-                            label = { Text("${item.fps} FPS") }
-                        )
-                    }
-                }
-                OptionGroup(stringResource(R.string.settings_game_recorder_quality_title)) {
-                    RecorderQuality.entries.forEach { item ->
-                        FilterChip(
-                            selected = quality == item,
-                            onClick = { quality = item },
-                            label = {
-                                Text(
-                                    stringResource(
-                                        when (item) {
-                                            RecorderQuality.LOW -> R.string.settings_game_recorder_quality_low
-                                            RecorderQuality.MEDIUM -> R.string.settings_game_recorder_quality_medium
-                                            RecorderQuality.HIGH -> R.string.settings_game_recorder_quality_high
-                                        }
-                                    )
-                                )
-                            }
-                        )
-                    }
-                }
-                OptionGroup(stringResource(R.string.settings_game_recorder_audio_title)) {
-                    RecorderAudio.entries.forEach { item ->
-                        FilterChip(
-                            selected = audio == item,
-                            onClick = { audio = item },
-                            label = {
-                                Text(
-                                    stringResource(
-                                        when (item) {
-                                            RecorderAudio.OFF -> R.string.settings_game_recorder_audio_off
-                                            RecorderAudio.MIC -> R.string.settings_game_recorder_audio_mic
-                                            RecorderAudio.GAME -> R.string.settings_game_recorder_audio_game
-                                        }
-                                    )
-                                )
-                            }
-                        )
-                    }
-                }
-            }
-        },
+        title = stringResource(R.string.game_menu_option_screen_recorder),
         confirmButton = {
             Button(
                 onClick = {
@@ -150,11 +74,76 @@ fun RecorderOptionsDialog(
             }
         },
         dismissButton = {
-            FilledTonalButton(onClick = onDismiss) {
+            GlassButton(onClick = onDismiss) {
                 Text(stringResource(R.string.generic_cancel))
             }
         }
-    )
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            OptionGroup(stringResource(R.string.settings_game_recorder_resolution_title)) {
+                RecorderResolution.entries.forEach { item ->
+                    FilterChip(
+                        selected = resolution == item,
+                        onClick = { resolution = item },
+                        label = {
+                            Text(
+                                if (item == RecorderResolution.NATIVE)
+                                    stringResource(R.string.settings_game_recorder_resolution_native)
+                                else "${item.height}p"
+                            )
+                        }
+                    )
+                }
+            }
+            OptionGroup(stringResource(R.string.settings_game_recorder_fps_title)) {
+                RecorderFps.entries.forEach { item ->
+                    FilterChip(
+                        selected = fps == item,
+                        onClick = { fps = item },
+                        label = { Text("${item.fps} FPS") }
+                    )
+                }
+            }
+            OptionGroup(stringResource(R.string.settings_game_recorder_quality_title)) {
+                RecorderQuality.entries.forEach { item ->
+                    FilterChip(
+                        selected = quality == item,
+                        onClick = { quality = item },
+                        label = {
+                            Text(
+                                stringResource(
+                                    when (item) {
+                                        RecorderQuality.LOW -> R.string.settings_game_recorder_quality_low
+                                        RecorderQuality.MEDIUM -> R.string.settings_game_recorder_quality_medium
+                                        RecorderQuality.HIGH -> R.string.settings_game_recorder_quality_high
+                                    }
+                                )
+                            )
+                        }
+                    )
+                }
+            }
+            OptionGroup(stringResource(R.string.settings_game_recorder_audio_title)) {
+                RecorderAudio.entries.forEach { item ->
+                    FilterChip(
+                        selected = audio == item,
+                        onClick = { audio = item },
+                        label = {
+                            Text(
+                                stringResource(
+                                    when (item) {
+                                        RecorderAudio.OFF -> R.string.settings_game_recorder_audio_off
+                                        RecorderAudio.MIC -> R.string.settings_game_recorder_audio_mic
+                                        RecorderAudio.GAME -> R.string.settings_game_recorder_audio_game
+                                    }
+                                )
+                            )
+                        }
+                    )
+                }
+            }
+        }
+    }
 }
 
 @Composable

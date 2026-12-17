@@ -25,7 +25,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import com.natzxdev.oritylauncher.ority.ui.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.Checkbox
+import com.natzxdev.oritylauncher.ority.ui.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.LinearProgressIndicator

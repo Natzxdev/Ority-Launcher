@@ -22,10 +22,6 @@
 
 package com.natzxdev.oritylauncher.ority.ui
 
-import android.content.ClipData
-import android.content.ClipboardManager
-import android.content.Context
-import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -47,7 +43,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -83,15 +78,13 @@ fun OrityGradientButton(
 
 /**
  * "About Ority" block shown at the top of the About screen:
- * unofficial notice, license, server promo and donation links.
+ * unofficial notice, license and donation links.
  */
 @Composable
 fun OrityAboutSection(
     modifier: Modifier = Modifier,
     openLink: (url: String) -> Unit
 ) {
-    val context = LocalContext.current
-
     SettingsCard(modifier = modifier, position = CardPosition.Single) {
         Column(
             modifier = Modifier
@@ -146,36 +139,6 @@ fun OrityAboutSection(
 
             HorizontalDivider()
 
-            // Server promo
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    text = stringResource(R.string.ority_server_title),
-                    style = MaterialTheme.typography.titleSmall
-                )
-                Text(
-                    text = stringResource(R.string.ority_server_text),
-                    style = MaterialTheme.typography.bodySmall
-                )
-                Text(
-                    text = stringResource(R.string.ority_server_ip),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = LocalOrityGradient.current.primary
-                )
-            }
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                OrityGradientButton(text = stringResource(R.string.ority_server_copy)) {
-                    copyServerAddress(context)
-                }
-                OutlinedButton(onClick = { openLink(OrityLinks.SERVER_WEBSITE) }) {
-                    Text(stringResource(R.string.ority_server_website))
-                }
-            }
-
-            HorizontalDivider()
-
             // Donation
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
@@ -192,13 +155,5 @@ fun OrityAboutSection(
             }
             Spacer(Modifier.height(2.dp))
         }
-    }
-}
-
-private fun copyServerAddress(context: Context) {
-    runCatching {
-        val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        cm.setPrimaryClip(ClipData.newPlainText("Ority server", OrityLinks.SERVER_ADDRESS))
-        Toast.makeText(context, OrityLinks.SERVER_ADDRESS, Toast.LENGTH_SHORT).show()
     }
 }
