@@ -23,18 +23,18 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Switch
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SwitchColors
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.natzxdev.oritylauncher.R
+import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
+import com.natzxdev.oritylauncher.ority.ui.Switch
 
 @Composable
 fun DefaultSwitch(
@@ -64,7 +64,8 @@ fun DefaultSwitch(
                         if (it) R.drawable.ic_check else R.drawable.ic_close
                     ),
                     contentDescription = null,
-                    tint = colors.trackColor(enabled, checked)
+                    tint = if (checked) LocalOrityGradient.current.onGradient
+                    else MaterialTheme.colorScheme.surfaceContainerHighest
                 )
             }
         },
@@ -72,17 +73,3 @@ fun DefaultSwitch(
         interactionSource = interactionSource
     )
 }
-
-/**
- * Represents the color used for the switch's track, depending on [enabled] and [checked].
- *
- * @param enabled whether the [Switch] is enabled or not
- * @param checked whether the [Switch] is checked or not
- */
-@Stable
-private fun SwitchColors.trackColor(enabled: Boolean, checked: Boolean): Color =
-    if (enabled) {
-        if (checked) checkedTrackColor else uncheckedTrackColor
-    } else {
-        if (checked) disabledCheckedTrackColor else disabledUncheckedTrackColor
-    }

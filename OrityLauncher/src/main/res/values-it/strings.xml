@@ -183,10 +183,6 @@
     <string name="ority_about_unofficial">Versione non ufficiale basata su Zalith Launcher 2 Plus (derivato da Zalith Launcher 2). Non è affiliata né approvata da Mojang, Microsoft o dal team di Zalith Launcher.</string>
     <string name="ority_about_author">Creato da NatzxDev</string>
     <string name="ority_about_license">Software libero con licenza GPL-3.0</string>
-    <string name="ority_server_title">Gioca sul server Ority</string>
-    <string name="ority_server_text">Server Minecraft per Java e Bedrock.</string>
-    <string name="ority_server_website">Sito web</string>
-    <string name="ority_server_copy">Copia IP</string>
     <string name="ority_donate_title">Sostieni lo sviluppo</string>
     <string name="ority_donate_text">Ority Launcher è gratuito. Se ti piace, una donazione aiuta a mantenerlo aggiornato.</string>
     <string name="ority_wiki">Wiki</string>

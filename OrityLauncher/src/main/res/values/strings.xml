@@ -1684,11 +1684,6 @@
     <string name="ority_about_unofficial">Unofficial build based on Zalith Launcher 2 Plus (itself derived from Zalith Launcher 2). Not affiliated with or endorsed by Mojang, Microsoft or the Zalith Launcher team.</string>
     <string name="ority_about_author">Made by NatzxDev</string>
     <string name="ority_about_license">Free software under GPL-3.0</string>
-    <string name="ority_server_title">Play on the Ority server</string>
-    <string name="ority_server_text">Minecraft server for Java and Bedrock.</string>
-    <string name="ority_server_ip">IP: ority.xyz  ·  Port: 19244</string>
-    <string name="ority_server_website">Website</string>
-    <string name="ority_server_copy">Copy IP</string>
     <string name="ority_donate_title">Support development</string>
     <string name="ority_donate_text">Ority Launcher is free. If you like it, a donation helps keep it updated.</string>
     <string name="ority_wiki">Wiki</string>

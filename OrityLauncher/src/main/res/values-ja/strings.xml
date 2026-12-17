@@ -1198,10 +1198,6 @@
     <string name="ority_about_unofficial">Zalith Launcher 2 Plus（Zalith Launcher 2 の派生）をベースにした非公式ビルドです。Mojang、Microsoft、Zalith Launcher チームとは無関係で、公認も受けていません。</string>
     <string name="ority_about_author">作者: NatzxDev</string>
     <string name="ority_about_license">GPL-3.0 のフリーソフトウェア</string>
-    <string name="ority_server_title">Ority サーバーで遊ぼう</string>
-    <string name="ority_server_text">Java 版と統合版に対応した Minecraft サーバー。</string>
-    <string name="ority_server_website">ウェブサイト</string>
-    <string name="ority_server_copy">IP をコピー</string>
     <string name="ority_donate_title">開発を支援する</string>
     <string name="ority_donate_text">Ority Launcher は無料です。気に入っていただけたら、寄付がアップデートの継続につながります。</string>
     <string name="ority_wiki">Wiki</string>

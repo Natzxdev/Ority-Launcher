@@ -1250,11 +1250,6 @@
     <string name="ority_about_unofficial">Build tidak resmi berbasis Zalith Launcher 2 Plus (turunan dari Zalith Launcher 2). Tidak berafiliasi dengan atau didukung oleh Mojang, Microsoft, maupun tim Zalith Launcher.</string>
     <string name="ority_about_author">Dibuat oleh NatzxDev</string>
     <string name="ority_about_license">Perangkat lunak bebas berlisensi GPL-3.0</string>
-    <string name="ority_server_title">Main di server Ority</string>
-    <string name="ority_server_text">Server Minecraft untuk Java dan Bedrock.</string>
-    <string name="ority_server_ip">IP: ority.xyz  ·  Port: 19244</string>
-    <string name="ority_server_website">Website</string>
-    <string name="ority_server_copy">Salin IP</string>
     <string name="ority_donate_title">Dukung pengembangan</string>
     <string name="ority_donate_text">Ority Launcher gratis. Kalau suka, donasi membantu launcher ini terus diperbarui.</string>
     <string name="ority_wiki">Wiki</string>

@@ -1659,10 +1659,6 @@
     <string name="ority_about_unofficial">基于 Zalith Launcher 2 Plus（衍生自 Zalith Launcher 2）的非官方构建。与 Mojang、Microsoft 及 Zalith Launcher 团队无关联，也未获其认可。</string>
     <string name="ority_about_author">作者：NatzxDev</string>
     <string name="ority_about_license">基于 GPL-3.0 的自由软件</string>
-    <string name="ority_server_title">来 Ority 服务器游玩</string>
-    <string name="ority_server_text">支持 Java 版与基岩版的 Minecraft 服务器。</string>
-    <string name="ority_server_website">网站</string>
-    <string name="ority_server_copy">复制 IP</string>
     <string name="ority_donate_title">支持开发</string>
     <string name="ority_donate_text">Ority Launcher 是免费的。如果你喜欢，捐赠将帮助它持续更新。</string>
     <string name="ority_wiki">维基</string>
