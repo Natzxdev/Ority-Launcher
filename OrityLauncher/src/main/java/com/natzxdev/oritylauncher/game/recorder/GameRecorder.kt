@@ -81,6 +81,8 @@ object GameRecorder {
     // Opsi sesi rekaman (dibaca dari pengaturan saat start)
     @Volatile private var frameIntervalNs = 33_333_333L
     @Volatile private var nextFrameAtNs = 0L
+    @Volatile private var outWidth = 0
+    @Volatile private var outHeight = 0
     private var frameBitmap: Bitmap? = null
     private val scalePaint = Paint(Paint.FILTER_BITMAP_FLAG)
     @Volatile private var outputPfd: ParcelFileDescriptor? = null
@@ -163,6 +165,8 @@ object GameRecorder {
             val (uri, file) = createOutputEntry(context)
             pendingUri = uri
             pendingFile = file
+            outWidth = w
+            outHeight = h
             frameIntervalNs = 1_000_000_000L / fps
             nextFrameAtNs = 0L
 
@@ -214,7 +218,8 @@ object GameRecorder {
                 else Log.w(TAG, "Game audio capture unavailable, recording video only")
             }
 
-            captureThread = HandlerThread("GameRecorder-Capture").also { it.start() }
+            // Prioritas rendah supaya perekaman tidak menyaingi thread render game (FPS game tetap terjaga).
+            captureThread = HandlerThread("GameRecorder-Capture", android.os.Process.THREAD_PRIORITY_BACKGROUND).also { it.start() }
             captureHandler = Handler(captureThread!!.looper)
 
             isCapturing.set(true)
@@ -303,10 +308,9 @@ object GameRecorder {
     }
 
     private fun captureFromSurfaceView(sv: SurfaceView, out: android.view.Surface) {
-        val w = sv.width.coerceAtLeast(1)
-        val h = sv.height.coerceAtLeast(1)
         val handler = captureHandler ?: return
-        val bmp = obtainFrameBitmap(w, h)
+        // PixelCopy langsung menskalakan ke ukuran keluaran, jadi resolusi rendah = kerja salin lebih ringan.
+        val bmp = obtainFrameBitmap(outWidth.coerceAtLeast(2), outHeight.coerceAtLeast(2))
         PixelCopy.request(sv, bmp, { result ->
             if (result == PixelCopy.SUCCESS) drawToSurface(bmp, out)
             scheduleNextFrame()

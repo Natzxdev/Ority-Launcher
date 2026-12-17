@@ -70,7 +70,12 @@ fun MobileGluesSettingsDialog(onDismissRequest: () -> Unit) {
     var enableExtComputeShader by remember { mutableStateOf(config.get("enableExtComputeShader", 0) == 1) }
     var enableExtDirectStateAccess by remember { mutableStateOf(config.get("enableExtDirectStateAccess", 0) == 1) }
     var maxGlslCacheSize by remember { mutableStateOf(config.get("maxGlslCacheSize", 32).toString()) }
-    var multidrawMode by remember { mutableIntStateOf(config.get("multidrawMode", 0)) }
+    // MobileGlues 2.0+ memakai "multidrawOrder" (teks); "multidrawMode" lama tidak dibaca lagi.
+    val initialMultidrawMode = remember {
+        multidrawModeFor(config.getString("multidrawOrder")) ?: config.get("multidrawMode", 0)
+    }
+    var multidrawMode by remember { mutableIntStateOf(initialMultidrawMode) }
+    var multidrawTouched by remember { mutableStateOf(false) }
     var angleDepthClearFixMode by remember { mutableIntStateOf(config.get("angleDepthClearFixMode", 0)) }
     var customGLVersion by remember { mutableIntStateOf(config.get("customGLVersion", 0)) }
     var fsr1Setting by remember { mutableIntStateOf(config.get("fsr1Setting", 0)) }
@@ -135,7 +140,11 @@ fun MobileGluesSettingsDialog(onDismissRequest: () -> Unit) {
                             config.set("enableExtComputeShader", if (enableExtComputeShader) 1 else 0)
                             config.set("enableExtDirectStateAccess", if (enableExtDirectStateAccess) 1 else 0)
                             config.set("maxGlslCacheSize", maxGlslCacheSize.toIntOrNull() ?: 32)
-                            config.set("multidrawMode", multidrawMode)
+                            if (multidrawTouched || config.getString("multidrawOrder") == null) {
+                                config.setString("multidrawOrder", multidrawOrderFor(multidrawMode))
+                            }
+                            config.remove("multidrawMode")
+                            config.remove("multidrawDisableBackends")
                             config.set("angleDepthClearFixMode", angleDepthClearFixMode)
                             config.set("customGLVersion", customGLVersion)
                             config.set("fsr1Setting", fsr1Setting)
@@ -178,7 +187,10 @@ fun MobileGluesSettingsDialog(onDismissRequest: () -> Unit) {
 
                     MultidrawModeSegmented(
                         value = multidrawMode,
-                        onValueChange = { multidrawMode = it }
+                        onValueChange = {
+                            multidrawMode = it
+                            multidrawTouched = true
+                        }
                     )
 
                     AngleClearPicker(
@@ -261,6 +273,7 @@ fun MobileGluesSettingsDialog(onDismissRequest: () -> Unit) {
                     enableExtDirectStateAccess = true
                     maxGlslCacheSize = "32"
                     multidrawMode = 0
+                    multidrawTouched = true
                     angleDepthClearFixMode = 0
                     customGLVersion = 0
                     fsr1Setting = 0
@@ -485,5 +498,29 @@ private fun DropdownSettingRow(
                 )
             }
         }
+    }
+}
+
+private val MULTIDRAW_DEFAULT_ORDER = listOf(
+    "native", "multiindirect", "multibasevertex", "multiarrays", "indirect", "basevertex", "unroll", "compute"
+)
+
+/** Mode segmented (0 Auto, 1 BaseVertex, 2 Compute) -> nilai "multidrawOrder"; null = urutan bawaan MobileGlues. */
+private fun multidrawOrderFor(mode: Int): String? {
+    val first = when (mode) {
+        1 -> "basevertex"
+        2 -> "compute"
+        else -> return null
+    }
+    return (listOf(first) + MULTIDRAW_DEFAULT_ORDER.filter { it != first }).joinToString(",")
+}
+
+/** Kebalikan [multidrawOrderFor]; null jika kunci tidak ada. Urutan kustom yang tidak dikenal dianggap Auto. */
+private fun multidrawModeFor(order: String?): Int? {
+    if (order == null) return null
+    return when (order.substringBefore(',').trim()) {
+        "basevertex" -> 1
+        "compute" -> 2
+        else -> 0
     }
 }

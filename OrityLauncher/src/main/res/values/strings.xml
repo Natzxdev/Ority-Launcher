@@ -1756,4 +1756,5 @@
     <string name="crash_report_result_failed">Download failed: %1$s</string>
     <string name="crash_report_log_show">Show log details</string>
     <string name="crash_report_log_hide">Hide log details</string>
+    <string name="recorder_options_start">Start recording</string>
 </resources>

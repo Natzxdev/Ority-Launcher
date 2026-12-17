@@ -146,6 +146,7 @@ import com.natzxdev.oritylauncher.ui.control.joystick.saveJoystickStyle
 import com.natzxdev.oritylauncher.ui.control.mouse.SwitchableMouseLayout
 import com.natzxdev.oritylauncher.ui.screens.game.elements.DraggableGameBall
 import com.natzxdev.oritylauncher.ui.screens.game.elements.ForceCloseOperation
+import com.natzxdev.oritylauncher.ui.screens.game.elements.RecorderOptionsDialog
 import com.natzxdev.oritylauncher.ui.screens.game.elements.GameMenuSubscreen
 import com.natzxdev.oritylauncher.ui.screens.game.elements.JoystickManageOperation
 import com.natzxdev.oritylauncher.ui.screens.game.elements.LogBox
@@ -600,6 +601,31 @@ fun GameScreen(
             GameRecorder.start(context, RecorderAudio.OFF)
         }
     }
+    var showRecorderOptions by remember { mutableStateOf(false) }
+    val beginRecording: () -> Unit = {
+        val mode = AllSettings.recorderAudio.getValue()
+        val hasPermission = ContextCompat.checkSelfPermission(
+            context, Manifest.permission.RECORD_AUDIO
+        ) == PackageManager.PERMISSION_GRANTED
+        if (mode != RecorderAudio.OFF && !hasPermission) {
+            audioPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+        } else {
+            startWithAudio(mode)
+        }
+        eventViewModel.sendToast(
+            androidText(R.string.recorder_started),
+            android.widget.Toast.LENGTH_SHORT
+        )
+    }
+    if (showRecorderOptions) {
+        RecorderOptionsDialog(
+            onStart = {
+                showRecorderOptions = false
+                beginRecording()
+            },
+            onDismiss = { showRecorderOptions = false }
+        )
+    }
     val cursorMode by ZLBridgeStates.cursorMode.collectAsStateWithLifecycle()
     val isGrabbing = remember(cursorMode) {
         cursorMode == CURSOR_DISABLED
@@ -804,19 +830,7 @@ fun GameScreen(
             onStartRecording = {
                 viewModel.gameMenuState = MenuState.HIDE
                 if (recordingState == RecordingState.IDLE) {
-                    val mode = AllSettings.recorderAudio.getValue()
-                    val hasPermission = ContextCompat.checkSelfPermission(
-                        context, Manifest.permission.RECORD_AUDIO
-                    ) == PackageManager.PERMISSION_GRANTED
-                    if (mode != RecorderAudio.OFF && !hasPermission) {
-                        audioPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
-                    } else {
-                        startWithAudio(mode)
-                    }
-                    eventViewModel.sendToast(
-                        androidText(R.string.recorder_started),
-                        android.widget.Toast.LENGTH_SHORT
-                    )
+                    showRecorderOptions = true
                 }
             },
             onSendKeycode = { viewModel.sendKeycodeState = SendKeycodeState.ShowDialog },

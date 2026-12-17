@@ -1687,4 +1687,5 @@
     <string name="crash_report_result_failed">Unduhan gagal: %1$s</string>
     <string name="crash_report_log_show">Lihat detail log</string>
     <string name="crash_report_log_hide">Sembunyikan detail log</string>
+    <string name="recorder_options_start">Mulai merekam</string>
 </resources>
