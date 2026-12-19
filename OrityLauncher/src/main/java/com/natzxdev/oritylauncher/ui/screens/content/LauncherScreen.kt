@@ -19,6 +19,7 @@
 package com.natzxdev.oritylauncher.ui.screens.content
 
 import com.natzxdev.oritylauncher.ority.ui.OrityRoundButton
+import com.natzxdev.oritylauncher.ority.ui.OrityHomeDoll
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
@@ -430,6 +431,18 @@ private fun HomeOverlay(
                 iconSize = r(34f, 20.dp)
             )
         }
+
+        //the player's skin doll, right above the active instance (transparent, animated)
+        OrityHomeDoll(
+            account = account,
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(end = r(64f), bottom = r(185f))
+                .size(
+                    width = minOf(r(280f), screenW * 0.3f),
+                    height = minOf(r(330f), screenH * 0.5f)
+                )
+        )
 
         //bottom right: active instance + settings gear + Launch
         Column(

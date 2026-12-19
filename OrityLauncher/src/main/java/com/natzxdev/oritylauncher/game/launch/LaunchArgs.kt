@@ -303,7 +303,7 @@ class LaunchArgs(
         OrityClasspathCache.read(
             version.getVersionName(),
             signature,
-            trustCache = ExperimentalModeManager.isEnabled()
+            trustCache = false
         )?.let {
             return it
         }

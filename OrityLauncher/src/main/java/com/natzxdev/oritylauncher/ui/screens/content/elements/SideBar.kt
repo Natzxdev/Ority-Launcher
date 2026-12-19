@@ -79,7 +79,7 @@ import com.natzxdev.oritylauncher.ui.theme.onCardColor
 import kotlinx.coroutines.delay
 
 private val CollapsedWidth = 56.dp
-private val ExpandedWidth = 110.dp
+private val ExpandedWidth = 150.dp
 
 @Composable
 fun SideBar(
@@ -317,7 +317,9 @@ private fun SideBarShortcut(
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                 fontSize = 10.sp,
-                maxLines = 1
+                maxLines = 1,
+                overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
             )
         }
     }

@@ -173,22 +173,19 @@ private fun SettingsTopBar(
                         else Modifier.orityPill(pillShape)
                     )
                     .clickable { navigateTo(item.key) }
-                    .padding(horizontal = if (selected) 16.dp else 12.dp),
+                    .padding(horizontal = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(if (selected) 8.dp else 0.dp)
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 CompositionLocalProvider(LocalContentColor provides tint) {
                     item.icon()
-                    //compact layout: only the open category shows its name, the rest are icon-only
-                    androidx.compose.animation.AnimatedVisibility(visible = selected) {
-                        Text(
-                            text = stringResource(item.textRes),
-                            maxLines = 1,
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = FontWeight.SemiBold,
-                            color = tint
-                        )
-                    }
+                    Text(
+                        text = stringResource(item.textRes),
+                        maxLines = 1,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                        color = tint
+                    )
                 }
             }
         }

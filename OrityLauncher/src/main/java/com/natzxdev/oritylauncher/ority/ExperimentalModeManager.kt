@@ -140,18 +140,10 @@ object ExperimentalModeManager {
                 //Unknown flags on this particular JVM are skipped instead of aborting its start
                 add("-XX:+IgnoreUnrecognizedVMOptions")
 
-                //Fast JVM startup: class data sharing, no bytecode verification, C1 compiler only
+                //Only flags that every Android JVM build accepts. Earlier 1.2.0 builds also forced the C1-only
+                //compiler, no bytecode verification, G1 tuning and heap pre-touch, which crashed the game on
+                //many devices, so they are gone. Faster loading comes from the caches below instead.
                 add("-Xshare:auto")
-                add(if (javaVersion <= 8) "-Xverify:none" else "-XX:-BytecodeVerificationRemote")
-                add("-XX:TieredStopAtLevel=1")
-
-                //GC and render flags
-                add("-XX:+UseG1GC")
-                add("-XX:+ParallelRefProcEnabled")
-                add("-XX:MaxGCPauseMillis=50")
-                if (canPreTouch(context, heapMb)) add("-XX:+AlwaysPreTouch")
-                add("-XX:+UseCompressedOops")
-                add("-Dorg.lwjgl.opengl.Display.allowSoftwareOpenGL=false")
             }
         } catch (t: Throwable) {
             Logger.warning(TAG, "Could not build the experimental JVM arguments, using the standard ones", t)
@@ -197,9 +189,9 @@ object ExperimentalModeManager {
         if (!isEnabled()) return
         try {
             val experimental = listOf(
-                "mesa_glthread" to "true",
-                "MESA_VK_WSI_PRESENT_MODE" to "mailbox",
-                "MESA_GL_VERSION_OVERRIDE" to "4.6"
+                //Forcing a GL version or present mode made several renderers fail at start, so only
+                //the threaded GL dispatch is set
+                "mesa_glthread" to "true"
             )
             for ((key, value) in experimental) {
                 if (!envMap.containsKey(key)) envMap[key] = value
