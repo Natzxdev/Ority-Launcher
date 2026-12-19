@@ -579,7 +579,7 @@
     <string name="settings_game_skip_game_integrity_check_title">Bütünlük Kontrolünü Atla</string>
     <string name="settings_game_skip_game_integrity_check_summary">Oyunu başlatırken, uyumsuz oyun dosyaları yeniden indirilmeyecektir</string>
     <string name="settings_game_version_custom_info_title">Özel Sürüm Bilgisi</string>
-    <string name="settings_game_version_custom_info_summary">Özel bilgiler, oyun ana menüsünün sol alt köşesinde ve F3 hata ayıklama ekranının sol üst köşesinde görüntülenir. Bazı özel sürümlerde veya harici hesapla giriş yapıldığında geçerli olmayabilir. Ayrıca [zl_version] alanını ekleyebilirsiniz; başlatıcı bunu otomatik olarak mevcut sürüm numarasıyla değiştirir</string>
+    <string name="settings_game_version_custom_info_summary">Özel bilgiler, oyun ana menüsünün sol alt köşesinde ve F3 hata ayıklama ekranının sol üst köşesinde görüntülenir. Bazı özel sürümlerde veya harici hesapla giriş yapıldığında geçerli olmayabilir. Ayrıca [ory_version] alanını ekleyebilirsiniz; başlatıcı bunu otomatik olarak mevcut sürüm numarasıyla değiştirir</string>
     <string name="settings_game_auto_pick_java_runtime_title">Java\'yı Otomatik Seç</string>
     <string name="settings_game_auto_pick_java_runtime_summary">Java kullanılması gerektiğinde, başlatıcı uygun ortamı otomatik olarak seçecektir. Eğer belirleyemezse, varsayılan Java ortamı kullanılacaktır</string>
     <string name="settings_game_java_runtime_title">Java Ortamı</string>

@@ -1105,7 +1105,7 @@
     <string name="settings_game_skip_game_integrity_check_title">Bỏ qua kiểm tra tính toàn vẹn</string>
     <string name="settings_game_skip_game_integrity_check_summary">Khi khởi chạy trò chơi, các tệp trò chơi không khớp sẽ không được tải xuống lại</string>
     <string name="settings_game_version_custom_info_title">Thông tin phiên bản tùy chỉnh</string>
-    <string name="settings_game_version_custom_info_summary">Thông tin tùy chỉnh được hiển thị ở góc dưới bên trái của menu chính và góc trên bên trái của màn hình gỡ lỗi F3. Nó có thể không hoạt động với các phiên bản đặc biệt hoặc đăng nhập tài khoản bên ngoài. Bạn có thể thêm thẻ [zl_version], thẻ này sẽ được thay thế tự động bằng số phiên bản hiện tại</string>
+    <string name="settings_game_version_custom_info_summary">Thông tin tùy chỉnh được hiển thị ở góc dưới bên trái của menu chính và góc trên bên trái của màn hình gỡ lỗi F3. Nó có thể không hoạt động với các phiên bản đặc biệt hoặc đăng nhập tài khoản bên ngoài. Bạn có thể thêm thẻ [ory_version], thẻ này sẽ được thay thế tự động bằng số phiên bản hiện tại</string>
     <string name="settings_game_auto_pick_java_runtime_title">Tự động chọn Java</string>
     <string name="settings_game_auto_pick_java_runtime_summary">Khi cần Java, launcher sẽ tự động chọn môi trường phù hợp. Nếu không thể xác định, nó sẽ sử dụng môi trường Java mặc định</string>
     <string name="settings_game_java_runtime_title">Môi trường Java</string>

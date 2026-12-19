@@ -174,7 +174,8 @@ class Version(
     fun getJvmArgs(): String = versionConfig.jvmArgs
 
     fun getCustomInfo(): String = versionConfig.customInfo.getValueOrDefault(AllSettings.versionCustomInfo.getValue())
-        .replace("[zl_version]", BuildConfig.VERSION_NAME)
+        .replace("[ory_version]", BuildConfig.VERSION_NAME)
+        .replace("[zl_version]", BuildConfig.VERSION_NAME) //old tag, kept so saved settings keep working
 
     fun getServerIp(): String? = versionConfig.serverIp.takeIf { it.isNotEmptyOrBlank() }
 

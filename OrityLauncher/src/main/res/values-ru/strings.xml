@@ -374,7 +374,7 @@
     <string name="settings_game_skip_game_integrity_check_title">Пропустить проверку целостности</string>
     <string name="settings_game_skip_game_integrity_check_summary">Пропускает проверку целостности необходимых файлов при запуске версии</string>
     <string name="settings_game_version_custom_info_title">Пользовательская информация о версии</string>
-    <string name="settings_game_version_custom_info_summary">Ваша информация появится в левом нижнем углу меню и в углу экрана отладки (F3). На некоторых версиях или при входе не через обычный способ функция может не сработать. Кстати, добавьте тег [zl_version], произойдет авто-замена на номер текущей версии!</string>
+    <string name="settings_game_version_custom_info_summary">Ваша информация появится в левом нижнем углу меню и в углу экрана отладки (F3). На некоторых версиях или при входе не через обычный способ функция может не сработать. Кстати, добавьте тег [ory_version], произойдет авто-замена на номер текущей версии!</string>
     <string name="settings_game_auto_pick_java_runtime_title">Автовыбор Java</string>
     <string name="settings_game_auto_pick_java_runtime_summary">Когда требуется Java, лаунчер автоматически выберет подходящую среду. Если определить не удаётся, будет использована среда Java по умолчанию</string>
     <string name="settings_game_java_runtime_title">Среда Java</string>

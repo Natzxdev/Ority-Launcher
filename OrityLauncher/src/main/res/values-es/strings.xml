@@ -731,7 +731,7 @@
     <string name="settings_game_skip_game_integrity_check_title">Omitir comprobación de integridad</string>
     <string name="settings_game_skip_game_integrity_check_summary">Al iniciar el juego, los archivos existentes del juego no se volverán a descargar incluso si no coinciden con los archivos reales</string>
     <string name="settings_game_version_custom_info_title">Información de versión personalizada</string>
-    <string name="settings_game_version_custom_info_summary">La información personalizada se muestra en la parte inferior izquierda del menú principal y en la parte superior izquierda de la pantalla de depuración F3. Puede no funcionar para versiones especiales o inicios de sesión de cuentas externas. Puedes añadir la etiqueta [zl_version], que se reemplazará con el número de versión actual automáticamente</string>
+    <string name="settings_game_version_custom_info_summary">La información personalizada se muestra en la parte inferior izquierda del menú principal y en la parte superior izquierda de la pantalla de depuración F3. Puede no funcionar para versiones especiales o inicios de sesión de cuentas externas. Puedes añadir la etiqueta [ory_version], que se reemplazará con el número de versión actual automáticamente</string>
     <string name="settings_game_auto_pick_java_runtime_title">Selección automática de Java</string>
     <string name="settings_game_auto_pick_java_runtime_summary">Cuando se requiera Java, el launcher seleccionará automáticamente el entorno apropiado. Si no puede determinarlo, utilizará el entorno Java predeterminado</string>
     <string name="settings_game_java_runtime_title">Java Runtime</string>

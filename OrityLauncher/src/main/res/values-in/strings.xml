@@ -592,7 +592,7 @@
     <string name="settings_game_skip_game_integrity_check_title">Lewati Pengecekan File</string>
     <string name="settings_game_skip_game_integrity_check_summary">Saat meluncurkan game, file game yang tidak sesuai tidak akan diunduh ulang</string>
     <string name="settings_game_version_custom_info_title">Info Versi Kustom</string>
-    <string name="settings_game_version_custom_info_summary">Info kustom ditampilkan di kiri bawah menu utama dan kiri atas layar debug F3. Fitur ini mungkin tidak berfungsi untuk versi khusus atau login akun eksternal. Kamu bisa menambahkan tag [zl_version], yang bakal diganti dengan nomor versi saat ini secara otomatis</string>
+    <string name="settings_game_version_custom_info_summary">Info kustom ditampilkan di kiri bawah menu utama dan kiri atas layar debug F3. Fitur ini mungkin tidak berfungsi untuk versi khusus atau login akun eksternal. Kamu bisa menambahkan tag [ory_version], yang bakal diganti dengan nomor versi saat ini secara otomatis</string>
     <string name="settings_game_auto_pick_java_runtime_title">Pilih Otomatis Java</string>
     <string name="settings_game_auto_pick_java_runtime_summary">Saat Java dibutuhkan, launcher bakal otomatis memilih lingkungan yang sesuai. Jika tidak bisa ditentukan, launcher bakal menggunakan lingkungan Java bawaan</string>
     <string name="settings_game_java_runtime_title">Runtime Java</string>

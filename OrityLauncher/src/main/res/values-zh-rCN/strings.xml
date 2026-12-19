@@ -1106,7 +1106,7 @@
     <string name="settings_game_skip_game_integrity_check_title">跳过完整性检查</string>
     <string name="settings_game_skip_game_integrity_check_summary">启动游戏时，不匹配的游戏文件将不会被重新下载</string>
     <string name="settings_game_version_custom_info_title">自定义版本信息</string>
-    <string name="settings_game_version_custom_info_summary">自定义信息显示在主菜单左下角和 F3 调试屏幕左上角。可能不适用于特殊版本或外部账户登录。您可以添加 [zl_version] 标签，它将被自动替换为当前版本号</string>
+    <string name="settings_game_version_custom_info_summary">自定义信息显示在主菜单左下角和 F3 调试屏幕左上角。可能不适用于特殊版本或外部账户登录。您可以添加 [ory_version] 标签，它将被自动替换为当前版本号</string>
     <string name="settings_game_auto_pick_java_runtime_title">自动选择 Java</string>
     <string name="settings_game_auto_pick_java_runtime_summary">当需要 Java 时，启动器将自动选择合适的环境。如果无法确定，则使用默认 Java 环境</string>
     <string name="settings_game_java_runtime_title">Java 运行时</string>

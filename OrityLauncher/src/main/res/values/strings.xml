@@ -1109,7 +1109,7 @@
     <string name="settings_game_skip_game_integrity_check_title">Skip Integrity Check</string>
     <string name="settings_game_skip_game_integrity_check_summary">When launching the game, mismatched game files will not be re-downloaded</string>
     <string name="settings_game_version_custom_info_title">Custom Version Info</string>
-    <string name="settings_game_version_custom_info_summary">Custom info is shown at the bottom-left of the main menu and top-left of the F3 debug screen. It may not work for special versions or external account logins. You can add the [zl_version] tag, which will be replaced with the current version number automatically</string>
+    <string name="settings_game_version_custom_info_summary">Custom info is shown at the bottom-left of the main menu and top-left of the F3 debug screen. It may not work for special versions or external account logins. You can add the [ory_version] tag, which will be replaced with the current version number automatically</string>
     <string name="settings_game_auto_pick_java_runtime_title">Auto-Select Java</string>
     <string name="settings_game_auto_pick_java_runtime_summary">When Java is required, the launcher will automatically select the appropriate environment. If unable to determine, it will use the default Java environment</string>
     <string name="settings_game_java_runtime_title">Java Runtime</string>
