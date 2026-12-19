@@ -62,7 +62,8 @@ fun OrityHomeDoll(
                     onPageFinished = {
                         pageFinished = true
                         playerSkin.startAnim(ModelAnimation.NewIdle)
-                        playerSkin.setAzimuthAndPitch(-35, 10)
+                        //closer camera than the account screen so the doll fills its box
+                        playerSkin.setAzimuthAndPitch(-35, 10, 40)
                     }
                 )
             },

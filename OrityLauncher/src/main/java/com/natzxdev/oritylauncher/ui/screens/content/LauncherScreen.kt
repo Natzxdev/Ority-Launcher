@@ -432,16 +432,13 @@ private fun HomeOverlay(
             )
         }
 
-        //the player's skin doll, right above the active instance (transparent, animated)
+        //the player's skin doll: big, upper right, above the active instance (transparent, animated)
         OrityHomeDoll(
             account = account,
             modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(end = r(64f), bottom = r(185f))
-                .size(
-                    width = minOf(r(280f), screenW * 0.3f),
-                    height = minOf(r(330f), screenH * 0.5f)
-                )
+                .align(Alignment.TopEnd)
+                .padding(end = screenW * 0.05f, top = screenH * 0.11f)
+                .size(width = screenW * 0.24f, height = screenH * 0.52f)
         )
 
         //bottom right: active instance + settings gear + Launch
