@@ -23,6 +23,8 @@ import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.FastOutLinearInEasing
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
@@ -122,15 +124,25 @@ fun <T : Any> rememberTransitionSpec(): AnimatedContentTransitionScope<Scene<T>>
     val type = AllSettings.launcherSwapAnimateType.state
     val speed = AllSettings.launcherAnimateSpeed.state
     return remember(type, speed) {
-        val tween: FiniteAnimationSpec<Float> = when (type) {
-            TransitionAnimationType.CLOSE -> snap()
-            else -> tween(durationMillis = (getAnimateSpeed() / 5) * 2)
-        }
+        val total = (getAnimateSpeed() / 5) * 2
+        val closed = type == TransitionAnimationType.CLOSE
+
+        //The old page fades out first and the new one fades in right after, instead of both pages
+        //sitting at half transparency at once. Two heavy full-screen layers blended together every frame
+        //is what made page changes stutter. Same total time, same fade look.
+        val outMs = (total * 0.4f).toInt()
+        val inMs = total - outMs
+        val fadeInSpec: FiniteAnimationSpec<Float> =
+            if (closed) snap() else tween(durationMillis = inMs, delayMillis = outMs, easing = LinearOutSlowInEasing)
+        val fadeOutSpec: FiniteAnimationSpec<Float> =
+            if (closed) snap() else tween(durationMillis = outMs, easing = FastOutLinearInEasing)
 
         {
             ContentTransform(
-                fadeIn(animationSpec = tween),
-                fadeOut(animationSpec = tween),
+                targetContentEnter = fadeIn(animationSpec = fadeInSpec),
+                initialContentExit = fadeOut(animationSpec = fadeOutSpec),
+                //no size animation: it re-measured the whole page on every frame of the transition
+                sizeTransform = null
             )
         }
     }

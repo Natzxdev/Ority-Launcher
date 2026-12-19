@@ -20,7 +20,12 @@ package com.natzxdev.oritylauncher.ority.ui
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.draw.alpha
+import kotlinx.coroutines.delay
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -53,8 +58,21 @@ fun OrityHomeDoll(
     val skinFile = remember(account) { account?.getSkinFile()?.takeIf { it.exists() } }
     val capeFile = remember(account) { account?.getCapeFile()?.takeIf { it.exists() } }
 
-    Box(modifier = modifier) {
-        AndroidView(
+    //Creating a WebView is heavy. Wait until the page transition is over, then fade the doll in,
+    //so opening the home screen does not stutter.
+    var ready by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(600)
+        ready = true
+    }
+    val alpha by animateFloatAsState(
+        targetValue = if (ready && pageFinished) 1f else 0f,
+        animationSpec = tween(350),
+        label = "HomeDollAlpha"
+    )
+
+    Box(modifier = modifier.alpha(alpha)) {
+        if (ready) AndroidView(
             modifier = Modifier.fillMaxSize(),
             factory = { ctx ->
                 playerSkin.loadWebView(
