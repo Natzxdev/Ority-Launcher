@@ -137,7 +137,7 @@ fun <T : Any> rememberTransitionSpec(): AnimatedContentTransitionScope<Scene<T>>
         val fadeOutSpec: FiniteAnimationSpec<Float> =
             if (closed) snap() else tween(durationMillis = outMs, easing = FastOutLinearInEasing)
 
-        {
+        val transition: AnimatedContentTransitionScope<Scene<T>>.() -> ContentTransform = {
             ContentTransform(
                 targetContentEnter = fadeIn(animationSpec = fadeInSpec),
                 initialContentExit = fadeOut(animationSpec = fadeOutSpec),
@@ -145,5 +145,6 @@ fun <T : Any> rememberTransitionSpec(): AnimatedContentTransitionScope<Scene<T>>
                 sizeTransform = null
             )
         }
+        transition
     }
 }
