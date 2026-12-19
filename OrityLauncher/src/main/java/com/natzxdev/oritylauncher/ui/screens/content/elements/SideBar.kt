@@ -156,7 +156,7 @@ fun SideBar(
 
                         StaggeredItem(delay = 0) {
                             SideBarShortcut(
-                                icon = painterResource(R.drawable.ic_video_settings),
+                                icon = painterResource(R.drawable.ic_o_renderer),
                                 label = stringResource(R.string.game_menu_option_fps_settings),
                                 onClick = onFpsClick
                             )
@@ -164,7 +164,7 @@ fun SideBar(
 
                         StaggeredItem(delay = 120) {
                             SideBarShortcut(
-                                icon = painterResource(R.drawable.ic_assignment_filled),
+                                icon = painterResource(R.drawable.ic_o_versions),
                                 label = stringResource(R.string.page_title_version_manage),
                                 onClick = onVersionsClick
                             )
@@ -172,7 +172,7 @@ fun SideBar(
 
                         StaggeredItem(delay = 180) {
                             SideBarShortcut(
-                                icon = painterResource(R.drawable.ic_info_outlined),
+                                icon = painterResource(R.drawable.ic_o_info),
                                 label = stringResource(R.string.about_launcher_title),
                                 onClick = onInfoClick
                             )

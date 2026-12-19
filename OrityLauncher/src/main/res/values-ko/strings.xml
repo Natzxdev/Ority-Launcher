@@ -825,4 +825,9 @@
     <string name="crash_report_log_show">로그 상세 보기</string>
     <string name="crash_report_log_hide">로그 상세 숨기기</string>
     <string name="recorder_options_start">녹화 시작</string>
+    <string name="settings_game_experimental_summary">터보 성능 및 빠른 로딩 (베타)</string>
+    <string name="settings_game_experimental_disclaimer">이 모드를 켜면 최대 성능과 공격적인 캐싱이 강제로 적용됩니다. 고성능 휴대폰에 적합하며, 일부 기기나 드라이버에서 충돌이 발생할 수 있습니다.</string>
+    <string name="crash_experimental_title">Experimental Mode가 켜져 있었습니다</string>
+    <string name="crash_experimental_message">Experimental Mode가 켜진 상태에서 게임이 중단되었습니다. 성능 플래그가 원인이라면 끄고 다시 시도하세요. 런처가 기본 설정으로 다시 시작되며, 이후 게임을 다시 실행할 수 있습니다.</string>
+    <string name="crash_experimental_action">Experimental Mode를 끄고 다시 시도</string>
 </resources>

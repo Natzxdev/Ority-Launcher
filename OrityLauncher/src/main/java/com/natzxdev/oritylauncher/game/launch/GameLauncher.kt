@@ -49,6 +49,8 @@ import com.natzxdev.oritylauncher.game.version.installed.Version
 import com.natzxdev.oritylauncher.game.version.installed.VersionInfoParser
 import com.natzxdev.oritylauncher.game.version.installed.VersionsManager
 import com.natzxdev.oritylauncher.game.versioninfo.models.GameManifest
+import com.natzxdev.oritylauncher.ority.ExperimentalModeManager
+import com.natzxdev.oritylauncher.ority.OrityClasspathCache
 import com.natzxdev.oritylauncher.path.LibPath
 import com.natzxdev.oritylauncher.path.PathManager
 import com.natzxdev.oritylauncher.setting.AllSettings
@@ -184,7 +186,19 @@ class GameLauncher(
             envMap["ALSOFT_LOGLEVEL"] = "3"
         }
 
+        //Experimental Mode: render env variables and big-core pinning (does nothing while the mode is OFF)
+        ExperimentalModeManager.applyEnv(envMap)
+
         return envMap
+    }
+
+    /**
+     * Called when the game ended with a non-zero code. With Experimental Mode ON the cached classpath of
+     * this version is dropped too, so the next launch rebuilds it from the real files.
+     */
+    fun invalidateCachesAfterFailure() {
+        if (!ExperimentalModeManager.isEnabled()) return
+        runCatching { OrityClasspathCache.invalidate(version.getVersionName()) }
     }
 
     /**
@@ -221,7 +235,8 @@ class GameLauncher(
     }
 
     override fun progressFinalUserArgs(args: MutableList<String>, ramAllocation: Int) {
-        super.progressFinalUserArgs(args, version.getRamAllocation(activity))
+        val heapMb = version.getRamAllocation(activity)
+        super.progressFinalUserArgs(args, heapMb)
         if (Renderers.isCurrentRendererValid()) {
             args.add("-Dorg.lwjgl.opengl.libname=${loadGraphicsLibrary()}")
         }
@@ -236,6 +251,9 @@ class GameLauncher(
         } else {
             args.add("-Dorg.lwjgl.openal.libname=${PathManager.DIR_NATIVE_LIB}/libopenal.so")
         }
+
+        //Experimental Mode: turbo JVM flags, still in front of the main class (does nothing while OFF)
+        ExperimentalModeManager.applyJvmArgs(args, activity, heapMb, runtime.javaVersion)
     }
 
     private suspend fun launchGame(
@@ -268,6 +286,9 @@ class GameLauncher(
         ).getAllArgs()
 
         tryStartTouchProxy()
+
+        //Experimental Mode: the JVM threads inherit the priority of the thread that starts it
+        ExperimentalModeManager.boostCurrentThread()
 
         return launchJvm(
             context = activity,
@@ -484,7 +505,7 @@ private fun getDetectedVersion(): Int {
     val numConfigs = IntArray(1)
     if (egl.eglInitialize(display, null)) {
         try {
-            val checkES3: Boolean = hasExtension(egl.eglQueryString(display, EGL10.EGL_EXTENSIONS), "EGL_KHR_create_context")
+            val checkES3: Boolean = hasExtension(egl.eglQueryString(display, EGL10.EGL_EXTENSIONS) ?: "", "EGL_KHR_create_context")
             if (egl.eglGetConfigs(display, null, 0, numConfigs)) {
                 val configs = arrayOfNulls<EGLConfig>(
                     numConfigs[0]

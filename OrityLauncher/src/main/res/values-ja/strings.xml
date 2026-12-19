@@ -1276,4 +1276,9 @@
     <string name="crash_report_log_show">ログの詳細を表示</string>
     <string name="crash_report_log_hide">ログの詳細を非表示</string>
     <string name="recorder_options_start">録画を開始</string>
+    <string name="settings_game_experimental_summary">ターボ性能と高速ロード（ベータ）</string>
+    <string name="settings_game_experimental_disclaimer">このモードを有効にすると、最大パフォーマンスと積極的なキャッシュを強制します。高性能なスマートフォン向けで、一部の端末やドライバでクラッシュする可能性があります。</string>
+    <string name="crash_experimental_title">Experimental Mode が有効でした</string>
+    <string name="crash_experimental_message">Experimental Mode が有効な状態でゲームが停止しました。パフォーマンス用フラグが原因の場合は、オフにして再試行してください。ランチャーは標準設定で再起動し、その後ゲームをもう一度起動できます。</string>
+    <string name="crash_experimental_action">Experimental Mode をオフにして再試行</string>
 </resources>

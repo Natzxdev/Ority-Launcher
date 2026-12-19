@@ -118,25 +118,25 @@ fun OrityRail(
             ) {
                 RailItem(
                     selected = selected == OrityDestination.Home,
-                    icon = painterResource(R.drawable.ic_home_filled),
+                    icon = painterResource(R.drawable.ic_o_home),
                     label = stringResource(R.string.generic_main_menu),
                     onClick = { onSelect(OrityDestination.Home) }
                 )
                 RailItem(
                     selected = selected == OrityDestination.Download,
-                    icon = painterResource(R.drawable.ic_download_2_filled),
+                    icon = painterResource(R.drawable.ic_o_download),
                     label = stringResource(R.string.generic_download),
                     onClick = { onSelect(OrityDestination.Download) }
                 )
                 RailItem(
                     selected = selected == OrityDestination.Files,
-                    icon = painterResource(R.drawable.ic_folder_outlined),
+                    icon = painterResource(R.drawable.ic_o_folder),
                     label = stringResource(R.string.page_title_file_manager),
                     onClick = { onSelect(OrityDestination.Files) }
                 )
                 RailItem(
                     selected = selected == OrityDestination.Recordings,
-                    icon = painterResource(R.drawable.ic_videocam_outlined),
+                    icon = painterResource(R.drawable.ic_o_record),
                     label = stringResource(R.string.page_title_recordings),
                     onClick = { onSelect(OrityDestination.Recordings) }
                 )
@@ -161,7 +161,7 @@ fun OrityRail(
 
             RailItem(
                 selected = selected == OrityDestination.Settings,
-                icon = painterResource(R.drawable.ic_settings_filled),
+                icon = painterResource(R.drawable.ic_o_settings),
                 label = stringResource(R.string.generic_setting),
                 onClick = { onSelect(OrityDestination.Settings) }
             )

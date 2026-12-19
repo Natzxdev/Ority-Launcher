@@ -1402,4 +1402,9 @@
     <string name="crash_report_log_show">顯示記錄詳情</string>
     <string name="crash_report_log_hide">隱藏記錄詳情</string>
     <string name="recorder_options_start">開始錄影</string>
+    <string name="settings_game_experimental_summary">極速效能與快速載入（測試版）</string>
+    <string name="settings_game_experimental_disclaimer">開啟此模式將強制使用最高效能與積極快取。適合高效能手機，在某些裝置或驅動程式上可能導致當機。</string>
+    <string name="crash_experimental_title">Experimental Mode 處於開啟狀態</string>
+    <string name="crash_experimental_message">遊戲在 Experimental Mode 開啟時停止運作。若是其中的效能參數所致，請將其關閉後重試。啟動器會以標準設定重新啟動，之後即可再次啟動遊戲。</string>
+    <string name="crash_experimental_action">關閉 Experimental Mode 並重試</string>
 </resources>

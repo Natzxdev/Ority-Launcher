@@ -408,7 +408,7 @@ private fun <E: TitledNavKey> TopBar(
                             }
                         ) {
                             Icon(
-                                painter = painterResource(R.drawable.ic_home_filled),
+                                painter = painterResource(R.drawable.ic_o_home),
                                 contentDescription = stringResource(R.string.generic_main_menu)
                             )
                         }

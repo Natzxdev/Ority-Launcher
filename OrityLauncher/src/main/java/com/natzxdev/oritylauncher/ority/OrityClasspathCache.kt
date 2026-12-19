@@ -82,8 +82,14 @@ object OrityClasspathCache {
             .joinToString("") { "%02x".format(it) }
     }.getOrDefault("")
 
-    /** The cached classpath, or null when there is no cache or it is no longer trustworthy. */
-    fun read(versionName: String, signature: String): String? {
+    /**
+     * The cached classpath, or null when there is no cache or it is no longer trustworthy.
+     *
+     * @param trustCache when true (Experimental Mode) a matching signature is enough and the jars are not
+     * spot-checked on disk. If a jar is really gone the game fails to start, the crash screen offers to turn
+     * the mode off, and [invalidate] drops the entry.
+     */
+    fun read(versionName: String, signature: String, trustCache: Boolean = false): String? {
         if (signature.isEmpty()) return null
         val file = fileFor(versionName)
         OrityCacheStatus.begin()
@@ -91,7 +97,7 @@ object OrityClasspathCache {
             if (!file.isFile) return null
             val lines = file.readLines()
             val valid = lines.size >= 2 && lines[0] == signature && lines[1].isNotEmpty() &&
-                allExist(lines[1].split(":"))
+                (trustCache || allExist(lines[1].split(":")))
             if (valid) {
                 lines[1]
             } else {

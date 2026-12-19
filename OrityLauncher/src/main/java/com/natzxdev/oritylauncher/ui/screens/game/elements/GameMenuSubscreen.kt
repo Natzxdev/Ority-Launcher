@@ -82,15 +82,15 @@ private data class IconTab(val iconRes: Int, val iconSize: Dp = 18.dp)
 
 private val controlTabs = listOf(
     //概览
-    IconTab(R.drawable.ic_dashboard_filled),
+    IconTab(R.drawable.ic_o_dashboard),
     //虚拟鼠标设置
-    IconTab(R.drawable.ic_mouse_filled, iconSize = 16.dp),
+    IconTab(R.drawable.ic_o_mouse, iconSize = 16.dp),
     //手柄设置
-    IconTab(R.drawable.ic_sports_esports_filled),
+    IconTab(R.drawable.ic_o_gamepad),
     //手势控制设置
-    IconTab(R.drawable.ic_touch_app_filled),
+    IconTab(R.drawable.ic_o_touch),
     //陀螺仪设置
-    IconTab(R.drawable.ic_mobile_rotate_filled)
+    IconTab(R.drawable.ic_o_rotate)
 )
 
 @Composable
@@ -238,7 +238,7 @@ private fun GameActionContent(
             ) {
                 MenuActionTile(
                     modifier = Modifier.weight(1f),
-                    iconRes = R.drawable.ic_stop_filled,
+                    iconRes = R.drawable.ic_o_stop,
                     text = stringResource(R.string.game_button_force_close),
                     onClick = onForceClose,
                     color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.75f),
@@ -246,7 +246,7 @@ private fun GameActionContent(
                 )
                 MenuActionTile(
                     modifier = Modifier.weight(1f),
-                    iconRes = R.drawable.ic_terminal_outlined,
+                    iconRes = R.drawable.ic_o_terminal,
                     text = stringResource(R.string.game_menu_option_switch_log),
                     onClick = onSwitchLog,
                     color = color,
@@ -254,7 +254,7 @@ private fun GameActionContent(
                 )
                 MenuActionTile(
                     modifier = Modifier.weight(1f),
-                    iconRes = R.drawable.ic_videocam_outlined,
+                    iconRes = R.drawable.ic_o_record,
                     text = stringResource(R.string.game_menu_option_screen_recorder),
                     onClick = onStartRecording,
                     color = color,

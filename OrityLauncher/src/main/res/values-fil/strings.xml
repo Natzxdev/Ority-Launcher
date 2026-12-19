@@ -337,4 +337,9 @@
     <string name="crash_report_log_show">Ipakita ang detalye ng log</string>
     <string name="crash_report_log_hide">Itago ang detalye ng log</string>
     <string name="recorder_options_start">Simulan ang pag-record</string>
+    <string name="settings_game_experimental_summary">Turbo Performance at Mabilis na Pag-load (Beta)</string>
+    <string name="settings_game_experimental_disclaimer">Ang pag-on ng mode na ito ay pipilit sa pinakamataas na performance at agresibong caching. Angkop para sa malalakas na telepono, at maaaring magdulot ng crash sa ilang device o driver.</string>
+    <string name="crash_experimental_title">Naka-on ang Experimental Mode</string>
+    <string name="crash_experimental_message">Huminto ang laro habang naka-on ang Experimental Mode. Kung isa sa mga performance flag nito ang sanhi, i-off ito at subukan muli. Magre-restart ang launcher gamit ang karaniwang setting, at saka mo muling mapapatakbo ang laro.</string>
+    <string name="crash_experimental_action">I-off ang Experimental Mode at subukan muli</string>
 </resources>

@@ -616,4 +616,9 @@
     <string name="crash_report_log_show">إظهار تفاصيل السجل</string>
     <string name="crash_report_log_hide">إخفاء تفاصيل السجل</string>
     <string name="recorder_options_start">بدء التسجيل</string>
+    <string name="settings_game_experimental_summary">أداء توربو وتحميل سريع (تجريبي)</string>
+    <string name="settings_game_experimental_disclaimer">تفعيل هذا الوضع يفرض أقصى أداء وتخزينًا مؤقتًا مكثفًا. مناسب للهواتف القوية، وقد يسبب تعطلًا على بعض الأجهزة أو برامج التشغيل.</string>
+    <string name="crash_experimental_title">كان Experimental Mode قيد التشغيل</string>
+    <string name="crash_experimental_message">توقفت اللعبة أثناء تشغيل Experimental Mode. إذا كان السبب أحد إعدادات الأداء فيه، فأوقفه وحاول مرة أخرى. سيُعاد تشغيل المشغّل بالإعدادات القياسية، ثم يمكنك تشغيل اللعبة مجددًا.</string>
+    <string name="crash_experimental_action">إيقاف Experimental Mode والمحاولة مجددًا</string>
 </resources>

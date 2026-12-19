@@ -90,6 +90,7 @@ import com.natzxdev.oritylauncher.game.recorder.GameSurfaceRegistry
 import com.natzxdev.oritylauncher.game.renderer.Renderers
 import com.natzxdev.oritylauncher.game.renderer.renderers.KopperZinkRenderer
 import com.natzxdev.oritylauncher.game.version.installed.Version
+import com.natzxdev.oritylauncher.ority.ExperimentalModeManager
 import com.natzxdev.oritylauncher.setting.AllSettings
 import com.natzxdev.oritylauncher.terracotta.TerracottaVPNService
 import com.natzxdev.oritylauncher.ui.base.BaseAppCompatActivity
@@ -377,6 +378,10 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
                     val logPath = withLauncher {
                         getLogFile().absolutePath
                     }
+                    //Experimental Mode: log the failure internally and drop its fast-path caches
+                    //(both do nothing while the mode is OFF)
+                    ExperimentalModeManager.onGameFailed(exitCode, isSignal, logPath)
+                    withLauncher { (this as? GameLauncher)?.invalidateCachesAfterFailure() }
                     showExitMessage(
                         this@VMActivity,
                         exitCode,
@@ -400,7 +405,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
 
         window?.apply {
             setBackgroundDrawable(NativeColor.BLACK.toDrawable())
-            if (AllSettings.sustainedPerformance.getValue()) {
+            if (AllSettings.sustainedPerformance.getValue() || ExperimentalModeManager.isEnabled()) {
                 setSustainedPerformanceMode(true)
             }
             addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) // 防止系统息屏

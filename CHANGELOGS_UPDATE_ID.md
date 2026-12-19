@@ -1,17 +1,19 @@
-# Ority Launcher 1.1.1
+# Ority Launcher 1.2.0
 
 ### Baru
-- Perekam Layar: menekannya di Menu Game kini membuka menu pilihan dulu - resolusi (sama seperti game, 480p, 720p, 1080p, 1440p), FPS (24, 30, 60), kualitas (rendah, sedang, tinggi), dan audio (tanpa audio, mikrofon, atau audio game). Pilihan yang sama ada di Pengaturan > Game
-- Perekam Layar bisa merekam audio di dalam game saja (Android 10+, meminta izin tangkap layar setiap kali mulai merekam)
-- Layar crash menjelaskan penyebabnya (mod hilang, versi mod salah, error renderer, memori habis, Java salah) sesuai bahasa launcher, dengan tombol unduh mod hilang dari Modrinth sekali tap (file lama disimpan di mods_backup) dan detail log yang bisa dibuka
-- Tombol Saluran WhatsApp di halaman Tentang untuk info pembaruan dan pengumuman
-- Tombol on/off, radio button, checkbox, dan chip pilihan di Pengaturan dan seluruh launcher kini berwarna gradien saat aktif, mengikuti warna gradien dan warna kustom pilihanmu
-- Saat nonaktif, kontrol ini mengikuti mode Liquid Glass (kaca bening dengan garis tepi tipis), atau permukaan solid jika Liquid Glass mati
-- Pengaturan MobileGlues kini sesuai MobileGlues 2.0: opsi multi-draw memakai pengaturan baru "multidrawOrder"
-
-### Diubah
-- Promosi server Ority (IP, port, tombol Salin IP dan Website) dihapus dari halaman Tentang
+- Experimental Mode (Pengaturan > Game): "Turbo Performance & Fast Loading (Beta)". Saat aktif, launcher memakai cache classpath tanpa verifikasi ulang, melewati pengecekan file game setelah versi pernah terverifikasi, menyimpan cache pemindaian folder mods, memanaskan versi terpilih di latar belakang, menerapkan flag JVM turbo (G1GC, jeda GC singkat, compressed oops, pre-touch hanya jika RAM perangkat cukup), tweak Mesa (glthread, mode present mailbox) dan afinitas big core, menaikkan prioritas thread game, serta menghapus cache shader dan log lama secara senyap (tidak pernah menyentuh save atau mod). Default mati; mati = perilaku standar
+- Jika game keluar dengan error saat Experimental Mode aktif, layar crash menampilkan opsi "Matikan Experimental Mode dan coba lagi"
+- Paket ikon garis tipis baru dan bar Pengaturan yang lebih ringkas (hanya kategori yang terbuka menampilkan namanya)
+- Urutan Pengaturan disusun menurut frekuensi pakai: Game, Renderer, Kontrol, Gamepad, Manajer Kontrol, Manajer Java, Launcher, Tentang. Pengaturan kini dibuka di Game
+- Ikon baru di rail samping, kategori Download, tab dan aksi Menu Game
 
 ### Diperbaiki
-- Merekam tidak lagi menurunkan FPS game sebanyak sebelumnya: frame langsung diskalakan ke ukuran rekaman, thread perekam berprioritas rendah, dan laju frame stabil
-- Pengaturan MobileGlues yang ditulis MobileGlues sendiri (nilai teks) tidak lagi hilang saat disimpan dari launcher
+- Tips crash menampilkan teks "${ctx.javaVersion}" alih-alih versi Java
+- "Download Server Error" palsu pada log yang hanya memuat angka "502" atau "504"
+- Tips "Multiple Recipe Mods" dan Create/Flywheel palsu karena id mod cocok dengan sebagian id lain
+- Layar crash bisa membeku saat log besar dianalisis (kini dikerjakan di latar belakang)
+- Proxy TouchController tetap aktif setelah mod dihapus
+- Kemungkinan crash saat perangkat tidak melaporkan ekstensi EGL
+
+### Diubah
+- "-Xshare:auto" kini hanya diterapkan oleh Experimental Mode (memang default JVM)

@@ -145,6 +145,12 @@ object AllSettings : SettingsRegistry() {
     val skipGameIntegrityCheck = boolSetting("skipGameIntegrityCheck", false)
 
     /**
+     * Experimental Mode (Turbo Performance & Fast Loading, beta).
+     * Always OFF until the user turns it on; see ExperimentalModeManager.
+     */
+    val experimentalMode = boolSetting("experimentalMode", false)
+
+    /**
      * 版本自定义信息
      */
     val versionCustomInfo = stringSetting("versionCustomInfo", "${BuildKeys.LAUNCHER_IDENTIFIER}[zl_version]")

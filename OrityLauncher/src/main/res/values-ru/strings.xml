@@ -1323,4 +1323,9 @@
     <string name="crash_report_log_show">Показать детали лога</string>
     <string name="crash_report_log_hide">Скрыть детали лога</string>
     <string name="recorder_options_start">Начать запись</string>
+    <string name="settings_game_experimental_summary">Турбо-производительность и быстрая загрузка (бета)</string>
+    <string name="settings_game_experimental_disclaimer">Включение этого режима принудительно задаёт максимальную производительность и агрессивное кэширование. Подходит для мощных телефонов; на некоторых устройствах или драйверах возможны сбои.</string>
+    <string name="crash_experimental_title">Experimental Mode был включён</string>
+    <string name="crash_experimental_message">Игра остановилась при включённом Experimental Mode. Если причина в одном из его параметров производительности, выключите его и повторите попытку. Лаунчер перезапустится со стандартными настройками, после чего можно снова запустить игру.</string>
+    <string name="crash_experimental_action">Выключить Experimental Mode и повторить</string>
 </resources>

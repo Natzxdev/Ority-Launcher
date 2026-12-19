@@ -460,4 +460,9 @@
     <string name="crash_report_log_show">แสดงรายละเอียดบันทึก</string>
     <string name="crash_report_log_hide">ซ่อนรายละเอียดบันทึก</string>
     <string name="recorder_options_start">เริ่มบันทึก</string>
+    <string name="settings_game_experimental_summary">ประสิทธิภาพเทอร์โบและโหลดเร็ว (เบต้า)</string>
+    <string name="settings_game_experimental_disclaimer">การเปิดโหมดนี้จะบังคับใช้ประสิทธิภาพสูงสุดและการแคชแบบเข้มข้น เหมาะกับมือถือที่ทรงพลัง และอาจทำให้เกิดการแครชบนอุปกรณ์หรือไดรเวอร์บางรุ่น</string>
+    <string name="crash_experimental_title">Experimental Mode เปิดอยู่</string>
+    <string name="crash_experimental_message">เกมหยุดทำงานขณะที่ Experimental Mode เปิดอยู่ หากสาเหตุมาจากแฟลกประสิทธิภาพของโหมดนี้ ให้ปิดแล้วลองอีกครั้ง ตัวเปิดเกมจะรีสตาร์ตด้วยการตั้งค่ามาตรฐาน จากนั้นคุณสามารถเปิดเกมได้อีกครั้ง</string>
+    <string name="crash_experimental_action">ปิด Experimental Mode แล้วลองอีกครั้ง</string>
 </resources>

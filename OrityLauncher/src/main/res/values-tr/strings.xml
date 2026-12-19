@@ -1675,4 +1675,9 @@
     <string name="crash_report_log_show">Günlük ayrıntılarını göster</string>
     <string name="crash_report_log_hide">Günlük ayrıntılarını gizle</string>
     <string name="recorder_options_start">Kaydı başlat</string>
+    <string name="settings_game_experimental_summary">Turbo Performans ve Hızlı Yükleme (Beta)</string>
+    <string name="settings_game_experimental_disclaimer">Bu modu açmak maksimum performansı ve agresif önbelleği zorlar. Güçlü telefonlar için uygundur; bazı cihazlarda veya sürücülerde çökmelere yol açabilir.</string>
+    <string name="crash_experimental_title">Experimental Mode açıktı</string>
+    <string name="crash_experimental_message">Experimental Mode açıkken oyun durdu. Neden performans bayraklarından biriyse modu kapatıp tekrar deneyin. Başlatıcı standart ayarlarla yeniden başlar, ardından oyunu yeniden açabilirsiniz.</string>
+    <string name="crash_experimental_action">Experimental Mode özelliğini kapat ve tekrar dene</string>
 </resources>

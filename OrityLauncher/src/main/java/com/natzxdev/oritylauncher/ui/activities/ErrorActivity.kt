@@ -59,6 +59,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.activity.viewModels
+import androidx.lifecycle.lifecycleScope
+import com.natzxdev.oritylauncher.ority.ExperimentalModeManager
+import kotlinx.coroutines.Dispatchers
 import com.jakewharton.processphoenix.ProcessPhoenix
 import com.natzxdev.oritylauncher.R
 import com.natzxdev.oritylauncher.context.COPY_LABEL_LINK
@@ -175,38 +178,39 @@ class ErrorActivity : BaseAppCompatActivity() {
         val canRestart: Boolean = extras.getBoolean(BUNDLE_CAN_RESTART, true)
         val logExists = logFile.exists() && logFile.isFile
 
-        var crashReports: List<CrashReport> = emptyList()
-        var logTail = ""
-        val crashTips = if (jvmCrash != null && logExists) {
-            try {
-                val logContent = logFile.readText()
-                val mods = ModScanner.scanMods(jvmCrash.gameHome)
-                val crashCtx = CrashContext(
-                    exitCode = jvmCrash.code,
-                    isSignal = jvmCrash.isSignal,
-                    allocatedRamMb = jvmCrash.allocatedRamMb,
-                    renderer = jvmCrash.renderer,
-                    javaVersion = jvmCrash.javaVersion,
-                    gameHome = jvmCrash.gameHome,
-                    logContent = logContent,
-                    mods = mods
-                )
-                crashReports = try {
-                    CrashPatternParser.parse(crashCtx)
+        //Reading the whole log and opening every mod jar can take seconds on a big modpack,
+        //so the analysis runs off the main thread and the screen fills in when it is ready.
+        var crashReports by mutableStateOf<List<CrashReport>>(emptyList())
+        var logTail by mutableStateOf("")
+        var crashTips by mutableStateOf<List<CrashTip>>(emptyList())
+        if (jvmCrash != null && logExists) {
+            lifecycleScope.launch(Dispatchers.IO) {
+                try {
+                    val logContent = logFile.readText()
+                    val mods = ModScanner.scanMods(jvmCrash.gameHome)
+                    val crashCtx = CrashContext(
+                        exitCode = jvmCrash.code,
+                        isSignal = jvmCrash.isSignal,
+                        allocatedRamMb = jvmCrash.allocatedRamMb,
+                        renderer = jvmCrash.renderer,
+                        javaVersion = jvmCrash.javaVersion,
+                        gameHome = jvmCrash.gameHome,
+                        logContent = logContent,
+                        mods = mods
+                    )
+                    crashReports = try {
+                        CrashPatternParser.parse(crashCtx)
+                    } catch (_: Exception) {
+                        emptyList()
+                    }
+                    logTail = logContent.lineSequence().toList().takeLast(LOG_TAIL_LINES).joinToString("\n")
+                    crashTips = CrashAnalyzer.analyze(crashCtx)
                 } catch (_: Exception) {
-                    emptyList()
+                    //The crash screen still works without the analysis
                 }
-                logTail = logContent.lineSequence().toList().takeLast(LOG_TAIL_LINES).joinToString("\n")
-                CrashAnalyzer.analyze(crashCtx)
-            } catch (_: Exception) {
-                emptyList()
             }
-        } else {
-            emptyList()
         }
 
-        val reports = crashReports
-        val detailLog = logTail
         val gameHome = jvmCrash?.gameHome.orEmpty()
 
         setContent {
@@ -267,12 +271,21 @@ class ErrorActivity : BaseAppCompatActivity() {
                             text = errorMessage.messageBody,
                             style = MaterialTheme.typography.bodyMedium
                         )
-                        if (reports.isNotEmpty()) {
+                        //Experimental Mode was on during this crash: offer to turn it off and try again
+                        if (jvmCrash != null && ExperimentalModeManager.isEnabled()) {
+                            ExperimentalCrashCard(
+                                onDisableAndRetry = {
+                                    ExperimentalModeManager.disable()
+                                    ProcessPhoenix.triggerRebirth(this@ErrorActivity)
+                                }
+                            )
+                        }
+                        if (crashReports.isNotEmpty()) {
                             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                             CrashReportsSection(
-                                reports = reports,
+                                reports = crashReports,
                                 gameHome = gameHome,
-                                logTail = detailLog,
+                                logTail = logTail,
                                 onRestart = { ProcessPhoenix.triggerRebirth(this@ErrorActivity) }
                             )
                         }
@@ -299,6 +312,35 @@ class ErrorActivity : BaseAppCompatActivity() {
         data class Done(val text: String) : InstallUi
         data class NotFound(val text: String) : InstallUi
         data class Failed(val text: String) : InstallUi
+    }
+
+    @Composable
+    private fun ColumnScope.ExperimentalCrashCard(onDisableAndRetry: () -> Unit) {
+        Surface(
+            shape = RoundedCornerShape(12.dp),
+            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 8.dp)
+        ) {
+            Column(
+                modifier = Modifier.padding(12.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.crash_experimental_title),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.error
+                )
+                Text(
+                    text = stringResource(R.string.crash_experimental_message),
+                    style = MaterialTheme.typography.bodySmall
+                )
+                Button(onClick = onDisableAndRetry) {
+                    Text(text = stringResource(R.string.crash_experimental_action))
+                }
+            }
+        }
     }
 
     @Composable

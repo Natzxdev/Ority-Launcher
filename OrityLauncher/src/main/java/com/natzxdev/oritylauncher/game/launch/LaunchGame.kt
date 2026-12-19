@@ -37,6 +37,7 @@ import com.natzxdev.oritylauncher.game.version.installed.GraphicsApi
 import com.natzxdev.oritylauncher.game.version.installed.Version
 import com.natzxdev.oritylauncher.game.version.installed.VersionFolders
 import com.natzxdev.oritylauncher.game.version.mod.AllModReader
+import com.natzxdev.oritylauncher.ority.ExperimentalModeManager
 import com.natzxdev.oritylauncher.setting.AllSettings
 import com.natzxdev.oritylauncher.ui.AndroidStringText
 import com.natzxdev.oritylauncher.ui.activities.runGame
@@ -120,7 +121,8 @@ object LaunchGame {
             context = context,
             version = version.getVersionInfo()?.minecraftVersion ?: version.getVersionName(),
             customName = version.getVersionName(),
-            verifyIntegrity = !version.skipGameIntegrityCheck(),
+            //Experimental Mode also skips the check while the files are unchanged since the last verified launch
+            verifyIntegrity = !version.skipGameIntegrityCheck() && !ExperimentalModeManager.canSkipIntegrityCheck(version),
             mode = DownloadMode.VERIFY_AND_REPAIR,
             onCompletion = { task ->
                 task.updateProgress(-1f)
@@ -128,6 +130,10 @@ object LaunchGame {
                 checkEnableTouchProxy(version)
                 task.updateMessage(androidText(R.string.game_vulkan_check_title))
                 checkVulkanCapabilities(version, waitForVulkanChecker)
+
+                //Experimental Mode: remember the verified state, then clean old caches/logs before the JVM starts
+                ExperimentalModeManager.markVerified(version)
+                ExperimentalModeManager.silentCleanup(version.getGameDir())
 
                 runGame(context, version, account)
                 exitActivity()
@@ -148,12 +154,10 @@ object LaunchGame {
      */
     private suspend fun checkEnableTouchProxy(version: Version) {
         val modsDir = VersionFolders.MOD.getDir(version.getGameDir())
-        val reader = AllModReader(modsDir)
-        for (mod in reader.readAllLocals()) {
-            if (mod.id == "touchcontroller") {
-                version.enableTouchProxy = true
-                break
-            }
+        //The result is assigned (not only set to true), so removing the mod turns the proxy off again.
+        //Experimental Mode answers from a cache while the mods folder is unchanged.
+        version.enableTouchProxy = ExperimentalModeManager.hasTouchController(modsDir) {
+            AllModReader(modsDir).readAllLocals().any { it.id == "touchcontroller" }
         }
     }
 

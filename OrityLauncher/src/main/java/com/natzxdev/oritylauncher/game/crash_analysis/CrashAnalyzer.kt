@@ -12,7 +12,7 @@ object CrashAnalyzer {
         fun hasModName(name: String) = modNames.any { it.contains(name.lowercase()) }
 
         tips.addAll(analyzeExitCode(context))
-        tips.addAll(analyzeJvmCrashes(log))
+        tips.addAll(analyzeJvmCrashes(log, context.javaVersion))
         tips.addAll(analyzeMemoryIssues(log, context))
         tips.addAll(analyzeModLoadingIssues(log, mods))
         tips.addAll(analyzeFabricIssues(log, mods))
@@ -68,7 +68,7 @@ object CrashAnalyzer {
         return tips
     }
 
-    private fun analyzeJvmCrashes(log: String): List<CrashTip> {
+    private fun analyzeJvmCrashes(log: String, javaVersion: String): List<CrashTip> {
         val tips = mutableListOf<CrashTip>()
 
         if (log.contains("# Internal Error") || log.contains("# A fatal error has been detected")) {
@@ -84,7 +84,7 @@ object CrashAnalyzer {
             tips.add(
                 CrashTip(Severity.ERROR,
                     "Mod Compiled for Newer Java",
-                    "A mod was compiled for a newer version of Java than the one you are using (${"${'$'}{ctx.javaVersion}" ?: "unknown"}).",
+                    "A mod was compiled for a newer version of Java than the one you are using (${javaVersion.ifBlank { "unknown" }}).",
                     "Update your Java runtime to the latest version, or update the mod to a version compatible with your Java version.")
             )
         }
@@ -602,7 +602,7 @@ object CrashAnalyzer {
         }
 
         // Create + Flywheel
-        if (hasMod("create") && !hasMod("flywheel") && !hasMod("forge") && !hasMod("neoforge")) {
+        if (isModInstalled("create") && !hasMod("flywheel") && !hasMod("forge") && !hasMod("neoforge")) {
             val createVer = modVersion("create")
             tips.add(
                 CrashTip(Severity.WARNING,
@@ -613,7 +613,9 @@ object CrashAnalyzer {
         }
 
         // JEI + REI/EMI conflict
-        val recipeMods = listOf("jei", "rei", "emi").filter { hasMod(it) }
+        val recipeMods = listOf("jei" to "jei", "roughlyenoughitems" to "rei", "emi" to "emi")
+            .filter { (id, _) -> isModInstalled(id) }
+            .map { (_, label) -> label }
         if (recipeMods.size > 1) {
             tips.add(
                 CrashTip(Severity.WARNING,
@@ -815,7 +817,10 @@ object CrashAnalyzer {
             )
         }
 
-        if (log.contains("Server returned HTTP response code: 502") || log.contains("502") || log.contains("504")) {
+        if (
+            log.contains("HTTP response code: 502") || log.contains("HTTP response code: 504") ||
+            log.contains("502 Bad Gateway") || log.contains("504 Gateway Time")
+        ) {
             tips.add(
                 CrashTip(Severity.WARNING,
                     "Download Server Error",

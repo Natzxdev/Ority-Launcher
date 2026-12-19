@@ -124,15 +124,16 @@ fun SettingsScreen(
     }
 }
 
+//ordered by how often they are used: what you play with first, system tools last
 private val settingItems = listOf(
-    CategoryItem(NormalNavKey.Settings.Renderer, { CategoryIcon(R.drawable.ic_video_settings, R.string.settings_tab_renderer) }, R.string.settings_tab_renderer),
-    CategoryItem(NormalNavKey.Settings.Game, { CategoryIcon(R.drawable.ic_rocket_launch_filled, R.string.settings_tab_game) }, R.string.settings_tab_game),
-    CategoryItem(NormalNavKey.Settings.Control, { CategoryIcon(R.drawable.ic_videogame_asset_outlined, R.string.settings_tab_control) }, R.string.settings_tab_control),
-    CategoryItem(NormalNavKey.Settings.Gamepad, { CategoryIcon(R.drawable.ic_sports_esports_outlined, R.string.settings_tab_gamepad) }, R.string.settings_tab_gamepad),
-    CategoryItem(NormalNavKey.Settings.Launcher, { CategoryIcon(R.drawable.ic_setting_launcher, R.string.settings_tab_launcher) }, R.string.settings_tab_launcher),
-    CategoryItem(NormalNavKey.Settings.JavaManager, { CategoryIcon(R.drawable.ic_java, R.string.settings_tab_java_manage) }, R.string.settings_tab_java_manage, division = true),
-    CategoryItem(NormalNavKey.Settings.ControlManager, { CategoryIcon(R.drawable.ic_videogame_asset_outlined, R.string.settings_tab_control_manage) }, R.string.settings_tab_control_manage),
-    CategoryItem(NormalNavKey.Settings.AboutInfo, { CategoryIcon(R.drawable.ic_info_outlined, R.string.settings_tab_info_about) }, R.string.settings_tab_info_about, division = true)
+    CategoryItem(NormalNavKey.Settings.Game, { CategoryIcon(R.drawable.ic_o_game, R.string.settings_tab_game) }, R.string.settings_tab_game),
+    CategoryItem(NormalNavKey.Settings.Renderer, { CategoryIcon(R.drawable.ic_o_renderer, R.string.settings_tab_renderer) }, R.string.settings_tab_renderer),
+    CategoryItem(NormalNavKey.Settings.Control, { CategoryIcon(R.drawable.ic_o_control, R.string.settings_tab_control) }, R.string.settings_tab_control),
+    CategoryItem(NormalNavKey.Settings.Gamepad, { CategoryIcon(R.drawable.ic_o_gamepad, R.string.settings_tab_gamepad) }, R.string.settings_tab_gamepad),
+    CategoryItem(NormalNavKey.Settings.ControlManager, { CategoryIcon(R.drawable.ic_o_layout, R.string.settings_tab_control_manage) }, R.string.settings_tab_control_manage),
+    CategoryItem(NormalNavKey.Settings.JavaManager, { CategoryIcon(R.drawable.ic_o_java, R.string.settings_tab_java_manage) }, R.string.settings_tab_java_manage, division = true),
+    CategoryItem(NormalNavKey.Settings.Launcher, { CategoryIcon(R.drawable.ic_o_launcher, R.string.settings_tab_launcher) }, R.string.settings_tab_launcher),
+    CategoryItem(NormalNavKey.Settings.AboutInfo, { CategoryIcon(R.drawable.ic_o_info, R.string.settings_tab_info_about) }, R.string.settings_tab_info_about, division = true)
 )
 
 @Composable
@@ -146,7 +147,7 @@ private fun SettingsTopBar(
     val listState = rememberLazyListState()
     val selectedIndex = settingItems.indexOfFirst { it.key == settingsScreenKey }.let { index ->
         //the Turnip driver page is opened from Renderer, so keep Renderer marked
-        if (index < 0 && settingsScreenKey is NormalNavKey.Settings.TurnipDrivers) 0 else index
+        if (index < 0 && settingsScreenKey is NormalNavKey.Settings.TurnipDrivers) settingItems.indexOfFirst { it.key == NormalNavKey.Settings.Renderer } else index
     }
 
     //keep the open category in view when the bar is scrolled
@@ -172,19 +173,22 @@ private fun SettingsTopBar(
                         else Modifier.orityPill(pillShape)
                     )
                     .clickable { navigateTo(item.key) }
-                    .padding(horizontal = 14.dp),
+                    .padding(horizontal = if (selected) 16.dp else 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(if (selected) 8.dp else 0.dp)
             ) {
                 CompositionLocalProvider(LocalContentColor provides tint) {
                     item.icon()
-                    Text(
-                        text = stringResource(item.textRes),
-                        maxLines = 1,
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                        color = tint
-                    )
+                    //compact layout: only the open category shows its name, the rest are icon-only
+                    androidx.compose.animation.AnimatedVisibility(visible = selected) {
+                        Text(
+                            text = stringResource(item.textRes),
+                            maxLines = 1,
+                            style = MaterialTheme.typography.labelLarge,
+                            fontWeight = FontWeight.SemiBold,
+                            color = tint
+                        )
+                    }
                 }
             }
         }

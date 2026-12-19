@@ -1683,4 +1683,9 @@
     <string name="crash_report_log_show">Lihat detail log</string>
     <string name="crash_report_log_hide">Sembunyikan detail log</string>
     <string name="recorder_options_start">Mulai merekam</string>
+    <string name="settings_game_experimental_summary">Turbo Performance &amp; Fast Loading (Beta)</string>
+    <string name="settings_game_experimental_disclaimer">Mengaktifkan mode ini akan memaksa performa maksimal dan caching agresif. Cocok untuk HP bertenaga, bisa memicu crash pada perangkat/driver tertentu.</string>
+    <string name="crash_experimental_title">Experimental Mode sedang aktif</string>
+    <string name="crash_experimental_message">Game berhenti saat Experimental Mode aktif. Jika penyebabnya salah satu flag performanya, matikan lalu coba lagi. Launcher akan dimulai ulang dengan pengaturan standar, setelah itu kamu bisa menjalankan game lagi.</string>
+    <string name="crash_experimental_action">Matikan Experimental Mode dan coba lagi</string>
 </resources>

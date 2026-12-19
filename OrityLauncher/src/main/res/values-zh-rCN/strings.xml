@@ -1737,4 +1737,9 @@
     <string name="crash_report_log_show">显示日志详情</string>
     <string name="crash_report_log_hide">隐藏日志详情</string>
     <string name="recorder_options_start">开始录制</string>
+    <string name="settings_game_experimental_summary">极速性能与快速加载（测试版）</string>
+    <string name="settings_game_experimental_disclaimer">开启此模式将强制使用最高性能和激进缓存。适合高性能手机，在某些设备或驱动上可能导致崩溃。</string>
+    <string name="crash_experimental_title">Experimental Mode 处于开启状态</string>
+    <string name="crash_experimental_message">游戏在 Experimental Mode 开启时停止运行。如果是其中的性能参数导致的，请将其关闭后重试。启动器会以标准设置重新启动，之后即可再次启动游戏。</string>
+    <string name="crash_experimental_action">关闭 Experimental Mode 并重试</string>
 </resources>

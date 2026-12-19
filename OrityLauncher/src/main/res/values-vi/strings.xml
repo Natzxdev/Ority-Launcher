@@ -1736,4 +1736,9 @@
     <string name="crash_report_log_show">Hiện chi tiết nhật ký</string>
     <string name="crash_report_log_hide">Ẩn chi tiết nhật ký</string>
     <string name="recorder_options_start">Bắt đầu quay</string>
+    <string name="settings_game_experimental_summary">Hiệu năng Turbo và tải nhanh (Beta)</string>
+    <string name="settings_game_experimental_disclaimer">Bật chế độ này sẽ buộc hiệu năng tối đa và bộ nhớ đệm tích cực. Phù hợp với điện thoại mạnh, có thể gây crash trên một số thiết bị hoặc driver.</string>
+    <string name="crash_experimental_title">Experimental Mode đang bật</string>
+    <string name="crash_experimental_message">Trò chơi đã dừng khi Experimental Mode đang bật. Nếu nguyên nhân là một trong các cờ hiệu năng của chế độ này, hãy tắt đi và thử lại. Launcher sẽ khởi động lại với cài đặt tiêu chuẩn, sau đó bạn có thể chạy lại trò chơi.</string>
+    <string name="crash_experimental_action">Tắt Experimental Mode và thử lại</string>
 </resources>

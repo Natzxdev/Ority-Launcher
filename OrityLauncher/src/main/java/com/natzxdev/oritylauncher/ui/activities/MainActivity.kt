@@ -62,6 +62,7 @@ import com.natzxdev.oritylauncher.ui.activities.EXTRA_OPEN_LOG
 import com.natzxdev.oritylauncher.notification.NotificationManager
 import com.natzxdev.oritylauncher.path.PathManager
 import com.natzxdev.oritylauncher.path.URL_SUPPORT
+import com.natzxdev.oritylauncher.ority.ExperimentalModeManager
 import com.natzxdev.oritylauncher.setting.AllSettings
 import com.natzxdev.oritylauncher.ui.AndroidStringText
 import com.natzxdev.oritylauncher.ui.androidText
@@ -205,6 +206,13 @@ class MainActivity : BaseAppCompatActivity() {
         if (!isImporting && launcherUpgradeViewModel.operation == LauncherUpgradeOperation.None) {
             lifecycleScope.launch {
                 launcherUpgradeViewModel.checkOnAppStart()
+            }
+        }
+
+        //Experimental Mode: warm up the selected game version while the user is still on the dashboard
+        lifecycleScope.launch {
+            VersionsManager.currentVersion.collect { version ->
+                if (version != null) ExperimentalModeManager.prewarm(version)
             }
         }
 

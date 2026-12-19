@@ -135,4 +135,9 @@
     <string name="crash_report_log_show">خاتىرە تەپسىلاتىنى كۆرسەت</string>
     <string name="crash_report_log_hide">خاتىرە تەپسىلاتىنى يوشۇر</string>
     <string name="recorder_options_start">خاتىرىلەشنى باشلا</string>
+    <string name="settings_game_experimental_summary">تۇربو ئىقتىدار ۋە تېز يۈكلەش (Beta)</string>
+    <string name="settings_game_experimental_disclaimer">بۇ ھالەتنى ئاچسىڭىز ئەڭ يۇقىرى ئىقتىدار ۋە كۈچلۈك غەملەك (cache) مەجبۇرىي قوللىنىلىدۇ. كۈچلۈك تېلېفونلارغا ماس كېلىدۇ، بەزى ئۈسكۈنە ياكى قوزغاتقۇچلاردا يىمىرىلىش (crash) كەلتۈرۈپ چىقىرىشى مۇمكىن.</string>
+    <string name="crash_experimental_title">Experimental Mode ئوچۇق ئىدى</string>
+    <string name="crash_experimental_message">Experimental Mode ئوچۇق ھالەتتە ئويۇن توختاپ قالدى. سەۋەب ئۇنىڭ ئىقتىدار تەڭشەكلىرىنىڭ بىرى بولسا، ئۇنى تاقاپ قايتا سىناپ بېقىڭ. قوزغاتقۇچ ئۆلچەملىك تەڭشەك بىلەن قايتا قوزغىلىدۇ، ئاندىن ئويۇننى قايتا ئاچالايسىز.</string>
+    <string name="crash_experimental_action">Experimental Mode نى تاقاپ قايتا سىناش</string>
 </resources>

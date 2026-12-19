@@ -1752,4 +1752,11 @@
     <string name="crash_report_log_show">Show log details</string>
     <string name="crash_report_log_hide">Hide log details</string>
     <string name="recorder_options_start">Start recording</string>
+    <string name="settings_game_experimental_title" translatable="false">Experimental Mode</string>
+    <string name="settings_game_experimental_badge" translatable="false">TURBO</string>
+    <string name="settings_game_experimental_summary">Turbo Performance &amp; Fast Loading (Beta)</string>
+    <string name="settings_game_experimental_disclaimer">Enabling this mode forces maximum performance and aggressive caching. Suitable for powerful phones, and may cause crashes on certain devices or drivers.</string>
+    <string name="crash_experimental_title">Experimental Mode was on</string>
+    <string name="crash_experimental_message">The game stopped while Experimental Mode was on. If one of its performance flags caused this, turn it off and try again. The launcher restarts with standard settings, then you can launch the game again.</string>
+    <string name="crash_experimental_action">Turn off Experimental Mode and try again</string>
 </resources>

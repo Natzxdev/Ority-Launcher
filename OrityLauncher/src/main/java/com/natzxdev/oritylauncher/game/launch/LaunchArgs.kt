@@ -39,6 +39,7 @@ import com.natzxdev.oritylauncher.game.version.installed.VersionInfo
 import com.natzxdev.oritylauncher.game.version.installed.VersionInfoParser
 import com.natzxdev.oritylauncher.game.versioninfo.models.GameManifest
 import com.natzxdev.oritylauncher.path.LibPath
+import com.natzxdev.oritylauncher.ority.ExperimentalModeManager
 import com.natzxdev.oritylauncher.ority.OrityClasspathCache
 import com.natzxdev.oritylauncher.path.PathManager
 import com.natzxdev.oritylauncher.ui.screens.content.elements.QuickPlay
@@ -162,9 +163,8 @@ class LaunchArgs(
 
     private fun getJavaArgs(): List<String> {
         val argsList: MutableList<String> = ArrayList()
-        //Ority: explicit class-data sharing (default on HotSpot, so this is harmless).
-        //Placed first so user-provided JVM arguments can still override it.
-        argsList.add("-Xshare:auto")
+        //-Xshare:auto is no longer added here: it belongs to Experimental Mode (ExperimentalModeManager),
+        //so with the mode OFF the JVM starts with its own defaults.
 
         if (account.isLocalAccount()) {
             if (account.hasSkinFile || account.getCapeFile().exists()) {
@@ -299,7 +299,12 @@ class LaunchArgs(
         val signature = OrityClasspathCache.signature(
             version.getVersionName(), gameManifest, clientJar, File(getLibrariesHome())
         )
-        OrityClasspathCache.read(version.getVersionName(), signature)?.let {
+        //Experimental Mode trusts a matching cache without checking the jars on disk again.
+        OrityClasspathCache.read(
+            version.getVersionName(),
+            signature,
+            trustCache = ExperimentalModeManager.isEnabled()
+        )?.let {
             return it
         }
         val result = generateLaunchClassPathUncached(gameManifest)

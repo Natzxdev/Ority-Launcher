@@ -261,4 +261,9 @@
     <string name="crash_report_log_show">Mostra dettagli del log</string>
     <string name="crash_report_log_hide">Nascondi dettagli del log</string>
     <string name="recorder_options_start">Inizia a registrare</string>
+    <string name="settings_game_experimental_summary">Prestazioni Turbo e caricamento rapido (Beta)</string>
+    <string name="settings_game_experimental_disclaimer">Attivando questa modalità si forzano le massime prestazioni e una cache aggressiva. Adatta a telefoni potenti; può causare crash su alcuni dispositivi o driver.</string>
+    <string name="crash_experimental_title">Experimental Mode era attiva</string>
+    <string name="crash_experimental_message">Il gioco si è interrotto mentre Experimental Mode era attiva. Se la causa è uno dei suoi parametri di prestazione, disattivala e riprova. Il launcher si riavvia con le impostazioni standard, poi potrai avviare di nuovo il gioco.</string>
+    <string name="crash_experimental_action">Disattiva Experimental Mode e riprova</string>
 </resources>
