@@ -122,7 +122,14 @@ android {
                 "META-INF/DEPENDENCIES",
                 "META-INF/INDEX.LIST",
                 "META-INF/AL2.0",
-                "META-INF/LGPL2.1"
+                "META-INF/LGPL2.1",
+                //build-tool and multi-release leftovers that Android never reads
+                "META-INF/maven/**",
+                "META-INF/versions/**",
+                "META-INF/proguard/**",
+                "META-INF/com.android.tools/**",
+                "META-INF/native-image/**",
+                "**/*.kotlin_metadata"
             )
         }
         jniLibs {
