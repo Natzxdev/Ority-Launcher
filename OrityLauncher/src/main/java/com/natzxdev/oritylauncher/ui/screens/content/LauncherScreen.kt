@@ -437,7 +437,7 @@ private fun HomeOverlay(
             account = account,
             modifier = Modifier
                 .align(Alignment.TopEnd)
-                .padding(end = screenW * 0.05f, top = screenH * 0.11f)
+                .padding(end = screenW * 0.05f, top = screenH * 0.16f)
                 .size(width = screenW * 0.24f, height = screenH * 0.52f)
         )
 
