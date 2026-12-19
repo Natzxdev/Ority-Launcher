@@ -56,11 +56,17 @@ jobs:
           echo "Found $(ls ./apks/ | wc -l) APK file(s)"
           echo "Found $(ls ./mappings/ | wc -l) Mapping file(s)"
 
+            - name: Organize Artifacts
+        run: |
+          mkdir -p ./apks
+
+          find ./artifacts -name "*.apk" -type f -exec cp {} ./apks/ \;
+
+          echo "Found $(ls ./apks/ | wc -l) APK file(s)"
+
       - name: Upload To Release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.event.release.tag_name }}
-          files: |
-            ./apks/*.apk
-            ./mappings/*.zip
-          fail_on_unmatched_files: false
+          files: ./apks/*.apk
+          fail_on_unmatched_files: true
