@@ -74,11 +74,17 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
-          # archive:false tek dosya yükler ve zip yapmaz.
-          # Bu modda "name" parametresi dikkate alınmaz; artifact adı yüklenen dosyanın adı olur.
           name: release apk (${{ matrix.arch }})
           path: OrityLauncher/build/outputs/apk/release/*.apk
           archive: false
+
+      - name: Upload mapping for ${{ matrix.arch }}
+        if: inputs.variant == 'Release'
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: mapping-${{ matrix.arch }}
+          path: OrityLauncher/build/outputs/mapping/release/
 
       - name: Upload Debug APK for ${{ matrix.arch }}
         if: inputs.variant == 'Debug'
