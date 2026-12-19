@@ -8,3 +8,4 @@
 - The Settings icon in the side rail looked like a sun, it is now a gear
 - Settings tabs show their name again (1.2.0 hid the name until a tab was tapped), and the Game tab icon is a rocket instead of a star
 - Side menu labels on the home screen were cut off ("Pengat..."), the menu is wider and long names end with "..."
+- Page changes felt laggy or stuck for a moment. The old page now fades out and the new one fades in right after (same fade, same total time), the size animation was removed, and the home skin doll loads after the page has appeared

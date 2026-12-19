@@ -8,3 +8,4 @@
 - Ikon Pengaturan di rail samping mirip matahari, kini roda gigi
 - Tab Pengaturan menampilkan namanya lagi (1.2.0 menyembunyikan nama sampai tab ditekan), dan ikon tab Game kini roket, bukan bintang
 - Label menu samping di home terpotong ("Pengat..."), menu kini lebih lebar dan nama panjang diakhiri "..."
+- Pindah halaman terasa lag atau tersendat sebentar. Kini halaman lama memudar dulu lalu halaman baru muncul (fade yang sama, total waktu sama), animasi ukuran dihapus, dan doll skin di home dimuat setelah halaman tampil
