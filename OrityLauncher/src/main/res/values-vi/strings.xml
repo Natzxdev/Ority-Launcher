@@ -1741,4 +1741,10 @@
     <string name="crash_experimental_title">Experimental Mode đang bật</string>
     <string name="crash_experimental_message">Trò chơi đã dừng khi Experimental Mode đang bật. Nếu nguyên nhân là một trong các cờ hiệu năng của chế độ này, hãy tắt đi và thử lại. Launcher sẽ khởi động lại với cài đặt tiêu chuẩn, sau đó bạn có thể chạy lại trò chơi.</string>
     <string name="crash_experimental_action">Tắt Experimental Mode và thử lại</string>
+    <string name="ority_deck_tab_game">Game</string>
+    <string name="ority_deck_tab_controls">Điều khiển</string>
+    <string name="ority_deck_tab_mouse">Chuột</string>
+    <string name="ority_deck_tab_gamepad">Tay cầm</string>
+    <string name="ority_deck_tab_gesture">Cử chỉ</string>
+    <string name="ority_deck_tab_gyro">Con quay</string>
 </resources>

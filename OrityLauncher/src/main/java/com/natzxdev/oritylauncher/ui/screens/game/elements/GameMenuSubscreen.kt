@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -46,7 +47,9 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -57,6 +60,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.natzxdev.oritylauncher.R
 import com.natzxdev.oritylauncher.bridge.ZLBridge
+import com.natzxdev.oritylauncher.ority.ui.DeckPill
+import com.natzxdev.oritylauncher.ority.ui.DeckTab
+import com.natzxdev.oritylauncher.ority.ui.OrityGameDeck
 import com.natzxdev.oritylauncher.setting.AllSettings
 import com.natzxdev.oritylauncher.setting.enums.GestureActionType
 import com.natzxdev.oritylauncher.setting.enums.MouseControlMode
@@ -116,168 +122,96 @@ fun GameMenuSubscreen(
     onShowToast: (AndroidStringText, Int) -> Unit,
     onStartRecording: () -> Unit = {}
 ) {
-    val ctx = LocalContext.current
-    DualMenuSubscreen(
+    //page 0 = the game itself (overlay, display), pages 1..5 = the control pages
+    var deckTab by rememberSaveable { mutableIntStateOf(0) }
+    val deckTabs = listOf(
+        DeckTab(R.drawable.ic_o_game, stringResource(R.string.ority_deck_tab_game)),
+        DeckTab(R.drawable.ic_o_dashboard, stringResource(R.string.ority_deck_tab_controls)),
+        DeckTab(R.drawable.ic_o_mouse, stringResource(R.string.ority_deck_tab_mouse)),
+        DeckTab(R.drawable.ic_o_gamepad, stringResource(R.string.ority_deck_tab_gamepad)),
+        DeckTab(R.drawable.ic_o_touch, stringResource(R.string.ority_deck_tab_gesture)),
+        DeckTab(R.drawable.ic_o_rotate, stringResource(R.string.ority_deck_tab_gyro))
+    )
+
+    OrityGameDeck(
         state = state,
         closeScreen = closeScreen,
-        leftMenuContent = {
-            val pagerState = rememberPagerState(pageCount = { controlTabs.size })
-
-            LaunchedEffect(controlMenuTabIndex) {
-                pagerState.animateScrollToPage(controlMenuTabIndex)
-            }
-
-            Column {
-                //顶贴标签栏
-                SecondaryScrollableTabRow(
-                    selectedTabIndex = controlMenuTabIndex,
-                    edgePadding = 0.dp,
-                    minTabWidth = 58.dp,
-                    containerColor = cardTitleColor(),
-                ) {
-                    controlTabs.forEachIndexed { index, iconTab ->
-                        Tab(
-                            selected = index == controlMenuTabIndex,
-                            onClick = {
-                                onControlMenuTabChange(index)
-                            },
-                            icon = {
-                                Icon(
-                                    modifier = Modifier.size(iconTab.iconSize),
-                                    painter = painterResource(iconTab.iconRes),
-                                    contentDescription = null
-                                )
-                            }
-                        )
-                    }
-                }
-
-                HorizontalPager(
-                    state = pagerState,
-                    userScrollEnabled = false,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f, fill = false)
-                ) { page ->
-                    when (page) {
-                        0 -> {
-                            ControlOverview(
-                                modifier = Modifier.fillMaxSize(),
-                                closeScreen = closeScreen,
-                                onInputMethod = onInputMethod,
-                                onSendKeycode = onSendKeycode,
-                                onReplacementControl = onReplacementControl,
-                                onManageJoystick = onManageJoystick,
-                                onEditLayout = onEditLayout
-                            )
-                        }
-                        1 -> ControlMouse(modifier = Modifier.fillMaxSize())
-                        2 -> ControlGamepad(
-                            modifier = Modifier.fillMaxSize(),
-                            gamepadViewModel = gamepadViewModel
-                        )
-                        3 -> ControlGesture(modifier = Modifier.fillMaxSize())
-                        4 -> ControlGyroscope(modifier = Modifier.fillMaxSize())
-                    }
-                }
-            }
+        title = stringResource(R.string.game_menu_title),
+        tabs = deckTabs,
+        selectedTab = deckTab,
+        onSelectTab = { tab ->
+            deckTab = tab
+            if (tab >= 1) onControlMenuTabChange(tab - 1)
         },
-        rightMenuTitle = {
-            Text(
-                modifier = Modifier.padding(all = 8.dp),
-                text = stringResource(R.string.game_menu_title),
-                style = MaterialTheme.typography.titleMedium.copy(
-                    fontWeight = FontWeight.SemiBold,
-                    letterSpacing = 0.5.sp
-                )
+        quickActions = {
+            DeckPill(
+                icon = R.drawable.ic_o_stop,
+                text = stringResource(R.string.game_button_force_close),
+                onClick = onForceClose,
+                danger = true
             )
-        },
-        rightMenuContent = {
-            GameActionContent(
-                modifier = Modifier.weight(1f),
-                onForceClose = onForceClose,
-                onSwitchLog = onSwitchLog,
-                onOpenPerformanceFps = onOpenPerformanceFps,
-                onOpenPerformanceRam = onOpenPerformanceRam,
+            DeckPill(
+                icon = R.drawable.ic_o_terminal,
+                text = stringResource(R.string.game_menu_option_switch_log),
+                onClick = onSwitchLog
+            )
+            DeckPill(
+                icon = R.drawable.ic_o_record,
+                text = stringResource(R.string.game_menu_option_screen_recorder),
+                onClick = onStartRecording
+            )
+        }
+    ) { tab ->
+        when (tab) {
+            0 -> GameActionContent(
+                modifier = Modifier.fillMaxSize(),
                 enableTerracotta = enableTerracotta,
                 onOpenTerracottaMenu = onOpenTerracottaMenu,
                 onRefreshWindowSize = onRefreshWindowSize,
-                onShowToast = onShowToast,
-                onStartRecording = onStartRecording
+                onShowToast = onShowToast
             )
+            1 -> ControlOverview(
+                modifier = Modifier.fillMaxSize(),
+                closeScreen = closeScreen,
+                onInputMethod = onInputMethod,
+                onSendKeycode = onSendKeycode,
+                onReplacementControl = onReplacementControl,
+                onManageJoystick = onManageJoystick,
+                onEditLayout = onEditLayout
+            )
+            2 -> ControlMouse(modifier = Modifier.fillMaxSize())
+            3 -> ControlGamepad(
+                modifier = Modifier.fillMaxSize(),
+                gamepadViewModel = gamepadViewModel
+            )
+            4 -> ControlGesture(modifier = Modifier.fillMaxSize())
+            5 -> ControlGyroscope(modifier = Modifier.fillMaxSize())
         }
-    )
+    }
 }
 
 @Composable
 private fun GameActionContent(
-    onForceClose: () -> Unit,
-    onSwitchLog: () -> Unit,
-    onOpenPerformanceFps: () -> Unit,
-    onOpenPerformanceRam: () -> Unit,
     enableTerracotta: Boolean,
     onOpenTerracottaMenu: () -> Unit,
     onRefreshWindowSize: () -> Unit,
     onShowToast: (AndroidStringText, Int) -> Unit,
-    onStartRecording: () -> Unit = {},
     modifier: Modifier = Modifier,
     color: Color = cardColor(false),
     contentColor: Color = onCardColor(),
 ) {
-    val listState = rememberLazyListState()
-    LazyColumn(
-        modifier = modifier.lazyScrollWithBar(listState),
-        state = listState,
-        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
-        //three quick actions side by side: Force Close (red), Log Output, Screen Recorder
-        item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                MenuActionTile(
-                    modifier = Modifier.weight(1f),
-                    iconRes = R.drawable.ic_o_stop,
-                    text = stringResource(R.string.game_button_force_close),
-                    onClick = onForceClose,
-                    color = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.75f),
-                    contentColor = MaterialTheme.colorScheme.onErrorContainer
-                )
-                MenuActionTile(
-                    modifier = Modifier.weight(1f),
-                    iconRes = R.drawable.ic_o_terminal,
-                    text = stringResource(R.string.game_menu_option_switch_log),
-                    onClick = onSwitchLog,
-                    color = color,
-                    contentColor = contentColor
-                )
-                MenuActionTile(
-                    modifier = Modifier.weight(1f),
-                    iconRes = R.drawable.ic_o_record,
-                    text = stringResource(R.string.game_menu_option_screen_recorder),
-                    onClick = onStartRecording,
-                    color = color,
-                    contentColor = contentColor
-                )
-            }
-        }
-
-        //multiplayer menu, only when enabled
-        if (enableTerracotta) {
-            item {
-                MenuTextButton(
-                    modifier = Modifier.fillMaxWidth(),
-                    text = stringResource(R.string.terracotta_menu),
-                    onClick = onOpenTerracottaMenu,
-                    color = color,
-                    contentColor = contentColor,
-                    alignStart = true
-                )
-            }
-        }
-
+    //two columns: what is drawn over the game on the left, how the game is drawn on the right
+    Row(modifier = modifier) {
+        val leftState = rememberLazyListState()
+        LazyColumn(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight()
+                .lazyScrollWithBar(leftState),
+            state = leftState,
+            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
         item { MenuSectionHeader(text = stringResource(R.string.ority_menu_section_overlay)) }
         item {
             MenuSwitchButton(
@@ -337,7 +271,18 @@ private fun GameActionContent(
                 enabled = AllSettings.showMenuBall.state
             )
         }
+        }
 
+        val rightState = rememberLazyListState()
+        LazyColumn(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight()
+                .lazyScrollWithBar(rightState),
+            state = rightState,
+            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
         item { MenuSectionHeader(text = stringResource(R.string.ority_menu_section_display)) }
         item {
             MenuSliderLayout(
@@ -366,6 +311,22 @@ private fun GameActionContent(
                 color = color,
                 contentColor = contentColor
             )
+        }
+
+        //multiplayer menu, only when enabled
+        if (enableTerracotta) {
+            item {
+                MenuTextButton(
+                    modifier = Modifier.fillMaxWidth(),
+                    text = stringResource(R.string.terracotta_menu),
+                    onClick = onOpenTerracottaMenu,
+                    color = color,
+                    contentColor = contentColor,
+                    alignStart = true
+                )
+            }
+        }
+
         }
     }
 }

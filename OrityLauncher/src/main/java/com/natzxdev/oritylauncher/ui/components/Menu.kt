@@ -34,6 +34,8 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.BorderStroke
+import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -347,6 +349,15 @@ fun MenuTextButton(
         )
 
         appendLayout?.invoke()
+        if (alignStart && appendLayout == null) {
+            Text(
+                modifier = Modifier
+                    .padding(end = 16.dp)
+                    .alpha(if (enabled) 0.5f else DisabledAlpha),
+                text = "›",
+                style = MaterialTheme.typography.titleMedium
+            )
+        }
     }
 }
 
@@ -744,7 +755,8 @@ fun MenuButtonLayout(
         color = color,
         contentColor = contentColor,
         enabled = enabled,
-        onClick = onClick
+        onClick = onClick,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f))
     ) {
         Row(
             modifier = Modifier
@@ -757,24 +769,41 @@ fun MenuButtonLayout(
     }
 }
 
-/** Small spaced-caps label that starts a group of menu items. */
+/** A group title: a short gradient bar, spaced caps and a hairline that runs to the edge. */
 @Composable
 fun MenuSectionHeader(
     text: String,
     modifier: Modifier = Modifier
 ) {
-    Text(
+    val gradient = LocalOrityGradient.current
+    Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = 6.dp, top = 8.dp, bottom = 0.dp),
-        text = text.uppercase(),
-        style = MaterialTheme.typography.labelSmall.copy(
-            letterSpacing = 1.5.sp,
-            fontWeight = FontWeight.SemiBold
-        ),
-        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.9f),
-        maxLines = 1
-    )
+            .padding(start = 4.dp, top = 8.dp, bottom = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(width = 4.dp, height = 14.dp)
+                .background(gradient.vertical(), RoundedCornerShape(2.dp))
+        )
+        Text(
+            text = text.uppercase(),
+            style = MaterialTheme.typography.labelSmall.copy(
+                letterSpacing = 1.5.sp,
+                fontWeight = FontWeight.Bold
+            ),
+            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.85f),
+            maxLines = 1
+        )
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .height(1.dp)
+                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f))
+        )
+    }
 }
 
 /** Square action tile: icon on top, short label below. */

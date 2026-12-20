@@ -1680,4 +1680,10 @@
     <string name="crash_experimental_title">Experimental Mode açıktı</string>
     <string name="crash_experimental_message">Experimental Mode açıkken oyun durdu. Neden performans bayraklarından biriyse modu kapatıp tekrar deneyin. Başlatıcı standart ayarlarla yeniden başlar, ardından oyunu yeniden açabilirsiniz.</string>
     <string name="crash_experimental_action">Experimental Mode özelliğini kapat ve tekrar dene</string>
+    <string name="ority_deck_tab_game">Oyun</string>
+    <string name="ority_deck_tab_controls">Kontroller</string>
+    <string name="ority_deck_tab_mouse">Fare</string>
+    <string name="ority_deck_tab_gamepad">Oyun kolu</string>
+    <string name="ority_deck_tab_gesture">Hareket</string>
+    <string name="ority_deck_tab_gyro">Jiroskop</string>
 </resources>

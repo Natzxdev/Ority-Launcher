@@ -465,4 +465,10 @@
     <string name="crash_experimental_title">Experimental Mode เปิดอยู่</string>
     <string name="crash_experimental_message">เกมหยุดทำงานขณะที่ Experimental Mode เปิดอยู่ หากสาเหตุมาจากแฟลกประสิทธิภาพของโหมดนี้ ให้ปิดแล้วลองอีกครั้ง ตัวเปิดเกมจะรีสตาร์ตด้วยการตั้งค่ามาตรฐาน จากนั้นคุณสามารถเปิดเกมได้อีกครั้ง</string>
     <string name="crash_experimental_action">ปิด Experimental Mode แล้วลองอีกครั้ง</string>
+    <string name="ority_deck_tab_game">เกม</string>
+    <string name="ority_deck_tab_controls">ควบคุม</string>
+    <string name="ority_deck_tab_mouse">เมาส์</string>
+    <string name="ority_deck_tab_gamepad">จอยเกม</string>
+    <string name="ority_deck_tab_gesture">ท่าทาง</string>
+    <string name="ority_deck_tab_gyro">ไจโร</string>
 </resources>

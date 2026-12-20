@@ -1759,4 +1759,10 @@
     <string name="crash_experimental_title">Experimental Mode was on</string>
     <string name="crash_experimental_message">The game stopped while Experimental Mode was on. If one of its performance flags caused this, turn it off and try again. The launcher restarts with standard settings, then you can launch the game again.</string>
     <string name="crash_experimental_action">Turn off Experimental Mode and try again</string>
+    <string name="ority_deck_tab_game">Game</string>
+    <string name="ority_deck_tab_controls">Controls</string>
+    <string name="ority_deck_tab_mouse">Mouse</string>
+    <string name="ority_deck_tab_gamepad">Gamepad</string>
+    <string name="ority_deck_tab_gesture">Gesture</string>
+    <string name="ority_deck_tab_gyro">Gyro</string>
 </resources>

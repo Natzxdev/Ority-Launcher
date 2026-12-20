@@ -1120,4 +1120,10 @@
     <string name="crash_experimental_title">Experimental Mode estaba activado</string>
     <string name="crash_experimental_message">El juego se detuvo mientras Experimental Mode estaba activado. Si la causa es alguno de sus parámetros de rendimiento, desactívalo e inténtalo de nuevo. El launcher se reiniciará con la configuración estándar y después podrás iniciar el juego otra vez.</string>
     <string name="crash_experimental_action">Desactivar Experimental Mode e intentar de nuevo</string>
+    <string name="ority_deck_tab_game">Juego</string>
+    <string name="ority_deck_tab_controls">Controles</string>
+    <string name="ority_deck_tab_mouse">Ratón</string>
+    <string name="ority_deck_tab_gamepad">Mando</string>
+    <string name="ority_deck_tab_gesture">Gestos</string>
+    <string name="ority_deck_tab_gyro">Giroscopio</string>
 </resources>

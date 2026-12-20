@@ -1688,4 +1688,10 @@
     <string name="crash_experimental_title">Experimental Mode sedang aktif</string>
     <string name="crash_experimental_message">Game berhenti saat Experimental Mode aktif. Jika penyebabnya salah satu flag performanya, matikan lalu coba lagi. Launcher akan dimulai ulang dengan pengaturan standar, setelah itu kamu bisa menjalankan game lagi.</string>
     <string name="crash_experimental_action">Matikan Experimental Mode dan coba lagi</string>
+    <string name="ority_deck_tab_game">Game</string>
+    <string name="ority_deck_tab_controls">Kontrol</string>
+    <string name="ority_deck_tab_mouse">Mouse</string>
+    <string name="ority_deck_tab_gamepad">Gamepad</string>
+    <string name="ority_deck_tab_gesture">Gestur</string>
+    <string name="ority_deck_tab_gyro">Giroskop</string>
 </resources>

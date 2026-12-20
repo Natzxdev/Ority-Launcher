@@ -621,4 +621,10 @@
     <string name="crash_experimental_title">كان Experimental Mode قيد التشغيل</string>
     <string name="crash_experimental_message">توقفت اللعبة أثناء تشغيل Experimental Mode. إذا كان السبب أحد إعدادات الأداء فيه، فأوقفه وحاول مرة أخرى. سيُعاد تشغيل المشغّل بالإعدادات القياسية، ثم يمكنك تشغيل اللعبة مجددًا.</string>
     <string name="crash_experimental_action">إيقاف Experimental Mode والمحاولة مجددًا</string>
+    <string name="ority_deck_tab_game">اللعبة</string>
+    <string name="ority_deck_tab_controls">التحكم</string>
+    <string name="ority_deck_tab_mouse">الماوس</string>
+    <string name="ority_deck_tab_gamepad">يد التحكم</string>
+    <string name="ority_deck_tab_gesture">الإيماءات</string>
+    <string name="ority_deck_tab_gyro">الجيروسكوب</string>
 </resources>

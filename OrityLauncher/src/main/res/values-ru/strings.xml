@@ -1328,4 +1328,10 @@
     <string name="crash_experimental_title">Experimental Mode был включён</string>
     <string name="crash_experimental_message">Игра остановилась при включённом Experimental Mode. Если причина в одном из его параметров производительности, выключите его и повторите попытку. Лаунчер перезапустится со стандартными настройками, после чего можно снова запустить игру.</string>
     <string name="crash_experimental_action">Выключить Experimental Mode и повторить</string>
+    <string name="ority_deck_tab_game">Игра</string>
+    <string name="ority_deck_tab_controls">Управление</string>
+    <string name="ority_deck_tab_mouse">Мышь</string>
+    <string name="ority_deck_tab_gamepad">Геймпад</string>
+    <string name="ority_deck_tab_gesture">Жесты</string>
+    <string name="ority_deck_tab_gyro">Гиро</string>
 </resources>

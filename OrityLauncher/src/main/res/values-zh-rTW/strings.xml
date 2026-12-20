@@ -1407,4 +1407,10 @@
     <string name="crash_experimental_title">Experimental Mode 處於開啟狀態</string>
     <string name="crash_experimental_message">遊戲在 Experimental Mode 開啟時停止運作。若是其中的效能參數所致，請將其關閉後重試。啟動器會以標準設定重新啟動，之後即可再次啟動遊戲。</string>
     <string name="crash_experimental_action">關閉 Experimental Mode 並重試</string>
+    <string name="ority_deck_tab_game">遊戲</string>
+    <string name="ority_deck_tab_controls">控制</string>
+    <string name="ority_deck_tab_mouse">滑鼠</string>
+    <string name="ority_deck_tab_gamepad">手把</string>
+    <string name="ority_deck_tab_gesture">手勢</string>
+    <string name="ority_deck_tab_gyro">陀螺儀</string>
 </resources>

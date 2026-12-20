@@ -342,4 +342,10 @@
     <string name="crash_experimental_title">Naka-on ang Experimental Mode</string>
     <string name="crash_experimental_message">Huminto ang laro habang naka-on ang Experimental Mode. Kung isa sa mga performance flag nito ang sanhi, i-off ito at subukan muli. Magre-restart ang launcher gamit ang karaniwang setting, at saka mo muling mapapatakbo ang laro.</string>
     <string name="crash_experimental_action">I-off ang Experimental Mode at subukan muli</string>
+    <string name="ority_deck_tab_game">Laro</string>
+    <string name="ority_deck_tab_controls">Kontrol</string>
+    <string name="ority_deck_tab_mouse">Mouse</string>
+    <string name="ority_deck_tab_gamepad">Gamepad</string>
+    <string name="ority_deck_tab_gesture">Galaw</string>
+    <string name="ority_deck_tab_gyro">Gyro</string>
 </resources>
