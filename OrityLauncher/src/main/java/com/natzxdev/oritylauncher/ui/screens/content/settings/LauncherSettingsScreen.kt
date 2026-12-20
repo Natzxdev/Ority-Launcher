@@ -86,7 +86,6 @@ import com.natzxdev.oritylauncher.path.PathManager
 import com.natzxdev.oritylauncher.setting.AllSettings
 import com.natzxdev.oritylauncher.setting.enums.AppLanguage
 import com.natzxdev.oritylauncher.setting.enums.BackgroundBlur
-import com.natzxdev.oritylauncher.setting.enums.DarkMode
 import com.natzxdev.oritylauncher.setting.enums.HomePageType
 import com.natzxdev.oritylauncher.setting.enums.MirrorSourceType
 import com.natzxdev.oritylauncher.setting.enums.applyLanguage
@@ -271,15 +270,6 @@ fun LauncherSettingsScreen(
                     )
 
                     OrityAppearanceCards(modifier = Modifier.fillMaxWidth())
-
-                    ListSettingsCard(
-                        modifier = Modifier.fillMaxWidth(),
-                        position = CardPosition.Middle,
-                        unit = AllSettings.launcherDarkMode,
-                        items = DarkMode.entries,
-                        title = stringResource(R.string.settings_launcher_dark_mode_title),
-                        getItemText = { stringResource(it.textRes) }
-                    )
 
                     ListSettingsCard(
                         modifier = Modifier.fillMaxWidth(),

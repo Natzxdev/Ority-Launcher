@@ -78,16 +78,7 @@ data class NativeColorScheme(
 /**
  * 判断当前是否为暗色主题
  */
-fun isDarkTheme(context: Context): Boolean {
-    return when (AllSettings.launcherDarkMode.state) {
-        DarkMode.Enable -> true
-        DarkMode.Disable -> false
-        DarkMode.FollowSystem -> {
-            val nightModeFlags = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
-            nightModeFlags == Configuration.UI_MODE_NIGHT_YES
-        }
-    }
-}
+fun isDarkTheme(@Suppress("UNUSED_PARAMETER") context: Context): Boolean = true //always dark
 
 /**
  * 从当前主题设置生成原生主题配色调色板

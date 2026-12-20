@@ -42,13 +42,4 @@ enum class DarkMode(val textRes: Int) {
  * 但引入了启动器的设置系统的干预
  */
 @Composable
-fun isLauncherInDarkTheme(): Boolean {
-    val value = AllSettings.launcherDarkMode.state
-    return key(value) {
-        when (value) {
-            DarkMode.Enable -> true
-            DarkMode.Disable -> false
-            DarkMode.FollowSystem -> isSystemInDarkTheme()
-        }
-    }
-}
+fun isLauncherInDarkTheme(): Boolean = true //the launcher is always dark, there is no light mode anymore

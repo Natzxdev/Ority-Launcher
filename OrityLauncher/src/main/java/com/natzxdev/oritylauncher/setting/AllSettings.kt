@@ -405,7 +405,7 @@ object AllSettings : SettingsRegistry() {
     /**
      * Ority: liquid glass mode (translucent glass surfaces)
      */
-    val orityLiquidGlass = boolSetting("orityLiquidGlass", false)
+    val orityLiquidGlass = boolSetting("orityLiquidGlass", true)
 
 
 
