@@ -1,10 +1,6 @@
 /*
  * Ority Launcher
- * Copyright (C) 2026 NatzxDev
- *
- * Ority Launcher is an unofficial modification of Zalith Launcher 2 Plus,
- * which is itself derived from Zalith Launcher 2 (Copyright (C) 2025 MovTery
- * and contributors).
+ * Copyright (C) 2026 Natzxdev and Ority Team
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -13,13 +9,12 @@
  *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ * See the GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/gpl-3.0.txt>.
  */
-
 
 package com.natzxdev.oritylauncher.ority
 
