@@ -12,3 +12,4 @@
 - Install dialog redesigned as a step timeline with an overall progress bar
 - Smoother games: batched game log, ring-buffered log lines, launcher UI idles and image memory is released while a game runs
 - Custom gradient colors can now be picked with a color picker (tap the color dot), besides typing the hex
+- Vulkan Mode: a switch above Global Renderer runs the game on Vulkan (Zink) for smoother play on any Minecraft version, with automatic fallback if the phone has no Vulkan

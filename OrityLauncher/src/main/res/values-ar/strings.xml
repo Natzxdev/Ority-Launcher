@@ -657,4 +657,7 @@
     <string name="ority_ai_key_freemodel">FreeModel API key</string>
     <string name="ority_renderer_auto">تلقائي (موصى به)</string>
     <string name="ority_renderer_auto_summary">يختار أفضل عارض لهذا الهاتف وإصدار اللعبة بإعدادات آمنة وقليلة الأخطاء.</string>
+    <string name="ority_vulkan_title">وضع Vulkan</string>
+    <string name="ority_vulkan_summary">يشغّل اللعبة عبر Vulkan (Zink) لأداء أسلس في أي إصدار. يتجاوز العارض أدناه أثناء التفعيل.</string>
+    <string name="ority_vulkan_unsupported">هذا الهاتف لا يدعم Vulkan، لذا سيُستخدم العارض العادي.</string>
 </resources>

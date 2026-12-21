@@ -1368,4 +1368,7 @@
     <string name="ority_ai_key_freemodel">FreeModel API key</string>
     <string name="ority_renderer_auto">Automático (recomendado)</string>
     <string name="ority_renderer_auto_summary">Escolhe o melhor renderer para este celular e versão do jogo, com configurações seguras e com poucos bugs.</string>
+    <string name="ority_vulkan_title">Modo Vulkan</string>
+    <string name="ority_vulkan_summary">Executa o jogo com Vulkan (Zink) para ficar mais fluido em qualquer versão. Substitui o renderer abaixo enquanto estiver ativo.</string>
+    <string name="ority_vulkan_unsupported">Este celular não oferece suporte a Vulkan, então o renderer normal é usado.</string>
 </resources>

@@ -1778,4 +1778,7 @@
     <string name="ority_ai_key_freemodel">FreeModel API key</string>
     <string name="ority_renderer_auto">自动（推荐）</string>
     <string name="ority_renderer_auto_summary">为此手机和游戏版本自动选择最合适的渲染器，并使用安全、少 Bug 的设置。</string>
+    <string name="ority_vulkan_title">Vulkan 模式</string>
+    <string name="ority_vulkan_summary">使用 Vulkan（Zink）运行游戏，任何版本都更流畅。开启时将覆盖下方的渲染器。</string>
+    <string name="ority_vulkan_unsupported">此手机不支持 Vulkan，将使用普通渲染器。</string>
 </resources>

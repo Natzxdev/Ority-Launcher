@@ -378,4 +378,7 @@
     <string name="ority_ai_key_freemodel">FreeModel API key</string>
     <string name="ority_renderer_auto">Auto (inirerekomenda)</string>
     <string name="ority_renderer_auto_summary">Pinipili ang pinakamahusay na renderer para sa teleponong ito at bersyon ng laro, na may ligtas na settings.</string>
+    <string name="ority_vulkan_title">Vulkan Mode</string>
+    <string name="ority_vulkan_summary">Pinapatakbo ang laro gamit ang Vulkan (Zink) para mas maayos sa anumang bersyon. Pinapalitan ang renderer sa ibaba habang naka-on.</string>
+    <string name="ority_vulkan_unsupported">Hindi sinusuportahan ng teleponong ito ang Vulkan, kaya ang normal na renderer ang gagamitin.</string>
 </resources>

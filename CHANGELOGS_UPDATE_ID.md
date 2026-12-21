@@ -12,3 +12,4 @@
 - Dialog instalasi didesain ulang sebagai linimasa langkah dengan bar progres keseluruhan
 - Game lebih mulus: log game dikirim per batch, baris log memakai ring buffer, UI launcher istirahat dan memori gambar dilepas saat game berjalan
 - Warna gradien kustom kini bisa dipilih dengan pemilih warna (ketuk titik warna), selain mengetik hex
+- Mode Vulkan: saklar di atas Perender Global menjalankan game dengan Vulkan (Zink) agar lebih lancar di versi Minecraft apa pun, otomatis kembali normal jika HP tidak mendukung Vulkan

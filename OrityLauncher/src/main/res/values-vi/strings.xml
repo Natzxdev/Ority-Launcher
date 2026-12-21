@@ -1777,4 +1777,7 @@
     <string name="ority_ai_key_freemodel">FreeModel API key</string>
     <string name="ority_renderer_auto">Tự động (khuyên dùng)</string>
     <string name="ority_renderer_auto_summary">Chọn renderer tốt nhất cho điện thoại và phiên bản game này, với cài đặt an toàn, ít lỗi.</string>
+    <string name="ority_vulkan_title">Chế độ Vulkan</string>
+    <string name="ority_vulkan_summary">Chạy game bằng Vulkan (Zink) để mượt hơn ở mọi phiên bản. Khi bật sẽ thay thế renderer bên dưới.</string>
+    <string name="ority_vulkan_unsupported">Điện thoại này không hỗ trợ Vulkan nên dùng renderer thường.</string>
 </resources>

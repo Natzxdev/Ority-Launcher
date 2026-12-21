@@ -79,6 +79,7 @@ import com.natzxdev.oritylauncher.game.renderer.RendererInterface
 import com.natzxdev.oritylauncher.game.renderer.Renderers
 import com.natzxdev.oritylauncher.game.renderer.renderers.KopperZinkRenderer
 import com.natzxdev.oritylauncher.game.renderer.renderers.OrityAutoRenderer
+import com.natzxdev.oritylauncher.game.renderer.renderers.OrityVulkanMode
 import com.natzxdev.oritylauncher.game.version.installed.GraphicsApi
 import com.natzxdev.oritylauncher.path.URL_CLOUD_DRIVE_DRIVER_PLUGINS
 import com.natzxdev.oritylauncher.path.URL_CLOUD_RENDERER_PLUGINS
@@ -185,9 +186,21 @@ fun RendererSettingsScreen(
                     }
                     var showV2ConfigDialog by remember { mutableStateOf(false) }
 
-                    ListSettingsCard(
+                    val vulkanSupported = remember { OrityVulkanMode.isSupported() }
+                    SwitchSettingsCard(
                         modifier = Modifier.fillMaxWidth(),
                         position = CardPosition.Top,
+                        unit = AllSettings.orityVulkanMode,
+                        title = stringResource(R.string.ority_vulkan_title),
+                        summary = stringResource(
+                            if (vulkanSupported) R.string.ority_vulkan_summary else R.string.ority_vulkan_unsupported
+                        ),
+                        enabled = vulkanSupported
+                    )
+
+                    ListSettingsCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        position = CardPosition.Middle,
                         unit = AllSettings.renderer,
                         items = Renderers.getRenderers(),
                         title = stringResource(R.string.settings_renderer_global_renderer_title),
