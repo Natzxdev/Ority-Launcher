@@ -32,6 +32,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -81,6 +82,7 @@ fun OrityGameDeck(
     selectedTab: Int,
     onSelectTab: (Int) -> Unit,
     quickActions: @Composable ColumnScope.() -> Unit,
+    topActions: @Composable RowScope.() -> Unit = {},
     content: @Composable (tab: Int) -> Unit
 ) {
     val visible = state == MenuState.SHOW
@@ -177,7 +179,7 @@ fun OrityGameDeck(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(44.dp)
+                                .height(56.dp)
                                 .padding(horizontal = 18.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -189,11 +191,14 @@ fun OrityGameDeck(
                                     .background(gradient.vertical(), CircleShape)
                             )
                             Text(
+                                modifier = Modifier.weight(1f),
                                 text = tabs.getOrNull(selectedTab)?.label.orEmpty(),
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.SemiBold,
                                 maxLines = 1
                             )
+                            //top right corner: Force Close and Log
+                            topActions()
                         }
                         Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                             content(selectedTab)
@@ -261,7 +266,7 @@ fun DeckPill(
     val content = if (danger) MaterialTheme.colorScheme.onErrorContainer
     else MaterialTheme.colorScheme.onSurface
     Surface(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier,
         onClick = onClick,
         shape = CircleShape,
         color = container,

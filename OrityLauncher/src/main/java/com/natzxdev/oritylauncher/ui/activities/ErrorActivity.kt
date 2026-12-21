@@ -198,7 +198,7 @@ class ErrorActivity : BaseAppCompatActivity() {
                 val res = OrityAiAnalyzer.analyze(ctx, cacheDir, aiLanguage)
                 aiState = res.fold(
                     onSuccess = { AiUiState.Done(it) },
-                    onFailure = { AiUiState.Failed((it.message ?: it.javaClass.simpleName).take(120)) }
+                    onFailure = { AiUiState.Failed((it.message ?: it.javaClass.simpleName).take(400)) }
                 )
             }
         }

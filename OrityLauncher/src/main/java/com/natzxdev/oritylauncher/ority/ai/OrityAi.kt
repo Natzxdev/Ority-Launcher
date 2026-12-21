@@ -215,7 +215,7 @@ Rules: be specific and accurate, use exact mod ids from the data, never invent m
             setBody(body)
         }
         val text = resp.bodyAsText()
-        if (!resp.status.isSuccess()) error("HTTP " + resp.status.value)
+        if (!resp.status.isSuccess()) error("HTTP " + resp.status.value + " " + text.take(200))
         val obj = json.parseToJsonElement(text).jsonObject
         (obj["provider"]?.jsonPrimitive?.contentOrNull ?: "proxy") to
             (obj["text"]?.jsonPrimitive?.contentOrNull ?: error("empty"))
@@ -226,7 +226,7 @@ Rules: be specific and accurate, use exact mod ids from the data, never invent m
             val body = buildJsonObject {
                 put("model", model)
                 put("temperature", 0.1)
-                put("max_tokens", 700)
+                put("max_tokens", 1200)
                 put("response_format", buildJsonObject { put("type", "json_object") })
                 put("messages", buildJsonArray {
                     add(buildJsonObject { put("role", "system"); put("content", system) })
@@ -239,7 +239,7 @@ Rules: be specific and accurate, use exact mod ids from the data, never invent m
                 setBody(body)
             }
             val text = resp.bodyAsText()
-            if (!resp.status.isSuccess()) error("HTTP " + resp.status.value)
+            if (!resp.status.isSuccess()) error("HTTP " + resp.status.value + " " + text.take(160))
             json.parseToJsonElement(text).jsonObject["choices"]?.jsonArray?.firstOrNull()
                 ?.jsonObject?.get("message")?.jsonObject?.get("content")?.jsonPrimitive?.contentOrNull
                 ?: error("empty")

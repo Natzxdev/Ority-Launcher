@@ -147,20 +147,23 @@ fun GameMenuSubscreen(
         },
         quickActions = {
             DeckPill(
-                icon = R.drawable.ic_o_stop,
-                text = stringResource(R.string.game_button_force_close),
-                onClick = onForceClose,
-                danger = true
+                modifier = Modifier.fillMaxWidth(),
+                icon = R.drawable.ic_o_record,
+                text = stringResource(R.string.game_menu_option_screen_recorder),
+                onClick = onStartRecording
             )
+        },
+        topActions = {
             DeckPill(
                 icon = R.drawable.ic_o_terminal,
                 text = stringResource(R.string.game_menu_option_switch_log),
                 onClick = onSwitchLog
             )
             DeckPill(
-                icon = R.drawable.ic_o_record,
-                text = stringResource(R.string.game_menu_option_screen_recorder),
-                onClick = onStartRecording
+                icon = R.drawable.ic_o_stop,
+                text = stringResource(R.string.game_button_force_close),
+                onClick = onForceClose,
+                danger = true
             )
         }
     ) { tab ->

@@ -320,7 +320,8 @@ private fun AccountManageContent(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .weight(1f),
+                            .weight(1f)
+                            .padding(bottom = 8.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         AndroidView(
@@ -331,7 +332,7 @@ private fun AccountManageContent(
                                     onPageFinished = {
                                         pageFinished = true
                                         playerSkin.startAnim(ModelAnimation.NewIdle)
-                                        playerSkin.setAzimuthAndPitch(-35, 10)
+                                        playerSkin.setAzimuthAndPitch(-35, 10, 74)
                                     }
                                 )
                             },
