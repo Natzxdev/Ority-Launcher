@@ -1,6 +1,10 @@
 /*
  * Ority Launcher
- * Copyright (C) 2026 Natzxdev and Ority Team
+ * Copyright (C) 2026 NatzxDev
+ *
+ * Ority Launcher is an unofficial modification of Zalith Launcher 2 Plus,
+ * which is itself derived from Zalith Launcher 2 (Copyright (C) 2025 MovTery
+ * and contributors).
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -9,8 +13,8 @@
  *
  * This program is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
- * See the GNU General Public License for more details.
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/gpl-3.0.txt>.
@@ -38,6 +42,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -47,7 +52,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.natzxdev.colorpicker.rememberColorPickerController
 import com.natzxdev.oritylauncher.R
+import com.natzxdev.oritylauncher.ui.components.ColorPickerDialog
+import kotlin.math.roundToInt
 import com.natzxdev.oritylauncher.setting.AllSettings
 import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.CardPosition
 import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.SettingsCard
@@ -162,6 +170,36 @@ fun OrityAppearanceCards(modifier: Modifier = Modifier) {
 private fun CustomGradientEditor(storedRaw: String) {
     val initial = remember { decodeCustomGradient(storedRaw).map { it.toHex() } }
     val texts = remember { mutableStateOf(initial) }
+    //index of the stop whose color picker is open (-1 = none)
+    var pickerIndex by remember { mutableIntStateOf(-1) }
+
+    fun commit(updated: List<String>) {
+        texts.value = updated
+        val colors = updated.map { parseHexColor(it) }
+        //Only persist when all three stops are valid colors
+        if (colors.all { it != null }) {
+            AllSettings.orityGradientCustom.save(encodeCustomGradient(colors.filterNotNull()))
+        }
+    }
+
+    if (pickerIndex >= 0) {
+        val start = parseHexColor(texts.value[pickerIndex]) ?: androidx.compose.ui.graphics.Color.White
+        val controller = rememberColorPickerController(initialColor = start)
+        ColorPickerDialog(
+            colorController = controller,
+            showAlpha = false,
+            onCancel = { pickerIndex = -1 },
+            onConfirm = { color ->
+                val hex = "#%02X%02X%02X".format(
+                    (color.red * 255).roundToInt(),
+                    (color.green * 255).roundToInt(),
+                    (color.blue * 255).roundToInt()
+                )
+                commit(texts.value.toMutableList().also { it[pickerIndex] = hex })
+                pickerIndex = -1
+            }
+        )
+    }
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -173,14 +211,7 @@ private fun CustomGradientEditor(storedRaw: String) {
                 modifier = Modifier.weight(1f),
                 value = value,
                 onValueChange = { input ->
-                    val clean = input.take(7)
-                    val updated = texts.value.toMutableList().also { it[index] = clean }
-                    texts.value = updated
-                    val colors = updated.map { parseHexColor(it) }
-                    //Only persist when all three stops are valid colors
-                    if (colors.all { it != null }) {
-                        AllSettings.orityGradientCustom.save(encodeCustomGradient(colors.filterNotNull()))
-                    }
+                    commit(texts.value.toMutableList().also { it[index] = input.take(7) })
                 },
                 isError = parsed == null,
                 singleLine = true,
@@ -189,9 +220,10 @@ private fun CustomGradientEditor(storedRaw: String) {
                     {
                         Row(
                             modifier = Modifier
-                                .size(18.dp)
+                                .size(22.dp)
                                 .clip(CircleShape)
                                 .background(parsed)
+                                .clickable { pickerIndex = index }
                         ) {}
                     }
                 } else null

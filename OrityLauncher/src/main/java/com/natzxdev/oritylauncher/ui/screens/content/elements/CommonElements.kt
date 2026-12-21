@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev and Ority Team
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -83,6 +84,7 @@ import com.natzxdev.oritylauncher.contract.extensionToMimeType
 import com.natzxdev.oritylauncher.coroutine.Task
 import com.natzxdev.oritylauncher.coroutine.TaskStage
 import com.natzxdev.oritylauncher.coroutine.TitledTask
+import com.natzxdev.oritylauncher.ority.ui.OrityInstallDialog
 import com.natzxdev.oritylauncher.ui.AndroidStringText
 import com.natzxdev.oritylauncher.ui.androidText
 import com.natzxdev.oritylauncher.ui.components.IconTextButton
@@ -347,78 +349,8 @@ fun TitleTaskFlowDialog(
     onCancel: () -> Unit = {},
     onMinimize: (() -> Unit)? = null
 ) {
-    Dialog(
-        onDismissRequest = {},
-        properties = DialogProperties(
-            dismissOnClickOutside = false
-        )
-    ) {
-        BoxWithConstraints(
-            modifier = Modifier.fillMaxHeight(),
-            contentAlignment = Alignment.Center
-        ) {
-            Surface(
-                modifier = Modifier
-                    .padding(all = 6.dp)
-                    .heightIn(max = maxHeight - 12.dp)
-                    .wrapContentHeight(),
-                shape = MaterialTheme.shapes.extraLarge,
-                color = cardColor(false),
-                contentColor = onCardColor(),
-                shadowElevation = 6.dp
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(16.dp)
-                ) {
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.titleMedium
-                    )
-
-                    val scrollState = rememberLazyListState()
-                    LazyColumn(
-                        modifier = Modifier
-                            .fadeEdge(state = scrollState)
-                            .weight(1f, fill = false),
-                        state = scrollState
-                    ) {
-                        items(tasks) { task ->
-                            InstallingTaskItem(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(vertical = 6.dp),
-                                title = task.title,
-                                runningIcon = task.runningIcon,
-                                task = task.task
-                            )
-                        }
-                    }
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        if (onMinimize != null) {
-                            OutlinedButton(
-                                modifier = Modifier.weight(1f),
-                                onClick = onMinimize
-                            ) {
-                                MarqueeText(text = stringResource(R.string.generic_minimize))
-                            }
-                        }
-                        Button(
-                            modifier = Modifier.weight(1f),
-                            onClick = onCancel
-                        ) {
-                            MarqueeText(text = stringResource(R.string.generic_cancel))
-                        }
-                    }
-                }
-            }
-        }
-    }
+    //Ority: the install dialog is a timeline, see OrityInstallDialog
+    OrityInstallDialog(title = title, tasks = tasks, onCancel = onCancel, onMinimize = onMinimize)
 }
 
 @Composable

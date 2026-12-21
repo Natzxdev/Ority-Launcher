@@ -45,6 +45,10 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.draw.clip
 import com.natzxdev.oritylauncher.game.crash_analysis.CrashPatternParser
+import com.natzxdev.oritylauncher.ority.ai.OrityAiAnalyzer
+import com.natzxdev.oritylauncher.ority.ui.AiUiState
+import com.natzxdev.oritylauncher.ority.ui.OrityAiCrashCard
+import com.natzxdev.oritylauncher.setting.AllSettings
 import com.natzxdev.oritylauncher.game.crash_analysis.CrashReport
 import com.natzxdev.oritylauncher.game.crash_analysis.ModAutoInstaller
 import kotlinx.coroutines.launch
@@ -63,6 +67,7 @@ import androidx.activity.viewModels
 import androidx.lifecycle.lifecycleScope
 import com.natzxdev.oritylauncher.ority.ExperimentalModeManager
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import com.jakewharton.processphoenix.ProcessPhoenix
 import com.natzxdev.oritylauncher.R
 import com.natzxdev.oritylauncher.context.COPY_LABEL_LINK
@@ -184,6 +189,19 @@ class ErrorActivity : BaseAppCompatActivity() {
         var crashReports by mutableStateOf<List<CrashReport>>(emptyList())
         var logTail by mutableStateOf("")
         var crashTips by mutableStateOf<List<CrashTip>>(emptyList())
+        var aiState by mutableStateOf<AiUiState?>(null)
+        var aiContext by mutableStateOf<CrashContext?>(null)
+        val aiLanguage = resources.configuration.locales[0].toLanguageTag()
+        val runAi: (CrashContext) -> Unit = { ctx ->
+            aiState = AiUiState.Loading
+            lifecycleScope.launch {
+                val res = OrityAiAnalyzer.analyze(ctx, cacheDir, aiLanguage)
+                aiState = res.fold(
+                    onSuccess = { AiUiState.Done(it) },
+                    onFailure = { AiUiState.Failed((it.message ?: it.javaClass.simpleName).take(120)) }
+                )
+            }
+        }
         if (jvmCrash != null && logExists) {
             lifecycleScope.launch(Dispatchers.IO) {
                 try {
@@ -206,6 +224,10 @@ class ErrorActivity : BaseAppCompatActivity() {
                     }
                     logTail = logContent.lineSequence().toList().takeLast(LOG_TAIL_LINES).joinToString("\n")
                     crashTips = CrashAnalyzer.analyze(crashCtx)
+                    aiContext = crashCtx
+                    if (AllSettings.aiCrashEnabled.getValue()) {
+                        withContext(Dispatchers.Main) { runAi(crashCtx) }
+                    }
                 } catch (_: Exception) {
                     //The crash screen still works without the analysis
                 }
@@ -281,16 +303,40 @@ class ErrorActivity : BaseAppCompatActivity() {
                                 }
                             )
                         }
-                        if (crashReports.isNotEmpty()) {
+                        aiState?.let { ai ->
+                            HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                            OrityAiCrashCard(
+                                state = ai,
+                                gameHome = gameHome,
+                                onRetry = { aiContext?.let(runAi) },
+                                onOpenSettings = { target ->
+                                    startActivity(
+                                        Intent(this@ErrorActivity, MainActivity::class.java).apply {
+                                            putExtra(EXTRA_OPEN_SETTINGS, target.name)
+                                            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                                        }
+                                    )
+                                },
+                                onDisableExperimental = {
+                                    ExperimentalModeManager.disable()
+                                    ProcessPhoenix.triggerRebirth(this@ErrorActivity)
+                                },
+                                onRestart = { ProcessPhoenix.triggerRebirth(this@ErrorActivity) },
+                                onOpenLink = { openLink(it) }
+                            )
+                        }
+                        //The AI replaces the raw crash detail; the local analysis only shows when the AI is not available
+                        val localVisible = aiState == null || aiState is AiUiState.Failed
+                        if (localVisible && crashReports.isNotEmpty()) {
                             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                             CrashReportsSection(
                                 reports = crashReports,
                                 gameHome = gameHome,
-                                logTail = logTail,
+                                logTail = "",
                                 onRestart = { ProcessPhoenix.triggerRebirth(this@ErrorActivity) }
                             )
                         }
-                        if (crashTips.isNotEmpty()) {
+                        if (localVisible && crashTips.isNotEmpty()) {
                             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                             CrashTipsSection(tips = crashTips)
                         }

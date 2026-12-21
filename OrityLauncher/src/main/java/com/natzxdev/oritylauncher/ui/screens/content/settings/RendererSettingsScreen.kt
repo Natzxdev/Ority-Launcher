@@ -78,6 +78,7 @@ import com.natzxdev.oritylauncher.game.plugin.renderer_v2.RendererV2Data
 import com.natzxdev.oritylauncher.game.renderer.RendererInterface
 import com.natzxdev.oritylauncher.game.renderer.Renderers
 import com.natzxdev.oritylauncher.game.renderer.renderers.KopperZinkRenderer
+import com.natzxdev.oritylauncher.game.renderer.renderers.OrityAutoRenderer
 import com.natzxdev.oritylauncher.game.version.installed.GraphicsApi
 import com.natzxdev.oritylauncher.path.URL_CLOUD_DRIVE_DRIVER_PLUGINS
 import com.natzxdev.oritylauncher.path.URL_CLOUD_RENDERER_PLUGINS
@@ -133,7 +134,7 @@ fun RendererSettingsScreen(
                 properties = DialogProperties(usePlatformDefaultWidth = false)
             ) {
                 RendererBenchmarkOverlay(
-                    availableRenderers = Renderers.getRenderers(),
+                    availableRenderers = Renderers.getRenderers().filter { it !== OrityAutoRenderer },
                     onDismiss = { showBenchmark = false }
                 )
             }
@@ -191,11 +192,19 @@ fun RendererSettingsScreen(
                         items = Renderers.getRenderers(),
                         title = stringResource(R.string.settings_renderer_global_renderer_title),
                         summary = stringResource(R.string.settings_renderer_global_renderer_summary),
-                        getItemText = { it.getRendererName() },
+                        getItemText = { if (it === OrityAutoRenderer) stringResource(R.string.ority_renderer_auto) else it.getRendererName() },
                         getItemId = { it.getUniqueIdentifier() },
                         getItemSummary = { renderer ->
                             Column {
-                                RendererSummaryLayout(renderer)
+                                if (renderer === OrityAutoRenderer) {
+                                    Text(
+                                        text = stringResource(R.string.ority_renderer_auto_summary),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        modifier = Modifier.alpha(0.7f)
+                                    )
+                                } else {
+                                    RendererSummaryLayout(renderer)
+                                }
                                 if (renderer.getRendererName() == "MobileGlues") {
                                     val hasConfig = remember { MobileGluesConfig.load() != null }
                                     if (hasConfig) {

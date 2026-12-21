@@ -25,6 +25,7 @@ import com.natzxdev.oritylauncher.game.renderer.renderers.KopperZinkRenderer
 import com.natzxdev.oritylauncher.game.renderer.renderers.NGGL4ESRenderer
 import com.natzxdev.oritylauncher.game.renderer.renderers.PanfrostRenderer
 import com.natzxdev.oritylauncher.game.renderer.renderers.MobileGluesRenderer
+import com.natzxdev.oritylauncher.game.renderer.renderers.OrityAutoRenderer
 import com.natzxdev.oritylauncher.game.renderer.renderers.VirGLRenderer
 import com.natzxdev.oritylauncher.utils.logging.Logger
 
@@ -51,6 +52,7 @@ object Renderers {
         }
 
         addRenderers(
+            OrityAutoRenderer,
             NGGL4ESRenderer,
             GL4ESRenderer,
             KopperZinkRenderer,
@@ -95,11 +97,20 @@ object Renderers {
      * @param uniqueIdentifier 渲染器的唯一标识符，用于找到当前想要设置的渲染器
      * @param retryToFirstOnFailure 如果未找到匹配的渲染器，是否跳回渲染器列表的首个渲染器
      */
-    fun setCurrentRenderer(uniqueIdentifier: String, retryToFirstOnFailure: Boolean = true) {
+    fun setCurrentRenderer(
+        uniqueIdentifier: String,
+        retryToFirstOnFailure: Boolean = true,
+        minecraftVersion: String? = null
+    ) {
         if (!isInitialized) throw IllegalStateException("Uninitialized renderer!")
+        //Ority: an empty id (never chosen) and the Auto entry both mean "pick the best one for this phone"
+        if (uniqueIdentifier.isBlank() || uniqueIdentifier == OrityAutoRenderer.ID) {
+            currentRenderer = OrityAutoRenderer.resolve(renderers, minecraftVersion)
+            return
+        }
         currentRenderer = renderers.find { it.getUniqueIdentifier() == uniqueIdentifier } ?: run {
             if (retryToFirstOnFailure) {
-                val renderer = renderers[0]
+                val renderer = OrityAutoRenderer.resolve(renderers, minecraftVersion)
                 Logger.warning(TAG, "Incompatible renderer $uniqueIdentifier will be replaced with ${renderer.getUniqueIdentifier()} (${renderer.getRendererName()})")
                 renderer
             } else null

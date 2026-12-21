@@ -66,6 +66,8 @@ import com.jakewharton.processphoenix.ProcessPhoenix
 import com.natzxdev.oritylauncher.R
 import com.natzxdev.oritylauncher.bridge.CURSOR_DISABLED
 import com.natzxdev.oritylauncher.bridge.LoggerBridge
+import com.natzxdev.oritylauncher.ority.perf.OrityMemory
+import com.natzxdev.oritylauncher.ority.perf.OrityUiSuspend
 import com.natzxdev.oritylauncher.bridge.ZLBridge
 import com.natzxdev.oritylauncher.bridge.ZLBridgeStates
 import com.natzxdev.oritylauncher.coroutine.DataBridge
@@ -353,6 +355,9 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
     override fun onCreate(savedInstanceState: Bundle?) {
         requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         super.onCreate(savedInstanceState)
+        //Ority: free UI image memory and pause launcher UI work while the game runs (both fail-silent)
+        OrityMemory.releaseUiBitmaps(this)
+        OrityUiSuspend.enter()
         //加载渲染器
         Renderers.init()
         //加载插件
@@ -390,7 +395,10 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
                         logPath,
                         gameHome = getGameHome(),
                         allocatedRamMb = AllSettings.ramAllocation.getValue() ?: 0,
-                        renderer = AllSettings.renderer.getValue()
+                        renderer = runCatching {
+                            if (Renderers.isCurrentRendererValid()) Renderers.getCurrentRenderer().getRendererName()
+                            else AllSettings.renderer.getValue()
+                        }.getOrDefault("")
                     )
                 } else {
                     //重启启动器
@@ -583,6 +591,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
     }
 
     override fun onDestroy() {
+        OrityUiSuspend.leave()
         GameSurfaceRegistry.unregister()
         stopAllService()
         withHandler { onDestroy() }

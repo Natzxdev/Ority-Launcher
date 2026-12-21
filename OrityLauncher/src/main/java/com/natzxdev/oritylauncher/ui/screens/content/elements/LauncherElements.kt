@@ -294,7 +294,7 @@ fun LaunchGameOperation(
                 }
 
                 //开始检查渲染器的版本支持情况
-                Renderers.setCurrentRenderer(version.getRenderer())
+                Renderers.setCurrentRenderer(version.getRenderer(), minecraftVersion = version.getVersionInfo()?.minecraftVersion)
                 val currentRenderer = Renderers.getCurrentRenderer()
                 val rendererMinVer = currentRenderer.getMinMCVersion()
                 val rendererMaxVer = currentRenderer.getMaxMCVersion()

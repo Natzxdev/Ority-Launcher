@@ -58,7 +58,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LoadingIndicator
-import com.natzxdev.oritylauncher.ority.ui.OrityRingLoader
+import com.natzxdev.oritylauncher.ority.ui.OrityLaunchStage
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -995,69 +995,23 @@ private fun GameInfoBox(
         exit = fadeOut(),
         modifier = modifier
     ) {
-        val gradient = LocalOrityGradient.current
-        BackgroundCard(
-            modifier = modifier,
-            influencedByBackground = false,
-            shape = RoundedCornerShape(24.dp)
-        ) {
-            Row(
-                modifier = Modifier
-                    .padding(horizontal = 20.dp, vertical = 16.dp)
-                    .height(IntrinsicSize.Min),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                //thin gradient accent
-                Box(
-                    modifier = Modifier
-                        .width(3.dp)
-                        .fillMaxHeight()
-                        .background(gradient.vertical(), CircleShape)
-                )
-                OrityRingLoader()
-                Column(
-                    modifier = Modifier.weight(1f, fill = false),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.game_loading),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold
-                    )
-                    Text(
-                        text = stringResource(R.string.game_loading_version_name, versionName),
-                        style = MaterialTheme.typography.labelMedium,
-                        modifier = Modifier.alpha(0.75f)
-                    )
-                    versionInfo?.let { info ->
-                        Text(
-                            text = stringResource(R.string.game_loading_version_info, info),
-                            style = MaterialTheme.typography.labelMedium,
-                            modifier = Modifier.alpha(0.75f)
-                        )
-                    }
-                    //"Checking cache..." only when the check is slow (more than a second)
-                    val cacheChecking by OrityCacheStatus.checking.collectAsStateWithLifecycle()
-                    var showCacheStatus by remember { mutableStateOf(false) }
-                    LaunchedEffect(cacheChecking) {
-                        if (cacheChecking) {
-                            delay(1000L)
-                            showCacheStatus = cacheChecking
-                        } else {
-                            showCacheStatus = false
-                        }
-                    }
-                    if (showCacheStatus) {
-                        Text(
-                            text = stringResource(R.string.ority_cache_checking),
-                            style = MaterialTheme.typography.labelMedium,
-                            modifier = Modifier.alpha(0.75f)
-                        )
-                    }
-                }
+        //"Checking cache..." only when the check is slow (more than a second)
+        val cacheChecking by OrityCacheStatus.checking.collectAsStateWithLifecycle()
+        var showCacheStatus by remember { mutableStateOf(false) }
+        LaunchedEffect(cacheChecking) {
+            if (cacheChecking) {
+                delay(1000L)
+                showCacheStatus = cacheChecking
+            } else {
+                showCacheStatus = false
             }
         }
+        OrityLaunchStage(
+            title = stringResource(R.string.game_loading),
+            versionName = versionName,
+            versionInfo = versionInfo,
+            extraLine = if (showCacheStatus) stringResource(R.string.ority_cache_checking) else null
+        )
     }
 }
 

@@ -78,6 +78,7 @@ import androidx.navigation3.ui.NavDisplay
 import com.natzxdev.oritylauncher.BuildKeys
 import com.natzxdev.oritylauncher.R
 import com.natzxdev.oritylauncher.coroutine.Task
+import com.natzxdev.oritylauncher.ority.ui.OrityTaskDock
 import com.natzxdev.oritylauncher.coroutine.TaskSystem
 import com.natzxdev.oritylauncher.game.version.installed.Version
 import com.natzxdev.oritylauncher.path.URL_ORIGINAL_PROJECT
@@ -739,76 +740,13 @@ private fun TaskMenu(
         ) + fadeOut(),
         visible = show
     ) {
-        BackgroundCard(
+        OrityTaskDock(
+            tasks = tasks,
+            onCollapse = changeExpandedState,
             modifier = Modifier
-                .fillMaxSize()
-                .padding(all = 6.dp),
-            influencedByBackground = false,
-            shape = MaterialTheme.shapes.extraLarge,
-            colors = CardDefaults.cardColors(
-                containerColor = backgroundColor(),
-                contentColor = onBackgroundColor()
-            ),
-            elevation = CardDefaults.elevatedCardElevation(defaultElevation = 6.dp)
-        ) {
-            Column {
-                CardTitleLayout(blur = 0) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 12.dp)
-                            .padding(top = 8.dp, bottom = 4.dp)
-                    ) {
-                        IconButton(
-                            modifier = Modifier
-                                .size(28.dp)
-                                .align(Alignment.CenterStart),
-                            onClick = changeExpandedState
-                        ) {
-                            Icon(
-                                modifier = Modifier.size(28.dp),
-                                painter = painterResource(R.drawable.ic_arrow_left_rounded),
-                                contentDescription = stringResource(R.string.generic_collapse)
-                            )
-                        }
-
-                        Text(
-                            modifier = Modifier.align(Alignment.Center),
-                            text = stringResource(R.string.main_task_menu)
-                        )
-                    }
-                }
-
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxHeight()
-                        .weight(1f),
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
-                ) {
-                    items(
-                        items = tasks,
-                        key = { it.id },
-                        contentType = { "task" }
-                    ) { task ->
-                        val taskProgress by task.progress.collectAsStateWithLifecycle()
-                        val taskMessage by task.message.collectAsStateWithLifecycle()
-                        val rateBytesPerSec by task.rateBytesPerSec.collectAsStateWithLifecycle()
-
-                        TaskItem(
-                            taskProgress = taskProgress,
-                            taskMessage = taskMessage,
-                            rateBytesPerSec = rateBytesPerSec,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 6.dp)
-                        ) {
-                            //取消任务
-                            TaskSystem.cancelTask(task.id)
-                        }
-                    }
-                }
-            }
-        }
+                .fillMaxHeight()
+                .padding(all = 6.dp)
+        )
     }
 }
 

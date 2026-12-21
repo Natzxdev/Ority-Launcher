@@ -60,6 +60,7 @@ import com.natzxdev.oritylauncher.game.renderer.Renderers
 import com.natzxdev.oritylauncher.game.version.installed.VersionsManager
 import com.natzxdev.oritylauncher.ui.activities.EXTRA_LAUNCH_VERSION
 import com.natzxdev.oritylauncher.ui.activities.EXTRA_OPEN_LOG
+import com.natzxdev.oritylauncher.ui.activities.EXTRA_OPEN_SETTINGS
 import com.natzxdev.oritylauncher.notification.NotificationManager
 import com.natzxdev.oritylauncher.path.PathManager
 import com.natzxdev.oritylauncher.path.URL_SUPPORT
@@ -300,6 +301,18 @@ class MainActivity : BaseAppCompatActivity() {
                     }
                     is EventViewModel.Event.VulkanCheck -> {
                         checkVulkan()
+                    }
+                    is EventViewModel.Event.OpenSettings -> {
+                        val key = when (event.target) {
+                            "RENDERER" -> NormalNavKey.Settings.Renderer
+                            "JAVA" -> NormalNavKey.Settings.JavaManager
+                            else -> NormalNavKey.Settings.Game
+                        }
+                        screenBackStackModel.mainScreen.removeAndNavigateTo(
+                            removes = screenBackStackModel.clearBeforeNavKeys,
+                            screenKey = screenBackStackModel.settingsScreen
+                        )
+                        screenBackStackModel.settingsScreen.navigateTo(key)
                     }
                     is EventViewModel.Event.OpenLog -> {
                         screenBackStackModel.mainScreen.backStack.navigateToLogView(
@@ -772,6 +785,13 @@ class MainActivity : BaseAppCompatActivity() {
         if (logPath != null) {
             intent.removeExtra(EXTRA_OPEN_LOG)
             eventViewModel.sendEvent(EventViewModel.Event.OpenLog(logPath))
+            return true
+        }
+
+        val settingsTarget = intent.getStringExtra(EXTRA_OPEN_SETTINGS)
+        if (settingsTarget != null) {
+            intent.removeExtra(EXTRA_OPEN_SETTINGS)
+            eventViewModel.sendEvent(EventViewModel.Event.OpenSettings(settingsTarget))
             return true
         }
 

@@ -117,6 +117,7 @@ import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.SettingsCa
 import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.SettingsCardColumn
 import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.SwitchSettingsCard
 import com.natzxdev.oritylauncher.ui.theme.ColorThemeType
+import com.natzxdev.oritylauncher.ority.ui.OrityAiSettingsCards
 import com.natzxdev.oritylauncher.ority.ui.OrityAppearanceCards
 import com.natzxdev.oritylauncher.ui.theme.cardColor
 import com.natzxdev.oritylauncher.ui.theme.onCardColor
@@ -224,6 +225,15 @@ fun LauncherSettingsScreen(
                         }
                     )
                 }
+            }
+
+            AnimatedItem(scope) { yOffset ->
+                OrityAiSettingsCards(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 12.dp)
+                        .offset { IntOffset(x = 0, y = yOffset.roundToPx()) }
+                )
             }
 
             AnimatedItem(scope) { yOffset ->

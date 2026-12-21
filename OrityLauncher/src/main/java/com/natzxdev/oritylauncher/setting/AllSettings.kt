@@ -57,7 +57,7 @@ object AllSettings : SettingsRegistry() {
     /**
      * 全局渲染器
      */
-    val renderer = stringSetting("renderer", "")
+    val renderer = stringSetting("renderer", "ority-auto")
 
     /**
      * Vulkan 驱动器
@@ -406,6 +406,19 @@ object AllSettings : SettingsRegistry() {
      * Ority: liquid glass mode (translucent glass surfaces)
      */
     val orityLiquidGlass = boolSetting("orityLiquidGlass", true)
+
+    /** Ority: AI crash analysis on/off */
+    val aiCrashEnabled = boolSetting("aiCrashEnabled", true)
+
+    /** Ority: use the user's own API keys instead of the Ority proxy */
+    val aiUseOwnKeys = boolSetting("aiUseOwnKeys", false)
+
+    val aiGeminiKey = stringSetting("aiGeminiKey", "")
+    val aiGroqKey = stringSetting("aiGroqKey", "")
+    val aiFreemodelKey = stringSetting("aiFreemodelKey", "")
+
+    /** Ority: anonymous random id used only for the proxy rate limit */
+    val aiDeviceId = stringSetting("aiDeviceId", "")
 
 
 

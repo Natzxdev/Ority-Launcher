@@ -20,12 +20,9 @@ package com.natzxdev.oritylauncher.ority.ui
 
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -34,7 +31,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -70,9 +67,10 @@ import com.natzxdev.oritylauncher.ui.components.MenuState
 data class DeckTab(@DrawableRes val icon: Int, val label: String)
 
 /**
- * The in-game menu as one centered glass deck instead of two side panels:
- * a rail of labelled tabs on the left, a top bar with the title and the quick actions,
- * and the page of the selected tab below it. Tapping outside the deck closes it.
+ * The in-game menu as two cards side by side: a slim navigation card on the left (title, tabs,
+ * quick actions at the bottom) and a wide content card on the right. It is deliberately cheap to draw:
+ * no blur, no crossfade, no infinite animation, and nothing stays composed while the menu is closed,
+ * so the game keeps its frame rate. Tapping outside the cards closes it.
  */
 @Composable
 fun OrityGameDeck(
@@ -82,18 +80,20 @@ fun OrityGameDeck(
     tabs: List<DeckTab>,
     selectedTab: Int,
     onSelectTab: (Int) -> Unit,
-    quickActions: @Composable RowScope.() -> Unit,
+    quickActions: @Composable ColumnScope.() -> Unit,
     content: @Composable (tab: Int) -> Unit
 ) {
     val visible = state == MenuState.SHOW
     val gradient = LocalOrityGradient.current
+    val onSurface = MaterialTheme.colorScheme.onSurface
+    val hairline = BorderStroke(1.dp, onSurface.copy(alpha = 0.14f))
 
     Box(modifier = Modifier.fillMaxSize()) {
-        AnimatedVisibility(visible = visible, enter = fadeIn(), exit = fadeOut()) {
+        AnimatedVisibility(visible = visible, enter = fadeIn(tween(120)), exit = fadeOut(tween(100))) {
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color.Black.copy(alpha = 0.45f))
+                    .background(Color.Black.copy(alpha = 0.5f))
                     .clickable(
                         indication = null,
                         interactionSource = remember { MutableInteractionSource() },
@@ -102,64 +102,101 @@ fun OrityGameDeck(
             )
         }
 
-        Box(
+        AnimatedVisibility(
             modifier = Modifier
                 .align(Alignment.Center)
-                .fillMaxWidth(0.86f)
-                .fillMaxHeight(0.92f)
+                .fillMaxWidth(0.9f)
+                .fillMaxHeight(0.9f),
+            visible = visible,
+            enter = fadeIn(tween(120)),
+            exit = fadeOut(tween(100))
         ) {
-            AnimatedVisibility(
-                visible = visible,
-                enter = fadeIn(tween(180)) + scaleIn(tween(220), initialScale = 0.94f),
-                exit = fadeOut(tween(120)) + scaleOut(tween(140), targetScale = 0.96f)
+            Row(
+                modifier = Modifier.fillMaxSize(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
+                //Navigation card
                 BackgroundCard(
-                    modifier = Modifier.fillMaxSize(),
-                    shape = RoundedCornerShape(32.dp),
+                    modifier = Modifier
+                        .width(176.dp)
+                        .fillMaxHeight(),
+                    shape = RoundedCornerShape(26.dp),
                     influencedByBackground = false,
-                    border = BorderStroke(1.2.dp, gradient.horizontal())
+                    border = hairline
                 ) {
-                    Row(modifier = Modifier.fillMaxSize()) {
-                        DeckRail(
-                            tabs = tabs,
-                            selectedTab = selectedTab,
-                            onSelectTab = onSelectTab
-                        )
-                        Column(modifier = Modifier.weight(1f)) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(56.dp)
-                                    .padding(horizontal = 16.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
-                            ) {
-                                Text(
-                                    modifier = Modifier.weight(1f),
-                                    text = title,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                    style = MaterialTheme.typography.titleMedium.copy(
-                                        brush = gradient.horizontal(),
-                                        fontWeight = FontWeight.Bold,
-                                        letterSpacing = 0.5.sp
-                                    )
-                                )
-                                quickActions()
-                            }
-                            Spacer(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .height(1.dp)
-                                    .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f))
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Text(
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                            text = title,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            style = MaterialTheme.typography.titleSmall.copy(
+                                brush = gradient.horizontal(),
+                                fontWeight = FontWeight.Bold,
+                                letterSpacing = 0.5.sp
                             )
-                            Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                                Crossfade(
-                                    targetState = selectedTab,
-                                    animationSpec = tween(180),
-                                    label = "DeckPage"
-                                ) { tab -> content(tab) }
+                        )
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .verticalScroll(rememberScrollState()),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            tabs.forEachIndexed { index, tab ->
+                                DeckRow(tab = tab, selected = index == selectedTab) { onSelectTab(index) }
                             }
+                        }
+                        Spacer(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(1.dp)
+                                .background(onSurface.copy(alpha = 0.10f))
+                        )
+                        Column(
+                            modifier = Modifier.padding(top = 4.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) { quickActions() }
+                    }
+                }
+
+                //Content card
+                BackgroundCard(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    shape = RoundedCornerShape(26.dp),
+                    influencedByBackground = false,
+                    border = hairline
+                ) {
+                    Column(modifier = Modifier.fillMaxSize()) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(44.dp)
+                                .padding(horizontal = 18.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .width(4.dp)
+                                    .height(16.dp)
+                                    .background(gradient.vertical(), CircleShape)
+                            )
+                            Text(
+                                text = tabs.getOrNull(selectedTab)?.label.orEmpty(),
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                maxLines = 1
+                            )
+                        }
+                        Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                            content(selectedTab)
                         }
                     }
                 }
@@ -168,54 +205,45 @@ fun OrityGameDeck(
     }
 }
 
+/** A tab row: the selected one gets a gradient edge and a soft fill, nothing animated. */
 @Composable
-private fun DeckRail(
-    tabs: List<DeckTab>,
-    selectedTab: Int,
-    onSelectTab: (Int) -> Unit
-) {
+private fun DeckRow(tab: DeckTab, selected: Boolean, onClick: () -> Unit) {
     val gradient = LocalOrityGradient.current
-    Column(
+    val onSurface = MaterialTheme.colorScheme.onSurface
+    Row(
         modifier = Modifier
-            .width(82.dp)
-            .fillMaxHeight()
-            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.05f))
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 8.dp, vertical = 10.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(if (selected) onSurface.copy(alpha = 0.12f) else Color.Transparent)
+            .clickable(onClick = onClick)
+            .padding(end = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        tabs.forEachIndexed { index, tab ->
-            val selected = index == selectedTab
-            val tint = if (selected) gradient.onGradient else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(18.dp))
-                    .then(if (selected) Modifier.background(gradient.horizontal()) else Modifier)
-                    .clickable { onSelectTab(index) }
-                    .padding(vertical = 8.dp, horizontal = 2.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(3.dp)
-            ) {
-                Icon(
-                    painter = painterResource(tab.icon),
-                    contentDescription = tab.label,
-                    modifier = Modifier.size(22.dp),
-                    tint = tint
+        Box(
+            modifier = Modifier
+                .width(4.dp)
+                .height(28.dp)
+                .background(
+                    if (selected) gradient.vertical() else androidx.compose.ui.graphics.SolidColor(Color.Transparent),
+                    RoundedCornerShape(topEnd = 4.dp, bottomEnd = 4.dp)
                 )
-                Text(
-                    text = tab.label,
-                    color = tint,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        fontSize = 10.sp,
-                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
-                    )
-                )
-            }
-        }
+        )
+        Icon(
+            painter = painterResource(tab.icon),
+            contentDescription = null,
+            modifier = Modifier.size(20.dp),
+            tint = if (selected) gradient.primary else onSurface.copy(alpha = 0.75f)
+        )
+        Text(
+            modifier = Modifier.padding(vertical = 11.dp),
+            text = tab.label,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            style = MaterialTheme.typography.labelLarge.copy(
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
+            )
+        )
     }
 }
 
@@ -233,7 +261,7 @@ fun DeckPill(
     val content = if (danger) MaterialTheme.colorScheme.onErrorContainer
     else MaterialTheme.colorScheme.onSurface
     Surface(
-        modifier = modifier,
+        modifier = modifier.fillMaxWidth(),
         onClick = onClick,
         shape = CircleShape,
         color = container,

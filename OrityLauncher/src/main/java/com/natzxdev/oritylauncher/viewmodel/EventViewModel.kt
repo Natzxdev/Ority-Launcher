@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev and Ority Team
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -126,6 +127,9 @@ class EventViewModel : ViewModel() {
         data object VulkanCheck: Event
         /** 在应用内打开日志文件 */
         data class OpenLog(val path: String) : Event
+
+        /** Ority: open a settings tab ("RENDERER", "GAME" or "JAVA") */
+        data class OpenSettings(val target: String) : Event
         /** 展示 Toast 消息 */
         data class ShowToast(val text: AndroidStringText, val duration: Int) : Event
     }
