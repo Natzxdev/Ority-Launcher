@@ -1413,4 +1413,5 @@
     <string name="ority_deck_tab_gamepad">手把</string>
     <string name="ority_deck_tab_gesture">手勢</string>
     <string name="ority_deck_tab_gyro">陀螺儀</string>
+    <string name="ority_version_active">使用中</string>
 </resources>

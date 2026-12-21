@@ -1686,4 +1686,5 @@
     <string name="ority_deck_tab_gamepad">Oyun kolu</string>
     <string name="ority_deck_tab_gesture">Hareket</string>
     <string name="ority_deck_tab_gyro">Jiroskop</string>
+    <string name="ority_version_active">Etkin</string>
 </resources>

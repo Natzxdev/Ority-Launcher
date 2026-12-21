@@ -836,4 +836,5 @@
     <string name="ority_deck_tab_gamepad">게임패드</string>
     <string name="ority_deck_tab_gesture">제스처</string>
     <string name="ority_deck_tab_gyro">자이로</string>
+    <string name="ority_version_active">사용 중</string>
 </resources>

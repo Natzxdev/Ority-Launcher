@@ -1747,4 +1747,5 @@
     <string name="ority_deck_tab_gamepad">Tay cầm</string>
     <string name="ority_deck_tab_gesture">Cử chỉ</string>
     <string name="ority_deck_tab_gyro">Con quay</string>
+    <string name="ority_version_active">Đang dùng</string>
 </resources>

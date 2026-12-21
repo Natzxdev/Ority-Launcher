@@ -348,4 +348,5 @@
     <string name="ority_deck_tab_gamepad">Gamepad</string>
     <string name="ority_deck_tab_gesture">Galaw</string>
     <string name="ority_deck_tab_gyro">Gyro</string>
+    <string name="ority_version_active">Aktibo</string>
 </resources>

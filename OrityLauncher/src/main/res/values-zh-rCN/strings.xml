@@ -1748,4 +1748,5 @@
     <string name="ority_deck_tab_gamepad">手柄</string>
     <string name="ority_deck_tab_gesture">手势</string>
     <string name="ority_deck_tab_gyro">陀螺仪</string>
+    <string name="ority_version_active">使用中</string>
 </resources>

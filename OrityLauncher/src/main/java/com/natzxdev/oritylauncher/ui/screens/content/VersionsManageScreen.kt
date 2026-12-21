@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev and Ority Team
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -60,6 +61,32 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
+import com.natzxdev.oritylauncher.ority.ui.OrityVersionCard
+import com.natzxdev.oritylauncher.ority.ui.orityGlassBorder
 import com.natzxdev.oritylauncher.R
 import com.natzxdev.oritylauncher.game.path.GamePathManager
 import com.natzxdev.oritylauncher.game.version.installed.Version
@@ -316,10 +343,31 @@ fun VersionsManageScreen(
         screenKey = NormalNavKey.VersionsManager,
         currentKey = backScreenViewModel.mainScreen.currentKey
     ) { isVisible ->
-        Row {
-            LeftMenu(
-                isVisible = isVisible,
+        val surfaceYOffset by swapAnimateDpAsState(
+            targetValue = (-40).dp,
+            swapIn = isVisible
+        )
+        var versionsOperation by remember { mutableStateOf<VersionsOperation>(VersionsOperation.None) }
+        VersionsOperation(
+            versionsOperation = versionsOperation,
+            updateVersionsOperation = { versionsOperation = it },
+            submitError = submitError
+        )
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .offset { IntOffset(x = 0, y = surfaceYOffset.roundToPx()) }
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            VersionsTopBar(
                 isRefreshing = isRefreshing,
+                versionCategory = viewModel.versionCategory,
+                onCategoryChange = { viewModel.changeCategory(it) },
+                allVersionsCount = viewModel.allVersionsCount,
+                vanillaVersionsCount = viewModel.vanillaVersionsCount,
+                modloaderVersionsCount = viewModel.modloaderVersionsCount,
                 swapToFileSelector = { path ->
                     backScreenViewModel.mainScreen.backStack.navigateToFileSelector(
                         startPath = path,
@@ -337,279 +385,34 @@ fun VersionsManageScreen(
                 onMoveVersions = {
                     viewModel.gameFolderOperation = GameFolderOperation.MoveVersionsSelect
                 },
-                changePathOperation = {
-                    viewModel.gamePathOperation = it
-                },
+                changePathOperation = { viewModel.gamePathOperation = it },
+                onRefresh = { viewModel.startRefreshVersions() },
+                onInstall = { backScreenViewModel.navigateToDownload() }
+            )
+
+            BackgroundCard(
                 modifier = Modifier
-                    .fillMaxHeight()
-                    .weight(2.5f)
-            )
-
-            VersionsLayout(
-                isVisible = isVisible,
-                isRefreshing = isRefreshing,
-                versions = versions,
-                currentVersion = currentVersion,
-                versionCategory = viewModel.versionCategory,
-                onCategoryChange = { viewModel.changeCategory(it) },
-                allVersionsCount = viewModel.allVersionsCount,
-                vanillaVersionsCount = viewModel.vanillaVersionsCount,
-                modloaderVersionsCount = viewModel.modloaderVersionsCount,
-                navigateToVersions = navigateToVersions,
-                navigateToExport = navigateToExport,
-                modifier = Modifier
-                    .fillMaxHeight()
-                    .weight(7.5f)
-                    .padding(vertical = 12.dp)
-                    .padding(end = 12.dp),
-                submitError = submitError,
-                onRefresh = {
-                    viewModel.startRefreshVersions()
-                },
-                onVersionPinned = {
-                    viewModel.resortVersions()
-                },
-                onInstall = {
-                    backScreenViewModel.navigateToDownload()
-                }
-            )
-
-            CleanupOperation(
-                operation = viewModel.cleanupOperation,
-                changeOperation = { viewModel.cleanupOperation = it },
-                cleaner = viewModel.cleaner,
-                onClean = {
-                    viewModel.cleanUnusedFiles(
-                        onStart = {
-                            eventViewModel.sendKeepScreen(true)
-                        },
-                        onStop = {
-                            eventViewModel.sendKeepScreen(false)
-                        }
-                    )
-                },
-                onCancel = {
-                    viewModel.cancelCleaner()
-                    eventViewModel.sendKeepScreen(false)
-                },
-                submitError = submitError
-            )
-        }
-    }
-}
-
-@Composable
-private fun LeftMenu(
-    isVisible: Boolean,
-    isRefreshing: Boolean,
-    swapToFileSelector: (path: String) -> Unit,
-    onCleanupGameFiles: () -> Unit,
-    onMoveVersions: () -> Unit,
-    changePathOperation: (GamePathOperation) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val surfaceXOffset by swapAnimateDpAsState(
-        targetValue = (-40).dp,
-        swapIn = isVisible,
-        isHorizontal = true
-    )
-
-    Column(
-        modifier = modifier.offset { IntOffset(x = surfaceXOffset.roundToPx(), y = 0) },
-    ) {
-        val gamePaths by GamePathManager.gamePathData.collectAsStateWithLifecycle()
-        val currentPath by GamePathManager.currentPath.collectAsStateWithLifecycle()
-        val context = LocalContext.current
-
-        LazyColumn(
-            modifier = Modifier
-                .padding(all = 12.dp)
-                .fillMaxWidth()
-                .weight(1f)
-        ) {
-            items(gamePaths, key = { it.id }) { pathItem ->
-                GamePathItemLayout(
-                    item = pathItem,
-                    selected = currentPath == pathItem.path,
-                    enabled = canHandlePermission,
-                    onClick = {
-                        if (!isRefreshing) { //避免频繁刷新，防止currentGameInfo意外重置
-                            if (pathItem.id == GamePathManager.DEFAULT_ID) {
-                                GamePathManager.saveDefaultPath()
-                            } else {
-                                (context as? MainActivity)?.let { activity ->
-                                    checkStoragePermissions(
-                                        activity = activity,
-                                        message = activity.getString(R.string.versions_manage_game_storage_permissions),
-                                        messageSdk30 = activity.getString(R.string.versions_manage_game_storage_permissions_sdk30),
-                                        hasPermission = {
-                                            GamePathManager.saveCurrentPath(pathItem.id)
-                                        }
-                                    )
-                                }
-                            }
-                        }
-                    },
-                    onDelete = {
-                        changePathOperation(GamePathOperation.DeletePath(pathItem))
-                    },
-                    onRename = {
-                        changePathOperation(GamePathOperation.RenamePath(pathItem))
-                    }
-                )
-            }
-        }
-
-        ScalingActionButton(
-            modifier = Modifier
-                .padding(horizontal = 12.dp)
-                .padding(top = 8.dp)
-                .fillMaxWidth(),
-            onClick = {
-                (context as? MainActivity)?.let { activity ->
-                    checkStoragePermissions(
-                        activity = activity,
-                        message = activity.getString(R.string.versions_manage_game_path_storage_permissions),
-                        messageSdk30 = activity.getString(R.string.versions_manage_game_path_storage_permissions_sdk30),
-                        hasPermission = {
-                            swapToFileSelector(Environment.getExternalStorageDirectory().absolutePath)
-                        }
-                    )
-                }
-            },
-            enabled = canHandlePermission
-        ) {
-            MarqueeText(text = stringResource(R.string.versions_manage_game_path_add_new))
-        }
-
-        ScalingActionButton(
-            modifier = Modifier
-                .padding(PaddingValues(horizontal = 12.dp, vertical = 8.dp))
-                .fillMaxWidth(),
-            onClick = onMoveVersions
-        ) {
-            MarqueeText(text = stringResource(R.string.versions_manage_move_versions))
-        }
-
-        ScalingActionButton(
-            modifier = Modifier
-                .padding(PaddingValues(horizontal = 12.dp, vertical = 8.dp))
-                .fillMaxWidth(),
-            onClick = onCleanupGameFiles
-        ) {
-            MarqueeText(text = stringResource(R.string.versions_manage_cleanup))
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun VersionsLayout(
-    modifier: Modifier = Modifier,
-    isVisible: Boolean,
-    isRefreshing: Boolean,
-    versions: List<Version>,
-    currentVersion: Version?,
-    versionCategory: VersionCategory,
-    onCategoryChange: (VersionCategory) -> Unit,
-    allVersionsCount: Int,
-    vanillaVersionsCount: Int,
-    modloaderVersionsCount: Int,
-    navigateToVersions: (Version) -> Unit,
-    navigateToExport: (Version) -> Unit,
-    submitError: (ErrorViewModel.ThrowableMessage) -> Unit,
-    onRefresh: () -> Unit,
-    onVersionPinned: () -> Unit,
-    onInstall: () -> Unit,
-) {
-    val context = LocalContext.current
-    val surfaceYOffset by swapAnimateDpAsState(
-        targetValue = (-40).dp,
-        swapIn = isVisible
-    )
-
-    BackgroundCard(
-        modifier = modifier.offset { IntOffset(x = 0, y = surfaceYOffset.roundToPx()) },
-        shape = MaterialTheme.shapes.extraLarge
-    ) {
-        if (isRefreshing) { //版本正在刷新中
-            Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
+                    .weight(1f)
+                    .fillMaxWidth(),
+                shape = RoundedCornerShape(28.dp)
             ) {
-                LoadingIndicator()
-            }
-        } else {
-            var versionsOperation by remember { mutableStateOf<VersionsOperation>(VersionsOperation.None) }
-            VersionsOperation(
-                versionsOperation = versionsOperation,
-                updateVersionsOperation = { versionsOperation = it },
-                submitError = submitError
-            )
-
-            Column(modifier = Modifier.fillMaxSize()) {
-                CardTitleLayout {
-                    val scrollState = rememberScrollState()
-                    Row(
-                        modifier = Modifier
-                            .fadeEdge(
-                                state = scrollState,
-                                length = 32.dp,
-                                direction = EdgeDirection.Horizontal
-                            )
-                            .fillMaxWidth()
-                            .horizontalScroll(state = scrollState)
-                            .padding(all = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        IconTextButton(
-                            onClick = onRefresh,
-                            painter = painterResource(R.drawable.ic_refresh),
-                            contentDescription = stringResource(R.string.generic_refresh),
-                            text = stringResource(R.string.generic_refresh)
-                        )
-                        IconTextButton(
-                            onClick = onInstall,
-                            painter = painterResource(R.drawable.ic_download),
-                            contentDescription = stringResource(R.string.versions_manage_install_new),
-                            text = stringResource(R.string.versions_manage_install_new),
-                        )
-                        //版本分类
-                        VersionCategoryItem(
-                            value = VersionCategory.ALL,
-                            versionsCount = allVersionsCount,
-                            selected = versionCategory == VersionCategory.ALL,
-                            onClick = { onCategoryChange(VersionCategory.ALL) }
-                        )
-                        VersionCategoryItem(
-                            value = VersionCategory.VANILLA,
-                            versionsCount = vanillaVersionsCount,
-                            selected = versionCategory == VersionCategory.VANILLA,
-                            onClick = { onCategoryChange(VersionCategory.VANILLA) }
-                        )
-                        VersionCategoryItem(
-                            value = VersionCategory.MODLOADER,
-                            versionsCount = modloaderVersionsCount,
-                            selected = versionCategory == VersionCategory.MODLOADER,
-                            onClick = { onCategoryChange(VersionCategory.MODLOADER) }
-                        )
+                if (isRefreshing) {
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        LoadingIndicator()
                     }
-                }
-
-                if (versions.isNotEmpty()) {
-                    val scrollState = rememberLazyListState()
-                    LazyColumn(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f)
-                            .scrollbar(
-                                state = scrollState.scrollIndicatorState,
-                                orientation = Orientation.Vertical,
-                            )
-                            .clipToBounds(),
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
-                        state = scrollState,
+                } else if (versions.isEmpty()) {
+                    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        ScalingLabel(text = stringResource(R.string.versions_manage_no_versions))
+                    }
+                } else {
+                    val gridState = rememberLazyGridState()
+                    LazyVerticalGrid(
+                        modifier = Modifier.fillMaxSize(),
+                        columns = GridCells.Adaptive(minSize = 300.dp),
+                        state = gridState,
+                        contentPadding = PaddingValues(12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         items(versions, key = { it.toString() }) { version ->
                             val callbacks = remember(version) {
@@ -618,7 +421,7 @@ private fun VersionsLayout(
                                     onSelected = {
                                         if (version == currentVersion) return@VersionItemCallbacks
                                         if (!VersionsManager.saveVersion(version)) {
-                                            //不允许选择无效版本
+                                            //invalid versions can not be selected
                                             versionsOperation = VersionsOperation.InvalidDelete(version)
                                         }
                                     },
@@ -627,34 +430,308 @@ private fun VersionsLayout(
                                     onCopyClick = { versionsOperation = VersionsOperation.Copy(version) },
                                     onExportClick = { navigateToExport(version) },
                                     onDeleteClick = { versionsOperation = VersionsOperation.Delete(version) },
-                                    onPinned = onVersionPinned,
+                                    onPinned = { viewModel.resortVersions() },
                                     onAddShortcutClick = { ShortcutUtils.pinVersion(context, version) }
                                 )
                             }
-                            VersionItemLayout(
+                            OrityVersionCard(
                                 version = version,
                                 selected = version == currentVersion,
                                 callbacks = callbacks,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .padding(vertical = 6.dp)
                                     .animateItem()
                             )
                         }
                     }
-                } else {
+                }
+            }
+        }
+
+        CleanupOperation(
+            operation = viewModel.cleanupOperation,
+            changeOperation = { viewModel.cleanupOperation = it },
+            cleaner = viewModel.cleaner,
+            onClean = {
+                viewModel.cleanUnusedFiles(
+                    onStart = { eventViewModel.sendKeepScreen(true) },
+                    onStop = { eventViewModel.sendKeepScreen(false) }
+                )
+            },
+            onCancel = {
+                viewModel.cancelCleaner()
+                eventViewModel.sendKeepScreen(false)
+            },
+            submitError = submitError
+        )
+    }
+}
+
+/**
+ * The top bar: game folder chip (with its menu), category switch, refresh and install.
+ */
+@Composable
+private fun VersionsTopBar(
+    isRefreshing: Boolean,
+    versionCategory: VersionCategory,
+    onCategoryChange: (VersionCategory) -> Unit,
+    allVersionsCount: Int,
+    vanillaVersionsCount: Int,
+    modloaderVersionsCount: Int,
+    swapToFileSelector: (path: String) -> Unit,
+    onCleanupGameFiles: () -> Unit,
+    onMoveVersions: () -> Unit,
+    changePathOperation: (GamePathOperation) -> Unit,
+    onRefresh: () -> Unit,
+    onInstall: () -> Unit
+) {
+    val gradient = LocalOrityGradient.current
+    val onSurface = MaterialTheme.colorScheme.onSurface
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        GamePathChip(
+            isRefreshing = isRefreshing,
+            swapToFileSelector = swapToFileSelector,
+            onCleanupGameFiles = onCleanupGameFiles,
+            onMoveVersions = onMoveVersions,
+            changePathOperation = changePathOperation
+        )
+
+        //category switch: one pill, the selected entry is filled with the gradient
+        Surface(shape = CircleShape, color = onSurface.copy(alpha = 0.08f), border = orityGlassBorder()) {
+            Row(modifier = Modifier.padding(4.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                listOf(
+                    VersionCategory.ALL to allVersionsCount,
+                    VersionCategory.VANILLA to vanillaVersionsCount,
+                    VersionCategory.MODLOADER to modloaderVersionsCount
+                ).forEach { (category, count) ->
+                    val selected = versionCategory == category
                     Box(
                         modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f)
+                            .clip(CircleShape)
+                            .then(if (selected) Modifier.background(gradient.horizontal()) else Modifier)
+                            .clickable { onCategoryChange(category) }
+                            .padding(horizontal = 14.dp, vertical = 7.dp)
                     ) {
-                        ScalingLabel(
-                            modifier = Modifier.align(Alignment.Center),
-                            text = stringResource(R.string.versions_manage_no_versions)
+                        Text(
+                            text = stringResource(category.textRes) + "  " + count,
+                            style = MaterialTheme.typography.labelLarge.copy(
+                                fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
+                            ),
+                            color = if (selected) gradient.onGradient else onSurface,
+                            maxLines = 1
                         )
                     }
                 }
             }
+        }
+
+        IconButton(onClick = onRefresh) {
+            Icon(
+                painter = painterResource(R.drawable.ic_refresh),
+                contentDescription = stringResource(R.string.generic_refresh)
+            )
+        }
+
+        Box(
+            modifier = Modifier
+                .clip(CircleShape)
+                .background(gradient.horizontal())
+                .clickable(onClick = onInstall)
+                .padding(horizontal = 16.dp, vertical = 9.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Icon(
+                    modifier = Modifier.size(18.dp),
+                    painter = painterResource(R.drawable.ic_o_download),
+                    contentDescription = null,
+                    tint = gradient.onGradient
+                )
+                Text(
+                    text = stringResource(R.string.versions_manage_install_new),
+                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                    color = gradient.onGradient,
+                    maxLines = 1
+                )
+            }
+        }
+    }
+}
+
+/** The current game folder as a pill; its menu switches folder and holds the folder tools. */
+@Composable
+private fun GamePathChip(
+    isRefreshing: Boolean,
+    swapToFileSelector: (path: String) -> Unit,
+    onCleanupGameFiles: () -> Unit,
+    onMoveVersions: () -> Unit,
+    changePathOperation: (GamePathOperation) -> Unit
+) {
+    val gamePaths by GamePathManager.gamePathData.collectAsStateWithLifecycle()
+    val currentPath by GamePathManager.currentPath.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val onSurface = MaterialTheme.colorScheme.onSurface
+    var expanded by remember { mutableStateOf(false) }
+
+    val current = gamePaths.firstOrNull { it.path == currentPath }
+    val defaultTitle = stringResource(R.string.versions_manage_game_path_default)
+    val currentTitle = when {
+        current == null -> defaultTitle
+        current.id == GamePathManager.DEFAULT_ID -> defaultTitle
+        else -> current.title
+    }
+
+    Box {
+        Surface(
+            onClick = { expanded = true },
+            shape = CircleShape,
+            color = onSurface.copy(alpha = 0.08f),
+            border = orityGlassBorder()
+        ) {
+            Row(
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 9.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Icon(
+                    modifier = Modifier.size(18.dp),
+                    painter = painterResource(R.drawable.ic_o_folder),
+                    contentDescription = null
+                )
+                Text(
+                    modifier = Modifier.widthIn(max = 160.dp),
+                    text = currentTitle,
+                    style = MaterialTheme.typography.labelLarge,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(text = "▾", style = MaterialTheme.typography.labelLarge, modifier = Modifier.alpha(0.6f))
+            }
+        }
+
+        DropdownMenu(
+            expanded = expanded,
+            shape = RoundedCornerShape(20.dp),
+            onDismissRequest = { expanded = false }
+        ) {
+            gamePaths.forEach { pathItem ->
+                val isCurrent = currentPath == pathItem.path
+                val notDefault = pathItem.id != GamePathManager.DEFAULT_ID
+                DropdownMenuItem(
+                    enabled = canHandlePermission,
+                    text = {
+                        Column {
+                            Text(
+                                text = if (notDefault) pathItem.title else defaultTitle,
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.Normal,
+                                maxLines = 1
+                            )
+                            Text(
+                                modifier = Modifier.widthIn(max = 220.dp).alpha(0.6f),
+                                text = pathItem.path,
+                                style = MaterialTheme.typography.labelSmall,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    },
+                    leadingIcon = {
+                        if (isCurrent) {
+                            Icon(
+                                modifier = Modifier.size(18.dp),
+                                painter = painterResource(R.drawable.ic_check),
+                                contentDescription = null
+                            )
+                        } else {
+                            Spacer(modifier = Modifier.size(18.dp))
+                        }
+                    },
+                    trailingIcon = {
+                        if (notDefault) {
+                            Row {
+                                IconButton(
+                                    modifier = Modifier.size(32.dp),
+                                    onClick = {
+                                        expanded = false
+                                        changePathOperation(GamePathOperation.RenamePath(pathItem))
+                                    }
+                                ) {
+                                    Icon(
+                                        modifier = Modifier.size(18.dp),
+                                        painter = painterResource(R.drawable.ic_edit_filled),
+                                        contentDescription = stringResource(R.string.generic_rename)
+                                    )
+                                }
+                                IconButton(
+                                    modifier = Modifier.size(32.dp),
+                                    onClick = {
+                                        expanded = false
+                                        changePathOperation(GamePathOperation.DeletePath(pathItem))
+                                    }
+                                ) {
+                                    Icon(
+                                        modifier = Modifier.size(18.dp),
+                                        painter = painterResource(R.drawable.ic_delete_filled),
+                                        contentDescription = stringResource(R.string.generic_delete)
+                                    )
+                                }
+                            }
+                        }
+                    },
+                    onClick = {
+                        expanded = false
+                        if (isRefreshing) return@DropdownMenuItem //avoid refreshing too often, it resets currentGameInfo
+                        if (pathItem.id == GamePathManager.DEFAULT_ID) {
+                            GamePathManager.saveDefaultPath()
+                        } else {
+                            (context as? MainActivity)?.let { activity ->
+                                checkStoragePermissions(
+                                    activity = activity,
+                                    message = activity.getString(R.string.versions_manage_game_storage_permissions),
+                                    messageSdk30 = activity.getString(R.string.versions_manage_game_storage_permissions_sdk30),
+                                    hasPermission = { GamePathManager.saveCurrentPath(pathItem.id) }
+                                )
+                            }
+                        }
+                    }
+                )
+            }
+            HorizontalDivider()
+            DropdownMenuItem(
+                enabled = canHandlePermission,
+                text = { Text(stringResource(R.string.versions_manage_game_path_add_new)) },
+                onClick = {
+                    expanded = false
+                    (context as? MainActivity)?.let { activity ->
+                        checkStoragePermissions(
+                            activity = activity,
+                            message = activity.getString(R.string.versions_manage_game_path_storage_permissions),
+                            messageSdk30 = activity.getString(R.string.versions_manage_game_path_storage_permissions_sdk30),
+                            hasPermission = {
+                                swapToFileSelector(Environment.getExternalStorageDirectory().absolutePath)
+                            }
+                        )
+                    }
+                }
+            )
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.versions_manage_move_versions)) },
+                onClick = { expanded = false; onMoveVersions() }
+            )
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.versions_manage_cleanup)) },
+                onClick = { expanded = false; onCleanupGameFiles() }
+            )
         }
     }
 }

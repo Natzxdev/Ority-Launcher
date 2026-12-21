@@ -1694,4 +1694,5 @@
     <string name="ority_deck_tab_gamepad">Gamepad</string>
     <string name="ority_deck_tab_gesture">Gestur</string>
     <string name="ority_deck_tab_gyro">Giroskop</string>
+    <string name="ority_version_active">Aktif</string>
 </resources>

@@ -146,4 +146,5 @@
     <string name="ority_deck_tab_gamepad">ئويۇن قولى</string>
     <string name="ority_deck_tab_gesture">ئىشارەت</string>
     <string name="ority_deck_tab_gyro">گىروسكوپ</string>
+    <string name="ority_version_active">ئاكتىپ</string>
 </resources>

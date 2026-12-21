@@ -1334,4 +1334,5 @@
     <string name="ority_deck_tab_gamepad">Геймпад</string>
     <string name="ority_deck_tab_gesture">Жесты</string>
     <string name="ority_deck_tab_gyro">Гиро</string>
+    <string name="ority_version_active">Активна</string>
 </resources>

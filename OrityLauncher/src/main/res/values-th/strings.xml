@@ -471,4 +471,5 @@
     <string name="ority_deck_tab_gamepad">จอยเกม</string>
     <string name="ority_deck_tab_gesture">ท่าทาง</string>
     <string name="ority_deck_tab_gyro">ไจโร</string>
+    <string name="ority_version_active">ใช้งานอยู่</string>
 </resources>

@@ -1126,4 +1126,5 @@
     <string name="ority_deck_tab_gamepad">Mando</string>
     <string name="ority_deck_tab_gesture">Gestos</string>
     <string name="ority_deck_tab_gyro">Giroscopio</string>
+    <string name="ority_version_active">Activa</string>
 </resources>

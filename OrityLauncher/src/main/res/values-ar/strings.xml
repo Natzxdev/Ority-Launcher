@@ -627,4 +627,5 @@
     <string name="ority_deck_tab_gamepad">يد التحكم</string>
     <string name="ority_deck_tab_gesture">الإيماءات</string>
     <string name="ority_deck_tab_gyro">الجيروسكوب</string>
+    <string name="ority_version_active">نشط</string>
 </resources>
