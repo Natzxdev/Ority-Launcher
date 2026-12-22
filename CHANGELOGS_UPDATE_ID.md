@@ -12,7 +12,6 @@
 - Dialog instalasi didesain ulang sebagai linimasa langkah dengan bar progres keseluruhan
 - Game lebih mulus: log game dikirim per batch, baris log memakai ring buffer, UI launcher istirahat dan memori gambar dilepas saat game berjalan
 - Warna gradien kustom kini bisa dipilih dengan pemilih warna (ketuk titik warna), selain mengetik hex
-- Mode Vulkan: saklar di atas Perender Global menjalankan game dengan Vulkan (Zink) agar lebih lancar di versi Minecraft apa pun, otomatis kembali normal jika HP tidak mendukung Vulkan
 - AI Crash Analyzer kini jadi satu-satunya detail crash: pesan umum dan analisis lokal dihapus, tombol Salin log tetap ada jika AI salah. Alasan asli provider gagal kini ditampilkan, bukan error server umum
 - Area sentuh hotbar (Adaptif) kini mengikuti hotbar Minecraft asli: 182x22 piksel GUI, opsi Skala GUI, Force Unicode Font, dan skala resolusi, jadi tetap pas saat salah satunya berubah
 - Menu dalam game: tombol X baru di samping Paksa Keluar (ketuk di luar menu tetap menutup menu)

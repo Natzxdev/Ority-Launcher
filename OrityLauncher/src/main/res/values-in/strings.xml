@@ -1724,8 +1724,5 @@
     <string name="ority_ai_key_freemodel">FreeModel API key</string>
     <string name="ority_renderer_auto">Otomatis (disarankan)</string>
     <string name="ority_renderer_auto_summary">Memilih renderer terbaik untuk HP dan versi game ini, dengan pengaturan aman dan minim bug.</string>
-    <string name="ority_vulkan_title">Mode Vulkan</string>
-    <string name="ority_vulkan_summary">Menjalankan game dengan Vulkan (Zink) agar lebih lancar di versi Minecraft apa pun. Menggantikan renderer di bawah selama aktif.</string>
-    <string name="ority_vulkan_unsupported">HP ini tidak mendukung Vulkan, jadi renderer biasa yang dipakai.</string>
     <string name="ority_ai_copy_log">Salin log</string>
 </resources>

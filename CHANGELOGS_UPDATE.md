@@ -12,7 +12,6 @@
 - Install dialog redesigned as a step timeline with an overall progress bar
 - Smoother games: batched game log, ring-buffered log lines, launcher UI idles and image memory is released while a game runs
 - Custom gradient colors can now be picked with a color picker (tap the color dot), besides typing the hex
-- Vulkan Mode: a switch above Global Renderer runs the game on Vulkan (Zink) for smoother play on any Minecraft version, with automatic fallback if the phone has no Vulkan
 - AI Crash Analyzer is now the only crash detail: the generic message and the local analysis are gone, and a Copy log button stays available if the AI is wrong. The real reason a provider failed is now shown instead of a generic server error
 - Hotbar touch area (Adaptive) now follows the real Minecraft hotbar: 182x22 GUI pixels, the GUI Scale option, Force Unicode Font and the resolution scale, so it stays aligned when any of them changes
 - In-game menu: new X button next to Force Close (tapping outside still closes the menu)

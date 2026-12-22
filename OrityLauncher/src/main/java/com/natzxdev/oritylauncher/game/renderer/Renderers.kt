@@ -26,7 +26,6 @@ import com.natzxdev.oritylauncher.game.renderer.renderers.NGGL4ESRenderer
 import com.natzxdev.oritylauncher.game.renderer.renderers.PanfrostRenderer
 import com.natzxdev.oritylauncher.game.renderer.renderers.MobileGluesRenderer
 import com.natzxdev.oritylauncher.game.renderer.renderers.OrityAutoRenderer
-import com.natzxdev.oritylauncher.game.renderer.renderers.OrityVulkanMode
 import com.natzxdev.oritylauncher.game.renderer.renderers.VirGLRenderer
 import com.natzxdev.oritylauncher.utils.logging.Logger
 
@@ -104,11 +103,6 @@ object Renderers {
         minecraftVersion: String? = null
     ) {
         if (!isInitialized) throw IllegalStateException("Uninitialized renderer!")
-        //Ority: Vulkan Mode overrides the choice when it is on and supported
-        OrityVulkanMode.pick(renderers)?.let {
-            currentRenderer = it
-            return
-        }
         //Ority: an empty id (never chosen) and the Auto entry both mean "pick the best one for this phone"
         if (uniqueIdentifier.isBlank() || uniqueIdentifier == OrityAutoRenderer.ID) {
             currentRenderer = OrityAutoRenderer.resolve(renderers, minecraftVersion)

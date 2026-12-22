@@ -1317,8 +1317,5 @@
     <string name="ority_ai_key_freemodel">FreeModel API key</string>
     <string name="ority_renderer_auto">自動 (推奨)</string>
     <string name="ority_renderer_auto_summary">この端末とゲームバージョンに最適なレンダラーを、安全でバグの少ない設定で自動選択します。</string>
-    <string name="ority_vulkan_title">Vulkanモード</string>
-    <string name="ority_vulkan_summary">Vulkan (Zink) でゲームを実行し、どのバージョンでも滑らかに動作します。オン中は下のレンダラーより優先されます。</string>
-    <string name="ority_vulkan_unsupported">この端末はVulkanに対応していないため、通常のレンダラーを使用します。</string>
     <string name="ority_ai_copy_log">ログをコピー</string>
 </resources>

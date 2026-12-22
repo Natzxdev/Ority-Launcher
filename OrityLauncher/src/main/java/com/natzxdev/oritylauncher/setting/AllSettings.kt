@@ -407,8 +407,6 @@ object AllSettings : SettingsRegistry() {
      */
     val orityLiquidGlass = boolSetting("orityLiquidGlass", true)
 
-    /** Ority: run games on the Vulkan based renderer when the phone supports Vulkan */
-    val orityVulkanMode = boolSetting("orityVulkanMode", false)
 
     /** Ority: AI crash analysis on/off */
     val aiCrashEnabled = boolSetting("aiCrashEnabled", true)

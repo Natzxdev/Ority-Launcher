@@ -1716,8 +1716,5 @@
     <string name="ority_ai_key_freemodel">FreeModel API key</string>
     <string name="ority_renderer_auto">Otomatik (önerilir)</string>
     <string name="ority_renderer_auto_summary">Bu telefon ve oyun sürümü için en iyi renderer\'ı güvenli, az hatalı ayarlarla seçer.</string>
-    <string name="ority_vulkan_title">Vulkan Modu</string>
-    <string name="ority_vulkan_summary">Oyunu Vulkan (Zink) ile çalıştırır, her sürümde daha akıcıdır. Açıkken aşağıdaki renderer\'ın yerine geçer.</string>
-    <string name="ority_vulkan_unsupported">Bu telefon Vulkan desteklemiyor, bu yüzden normal renderer kullanılır.</string>
     <string name="ority_ai_copy_log">Günlüğü kopyala</string>
 </resources>

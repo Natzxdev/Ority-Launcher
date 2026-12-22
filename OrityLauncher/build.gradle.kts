@@ -92,6 +92,14 @@ android {
         }
     }
 
+    androidResources {
+        //Library strings (AppCompat, Material...) in languages the launcher itself has no translation for are never
+        //shown: those phones fall back to English, same as the launcher text. Regional variants stay (pt-BR, zh-TW...).
+        localeFilters += listOf(
+            "en", "ar", "es", "fil", "tl", "in", "id", "it", "ja", "ko", "pt", "ru", "th", "tr", "ug", "vi", "zh"
+        )
+    }
+
     splits {
         val arch = projectArch.takeIf { it != "all" } ?: return@splits
         abi {
