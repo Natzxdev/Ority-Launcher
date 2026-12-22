@@ -95,8 +95,11 @@ object OrityLogPipeline {
             while (isActive) {
                 delay(FLUSH_MS)
                 try {
-                    val batch = drain()
-                    if (batch.isNotEmpty()) deliver(batch)
+                    //Log drainer runs at background priority so it never competes with the game or the touch thread
+                    OrityThreads.withPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND) {
+                        val batch = drain()
+                        if (batch.isNotEmpty()) deliver(batch)
+                    }
                 } catch (_: Throwable) {
                     //keep draining; a failing listener must never stop the pipeline
                 }

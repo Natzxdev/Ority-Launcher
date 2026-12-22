@@ -305,4 +305,5 @@
     <string name="ority_vulkan_title">Modalità Vulkan</string>
     <string name="ority_vulkan_summary">Esegue il gioco con Vulkan (Zink) per essere più fluido in qualsiasi versione. Sostituisce il renderer sotto finché è attivo.</string>
     <string name="ority_vulkan_unsupported">Questo telefono non supporta Vulkan, quindi si usa il renderer normale.</string>
+    <string name="ority_ai_copy_log">Copia log</string>
 </resources>

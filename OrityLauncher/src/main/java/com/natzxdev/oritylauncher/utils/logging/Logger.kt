@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev and Ority Team
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,6 +21,7 @@ package com.natzxdev.oritylauncher.utils.logging
 
 import android.content.Context
 import android.util.Log
+import com.natzxdev.oritylauncher.BuildConfig
 import com.natzxdev.oritylauncher.BuildKeys
 import com.natzxdev.oritylauncher.path.PathManager
 import com.natzxdev.oritylauncher.setting.AllSettings
@@ -147,8 +149,8 @@ object Logger : CoroutineScope {
             Level.ERROR -> Log.e("AppLog", message)
             Level.WARNING -> Log.w("AppLog", message)
             Level.INFO -> Log.i("AppLog", message)
-            Level.DEBUG -> Log.d("AppLog", message)
-            Level.TRACE -> Log.v("AppLog", message)
+            Level.DEBUG -> if (BuildConfig.DEBUG) Log.d("AppLog", message)
+            Level.TRACE -> if (BuildConfig.DEBUG) Log.v("AppLog", message)
         }
     }
 
@@ -159,8 +161,8 @@ object Logger : CoroutineScope {
             Level.ERROR -> Log.e("AppLog", thMessage)
             Level.WARNING -> Log.w("AppLog", thMessage)
             Level.INFO -> Log.i("AppLog", thMessage)
-            Level.DEBUG -> Log.d("AppLog", thMessage)
-            Level.TRACE -> Log.v("AppLog", thMessage)
+            Level.DEBUG -> if (BuildConfig.DEBUG) Log.d("AppLog", thMessage)
+            Level.TRACE -> if (BuildConfig.DEBUG) Log.v("AppLog", thMessage)
         }
     }
 

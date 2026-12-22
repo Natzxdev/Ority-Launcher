@@ -18,6 +18,7 @@
 
 package com.natzxdev.oritylauncher.ority.ui
 
+import com.natzxdev.oritylauncher.R
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -253,6 +254,26 @@ private fun DeckRow(tab: DeckTab, selected: Boolean, onClick: () -> Unit) {
 }
 
 /** A rounded pill used for the quick actions in the deck's top bar. */
+/** Round icon-only close button used in the deck header. */
+@Composable
+fun DeckCloseButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Surface(
+        modifier = modifier.size(34.dp),
+        onClick = onClick,
+        shape = CircleShape,
+        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.09f),
+        contentColor = MaterialTheme.colorScheme.onSurface
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(
+                painter = painterResource(R.drawable.ic_close),
+                contentDescription = null,
+                modifier = Modifier.size(18.dp)
+            )
+        }
+    }
+}
+
 @Composable
 fun DeckPill(
     @DrawableRes icon: Int,

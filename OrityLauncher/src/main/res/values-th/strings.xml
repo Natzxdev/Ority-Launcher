@@ -504,4 +504,5 @@
     <string name="ority_vulkan_title">โหมด Vulkan</string>
     <string name="ority_vulkan_summary">รันเกมด้วย Vulkan (Zink) ให้ลื่นขึ้นในทุกเวอร์ชัน และจะแทนที่ renderer ด้านล่างขณะเปิดอยู่</string>
     <string name="ority_vulkan_unsupported">โทรศัพท์เครื่องนี้ไม่รองรับ Vulkan จึงใช้ renderer ปกติ</string>
+    <string name="ority_ai_copy_log">คัดลอกล็อก</string>
 </resources>

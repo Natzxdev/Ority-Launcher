@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev and Ority Team
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,6 +21,7 @@ package com.natzxdev.oritylauncher.game.version.download
 
 import com.natzxdev.oritylauncher.utils.file.check7z
 import com.natzxdev.oritylauncher.utils.file.checkZip
+import com.natzxdev.oritylauncher.ority.perf.OrityIntegrityCache
 import com.natzxdev.oritylauncher.utils.file.compareSHA1
 import com.natzxdev.oritylauncher.utils.logging.Logger
 import com.natzxdev.oritylauncher.utils.network.downloadFromMirrorList
@@ -107,9 +109,14 @@ class DownloadTask(
             return verifyFileWithoutSha1(file)
         }
 
+        //Ority: a file with the same size and modification time that already passed this SHA-1 is not hashed again
+        if (OrityIntegrityCache.isUnchanged(file, sha1)) return true
+
         return if (compareSHA1(file, sha1)) {
+            OrityIntegrityCache.remember(file, sha1)
             true
         } else {
+            OrityIntegrityCache.forget(file)
             FileUtils.deleteQuietly(file)
             false
         }

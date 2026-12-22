@@ -1367,4 +1367,5 @@
     <string name="ority_vulkan_title">Режим Vulkan</string>
     <string name="ority_vulkan_summary">Запускает игру через Vulkan (Zink) для плавной работы на любой версии. Пока включено, заменяет рендерер ниже.</string>
     <string name="ority_vulkan_unsupported">Телефон не поддерживает Vulkan, используется обычный рендерер.</string>
+    <string name="ority_ai_copy_log">Копировать лог</string>
 </resources>

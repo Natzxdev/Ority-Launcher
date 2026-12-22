@@ -1798,4 +1798,5 @@
     <string name="ority_vulkan_title">Vulkan Mode</string>
     <string name="ority_vulkan_summary">Runs the game on Vulkan (Zink) for smoother play on any Minecraft version. Overrides the renderer below while on.</string>
     <string name="ority_vulkan_unsupported">This phone does not report Vulkan support, so the normal renderer is used.</string>
+    <string name="ority_ai_copy_log">Copy log</string>
 </resources>

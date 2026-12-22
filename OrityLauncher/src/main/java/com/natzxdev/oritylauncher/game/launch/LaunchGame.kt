@@ -39,6 +39,8 @@ import com.natzxdev.oritylauncher.game.version.installed.Version
 import com.natzxdev.oritylauncher.game.version.installed.VersionFolders
 import com.natzxdev.oritylauncher.game.version.mod.AllModReader
 import com.natzxdev.oritylauncher.ority.ExperimentalModeManager
+import com.natzxdev.oritylauncher.ority.perf.OrityIdleTasks
+import com.natzxdev.oritylauncher.ority.perf.OrityIntegrityCache
 import com.natzxdev.oritylauncher.setting.AllSettings
 import com.natzxdev.oritylauncher.ui.AndroidStringText
 import com.natzxdev.oritylauncher.ui.activities.runGame
@@ -118,6 +120,8 @@ object LaunchGame {
         waitForVulkanChecker: suspend () -> Unit,
         submitError: (ErrorViewModel.ThrowableMessage) -> Unit
     ): Task {
+        //Ority: the user pressed Play, stop the idle pre-warm
+        OrityIdleTasks.onPlayPressed()
         return MinecraftDownloader(
             context = context,
             version = version.getVersionInfo()?.minecraftVersion ?: version.getVersionName(),
@@ -131,6 +135,8 @@ object LaunchGame {
                 checkEnableTouchProxy(version)
                 task.updateMessage(androidText(R.string.game_vulkan_check_title))
                 checkVulkanCapabilities(version, waitForVulkanChecker)
+
+                OrityIntegrityCache.flushAsync()
 
                 //Experimental Mode: remember the verified state, then clean old caches/logs before the JVM starts
                 ExperimentalModeManager.markVerified(version)

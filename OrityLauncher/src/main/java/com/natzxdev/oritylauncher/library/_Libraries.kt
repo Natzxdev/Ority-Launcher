@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev and Ority Team
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -33,6 +34,7 @@ private const val COPYRIGHT_AOSP = "Copyright © The Android Open Source Project
 private const val COPYRIGHT_KTOR = "Copyright © 2000-2023 JetBrains s.r.o."
 
 private const val LICENSE_MIT = "MIT License"
+private const val LICENSE_OFL = "SIL Open Font License 1.1"
 private const val LICENSE_LGPL_3 = "LGPL-3.0 License"
 private const val LICENSE_AGPL_3 = "AGPL-3.0 License"
 private const val LICENSE_BSD_3_CLAUSE = "BSD 3-Clause License"
@@ -47,6 +49,7 @@ val libraryData = listOf(
     LibraryInfo("Apache Commons Codec", null, LICENSE_APACHE_2, "https://commons.apache.org/proper/commons-codec"),
     LibraryInfo("Apache Commons Compress", null, LICENSE_APACHE_2, "https://commons.apache.org/proper/commons-compress"),
     LibraryInfo("Apache Commons IO", null, LICENSE_APACHE_2, "https://commons.apache.org/proper/commons-io"),
+    LibraryInfo("Chakra Petch", "Copyright © 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/ChakraPetch), designed by Cadson Demak", License(LICENSE_OFL, R.raw.chakra_petch_license), "https://fonts.google.com/specimen/Chakra+Petch"),
     LibraryInfo("ByteHook", "Copyright © 2020-2024 ByteDance, Inc.", License(LICENSE_MIT, R.raw.bhook_license), "https://github.com/bytedance/bhook"),
     LibraryInfo("BuildKeys", "Copyright © 2026 MovTery", LICENSE_APACHE_2, "https://github.com/MovTery/BuildKeys"),
     LibraryInfo("Coil Compose", "Copyright © 2025 Coil Contributors", LICENSE_APACHE_2, "https://github.com/coil-kt/coil"),

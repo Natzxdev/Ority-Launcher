@@ -1159,4 +1159,5 @@
     <string name="ority_vulkan_title">Modo Vulkan</string>
     <string name="ority_vulkan_summary">Ejecuta el juego con Vulkan (Zink) para ir más fluido en cualquier versión. Sustituye el renderizador de abajo mientras esté activo.</string>
     <string name="ority_vulkan_unsupported">Este móvil no admite Vulkan, así que se usa el renderizador normal.</string>
+    <string name="ority_ai_copy_log">Copiar registro</string>
 </resources>

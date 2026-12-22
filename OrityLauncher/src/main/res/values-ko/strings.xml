@@ -869,4 +869,5 @@
     <string name="ority_vulkan_title">Vulkan 모드</string>
     <string name="ority_vulkan_summary">Vulkan(Zink)으로 실행해 어떤 버전에서든 더 부드럽게 플레이합니다. 켜져 있는 동안 아래 렌더러보다 우선합니다.</string>
     <string name="ority_vulkan_unsupported">이 기기는 Vulkan을 지원하지 않아 일반 렌더러를 사용합니다.</string>
+    <string name="ority_ai_copy_log">로그 복사</string>
 </resources>

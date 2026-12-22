@@ -457,8 +457,8 @@ object GameRecorder {
 
     private fun createOutputEntry(context: Context): Pair<android.net.Uri, File> {
         val ts = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
-        val fileName = "ZerythRec_$ts.mp4"
-        val relPath = "Movies/Zeryth Recordings"
+        val fileName = "OrityRec_$ts.mp4"
+        val relPath = "Movies/Ority Recordings"
 
         val values = ContentValues().apply {
             put(MediaStore.Video.Media.DISPLAY_NAME, fileName)
@@ -472,7 +472,7 @@ object GameRecorder {
         val publicMovies = android.os.Environment.getExternalStoragePublicDirectory(
             android.os.Environment.DIRECTORY_MOVIES
         )
-        val file = File(publicMovies, "Zeryth Recordings/$fileName")
+        val file = File(publicMovies, "Ority Recordings/$fileName")
         return Pair(uri, file)
     }
 }

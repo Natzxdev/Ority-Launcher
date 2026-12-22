@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.natzxdev.oritylauncher.R
 import com.natzxdev.oritylauncher.bridge.ZLBridge
+import com.natzxdev.oritylauncher.ority.ui.DeckCloseButton
 import com.natzxdev.oritylauncher.ority.ui.DeckPill
 import com.natzxdev.oritylauncher.ority.ui.DeckTab
 import com.natzxdev.oritylauncher.ority.ui.OrityGameDeck
@@ -165,6 +166,7 @@ fun GameMenuSubscreen(
                 onClick = onForceClose,
                 danger = true
             )
+            DeckCloseButton(onClick = closeScreen)
         }
     ) { tab ->
         when (tab) {

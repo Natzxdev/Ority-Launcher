@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev and Ority Team
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -155,14 +156,20 @@ fun BoxScope.MinecraftHotbar(
                 isGrabbing, optionsChangeKey, screenSize, density,
                 resolutionRatio, windowChangeKey
             ) {
-                val guiScale = getMCGuiScale(
-                    width = (screenSize.width * resolutionRatio / 100f).toInt(),
-                    height = (screenSize.height * resolutionRatio / 100f).toInt()
-                )
-                val slotSize = guiScale * 20
+                //The game renders at resolutionRatio% of the screen and is stretched back up, so one GUI
+                //pixel covers 100 / ratio screen pixels. Without this the box drifts when the ratio is not 100%.
+                val ratio = resolutionRatio.coerceIn(10, 400) / 100f
+                val gameWidth = (screenSize.width * ratio).toInt()
+                val gameHeight = (screenSize.height * ratio).toInt()
+                val guiScale = getMCGuiScale(width = gameWidth, height = gameHeight)
+                val unit = guiScale / ratio //screen pixels per GUI pixel
 
+                //The vanilla hotbar sprite is 182x22 GUI pixels, aligned to the bottom centre
                 with(density) {
-                    hotbarSize = DpSize((slotSize * hotbarList.size).toDp(), slotSize.toDp())
+                    hotbarSize = DpSize(
+                        (HOTBAR_SPRITE_WIDTH * unit).toDp(),
+                        (HOTBAR_SPRITE_HEIGHT * unit).toDp()
+                    )
                 }
             }
         }
@@ -206,6 +213,7 @@ fun BoxScope.MinecraftHotbar(
                     .mainTouchLogic(
                         slotCount = hotbarList.size,
                         hotbarSize = hotbarSize,
+                        edgeInset = if (rule == HotbarRule.Auto) 1f / HOTBAR_SPRITE_WIDTH else 0f,
                         density = density,
                         longClickDelay = AllSettings.hotbarLongClickDelay.state.toLong(),
                         onClick = { index ->
@@ -258,6 +266,7 @@ private data class DownSlot(
 private fun Modifier.mainTouchLogic(
     slotCount: Int,
     hotbarSize: DpSize,
+    edgeInset: Float,
     density: Density,
     longClickDelay: Long,
     enableDoubleClick: Boolean,
@@ -268,7 +277,7 @@ private fun Modifier.mainTouchLogic(
     onOccupiedPointer: (PointerId) -> Unit,
     onReleasePointer: (PointerId) -> Unit
 ): Modifier = this.pointerInput(
-    slotCount, hotbarSize, density, longClickDelay, enableDoubleClick, enableLongClick
+    slotCount, hotbarSize, edgeInset, density, longClickDelay, enableDoubleClick, enableLongClick
 ) {
     val touchSlop = viewConfiguration.touchSlop
     val doubleTapTimeout = viewConfiguration.doubleTapTimeoutMillis
@@ -296,7 +305,7 @@ private fun Modifier.mainTouchLogic(
                             }
 
                             val x = change.position.x
-                            val slotIndex = calculateSlotIndex(x, hotbarSize, slotCount, density)
+                            val slotIndex = calculateSlotIndex(x, hotbarSize, slotCount, density, edgeInset)
                             //碰到就视为点击，避免后续逻辑临时切物品栏导致游戏状态不同步
                             onClick(slotIndex)
 
@@ -330,7 +339,7 @@ private fun Modifier.mainTouchLogic(
                         change.pressed && change.previousPressed -> {
                             val state = states[pointerId] ?: return@forEach
                             //滑动时实时计算并更新当前槽位
-                            state.currentSlotIndex = calculateSlotIndex(change.position.x, hotbarSize, slotCount, density)
+                            state.currentSlotIndex = calculateSlotIndex(change.position.x, hotbarSize, slotCount, density, edgeInset)
 
                             if (enableLongClick) {
                                 val distance = (change.position - state.initialPosition).getDistance()
@@ -399,21 +408,36 @@ private fun Modifier.mainTouchLogic(
     }
 }
 
+/**
+ * Same rule as Minecraft's Window#calculateScale: grow while the next scale still leaves a
+ * 320x240 GUI, stop at the "GUI Scale" option (0 = Auto), and round up to even with "Force Unicode Font".
+ */
 private fun getMCGuiScale(width: Int, height: Int): Int {
-    val guiScale = MCOptions.get("guiScale")?.toIntOrNull() ?: 4
-    val scale = minOf(width / 320, height / 240).coerceAtLeast(1)
-    return if (scale < guiScale || guiScale == 0) scale else guiScale
+    val option = MCOptions.get("guiScale")?.toIntOrNull() ?: 0
+    val unicode = MCOptions.get("forceUnicodeFont") == "true"
+    var scale = 1
+    while ((option <= 0 || scale < option) && width / (scale + 1) >= 320 && height / (scale + 1) >= 240) {
+        scale++
+    }
+    if (unicode && scale % 2 != 0) scale++
+    return scale
 }
+
+/** Vanilla hotbar sprite size in GUI pixels; the 9 slots sit 1px inside the left and right edges. */
+private const val HOTBAR_SPRITE_WIDTH = 182
+private const val HOTBAR_SPRITE_HEIGHT = 22
 
 private fun calculateSlotIndex(
     x: Float,
     hotbarSize: DpSize,
     slotCount: Int,
-    density: Density
+    density: Density,
+    edgeInset: Float = 0f
 ): Int {
     val totalWidth = with(density) { hotbarSize.width.toPx() }
-    val slotWidth = totalWidth / slotCount
-    return (x / slotWidth).toInt().coerceIn(0, slotCount - 1)
+    val inset = totalWidth * edgeInset
+    val slotWidth = (totalWidth - inset * 2) / slotCount
+    return ((x - inset) / slotWidth).toInt().coerceIn(0, slotCount - 1)
 }
 
 private fun calculateSlotKeycode(

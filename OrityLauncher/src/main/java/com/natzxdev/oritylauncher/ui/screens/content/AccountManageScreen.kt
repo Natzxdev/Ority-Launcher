@@ -302,175 +302,104 @@ private fun AccountManageContent(
             .padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // ── Left panel: skin preview + add account ──
-        Column(
+        // ── Left: full-height stage with the 3D doll ──
+        BackgroundCard(
             modifier = Modifier
-                .weight(0.35f)
+                .weight(0.32f)
                 .fillMaxHeight(),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            shape = RoundedCornerShape(28.dp),
+            border = orityGlassBorder()
         ) {
-            BackgroundCard(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-                shape = MaterialTheme.shapes.extraLarge
-            ) {
-                Column(modifier = Modifier.fillMaxSize()) {
-                    // 3D skin preview
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .weight(1f)
-                            .padding(bottom = 8.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        AndroidView(
-                            modifier = Modifier.fillMaxSize(),
-                            factory = { ctx ->
-                                playerSkin.loadWebView(
-                                    context = ctx,
-                                    onPageFinished = {
-                                        pageFinished = true
-                                        playerSkin.startAnim(ModelAnimation.NewIdle)
-                                        playerSkin.setAzimuthAndPitch(-35, 10, 74)
-                                    }
-                                )
-                            },
-                            update = {
-                                if (pageFinished) {
-                                    runCatching {
-                                        accountSkin?.inputStream().use { inputStream ->
-                                            playerSkin.loadSkin(inputStream, currentAccount?.skinModelType)
-                                        }
-                                    }
-                                    runCatching {
-                                        accountCape?.inputStream().use { inputStream ->
-                                            playerSkin.loadCape(inputStream)
-                                        }
-                                    }
-                                }
+            Box(modifier = Modifier.fillMaxSize()) {
+                AndroidView(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = 52.dp, bottom = 10.dp),
+                    factory = { ctx ->
+                        playerSkin.loadWebView(
+                            context = ctx,
+                            onPageFinished = {
+                                pageFinished = true
+                                playerSkin.startAnim(ModelAnimation.NewIdle)
+                                playerSkin.setAzimuthAndPitch(-35, 10, 84)
                             }
                         )
-                        if (!pageFinished) {
-                            LoadingIndicator()
+                    },
+                    update = {
+                        if (pageFinished) {
+                            runCatching {
+                                accountSkin?.inputStream().use { inputStream ->
+                                    playerSkin.loadSkin(inputStream, currentAccount?.skinModelType)
+                                }
+                            }
+                            runCatching {
+                                accountCape?.inputStream().use { inputStream ->
+                                    playerSkin.loadCape(inputStream)
+                                }
+                            }
                         }
                     }
+                )
+                if (!pageFinished) {
+                    LoadingIndicator(modifier = Modifier.align(Alignment.Center))
+                }
 
-                    HorizontalDivider(modifier = Modifier.alpha(0.2f))
-
-                    // Account info + chroma
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        if (currentAccount != null) {
-                            Text(
-                                text = currentAccount.username,
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                            Text(
-                                text = getAccountTypeName(context, currentAccount),
-                                style = MaterialTheme.typography.labelSmall,
-                                modifier = Modifier.alpha(0.7f)
-                            )
-                        } else {
-                            Text(
-                                text = stringResource(R.string.account_no_account),
-                                style = MaterialTheme.typography.bodySmall,
-                                modifier = Modifier.alpha(0.6f)
-                            )
-                        }
+                //Name and account type over the stage, so the doll keeps the whole height
+                Column(
+                    modifier = Modifier
+                        .align(Alignment.TopStart)
+                        .fillMaxWidth()
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
+                    if (currentAccount != null) {
+                        Text(
+                            text = currentAccount.username,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        Text(
+                            text = getAccountTypeName(context, currentAccount),
+                            style = MaterialTheme.typography.labelSmall,
+                            modifier = Modifier.alpha(0.7f)
+                        )
+                    } else {
+                        Text(
+                            text = stringResource(R.string.account_no_account),
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.alpha(0.6f)
+                        )
                     }
-
                 }
             }
+        }
 
-            // Add account button at bottom of left panel
-            ScalingActionButton(
-                modifier = Modifier.fillMaxWidth(),
-                onClick = {
+        // ── Right: toolbar (add / export / import) above the account list ──
+        Column(
+            modifier = Modifier
+                .weight(0.68f)
+                .fillMaxHeight(),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            AccountToolbar(
+                onAdd = {
                     if (isOffline) {
                         actions.onIntent(AccountManageIntent.UpdateMicrosoftLoginOp(MicrosoftLoginOperation.Tip))
                     } else {
                         actions.onIntent(AccountManageIntent.UpdateLoginMenuOp(LoginMenuOperation.Login))
                     }
                 }
-            ) {
-                MarqueeText(text = stringResource(R.string.account_add_new_account))
-            }
-
-            // Import/Export buttons
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                val scope = rememberCoroutineScope()
-                val importLauncher = rememberLauncherForActivityResult(
-                    contract = ActivityResultContracts.GetContent()
-                ) { uri ->
-                    uri?.let {
-                        scope.launch {
-                            val success = SettingsTransferUtils.importData(context, it)
-                            withContext(Dispatchers.Main) {
-                                Toast.makeText(
-                                    context,
-                                    if (success) R.string.settings_import_success else R.string.settings_import_failed,
-                                    Toast.LENGTH_SHORT
-                                ).show()
-                            }
-                        }
-                    }
-                }
-
-                FilledTonalButton(
-                    modifier = Modifier.weight(1f),
-                    onClick = {
-                        val activity = context as? android.app.Activity ?: return@FilledTonalButton
-                        checkStoragePermissions(
-                            activity = activity,
-                            title = R.string.storage_permission_request_title,
-                            message = context.getString(R.string.storage_permission_request_message),
-                            hasPermission = {
-                                scope.launch {
-                                    val file = SettingsTransferUtils.exportAccounts(context)
-                                    withContext(Dispatchers.Main) {
-                                        if (file != null) {
-                                            Toast.makeText(context, context.getString(R.string.settings_export_success, file.absolutePath), Toast.LENGTH_LONG).show()
-                                        } else {
-                                            Toast.makeText(context, R.string.settings_export_failed, Toast.LENGTH_SHORT).show()
-                                        }
-                                    }
-                                }
-                            }
-                        )
-                    }
-                ) {
-                    Icon(painter = painterResource(R.drawable.ic_share_filled), contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.size(4.dp))
-                    Text(stringResource(R.string.settings_export_accounts), style = MaterialTheme.typography.labelMedium)
-                }
-                FilledTonalButton(
-                    modifier = Modifier.weight(1f),
-                    onClick = { importLauncher.launch("application/json") }
-                ) {
-                    Icon(painter = painterResource(R.drawable.ic_upload), contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.size(4.dp))
-                    Text(stringResource(R.string.settings_import_accounts), style = MaterialTheme.typography.labelMedium)
-                }
-            }
-        }
+            )
 
         // ── Right panel: account cards with drag-and-drop ──
         BackgroundCard(
             modifier = Modifier
-                .weight(0.65f)
-                .fillMaxHeight(),
-            shape = MaterialTheme.shapes.extraLarge
+                .fillMaxWidth()
+                .weight(1f),
+            shape = RoundedCornerShape(28.dp),
+            border = orityGlassBorder()
         ) {
             val accounts = profileUiState.accounts
             if (accounts.isNotEmpty()) {
@@ -549,6 +478,7 @@ private fun AccountManageContent(
                 }
             }
         }
+        }
     }
 
     AccountOperation(operationUiState.accountOp, actions)
@@ -563,6 +493,103 @@ private fun AccountManageContent(
         accountCapes = profileUiState.accountCapeOpMap,
         actions = actions,
     )
+}
+
+/** Add account button plus round export / import buttons, shown above the account list. */
+@Composable
+private fun AccountToolbar(onAdd: () -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val importLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.GetContent()
+    ) { uri ->
+        uri?.let {
+            scope.launch {
+                val success = SettingsTransferUtils.importData(context, it)
+                withContext(Dispatchers.Main) {
+                    Toast.makeText(
+                        context,
+                        if (success) R.string.settings_import_success else R.string.settings_import_failed,
+                        Toast.LENGTH_SHORT
+                    ).show()
+                }
+            }
+        }
+    }
+    val onSurface = MaterialTheme.colorScheme.onSurface
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(48.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        ScalingActionButton(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxHeight(),
+            onClick = onAdd
+        ) {
+            MarqueeText(text = stringResource(R.string.account_add_new_account))
+        }
+        ToolbarIconButton(
+            icon = R.drawable.ic_share_filled,
+            description = stringResource(R.string.settings_export_accounts),
+            tint = onSurface,
+            onClick = {
+                val activity = context as? android.app.Activity ?: return@ToolbarIconButton
+                checkStoragePermissions(
+                    activity = activity,
+                    title = R.string.storage_permission_request_title,
+                    message = context.getString(R.string.storage_permission_request_message),
+                    hasPermission = {
+                        scope.launch {
+                            val file = SettingsTransferUtils.exportAccounts(context)
+                            withContext(Dispatchers.Main) {
+                                if (file != null) {
+                                    Toast.makeText(context, context.getString(R.string.settings_export_success, file.absolutePath), Toast.LENGTH_LONG).show()
+                                } else {
+                                    Toast.makeText(context, R.string.settings_export_failed, Toast.LENGTH_SHORT).show()
+                                }
+                            }
+                        }
+                    }
+                )
+            }
+        )
+        ToolbarIconButton(
+            icon = R.drawable.ic_upload,
+            description = stringResource(R.string.settings_import_accounts),
+            tint = onSurface,
+            onClick = { importLauncher.launch("application/json") }
+        )
+    }
+}
+
+@Composable
+private fun ToolbarIconButton(
+    icon: Int,
+    description: String,
+    tint: androidx.compose.ui.graphics.Color,
+    onClick: () -> Unit
+) {
+    Surface(
+        modifier = Modifier.size(48.dp),
+        onClick = onClick,
+        shape = CircleShape,
+        color = tint.copy(alpha = 0.09f),
+        border = orityGlassBorder(),
+        contentColor = tint
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(
+                painter = painterResource(icon),
+                contentDescription = description,
+                modifier = Modifier.size(20.dp)
+            )
+        }
+    }
 }
 
 @Composable

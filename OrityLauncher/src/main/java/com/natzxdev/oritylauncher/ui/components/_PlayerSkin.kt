@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev and Ority Team
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -22,6 +23,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.util.Base64
 import android.util.Log
+import com.natzxdev.oritylauncher.BuildConfig
 import android.webkit.ConsoleMessage
 import android.webkit.JsResult
 import android.webkit.WebChromeClient
@@ -114,7 +116,7 @@ class PlayerSkin(
             }
             webChromeClient = object : WebChromeClient() {
                 override fun onConsoleMessage(consoleMessage: ConsoleMessage): Boolean {
-                    Log.d(
+                    if (BuildConfig.DEBUG) Log.d(
                         "WebViewConsole", (consoleMessage.message()
                                 + " (line " + consoleMessage.lineNumber() + ")")
                     )
@@ -127,7 +129,7 @@ class PlayerSkin(
                     message: String,
                     result: JsResult
                 ): Boolean {
-                    Log.d("WebViewAlert", message)
+                    if (BuildConfig.DEBUG) Log.d("WebViewAlert", message)
                     result.confirm()
                     return true
                 }

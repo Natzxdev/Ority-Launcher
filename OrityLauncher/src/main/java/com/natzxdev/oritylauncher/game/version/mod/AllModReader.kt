@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev and Ority Team
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -19,6 +20,7 @@
 package com.natzxdev.oritylauncher.game.version.mod
 
 import android.util.Log
+import com.natzxdev.oritylauncher.BuildConfig
 import com.natzxdev.oritylauncher.utils.file.UnpackZipException
 import com.natzxdev.oritylauncher.utils.logging.Logger
 import kotlinx.coroutines.CancellationException
@@ -112,7 +114,7 @@ class AllModReader(val modsDir: File) {
                             reader.fromLocal(file)
                         )
                     }.onFailure { e ->
-                        if (e !is UnpackZipException) Log.d(TAG, "Exception encountered while parsing the mod", e)
+                        if (BuildConfig.DEBUG && e !is UnpackZipException) Log.d(TAG, "Exception encountered while parsing the mod", e)
                     }.getOrNull()
                     //返回null，继续使用下一个解析器
                 } ?: throw IllegalArgumentException("No matching reader for extension: $extension")

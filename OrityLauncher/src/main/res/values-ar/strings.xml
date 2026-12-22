@@ -660,4 +660,5 @@
     <string name="ority_vulkan_title">وضع Vulkan</string>
     <string name="ority_vulkan_summary">يشغّل اللعبة عبر Vulkan (Zink) لأداء أسلس في أي إصدار. يتجاوز العارض أدناه أثناء التفعيل.</string>
     <string name="ority_vulkan_unsupported">هذا الهاتف لا يدعم Vulkan، لذا سيُستخدم العارض العادي.</string>
+    <string name="ority_ai_copy_log">نسخ السجل</string>
 </resources>

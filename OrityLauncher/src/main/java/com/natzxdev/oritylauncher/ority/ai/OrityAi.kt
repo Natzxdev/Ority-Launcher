@@ -197,7 +197,7 @@ Rules: be specific and accurate, use exact mod ids from the data, never invent m
             //own keys mode but no key typed: fall back to the proxy rather than failing
             try { return callProxy(system, user) } catch (e: Exception) { errors += "proxy:" + e.message }
         }
-        error(errors.joinToString("; ").ifEmpty { "no provider" }.take(160))
+        error(errors.joinToString("; ").ifEmpty { "no provider" }.take(500))
     }
 
     private fun deviceId(): String {
@@ -209,16 +209,28 @@ Rules: be specific and accurate, use exact mod ids from the data, never invent m
     private suspend fun callProxy(system: String, user: String): Pair<String, String> = withTimeout(30_000) {
         val body = buildJsonObject { put("system", system); put("user", user) }.toString()
         val resp = GLOBAL_CLIENT.post(OrityAiConfig.PROXY_URL) {
+            //The shared client throws on non-2xx; read the status and body ourselves so the real reason is shown
+            expectSuccess = false
             contentType(ContentType.Application.Json)
             header("x-ority-token", OrityAiConfig.APP_TOKEN)
             header("x-ority-device", deviceId())
             setBody(body)
         }
         val text = resp.bodyAsText()
-        if (!resp.status.isSuccess()) error("HTTP " + resp.status.value + " " + text.take(200))
+        if (!resp.status.isSuccess()) error(describeProxyError(resp.status.value, text))
         val obj = json.parseToJsonElement(text).jsonObject
         (obj["provider"]?.jsonPrimitive?.contentOrNull ?: "proxy") to
             (obj["text"]?.jsonPrimitive?.contentOrNull ?: error("empty"))
+    }
+
+    /** Turns the worker's `{"error":..,"detail":["gemini:403 ..","groq:401 .."]}` into one short line. */
+    private fun describeProxyError(status: Int, body: String): String {
+        val detail = runCatching {
+            val o = json.parseToJsonElement(body).jsonObject
+            val d = o["detail"]?.jsonArray?.joinToString(" | ") { it.jsonPrimitive.content.take(120) }
+            d ?: o["error"]?.jsonPrimitive?.contentOrNull
+        }.getOrNull()
+        return "HTTP $status " + (detail ?: body.take(200))
     }
 
     private suspend fun callOpenAi(url: String, key: String, model: String, system: String, user: String): String =
@@ -234,6 +246,7 @@ Rules: be specific and accurate, use exact mod ids from the data, never invent m
                 })
             }.toString()
             val resp = GLOBAL_CLIENT.post(url) {
+                expectSuccess = false
                 contentType(ContentType.Application.Json)
                 header("authorization", "Bearer $key")
                 setBody(body)

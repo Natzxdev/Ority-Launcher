@@ -65,6 +65,7 @@ import com.natzxdev.oritylauncher.notification.NotificationManager
 import com.natzxdev.oritylauncher.path.PathManager
 import com.natzxdev.oritylauncher.path.URL_SUPPORT
 import com.natzxdev.oritylauncher.ority.ExperimentalModeManager
+import com.natzxdev.oritylauncher.ority.perf.OrityIdleTasks
 import com.natzxdev.oritylauncher.setting.AllSettings
 import com.natzxdev.oritylauncher.ui.AndroidStringText
 import com.natzxdev.oritylauncher.ui.androidText
@@ -215,6 +216,14 @@ class MainActivity : BaseAppCompatActivity() {
         lifecycleScope.launch {
             VersionsManager.currentVersion.collect { version ->
                 if (version != null) ExperimentalModeManager.prewarm(version)
+            }
+        }
+
+        //Ority: low-priority idle work (endpoint pre-warm, CDS archive); cancelled when Play is pressed
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                kotlinx.coroutines.delay(4000)
+                OrityIdleTasks.onDashboardIdle()
             }
         }
 

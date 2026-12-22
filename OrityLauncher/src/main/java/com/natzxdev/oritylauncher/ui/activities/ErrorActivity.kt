@@ -235,6 +235,15 @@ class ErrorActivity : BaseAppCompatActivity() {
         }
 
         val gameHome = jvmCrash?.gameHome.orEmpty()
+        val aiMode = jvmCrash != null && logExists && AllSettings.aiCrashEnabled.getValue()
+        val copyLog: () -> Unit = {
+            lifecycleScope.launch {
+                val text = withContext(Dispatchers.IO) {
+                    runCatching { logFile.readText().takeLast(120_000) }.getOrDefault("")
+                }
+                if (text.isNotEmpty()) copyText("log", text, this@ErrorActivity)
+            }
+        }
 
         setContent {
             OrityLauncherTheme {
@@ -286,14 +295,17 @@ class ErrorActivity : BaseAppCompatActivity() {
                             this@ErrorActivity.requestedOrientation = it
                         },
                     ) {
-                        Text(
-                            text = errorMessage.message,
-                            style = MaterialTheme.typography.bodyMedium
-                        )
-                        Text(
-                            text = errorMessage.messageBody,
-                            style = MaterialTheme.typography.bodyMedium
-                        )
+                        //With the AI analyzer on, the generic "check the log" text is replaced by the AI card
+                        if (!aiMode) {
+                            Text(
+                                text = errorMessage.message,
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                            Text(
+                                text = errorMessage.messageBody,
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        }
                         //Experimental Mode was on during this crash: offer to turn it off and try again
                         if (jvmCrash != null && ExperimentalModeManager.isEnabled()) {
                             ExperimentalCrashCard(
@@ -322,11 +334,12 @@ class ErrorActivity : BaseAppCompatActivity() {
                                     ProcessPhoenix.triggerRebirth(this@ErrorActivity)
                                 },
                                 onRestart = { ProcessPhoenix.triggerRebirth(this@ErrorActivity) },
-                                onOpenLink = { openLink(it) }
+                                onOpenLink = { openLink(it) },
+                                onCopyLog = if (logExists) copyLog else null
                             )
                         }
-                        //The AI replaces the raw crash detail; the local analysis only shows when the AI is not available
-                        val localVisible = aiState == null || aiState is AiUiState.Failed
+                        //The AI replaces the raw crash detail and the local analysis; players copy the log if the AI is wrong
+                        val localVisible = !aiMode
                         if (localVisible && crashReports.isNotEmpty()) {
                             HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
                             CrashReportsSection(

@@ -87,6 +87,7 @@ fun OrityAiCrashCard(
     onDisableExperimental: () -> Unit,
     onRestart: () -> Unit,
     onOpenLink: (String) -> Unit,
+    onCopyLog: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val gradient = LocalOrityGradient.current
@@ -129,7 +130,10 @@ fun OrityAiCrashCard(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.error
                     )
-                    PillButton(stringResource(R.string.ority_ai_retry), onClick = onRetry)
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        PillButton(stringResource(R.string.ority_ai_retry), onClick = onRetry)
+                        onCopyLog?.let { PillButton(stringResource(R.string.ority_ai_copy_log), outlined = true, onClick = it) }
+                    }
                 }
 
                 is AiUiState.Done -> {
@@ -211,6 +215,7 @@ fun OrityAiCrashCard(
                             AiActionType.RESTART -> PillButton(stringResource(R.string.ority_ai_restart), onClick = onRestart)
                         }
                     }
+                    onCopyLog?.let { PillButton(stringResource(R.string.ority_ai_copy_log), outlined = true, onClick = it) }
                     Text(
                         text = stringResource(R.string.ority_ai_disclaimer),
                         style = MaterialTheme.typography.labelSmall,

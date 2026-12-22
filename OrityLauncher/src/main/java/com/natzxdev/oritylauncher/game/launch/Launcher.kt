@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev and Ority Team
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -32,6 +33,7 @@ import com.natzxdev.oritylauncher.bridge.ZLNativeInvoker
 import com.natzxdev.oritylauncher.game.multirt.Runtime
 import com.natzxdev.oritylauncher.game.multirt.RuntimesManager
 import com.natzxdev.oritylauncher.game.path.getGameHome
+import com.natzxdev.oritylauncher.ority.perf.OrityJvmArgs
 import com.natzxdev.oritylauncher.game.plugin.ffmpeg.FFmpegPluginManager
 import com.natzxdev.oritylauncher.game.plugin.natives.NativePluginManager
 import com.natzxdev.oritylauncher.game.plugin.renderer.RendererPluginManager
@@ -126,6 +128,8 @@ abstract class Launcher(
 
         args.addAll(jvmArgs)
         args.add(0, "$runtimeHome/bin/java")
+        //Ority: safe trims, optional CDS archive, then drop duplicate / conflicting options (fail-silent)
+        OrityJvmArgs.optimize(args, runtimeHome, runtime.javaVersion)
 
         LoggerBridge.appendTitle("JVM Args")
         val iterator = args.iterator()

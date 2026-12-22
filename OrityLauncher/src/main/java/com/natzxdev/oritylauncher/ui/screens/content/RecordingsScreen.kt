@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev and Ority Team
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -176,7 +177,7 @@ fun RecordingsScreen(backStackViewModel: ScreenBackStackViewModel) {
                                     .getExternalStoragePublicDirectory(
                                         android.os.Environment.DIRECTORY_MOVIES
                                     )
-                                val uri2 = Uri.parse("$dir/Zeryth Recordings")
+                                val uri2 = Uri.parse("$dir/Ority Recordings")
                                 val intent = Intent(Intent.ACTION_VIEW).apply {
                                     setDataAndType(uri2, "*/*")
                                     addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -398,9 +399,11 @@ private fun queryRecordings(context: Context): List<RecordingEntry> {
         MediaStore.Video.Media.WIDTH,
         MediaStore.Video.Media.HEIGHT
     )
-    val selection = "${MediaStore.Video.Media.RELATIVE_PATH} LIKE ? AND " +
+    //Also lists recordings saved under the old folder name
+    val selection = "(${MediaStore.Video.Media.RELATIVE_PATH} LIKE ? OR " +
+            "${MediaStore.Video.Media.RELATIVE_PATH} LIKE ?) AND " +
             "${MediaStore.Video.Media.IS_PENDING} = 0"
-    val selectionArgs = arrayOf("%Zeryth Recordings%")
+    val selectionArgs = arrayOf("%Ority Recordings%", "%Zeryth Recordings%")
     val sortOrder = "${MediaStore.Video.Media.DATE_ADDED} DESC"
 
     val results = mutableListOf<RecordingEntry>()
