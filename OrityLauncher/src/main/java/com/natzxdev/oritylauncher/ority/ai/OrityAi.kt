@@ -57,9 +57,9 @@ object OrityAiConfig {
 
     /** Own-key mode, in this order. */
     val DIRECT_PROVIDERS = listOf(
-        Direct("gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "gemini-2.5-flash") { AllSettings.aiGeminiKey.getValue() },
-        Direct("groq", "https://api.groq.com/openai/v1/chat/completions", "llama-3.3-70b-versatile") { AllSettings.aiGroqKey.getValue() },
-        Direct("freemodel", "https://freemodel.in/v1/chat/completions", "deepseek-v4.1-flash-1017") { AllSettings.aiFreemodelKey.getValue() }
+        Direct("gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "gemini-3.5-flash-lite") { AllSettings.aiGeminiKey.getValue() },
+        Direct("groq", "https://api.groq.com/openai/v1/chat/completions", "openai/gpt-oss-120b") { AllSettings.aiGroqKey.getValue() },
+        Direct("freemodel", "https://freemodel.in/v1/chat/completions", "glm-5-3-flash") { AllSettings.aiFreemodelKey.getValue() }
     )
 
     class Direct(val name: String, val url: String, val model: String, val key: () -> String)
@@ -239,7 +239,7 @@ Rules: be specific and accurate, use exact mod ids from the data, never invent m
             val body = buildJsonObject {
                 put("model", model)
                 put("temperature", 0.1)
-                put("max_tokens", 1200)
+                put("max_tokens", 4000)
                 put("response_format", buildJsonObject { put("type", "json_object") })
                 put("messages", buildJsonArray {
                     add(buildJsonObject { put("role", "system"); put("content", system) })
