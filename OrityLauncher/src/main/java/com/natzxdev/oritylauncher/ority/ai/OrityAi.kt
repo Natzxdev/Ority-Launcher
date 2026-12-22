@@ -21,6 +21,7 @@ package com.natzxdev.oritylauncher.ority.ai
 import com.natzxdev.oritylauncher.game.crash_analysis.CrashContext
 import com.natzxdev.oritylauncher.path.GLOBAL_CLIENT
 import com.natzxdev.oritylauncher.setting.AllSettings
+import io.ktor.client.plugins.expectSuccess
 import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
