@@ -63,12 +63,8 @@ Ority keeps the full feature set of the launcher it is built on and changes how 
 
 #### Automatic renderer
 
-**Settings > Renderer > Auto** is the default renderer. When the game starts it picks:
-
-- **MobileGlues** for Minecraft 1.17 and newer on Android 8.0+, with a safe profile (an existing MobileGlues config is never changed)
-- **NGGL4ES** for older Minecraft versions, or when MobileGlues is not available
-
-You can still choose any renderer yourself.
+**Settings > Renderer > Auto** is the default. It picks the best renderer for your phone and game version, with safe,
+low-bug settings. You can still choose another renderer yourself.
 
 #### AI Crash Analyzer
 
