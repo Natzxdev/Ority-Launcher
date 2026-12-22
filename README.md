@@ -59,6 +59,30 @@ Ority keeps the full feature set of the launcher it is built on and changes how 
 - Multiplayer helper
 - Account support (Microsoft, offline and more, as in the base launcher)
 
+### Smart features
+
+#### Automatic renderer
+
+**Settings > Renderer > Auto** is the default renderer. When the game starts it picks:
+
+- **MobileGlues** for Minecraft 1.17 and newer on Android 8.0+, with a safe profile (an existing MobileGlues config is never changed)
+- **NGGL4ES** for older Minecraft versions, or when MobileGlues is not available
+
+You can still choose any renderer yourself.
+
+#### AI Crash Analyzer
+
+When the game crashes, the analyzer shows the likely cause, how to fix it and a confidence score, with one-tap actions:
+
+- Install the missing or correct mod version
+- Disable a problem mod (moved to `mods_backup`, never deleted)
+- Open the Renderer, Game or Java settings
+
+It tries Gemini, then Groq, then several other backups. You can turn it off or use your own API keys in **Settings > Launcher**.
+
+**Privacy:** to analyze a crash, a short digest of it (environment, error lines, end of the log and mod list) is sent
+to the AI provider, through the Ority proxy unless you use your own keys. AI answers can be wrong.
+
 ### Built to stay light
 
 - No blur effects anywhere
