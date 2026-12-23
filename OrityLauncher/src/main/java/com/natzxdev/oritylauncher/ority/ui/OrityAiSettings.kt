@@ -44,7 +44,7 @@ import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.SwitchSett
 
 /**
  * Settings for the AI crash analyzer: on/off, and optionally the user's own API keys
- * (Gemini, then Groq, then FreeModel). Without own keys the Ority proxy is used.
+ * (Gemini, then Groq, then Coarena, then FreeModel). Without own keys the Ority proxy is used.
  */
 @Composable
 fun OrityAiSettingsCards(modifier: Modifier = Modifier) {
@@ -72,6 +72,7 @@ fun OrityAiSettingsCards(modifier: Modifier = Modifier) {
                 ) {
                     KeyField(AllSettings.aiGeminiKey, stringResource(R.string.ority_ai_key_gemini))
                     KeyField(AllSettings.aiGroqKey, stringResource(R.string.ority_ai_key_groq))
+                    KeyField(AllSettings.aiCoarenaKey, stringResource(R.string.ority_ai_key_coarena))
                     KeyField(AllSettings.aiFreemodelKey, stringResource(R.string.ority_ai_key_freemodel))
                 }
             }

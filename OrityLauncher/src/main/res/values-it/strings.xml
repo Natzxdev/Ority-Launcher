@@ -303,4 +303,5 @@
     <string name="ority_renderer_auto">Automatico (consigliato)</string>
     <string name="ority_renderer_auto_summary">Sceglie il miglior renderer per questo telefono e versione del gioco, con impostazioni sicure e con pochi bug.</string>
     <string name="ority_ai_copy_log">Copia log</string>
+    <string name="ority_ai_key_coarena">Coarena API key</string>
 </resources>

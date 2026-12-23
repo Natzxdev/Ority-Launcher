@@ -1365,4 +1365,5 @@
     <string name="ority_renderer_auto">Авто (рекомендуется)</string>
     <string name="ority_renderer_auto_summary">Выбирает лучший рендерер для этого телефона и версии игры с безопасными настройками.</string>
     <string name="ority_ai_copy_log">Копировать лог</string>
+    <string name="ority_ai_key_coarena">Coarena API key</string>
 </resources>

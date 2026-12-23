@@ -177,4 +177,5 @@
     <string name="ority_renderer_auto">Auto (recommended)</string>
     <string name="ority_renderer_auto_summary">Picks the best renderer for this phone and game version, with safe low-bug settings.</string>
     <string name="ority_ai_copy_log">Copy log</string>
+    <string name="ority_ai_key_coarena">Coarena API key</string>
 </resources>

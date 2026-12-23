@@ -502,4 +502,5 @@
     <string name="ority_renderer_auto">อัตโนมัติ (แนะนำ)</string>
     <string name="ority_renderer_auto_summary">เลือก renderer ที่ดีที่สุดสำหรับโทรศัพท์และเวอร์ชันเกมนี้ ด้วยการตั้งค่าที่ปลอดภัยและบั๊กน้อย</string>
     <string name="ority_ai_copy_log">คัดลอกล็อก</string>
+    <string name="ority_ai_key_coarena">Coarena API key</string>
 </resources>

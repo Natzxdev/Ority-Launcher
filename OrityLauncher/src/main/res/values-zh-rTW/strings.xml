@@ -1444,4 +1444,5 @@
     <string name="ority_renderer_auto">自動（建議）</string>
     <string name="ority_renderer_auto_summary">為此手機與遊戲版本自動選擇最合適的渲染器，並使用安全、少 Bug 的設定。</string>
     <string name="ority_ai_copy_log">複製日誌</string>
+    <string name="ority_ai_key_coarena">Coarena API key</string>
 </resources>

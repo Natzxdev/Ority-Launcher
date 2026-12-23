@@ -1779,4 +1779,5 @@
     <string name="ority_renderer_auto">自动（推荐）</string>
     <string name="ority_renderer_auto_summary">为此手机和游戏版本自动选择最合适的渲染器，并使用安全、少 Bug 的设置。</string>
     <string name="ority_ai_copy_log">复制日志</string>
+    <string name="ority_ai_key_coarena">Coarena API key</string>
 </resources>

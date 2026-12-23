@@ -1725,4 +1725,5 @@
     <string name="ority_renderer_auto">Otomatis (disarankan)</string>
     <string name="ority_renderer_auto_summary">Memilih renderer terbaik untuk HP dan versi game ini, dengan pengaturan aman dan minim bug.</string>
     <string name="ority_ai_copy_log">Salin log</string>
+    <string name="ority_ai_key_coarena">Coarena API key</string>
 </resources>

@@ -6,7 +6,7 @@
 - Manajer Akun didesain ulang: panggung setinggi layar dengan doll skin 3D di kiri, serta tombol tambah / ekspor / impor di atas daftar akun di kanan
 - Version Manager didesain ulang: chip folder game dengan menu, pil kategori, dan grid kartu versi dengan lencana aktif
 - Menu Tugas didesain ulang menjadi dock melayang dengan cincin progres gradient; layar loading game baru dengan titik mengorbit dan garis meluncur
-- AI Crash Analyzer: saat game crash, AI (Gemini, lalu Groq, lalu FreeModel sebagai cadangan) mencari penyebab sebenarnya dan memberi perbaikan satu ketukan: pasang mod yang tepat, nonaktifkan mod bermasalah, buka pengaturan Renderer, Game, atau Java. Detail crash mentah diganti dengan ini. API key sendiri bisa diatur di Pengaturan > Launcher
+- AI Crash Analyzer: saat game crash, AI (Gemini, lalu Groq, lalu Coarena, lalu beberapa cadangan lainnya) mencari penyebab sebenarnya dan memberi perbaikan satu ketukan: pasang mod yang tepat, nonaktifkan mod bermasalah, buka pengaturan Renderer, Game, atau Java. Detail crash mentah diganti dengan ini. API key sendiri bisa diatur di Pengaturan > Launcher
 - Renderer otomatis: opsi "Otomatis" baru di Pengaturan > Renderer, kini jadi default. Memilih renderer terbaik untuk HP dan versi game kamu serta mengatur profil MobileGlues yang aman
 - Menu dalam game didesain ulang jadi dua kartu (navigasi dan konten), ringan untuk FPS
 - Dialog instalasi didesain ulang sebagai linimasa langkah dengan bar progres keseluruhan

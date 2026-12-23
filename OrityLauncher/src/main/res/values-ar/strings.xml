@@ -658,4 +658,5 @@
     <string name="ority_renderer_auto">تلقائي (موصى به)</string>
     <string name="ority_renderer_auto_summary">يختار أفضل عارض لهذا الهاتف وإصدار اللعبة بإعدادات آمنة وقليلة الأخطاء.</string>
     <string name="ority_ai_copy_log">نسخ السجل</string>
+    <string name="ority_ai_key_coarena">Coarena API key</string>
 </resources>

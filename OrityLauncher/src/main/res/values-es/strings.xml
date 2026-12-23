@@ -1157,4 +1157,5 @@
     <string name="ority_renderer_auto">Automático (recomendado)</string>
     <string name="ority_renderer_auto_summary">Elige el mejor renderizador para este móvil y versión del juego, con ajustes seguros y con pocos fallos.</string>
     <string name="ority_ai_copy_log">Copiar registro</string>
+    <string name="ority_ai_key_coarena">Coarena API key</string>
 </resources>

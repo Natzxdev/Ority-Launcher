@@ -22,6 +22,7 @@ import com.natzxdev.oritylauncher.game.crash_analysis.CrashContext
 import com.natzxdev.oritylauncher.path.GLOBAL_CLIENT
 import com.natzxdev.oritylauncher.setting.AllSettings
 import io.ktor.client.plugins.expectSuccess
+import io.ktor.client.request.get
 import io.ktor.client.request.header
 import io.ktor.client.request.post
 import io.ktor.client.request.setBody
@@ -59,10 +60,19 @@ object OrityAiConfig {
     val DIRECT_PROVIDERS = listOf(
         Direct("gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "gemini-3.5-flash-lite") { AllSettings.aiGeminiKey.getValue() },
         Direct("groq", "https://api.groq.com/openai/v1/chat/completions", "openai/gpt-oss-120b") { AllSettings.aiGroqKey.getValue() },
+        Direct("coarena", "https://coarena.ai/api/v1/chat/completions", "", { AllSettings.aiCoarenaKey.getValue() }, discoverUrl = "https://coarena.ai/api/v1/models"),
         Direct("freemodel", "https://freemodel.in/v1/chat/completions", "glm-5-3-flash") { AllSettings.aiFreemodelKey.getValue() }
     )
 
-    class Direct(val name: String, val url: String, val model: String, val key: () -> String)
+    /** [discoverUrl]: when set, the models are picked from that list (cheap and accurate first) instead of [model]. */
+    class Direct(
+        val name: String,
+        val url: String,
+        val model: String,
+        val key: () -> String,
+        val backup: String? = null,
+        val discoverUrl: String? = null
+    )
 }
 
 enum class AiActionType { INSTALL_MOD, REMOVE_MOD, OPEN_RENDERER, OPEN_GAME_SETTINGS, OPEN_JAVA, DISABLE_EXPERIMENTAL, RESTART }
@@ -191,8 +201,12 @@ Rules: be specific and accurate, use exact mod ids from the data, never invent m
         for (p in OrityAiConfig.DIRECT_PROVIDERS) {
             val key = p.key().trim()
             if (key.isEmpty()) continue
-            try { return p.name to callOpenAi(p.url, key, p.model, system, user) }
-            catch (e: Exception) { errors += p.name + ":" + (e.message ?: "error") }
+            //main model first, then its backup, then the next provider
+            val models = if (p.discoverUrl != null) OrityModelPicker.pick(p.discoverUrl, key) else listOfNotNull(p.model, p.backup)
+            for (m in models.ifEmpty { listOf(p.model) }.filter { it.isNotBlank() }) {
+                try { return p.name to callOpenAi(p.url, key, m, system, user) }
+                catch (e: Exception) { errors += p.name + "/" + m + ":" + (e.message ?: "error") }
+            }
         }
         if (own && errors.isEmpty()) {
             //own keys mode but no key typed: fall back to the proxy rather than failing
@@ -294,4 +308,50 @@ Rules: be specific and accurate, use exact mod ids from the data, never invent m
 
     private fun sha1(s: String): String =
         MessageDigest.getInstance("SHA-1").digest(s.toByteArray()).joinToString("") { "%02x".format(it) }
+}
+
+/**
+ * Picks cheap but accurate chat models from an OpenAI style `/models` list: small "mini / flash / lite" style
+ * models of well known families first, never reasoning or "pro" models (they burn tokens). Returns the main
+ * model and one backup, or nothing if the list cannot be read.
+ */
+internal object OrityModelPicker {
+    private val cache = java.util.concurrent.ConcurrentHashMap<String, List<String>>()
+
+    private val SKIP = Regex("embed|image|tts|whisper|audio|moderation|rerank|dall|video|speech|think|reason|\\br1\\b|\\bo[134]\\b|-pro\\b|opus|ultra|max")
+    private val PREFERRED = listOf(
+        Regex("gpt-5(\\.\\d+)?-(mini|nano)|gpt-4\\.1-mini|gpt-4o-mini"),
+        Regex("gemini.*flash"),
+        Regex("deepseek.*(chat|v3|v4)"),
+        Regex("qwen.*(flash|plus|turbo)"),
+        Regex("glm.*(flash|air)"),
+        Regex("llama.*(70b|3\\.3)"),
+        Regex("mini|flash|lite|small|haiku")
+    )
+
+    suspend fun pick(modelsUrl: String, key: String): List<String> {
+        cache[modelsUrl]?.let { return it }
+        return try {
+            val text = withTimeout(10_000) {
+                val resp = GLOBAL_CLIENT.get(modelsUrl) {
+                    expectSuccess = false
+                    header("authorization", "Bearer $key")
+                }
+                if (!resp.status.isSuccess()) error("HTTP " + resp.status.value)
+                resp.bodyAsText()
+            }
+            val ids = Json.parseToJsonElement(text).jsonObject["data"]?.jsonArray
+                ?.mapNotNull { it.jsonObject["id"]?.jsonPrimitive?.contentOrNull }
+                ?.filter { !SKIP.containsMatchIn(it.lowercase()) }
+                .orEmpty()
+            val chosen = LinkedHashSet<String>()
+            for (re in PREFERRED) {
+                ids.firstOrNull { re.containsMatchIn(it.lowercase()) && it !in chosen }?.let { chosen += it }
+                if (chosen.size >= 2) break
+            }
+            chosen.toList().also { if (it.isNotEmpty()) cache[modelsUrl] = it }
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
 }

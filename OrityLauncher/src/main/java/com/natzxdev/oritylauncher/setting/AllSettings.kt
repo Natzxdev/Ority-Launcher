@@ -416,6 +416,7 @@ object AllSettings : SettingsRegistry() {
 
     val aiGeminiKey = stringSetting("aiGeminiKey", "")
     val aiGroqKey = stringSetting("aiGroqKey", "")
+    val aiCoarenaKey = stringSetting("aiCoarenaKey", "")
     val aiFreemodelKey = stringSetting("aiFreemodelKey", "")
 
     /** Ority: anonymous random id used only for the proxy rate limit */

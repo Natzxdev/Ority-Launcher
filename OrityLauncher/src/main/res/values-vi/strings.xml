@@ -1778,4 +1778,5 @@
     <string name="ority_renderer_auto">Tự động (khuyên dùng)</string>
     <string name="ority_renderer_auto_summary">Chọn renderer tốt nhất cho điện thoại và phiên bản game này, với cài đặt an toàn, ít lỗi.</string>
     <string name="ority_ai_copy_log">Sao chép log</string>
+    <string name="ority_ai_key_coarena">Coarena API key</string>
 </resources>

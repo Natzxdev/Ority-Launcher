@@ -6,7 +6,7 @@
 - Account Manager redesigned: a full-height stage with the 3D skin doll on the left, and add / export / import buttons above the account list on the right
 - Version Manager redesigned: game folder chip with menu, category pills, and a grid of version cards with an active badge
 - Task Menu redesigned as a floating dock with gradient progress rings; new game loading screen with orbiting dots and a gliding line
-- AI Crash Analyzer: when the game crashes, an AI (Gemini, then Groq, then FreeModel as backup) finds the real cause and gives one-tap fixes: install the right mod build, disable a bad mod, open Renderer, Game or Java settings. The raw crash detail was replaced by it. Your own API keys can be set in Settings > Launcher
+- AI Crash Analyzer: when the game crashes, an AI (Gemini, then Groq, then several other backups) finds the real cause and gives one-tap fixes: install the right mod build, disable a bad mod, open Renderer, Game or Java settings. The raw crash detail was replaced by it. Your own API keys can be set in Settings > Launcher
 - Auto renderer: new "Auto" option in Settings > Renderer, now the default. It picks the best renderer for your phone and game version and sets a safe MobileGlues profile
 - In-game Menu redesigned again as two cards (navigation and content), light on FPS
 - Install dialog redesigned as a step timeline with an overall progress bar

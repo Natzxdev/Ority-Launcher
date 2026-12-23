@@ -379,4 +379,5 @@
     <string name="ority_renderer_auto">Auto (inirerekomenda)</string>
     <string name="ority_renderer_auto_summary">Pinipili ang pinakamahusay na renderer para sa teleponong ito at bersyon ng laro, na may ligtas na settings.</string>
     <string name="ority_ai_copy_log">Kopyahin ang log</string>
+    <string name="ority_ai_key_coarena">Coarena API key</string>
 </resources>

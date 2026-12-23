@@ -1717,4 +1717,5 @@
     <string name="ority_renderer_auto">Otomatik (önerilir)</string>
     <string name="ority_renderer_auto_summary">Bu telefon ve oyun sürümü için en iyi renderer\'ı güvenli, az hatalı ayarlarla seçer.</string>
     <string name="ority_ai_copy_log">Günlüğü kopyala</string>
+    <string name="ority_ai_key_coarena">Coarena API key</string>
 </resources>
