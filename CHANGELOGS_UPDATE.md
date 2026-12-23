@@ -19,3 +19,4 @@
 - About > Libraries now credits the Chakra Petch font (SIL Open Font License 1.1)
 - Zero-risk speed ups, all fail-silent: Mojang endpoint pre-warm for online accounts, optional CDS archive (-Xshare:auto only), touch thread priority and background priority for the log drainer, safe JVM property trims, duplicate JVM argument cleanup, and a size and modification time cache so unchanged game files are not hashed again
 - Release builds skip debug logcat output and keep StrictMode off
+- Fixed the AI crash fix buttons (install / disable mod) using the shared .minecraft mods folder instead of the mods folder of the version that crashed

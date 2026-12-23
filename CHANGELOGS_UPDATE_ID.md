@@ -19,3 +19,4 @@
 - Tentang > Pustaka kini mencantumkan font Chakra Petch (SIL Open Font License 1.1)
 - Percepatan zero-risk, semuanya gagal-diam: pre-warm endpoint Mojang untuk akun online, arsip CDS opsional (hanya -Xshare:auto), prioritas thread sentuh dan prioritas latar untuk pengirim log, perapian properti JVM yang aman, pembersihan argumen JVM ganda, dan cache ukuran dan waktu ubah agar file game yang tidak berubah tidak di-hash lagi
 - Build rilis melewati output logcat debug dan menjaga StrictMode tetap mati
+- Memperbaiki tombol perbaikan crash AI (pasang / nonaktifkan mod) yang memakai folder mods .minecraft bersama, bukan folder mods dari versi yang crash

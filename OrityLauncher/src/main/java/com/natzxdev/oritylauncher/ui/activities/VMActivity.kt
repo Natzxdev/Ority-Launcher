@@ -395,7 +395,10 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
                         exitCode,
                         isSignal,
                         logPath,
-                        gameHome = getGameHome(),
+                        //The folder of the version that crashed (its own folder with version isolation), so mods
+                        //are read from and installed to the right "mods" folder instead of the shared .minecraft
+                        gameHome = runCatching { withLauncher { chdir() } }.getOrNull()
+                            ?.takeIf { it.isNotBlank() } ?: getGameHome(),
                         allocatedRamMb = AllSettings.ramAllocation.getValue() ?: 0,
                         renderer = runCatching {
                             if (Renderers.isCurrentRendererValid()) Renderers.getCurrentRenderer().getRendererName()
