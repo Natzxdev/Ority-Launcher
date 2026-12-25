@@ -58,10 +58,10 @@ object OrityAiConfig {
 
     /** Own-key mode, in this order. */
     val DIRECT_PROVIDERS = listOf(
-        Direct("gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "gemini-3.5-flash-lite") { AllSettings.aiGeminiKey.getValue() },
-        Direct("groq", "https://api.groq.com/openai/v1/chat/completions", "openai/gpt-oss-120b") { AllSettings.aiGroqKey.getValue() },
+        Direct("gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "gemini-3.5-flash-lite", { AllSettings.aiGeminiKey.getValue() }),
+        Direct("groq", "https://api.groq.com/openai/v1/chat/completions", "openai/gpt-oss-120b", { AllSettings.aiGroqKey.getValue() }),
         Direct("coarena", "https://coarena.ai/api/v1/chat/completions", "", { AllSettings.aiCoarenaKey.getValue() }, discoverUrl = "https://coarena.ai/api/v1/models"),
-        Direct("freemodel", "https://freemodel.in/v1/chat/completions", "glm-5-3-flash") { AllSettings.aiFreemodelKey.getValue() }
+        Direct("freemodel", "https://freemodel.in/v1/chat/completions", "glm-5-3-flash", { AllSettings.aiFreemodelKey.getValue() })
     )
 
     /** [discoverUrl]: when set, the models are picked from that list (cheap and accurate first) instead of [model]. */

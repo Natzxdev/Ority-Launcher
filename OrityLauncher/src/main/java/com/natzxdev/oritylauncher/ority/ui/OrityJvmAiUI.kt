@@ -85,11 +85,11 @@ import kotlinx.coroutines.launch
 private const val TAG = "OrityJvmAiUI"
 private const val HOLD_MS = 1000L
 
-private sealed interface Step {
-    data object Idle : Step
-    data object Loading : Step
-    data class Preview(val plan: OrityJvmWhitelist.Plan, val config: VersionConfig) : Step
-    data class Message(val outcome: JvmAiOutcome?) : Step
+private sealed interface JvmStep {
+    data object Idle : JvmStep
+    data object Loading : JvmStep
+    data class Preview(val plan: OrityJvmWhitelist.Plan, val config: VersionConfig) : JvmStep
+    data class Message(val outcome: JvmAiOutcome?) : JvmStep
 }
 
 private fun hoursLeft(remainingMs: Long): Int = ((remainingMs + 3_599_999L) / 3_600_000L).toInt().coerceAtLeast(1)
@@ -101,7 +101,7 @@ fun OrityJvmAiCard(modifier: Modifier = Modifier) {
     val scope = rememberCoroutineScope()
     val gradient = LocalOrityGradient.current
     val version by VersionsManager.currentVersion.collectAsStateWithLifecycle()
-    var step by remember { mutableStateOf<Step>(Step.Idle) }
+    var step by remember { mutableStateOf<JvmStep>(JvmStep.Idle) }
     var job by remember { mutableStateOf<Job?>(null) }
     val revision = OrityJvmLock.revision
 
@@ -142,14 +142,14 @@ fun OrityJvmAiCard(modifier: Modifier = Modifier) {
                 }
                 ScalingActionButton(
                     modifier = Modifier.fillMaxWidth(),
-                    enabled = version != null && step == Step.Idle,
+                    enabled = version != null && step == JvmStep.Idle,
                     onClick = {
                         val target = version ?: return@ScalingActionButton
-                        step = Step.Loading
+                        step = JvmStep.Loading
                         job = scope.launch {
                             step = when (val outcome = OrityJvmAi.generate(context, target)) {
-                                is JvmAiOutcome.Success -> Step.Preview(outcome.plan, target.getVersionConfig())
-                                else -> Step.Message(outcome)
+                                is JvmAiOutcome.Success -> JvmStep.Preview(outcome.plan, target.getVersionConfig())
+                                else -> JvmStep.Message(outcome)
                             }
                         }
                     }
@@ -171,11 +171,11 @@ fun OrityJvmAiCard(modifier: Modifier = Modifier) {
     }
 
     when (val current = step) {
-        Step.Idle -> {}
-        Step.Loading -> {
+        JvmStep.Idle -> {}
+        JvmStep.Loading -> {
             val cancel = {
                 job?.cancel()
-                step = Step.Idle
+                step = JvmStep.Idle
             }
             OrityDialog(
                 onDismissRequest = cancel,
@@ -192,26 +192,26 @@ fun OrityJvmAiCard(modifier: Modifier = Modifier) {
                 }
             }
         }
-        is Step.Preview -> PreviewDialog(
+        is JvmStep.Preview -> PreviewDialog(
             plan = current.plan,
             config = current.config,
             onApply = {
                 step = try {
                     OrityJvmLock.apply(current.config, current.plan)
                     OrityJvmAi.finishRequest()
-                    Step.Idle
+                    JvmStep.Idle
                 } catch (e: Throwable) {
                     Logger.error(TAG, "Failed to save the AI JVM arguments", e)
-                    Step.Message(null)
+                    JvmStep.Message(null)
                 }
             },
             onCancel = {
                 OrityJvmAi.finishRequest()
-                step = Step.Idle
+                step = JvmStep.Idle
             }
         )
-        is Step.Message -> {
-            val close = { step = Step.Idle }
+        is JvmStep.Message -> {
+            val close = { step = JvmStep.Idle }
             OrityDialog(
                 onDismissRequest = close,
                 title = stringResource(R.string.ority_jvmai_title),
