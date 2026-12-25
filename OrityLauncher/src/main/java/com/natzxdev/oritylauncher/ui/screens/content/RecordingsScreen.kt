@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content
 
+import com.natzxdev.oritylauncher.ority.ui.oritySoftEnter
 import android.content.ContentUris
 import android.content.ContentValues
 import android.content.Context
@@ -103,7 +104,7 @@ fun RecordingsScreen(backStackViewModel: ScreenBackStackViewModel) {
     BaseScreen(
         screenKey = NormalNavKey.Recordings,
         currentKey = backStackViewModel.mainScreen.currentKey
-    ) {
+    ) { isVisible ->
         val context = LocalContext.current
         val scope = rememberCoroutineScope()
 
@@ -124,7 +125,7 @@ fun RecordingsScreen(backStackViewModel: ScreenBackStackViewModel) {
 
         LaunchedEffect(Unit) { reload() }
 
-        Column(modifier = Modifier.fillMaxSize()) {
+        Column(modifier = Modifier.fillMaxSize().oritySoftEnter(isVisible)) {
             if (loading) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(

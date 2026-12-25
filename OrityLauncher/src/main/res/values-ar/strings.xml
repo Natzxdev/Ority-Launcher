@@ -651,7 +651,7 @@
     <string name="ority_ai_set_enable">تحليل الأعطال بالذكاء الاصطناعي</string>
     <string name="ority_ai_set_enable_desc">يرسل ملخصاً قصيراً للعطل (دون ملفات شخصية) إلى خدمة ذكاء اصطناعي عند تعطل اللعبة.</string>
     <string name="ority_ai_set_own">استخدام مفاتيح API الخاصة بي</string>
-    <string name="ority_ai_set_own_desc">الترتيب: Gemini ← Groq ← FreeModel. تبقى المفاتيح على هذا الجهاز.</string>
+    <string name="ority_ai_set_own_desc">الترتيب: Gemini ← Groq وبدائل أخرى. تبقى المفاتيح على هذا الجهاز.</string>
     <string name="ority_ai_key_gemini">Gemini API key</string>
     <string name="ority_ai_key_groq">Groq API key</string>
     <string name="ority_ai_key_freemodel">FreeModel API key</string>
@@ -659,4 +659,10 @@
     <string name="ority_renderer_auto_summary">يختار أفضل عارض لهذا الهاتف وإصدار اللعبة بإعدادات آمنة وقليلة الأخطاء.</string>
     <string name="ority_ai_copy_log">نسخ السجل</string>
     <string name="ority_ai_key_coarena">Coarena API key</string>
+    <string name="ority_about_dialog_text">Ority Launcher هو مشغّل ماين كرافت من تطوير Natzxdev، مبني على Zalith Launcher 2 Plus المبني على Zalith Launcher 2.</string>
+    <string name="ority_ack_zalith2plus_text">المشغّل الذي بُني عليه Ority، من Star1xr</string>
+    <string name="ority_ack_zalith2_text">المشغّل الذي بُني عليه Zalith Launcher 2 Plus، من MovTery</string>
+    <string name="ority_joystick_tip_title">إضافة عصا تحكم</string>
+    <string name="ority_joystick_tip_summary">عصا التحكم هي العصا العامة المتاحة في كل تخطيط تحكم. فعّلها هنا ثم حرّكها أو غيّر حجمها من قائمة اللعبة. يتبع شكلها نمط العصا في هذا التخطيط.</string>
+    <string name="ority_joystick_tip_enable">تفعيل عصا التحكم</string>
 </resources>

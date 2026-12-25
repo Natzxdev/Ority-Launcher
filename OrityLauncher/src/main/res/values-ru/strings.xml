@@ -1358,7 +1358,7 @@
     <string name="ority_ai_set_enable">ИИ-анализ сбоев</string>
     <string name="ority_ai_set_enable_desc">При сбое игры отправляет краткую сводку (без личных файлов) в ИИ-сервис.</string>
     <string name="ority_ai_set_own">Использовать свои API-ключи</string>
-    <string name="ority_ai_set_own_desc">Порядок: Gemini → Groq → FreeModel. Ключи остаются на этом устройстве.</string>
+    <string name="ority_ai_set_own_desc">Порядок: Gemini → Groq и другие резервные. Ключи остаются на этом устройстве.</string>
     <string name="ority_ai_key_gemini">Gemini API key</string>
     <string name="ority_ai_key_groq">Groq API key</string>
     <string name="ority_ai_key_freemodel">FreeModel API key</string>
@@ -1366,4 +1366,10 @@
     <string name="ority_renderer_auto_summary">Выбирает лучший рендерер для этого телефона и версии игры с безопасными настройками.</string>
     <string name="ority_ai_copy_log">Копировать лог</string>
     <string name="ority_ai_key_coarena">Coarena API key</string>
+    <string name="ority_about_dialog_text">Ority Launcher — лаунчер Minecraft от Natzxdev на основе Zalith Launcher 2 Plus, который основан на Zalith Launcher 2.</string>
+    <string name="ority_ack_zalith2plus_text">Лаунчер, на котором основан Ority, автор Star1xr</string>
+    <string name="ority_ack_zalith2_text">Лаунчер, на котором основан Zalith Launcher 2 Plus, автор MovTery</string>
+    <string name="ority_joystick_tip_title">Добавить джойстик</string>
+    <string name="ority_joystick_tip_summary">Джойстик — универсальный, он доступен в любой раскладке управления. Включите его здесь, затем перемещайте и меняйте размер в игровом меню. Внешний вид соответствует стилю джойстика этой раскладки.</string>
+    <string name="ority_joystick_tip_enable">Включить джойстик</string>
 </resources>

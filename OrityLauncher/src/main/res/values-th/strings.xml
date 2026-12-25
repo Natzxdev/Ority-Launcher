@@ -495,7 +495,7 @@
     <string name="ority_ai_set_enable">วิเคราะห์การแครชด้วย AI</string>
     <string name="ority_ai_set_enable_desc">ส่งสรุปการแครชแบบสั้น (ไม่มีไฟล์ส่วนตัว) ไปยังบริการ AI เมื่อเกมแครช</string>
     <string name="ority_ai_set_own">ใช้ API key ของฉันเอง</string>
-    <string name="ority_ai_set_own_desc">ลำดับ: Gemini → Groq → FreeModel คีย์เก็บไว้ในอุปกรณ์นี้เท่านั้น</string>
+    <string name="ority_ai_set_own_desc">ลำดับ: Gemini → Groq และตัวสำรองอื่น ๆ คีย์เก็บไว้ในอุปกรณ์นี้เท่านั้น</string>
     <string name="ority_ai_key_gemini">Gemini API key</string>
     <string name="ority_ai_key_groq">Groq API key</string>
     <string name="ority_ai_key_freemodel">FreeModel API key</string>
@@ -503,4 +503,10 @@
     <string name="ority_renderer_auto_summary">เลือก renderer ที่ดีที่สุดสำหรับโทรศัพท์และเวอร์ชันเกมนี้ ด้วยการตั้งค่าที่ปลอดภัยและบั๊กน้อย</string>
     <string name="ority_ai_copy_log">คัดลอกล็อก</string>
     <string name="ority_ai_key_coarena">Coarena API key</string>
+    <string name="ority_about_dialog_text">Ority Launcher คือแลนเชอร์ Minecraft ที่สร้างโดย Natzxdev ต่อยอดจาก Zalith Launcher 2 Plus ซึ่งต่อยอดจาก Zalith Launcher 2</string>
+    <string name="ority_ack_zalith2plus_text">แลนเชอร์ที่ Ority ต่อยอด โดย Star1xr</string>
+    <string name="ority_ack_zalith2_text">แลนเชอร์ที่ Zalith Launcher 2 Plus ต่อยอด โดย MovTery</string>
+    <string name="ority_joystick_tip_title">เพิ่มจอยสติ๊ก</string>
+    <string name="ority_joystick_tip_summary">จอยสติ๊กเป็นจอยสติ๊กสากลที่ใช้ได้ในทุกเลย์เอาต์ควบคุม เปิดที่นี่ แล้วย้ายหรือปรับขนาดจากเมนูในเกม รูปลักษณ์จะตามสไตล์จอยสติ๊กของเลย์เอาต์นี้</string>
+    <string name="ority_joystick_tip_enable">เปิดจอยสติ๊ก</string>
 </resources>

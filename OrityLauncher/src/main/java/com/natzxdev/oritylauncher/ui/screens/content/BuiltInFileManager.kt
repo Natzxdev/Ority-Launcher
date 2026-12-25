@@ -1,5 +1,6 @@
 package com.natzxdev.oritylauncher.ui.screens.content
 
+import com.natzxdev.oritylauncher.ority.ui.oritySoftEnter
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.LocalTextStyle
 import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
@@ -140,9 +141,21 @@ private fun isEditableTextFile(file: File): Boolean {
     return ext.isEmpty() || ext in EDITABLE_EXTENSIONS
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BuiltInFileManagerScreen(
+    key: NormalNavKey.BuiltInFileManager,
+    backStackViewModel: ScreenBackStackViewModel,
+    submitError: (ErrorViewModel.ThrowableMessage) -> Unit,
+    navigateToEditor: (path: String) -> Unit,
+) {
+    Box(modifier = Modifier.fillMaxSize().oritySoftEnter()) {
+        BuiltInFileManagerContent(key, backStackViewModel, submitError, navigateToEditor)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun BuiltInFileManagerContent(
     key: NormalNavKey.BuiltInFileManager,
     backStackViewModel: ScreenBackStackViewModel,
     submitError: (ErrorViewModel.ThrowableMessage) -> Unit,

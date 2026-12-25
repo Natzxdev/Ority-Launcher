@@ -1,22 +1,19 @@
-# Ority Launcher 1.2.2
+# Ority Launcher 1.2.3
+
+### Ditambahkan
+- AI Crash Analyzer kini punya penyedia cadangan tambahan: kalau satu sibuk atau kuotanya habis, otomatis lanjut ke berikutnya, dan model murah yang cepat dipilihkan otomatis
+- Wallpaper default baru (sakura malam) untuk instalasi baru. Wallpaper kamu yang sekarang tidak berubah
+- Editor Kontrol: tombol menu melayang kini berupa Ority ring
+- Editor Kontrol: joystick kini bisa langsung diaktifkan dari editor (dialog "Tidak bisa membuat joystick?" punya tombol untuk mengaktifkannya)
 
 ### Diubah
-- Launcher kini selalu dalam mode gelap. Pengaturan Mode Gelap dihapus, jadi tidak ada lagi mode terang maupun "ikuti sistem"
-- Mode Liquid Glass kini aktif secara default untuk instalasi baru (tetap bisa dimatikan di Pengaturan > Launcher)
-- Manajer Akun didesain ulang: panggung setinggi layar dengan doll skin 3D di kiri, serta tombol tambah / ekspor / impor di atas daftar akun di kanan
-- Version Manager didesain ulang: chip folder game dengan menu, pil kategori, dan grid kartu versi dengan lencana aktif
-- Menu Tugas didesain ulang menjadi dock melayang dengan cincin progres gradient; layar loading game baru dengan titik mengorbit dan garis meluncur
-- AI Crash Analyzer: saat game crash, AI (Gemini, lalu Groq, lalu Coarena, lalu beberapa cadangan lainnya) mencari penyebab sebenarnya dan memberi perbaikan satu ketukan: pasang mod yang tepat, nonaktifkan mod bermasalah, buka pengaturan Renderer, Game, atau Java. Detail crash mentah diganti dengan ini. API key sendiri bisa diatur di Pengaturan > Launcher
-- Renderer otomatis: opsi "Otomatis" baru di Pengaturan > Renderer, kini jadi default. Memilih renderer terbaik untuk HP dan versi game kamu serta mengatur profil MobileGlues yang aman
-- Menu dalam game didesain ulang jadi dua kartu (navigasi dan konten), ringan untuk FPS
-- Dialog instalasi didesain ulang sebagai linimasa langkah dengan bar progres keseluruhan
-- Game lebih mulus: log game dikirim per batch, baris log memakai ring buffer, UI launcher istirahat dan memori gambar dilepas saat game berjalan
-- Warna gradien kustom kini bisa dipilih dengan pemilih warna (ketuk titik warna), selain mengetik hex
-- AI Crash Analyzer kini jadi satu-satunya detail crash: pesan umum dan analisis lokal dihapus, tombol Salin log tetap ada jika AI salah. Alasan asli provider gagal kini ditampilkan, bukan error server umum
-- Area sentuh hotbar (Adaptif) kini mengikuti hotbar Minecraft asli: 182x22 piksel GUI, opsi Skala GUI, Force Unicode Font, dan skala resolusi, jadi tetap pas saat salah satunya berubah
-- Menu dalam game: tombol X baru di samping Paksa Keluar (ketuk di luar menu tetap menutup menu)
-- Rekaman layar kini disimpan sebagai Ority Recordings (rekaman lama di Zeryth Recordings tetap terdaftar)
-- Tentang > Pustaka kini mencantumkan font Chakra Petch (SIL Open Font License 1.1)
-- Percepatan zero-risk, semuanya gagal-diam: pre-warm endpoint Mojang untuk akun online, arsip CDS opsional (hanya -Xshare:auto), prioritas thread sentuh dan prioritas latar untuk pengirim log, perapian properti JVM yang aman, pembersihan argumen JVM ganda, dan cache ukuran dan waktu ubah agar file game yang tidak berubah tidak di-hash lagi
-- Build rilis melewati output logcat debug dan menjaga StrictMode tetap mati
-- Memperbaiki tombol perbaikan crash AI (pasang / nonaktifkan mod) yang memakai folder mods .minecraft bersama, bukan folder mods dari versi yang crash
+- Menu Editor Kontrol didesain ulang dengan tampilan kaca Ority dan aksen gradien, tetap enak dipakai
+- Dialog daftar tampilan kontrol kini bergaya liquid glass dengan animasi yang ringan dan halus
+- Pengelola File dan Rekaman kini punya animasi masuk yang halus seperti halaman lain
+- Pengaturan > Launcher: kartu analisis AI dan API key sendiri kini tepat di bawah Bagikan Log Launcher, dan tulisan urutan penyedia menjadi "Gemini → Groq dan cadangan lainnya"
+- Tentang: Zalith Launcher 2 Plus dan Zalith Launcher 2 dipindah ke Ucapan Terima Kasih, dan dialog "Tentang Launcher" kini cukup menyebut Ority Launcher dibuat oleh Natzxdev, berbasis Zalith Launcher 2 Plus yang berbasis Zalith Launcher 2
+- Pengaturan "Tema Warna" yang tidak berguna dihapus
+- Lebih cepat dan mulus, semuanya gagal-diam: ukuran heap awal disamakan dengan heap maksimum, classpath versi yang sudah di-resolve disimpan di RAM selama sesi, dashboard memanaskan file game ke cache sistem saat diam (langsung dibatalkan saat Play ditekan atau pindah halaman), thread game berjalan di prioritas display, dan tampilan log diperbarui paling cepat sekali per detik
+
+### Diperbaiki
+- Perbaikan crash AI (pasang mod yang tepat / nonaktifkan mod bermasalah) kini memakai folder mods dari versi yang crash, bukan folder .minecraft bersama

@@ -1437,7 +1437,7 @@
     <string name="ority_ai_set_enable">AI 當機分析</string>
     <string name="ority_ai_set_enable_desc">遊戲當機時，將精簡的當機摘要（不含個人檔案）傳送給 AI 服務。</string>
     <string name="ority_ai_set_own">使用我自己的 API 金鑰</string>
-    <string name="ority_ai_set_own_desc">順序：Gemini → Groq → FreeModel。金鑰僅儲存在本裝置。</string>
+    <string name="ority_ai_set_own_desc">順序：Gemini → Groq 及其他備用。金鑰僅儲存在本裝置。</string>
     <string name="ority_ai_key_gemini">Gemini API key</string>
     <string name="ority_ai_key_groq">Groq API key</string>
     <string name="ority_ai_key_freemodel">FreeModel API key</string>
@@ -1445,4 +1445,10 @@
     <string name="ority_renderer_auto_summary">為此手機與遊戲版本自動選擇最合適的渲染器，並使用安全、少 Bug 的設定。</string>
     <string name="ority_ai_copy_log">複製日誌</string>
     <string name="ority_ai_key_coarena">Coarena API key</string>
+    <string name="ority_about_dialog_text">Ority Launcher 是由 Natzxdev 製作的 Minecraft 啟動器，基於 Zalith Launcher 2 Plus，而後者基於 Zalith Launcher 2。</string>
+    <string name="ority_ack_zalith2plus_text">Ority 所基於的啟動器，作者 Star1xr</string>
+    <string name="ority_ack_zalith2_text">Zalith Launcher 2 Plus 所基於的啟動器，作者 MovTery</string>
+    <string name="ority_joystick_tip_title">新增搖桿</string>
+    <string name="ority_joystick_tip_summary">搖桿是通用搖桿，所有控制配置都能使用。在此開啟，然後在遊戲內選單中移動或調整大小。外觀遵循此配置的搖桿樣式。</string>
+    <string name="ority_joystick_tip_enable">開啟搖桿</string>
 </resources>

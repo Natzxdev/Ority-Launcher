@@ -230,7 +230,7 @@ object OrityCdsArchive {
                         OrityThreads.withPriority(Process.THREAD_PRIORITY_LOWEST) {
                             runCatching {
                                 process.inputStream.use { input ->
-                                    val buffer = ByteArray(4096)
+                                    val buffer = ByteArray(64 * 1024)
                                     while (input.read(buffer) >= 0) { /* discard */ }
                                 }
                             }
@@ -274,6 +274,8 @@ object OrityJvmArgs {
             trim(work)
             work.addAll(1, OrityCdsArchive.launchArgs(runtimeHome, javaVersion))
             dedupe(work)
+            alignHeap(work)
+            ensureShare(work)
             args.clear()
             args.addAll(work)
         } catch (_: Throwable) {
@@ -297,6 +299,37 @@ object OrityJvmArgs {
         val dedupFlag = args.any { it.startsWith("-XX:+UseStringDeduplication") || it.startsWith("-XX:-UseStringDeduplication") }
         if (g1 && !dedupFlag) extra += "-XX:+UseStringDeduplication"
         args.addAll(1, extra)
+    }
+
+    /** Heap size in bytes of an -Xmx / -Xms style value ("2048M", "2g", "524288k", plain bytes), or null. */
+    private fun heapBytes(arg: String, prefix: String): Long? = try {
+        val v = arg.removePrefix(prefix).trim().lowercase()
+        val unit = when (v.lastOrNull()) { 'k' -> 1L shl 10; 'm' -> 1L shl 20; 'g' -> 1L shl 30; else -> 1L }
+        val num = (if (unit == 1L) v else v.dropLast(1)).toLong()
+        num * unit
+    } catch (_: Throwable) { null }
+
+    /** If -Xms is smaller than -Xmx, raise it to -Xmx: no heap resizing pauses while the game runs. */
+    private fun alignHeap(args: MutableList<String>) {
+        try {
+            val xmxIdx = args.indexOfLast { it.startsWith("-Xmx") }
+            val xmsIdx = args.indexOfLast { it.startsWith("-Xms") }
+            if (xmxIdx < 0 || xmsIdx < 0) return
+            val xmx = heapBytes(args[xmxIdx], "-Xmx") ?: return
+            val xms = heapBytes(args[xmsIdx], "-Xms") ?: return
+            if (xms < xmx) args[xmsIdx] = "-Xms" + args[xmxIdx].removePrefix("-Xmx")
+        } catch (_: Throwable) {
+            //unchanged
+        }
+    }
+
+    /** -Xshare:auto is the JVM default and the safe mode (falls back silently); add it only when no -Xshare option exists. */
+    private fun ensureShare(args: MutableList<String>) {
+        try {
+            if (args.none { it.startsWith("-Xshare:") }) args.add(1, "-Xshare:auto")
+        } catch (_: Throwable) {
+            //unchanged
+        }
     }
 
     /** Options that take the next token as their value. They are never touched, value and all. */
@@ -463,14 +496,76 @@ object OrityRelease {
     }
 }
 
+// -------------------------------------------------------------------------------------------------
+// Page-cache warm-up: read-only, RAM only, lowest priority, cancelled on Play / leaving the dashboard
+// -------------------------------------------------------------------------------------------------
+
+object OrityPageWarmUp {
+    private const val CHUNK = 64 * 1024
+    private val scope = CoroutineScope(SupervisorJob() + OrityThreads.lowPriorityDispatcher)
+    @Volatile private var job: Job? = null
+
+    /** Reads the selected version's client jar and the LWJGL jars once, so the OS keeps them in its page cache. */
+    fun start() {
+        try {
+            if (job?.isActive == true || OrityUiSuspend.isSuspended) return
+            job = scope.launch {
+                try {
+                    val files = collect()
+                    val buffer = ByteArray(CHUNK) //read into an empty buffer, the data is discarded
+                    for (file in files) {
+                        if (!isActive) return@launch
+                        java.io.FileInputStream(file).use { input ->
+                            while (isActive && input.read(buffer) >= 0) { /* page cache only */ }
+                        }
+                        kotlinx.coroutines.yield()
+                    }
+                } catch (_: Throwable) {
+                    //ignore: it is only an optimization
+                }
+            }
+        } catch (_: Throwable) {
+            //ignore
+        }
+    }
+
+    fun cancel() {
+        try { job?.cancel(); job = null } catch (_: Throwable) { }
+    }
+
+    private fun collect(): List<File> {
+        val result = ArrayList<File>()
+        val version = com.natzxdev.oritylauncher.game.version.installed.VersionsManager.currentVersion.value
+        version?.getClientJar()?.takeIf { it.isFile }?.let { result += it }
+        val libs = File(com.natzxdev.oritylauncher.game.path.getLibrariesHome())
+        if (libs.isDirectory) {
+            val lwjgl = File(libs, "org/lwjgl")
+            if (lwjgl.isDirectory) {
+                lwjgl.walkTopDown().maxDepth(4)
+                    .filter { it.isFile && it.extension == "jar" }
+                    .take(40)
+                    .forEach { result += it }
+            }
+        }
+        return result
+    }
+}
+
 /** Everything that is allowed to run while the launcher sits idle on the dashboard. */
 object OrityIdleTasks {
     fun onDashboardIdle() {
         OrityEndpointPreWarm.start()
         OrityCdsArchive.buildInBackground()
+        OrityPageWarmUp.start()
     }
 
     fun onPlayPressed() {
         OrityEndpointPreWarm.cancel()
+        OrityPageWarmUp.cancel()
+    }
+
+    /** The dashboard is no longer in front: stop the warm-up work. */
+    fun onDashboardLeft() {
+        OrityPageWarmUp.cancel()
     }
 }

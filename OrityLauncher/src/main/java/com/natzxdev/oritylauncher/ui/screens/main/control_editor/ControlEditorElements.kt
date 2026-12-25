@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev and Ority Team
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,6 +19,12 @@
 
 package com.natzxdev.oritylauncher.ui.screens.main.control_editor
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Image
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.graphicsLayer
+import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.border
@@ -81,6 +88,7 @@ import com.natzxdev.oritylauncher.ui.components.ScalingActionButton
 import com.natzxdev.oritylauncher.ui.components.lazyScrollWithBar
 import com.natzxdev.oritylauncher.ui.theme.cardColor
 import com.natzxdev.oritylauncher.ui.theme.onCardColor
+import com.natzxdev.oritylauncher.ui.theme.onBackgroundColor
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.rememberReorderableLazyListState
 
@@ -185,19 +193,20 @@ fun MenuBox(
                 .size(28.dp),
             contentAlignment = Alignment.Center
         ) {
-            Crossfade(opened) { state ->
-                Icon(
-                    modifier = Modifier.size(24.dp),
-                    painter = painterResource(
-                        if (state) {
-                            R.drawable.ic_menu_open
-                        } else {
-                            R.drawable.ic_menu
-                        }
-                    ),
-                    contentDescription = null
-                )
-            }
+            //Ority ring in place of the plain menu icon; it turns a quarter when the menu is open
+            val turn by animateFloatAsState(
+                targetValue = if (opened) 90f else 0f,
+                animationSpec = tween(durationMillis = 220),
+                label = "editor_ring_turn"
+            )
+            Image(
+                modifier = Modifier
+                    .size(26.dp)
+                    .graphicsLayer { rotationZ = turn },
+                painter = painterResource(R.drawable.ic_ority_ring),
+                colorFilter = ColorFilter.tint(LocalOrityGradient.current.primary),
+                contentDescription = null
+            )
         }
     }
 }
@@ -329,8 +338,8 @@ private fun EditorMenuContent(
     saveAndExit: () -> Unit,
     onExit: () -> Unit,
     modifier: Modifier = Modifier,
-    color: Color = cardColor(false),
-    contentColor: Color = onCardColor()
+    contentColor: Color = onBackgroundColor(),
+    color: Color = contentColor.copy(alpha = 0.10f)
 ) {
     val listState = rememberLazyListState()
     LazyColumn(
@@ -488,7 +497,7 @@ private fun EditorMenuContent(
                 },
                 color = color,
                 contentColor = contentColor,
-                enabled = isPreviewMode
+                enabled = true
             )
         }
 
@@ -588,8 +597,8 @@ private fun ColumnScope.ControlLayerMenu(
     createLayer: () -> Unit,
     onAttribute: (ObservableControlLayer) -> Unit,
     onHideSwitch: (ObservableControlLayer) -> Unit,
-    color: Color = cardColor(false),
-    contentColor: Color = onCardColor(),
+    contentColor: Color = onBackgroundColor(),
+    color: Color = contentColor.copy(alpha = 0.10f),
     enabled: Boolean = true
 ) {
     val lazyListState = rememberLazyListState()

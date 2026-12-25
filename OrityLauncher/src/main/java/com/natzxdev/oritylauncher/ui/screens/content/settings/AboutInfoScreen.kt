@@ -183,24 +183,6 @@ fun AboutInfoScreen(
                                 }
                             }
                         )
-
-                        //Attribution for the projects Ority is built on (GPL-3.0)
-                        Text(
-                            text = stringResource(R.string.ority_credits_text),
-                            style = MaterialTheme.typography.bodySmall,
-                            modifier = Modifier.alpha(0.75f)
-                        )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            TextButton(onClick = { openLink("https://github.com/Star1xr/ZalithLauncher2Plus") }) {
-                                Text("ZalithLauncher2Plus")
-                            }
-                            TextButton(onClick = { openLink("https://github.com/ZalithLauncher/ZalithLauncher2") }) {
-                                Text("ZalithLauncher2")
-                            }
-                            TextButton(onClick = { openLink("https://github.com/PojavLauncherTeam/PojavLauncher") }) {
-                                Text("PojavLauncher")
-                            }
-                        }
                     }
                 }
             }
@@ -260,6 +242,22 @@ fun AboutInfoScreen(
                             title = "Plain Craft Launcher 2",
                             text = stringResource(R.string.about_acknowledgements_pcl_text, BuildKeys.LAUNCHER_SHORT_NAME),
                             openLink = { openLink("https://github.com/Meloong-Git/PCL") }
+                        )
+                        LinkIconItem(
+                            icon = painterResource(R.drawable.ic_github),
+                            title = "Zalith Launcher 2 Plus",
+                            text = stringResource(R.string.ority_ack_zalith2plus_text),
+                            openLicense = { openLicense(R.raw.gpl_3_license) },
+                            openLink = { openLink("https://github.com/Star1xr/ZalithLauncher2Plus") },
+                            useImage = false
+                        )
+                        LinkIconItem(
+                            icon = painterResource(R.drawable.ic_github),
+                            title = "Zalith Launcher 2",
+                            text = stringResource(R.string.ority_ack_zalith2_text),
+                            openLicense = { openLicense(R.raw.gpl_3_license) },
+                            openLink = { openLink("https://github.com/ZalithLauncher/ZalithLauncher2") },
+                            useImage = false
                         )
                         LinkIconItem(
                             icon = painterResource(R.drawable.img_launcher_pojav),

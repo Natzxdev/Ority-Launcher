@@ -1718,7 +1718,7 @@
     <string name="ority_ai_set_enable">Analisis crash dengan AI</string>
     <string name="ority_ai_set_enable_desc">Mengirim ringkasan crash singkat (tanpa file pribadi) ke layanan AI saat game crash.</string>
     <string name="ority_ai_set_own">Pakai API key saya sendiri</string>
-    <string name="ority_ai_set_own_desc">Urutan: Gemini → Groq → FreeModel. Key tetap di perangkat ini.</string>
+    <string name="ority_ai_set_own_desc">Urutan: Gemini → Groq dan cadangan lainnya. Key tetap di perangkat ini.</string>
     <string name="ority_ai_key_gemini">Gemini API key</string>
     <string name="ority_ai_key_groq">Groq API key</string>
     <string name="ority_ai_key_freemodel">FreeModel API key</string>
@@ -1726,4 +1726,10 @@
     <string name="ority_renderer_auto_summary">Memilih renderer terbaik untuk HP dan versi game ini, dengan pengaturan aman dan minim bug.</string>
     <string name="ority_ai_copy_log">Salin log</string>
     <string name="ority_ai_key_coarena">Coarena API key</string>
+    <string name="ority_about_dialog_text">Ority Launcher adalah launcher Minecraft yang dibuat oleh Natzxdev, berbasis Zalith Launcher 2 Plus yang berbasis Zalith Launcher 2.</string>
+    <string name="ority_ack_zalith2plus_text">Launcher yang menjadi dasar Ority, oleh Star1xr</string>
+    <string name="ority_ack_zalith2_text">Launcher yang menjadi dasar Zalith Launcher 2 Plus, oleh MovTery</string>
+    <string name="ority_joystick_tip_title">Tambahkan joystick</string>
+    <string name="ority_joystick_tip_summary">Joystick ini adalah joystick universal yang tersedia di setiap layout kontrol. Aktifkan di sini, lalu geser atau ubah ukurannya lewat menu di dalam game. Tampilannya mengikuti gaya joystick layout ini.</string>
+    <string name="ority_joystick_tip_enable">Aktifkan joystick</string>
 </resources>

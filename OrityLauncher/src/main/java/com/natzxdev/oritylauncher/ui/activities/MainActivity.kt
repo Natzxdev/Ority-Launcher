@@ -222,8 +222,14 @@ class MainActivity : BaseAppCompatActivity() {
         //Ority: low-priority idle work (endpoint pre-warm, CDS archive); cancelled when Play is pressed
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) {
-                kotlinx.coroutines.delay(4000)
-                OrityIdleTasks.onDashboardIdle()
+                try {
+                    kotlinx.coroutines.delay(4000)
+                    OrityIdleTasks.onDashboardIdle()
+                    kotlinx.coroutines.awaitCancellation()
+                } finally {
+                    //left RESUMED (screen off, another app, game started): stop the warm-up
+                    OrityIdleTasks.onDashboardLeft()
+                }
             }
         }
 

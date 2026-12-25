@@ -296,7 +296,7 @@
     <string name="ority_ai_set_enable">Analisi dei crash con IA</string>
     <string name="ority_ai_set_enable_desc">Invia un breve riepilogo del crash (senza file personali) a un servizio IA quando il gioco va in crash.</string>
     <string name="ority_ai_set_own">Usa le mie chiavi API</string>
-    <string name="ority_ai_set_own_desc">Ordine: Gemini → Groq → FreeModel. Le chiavi restano su questo dispositivo.</string>
+    <string name="ority_ai_set_own_desc">Ordine: Gemini → Groq e altri backup. Le chiavi restano su questo dispositivo.</string>
     <string name="ority_ai_key_gemini">Gemini API key</string>
     <string name="ority_ai_key_groq">Groq API key</string>
     <string name="ority_ai_key_freemodel">FreeModel API key</string>
@@ -304,4 +304,10 @@
     <string name="ority_renderer_auto_summary">Sceglie il miglior renderer per questo telefono e versione del gioco, con impostazioni sicure e con pochi bug.</string>
     <string name="ority_ai_copy_log">Copia log</string>
     <string name="ority_ai_key_coarena">Coarena API key</string>
+    <string name="ority_about_dialog_text">Ority Launcher è un launcher di Minecraft creato da Natzxdev, basato su Zalith Launcher 2 Plus, a sua volta basato su Zalith Launcher 2.</string>
+    <string name="ority_ack_zalith2plus_text">Il launcher su cui si basa Ority, di Star1xr</string>
+    <string name="ority_ack_zalith2_text">Il launcher su cui si basa Zalith Launcher 2 Plus, di MovTery</string>
+    <string name="ority_joystick_tip_title">Aggiungi un joystick</string>
+    <string name="ority_joystick_tip_summary">Il joystick è il joystick universale, disponibile in ogni layout dei controlli. Attivalo qui, poi spostalo o ridimensionalo dal menu di gioco. Il suo aspetto segue lo stile joystick di questo layout.</string>
+    <string name="ority_joystick_tip_enable">Attiva joystick</string>
 </resources>

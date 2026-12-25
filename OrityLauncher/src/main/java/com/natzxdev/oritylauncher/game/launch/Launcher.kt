@@ -148,7 +148,10 @@ abstract class Launcher(
         ZLBridge.initializeGameExitHook()
         ZLBridge.chdir(chdir())
 
-        val exitCode = VMLauncher.launchJVM(args.toTypedArray())
+        //Ority: the thread that runs the game gets display priority; background launcher work stays at the lowest lane
+        val exitCode = com.natzxdev.oritylauncher.ority.perf.OrityThreads.withPriority(android.os.Process.THREAD_PRIORITY_DISPLAY) {
+            VMLauncher.launchJVM(args.toTypedArray())
+        }
         LoggerBridge.append("Java Exit code: $exitCode")
         return exitCode
     }

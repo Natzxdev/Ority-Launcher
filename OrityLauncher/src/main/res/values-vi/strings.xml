@@ -1771,7 +1771,7 @@
     <string name="ority_ai_set_enable">Phân tích crash bằng AI</string>
     <string name="ority_ai_set_enable_desc">Gửi bản tóm tắt crash ngắn (không có tệp cá nhân) tới dịch vụ AI khi game bị crash.</string>
     <string name="ority_ai_set_own">Dùng API key của tôi</string>
-    <string name="ority_ai_set_own_desc">Thứ tự: Gemini → Groq → FreeModel. Khóa chỉ lưu trên thiết bị này.</string>
+    <string name="ority_ai_set_own_desc">Thứ tự: Gemini → Groq và các dự phòng khác. Khóa chỉ lưu trên thiết bị này.</string>
     <string name="ority_ai_key_gemini">Gemini API key</string>
     <string name="ority_ai_key_groq">Groq API key</string>
     <string name="ority_ai_key_freemodel">FreeModel API key</string>
@@ -1779,4 +1779,10 @@
     <string name="ority_renderer_auto_summary">Chọn renderer tốt nhất cho điện thoại và phiên bản game này, với cài đặt an toàn, ít lỗi.</string>
     <string name="ority_ai_copy_log">Sao chép log</string>
     <string name="ority_ai_key_coarena">Coarena API key</string>
+    <string name="ority_about_dialog_text">Ority Launcher là trình khởi chạy Minecraft do Natzxdev tạo ra, dựa trên Zalith Launcher 2 Plus, vốn dựa trên Zalith Launcher 2.</string>
+    <string name="ority_ack_zalith2plus_text">Trình khởi chạy mà Ority dựa trên, bởi Star1xr</string>
+    <string name="ority_ack_zalith2_text">Trình khởi chạy mà Zalith Launcher 2 Plus dựa trên, bởi MovTery</string>
+    <string name="ority_joystick_tip_title">Thêm joystick</string>
+    <string name="ority_joystick_tip_summary">Joystick là joystick đa năng, dùng được trong mọi bố cục điều khiển. Bật ở đây rồi di chuyển hoặc đổi kích thước trong menu trong game. Giao diện theo kiểu joystick của bố cục này.</string>
+    <string name="ority_joystick_tip_enable">Bật joystick</string>
 </resources>

@@ -372,7 +372,7 @@
     <string name="ority_ai_set_enable">AI crash analysis</string>
     <string name="ority_ai_set_enable_desc">Nagpapadala ng maikling buod ng crash (walang personal na file) sa AI service kapag nag-crash ang laro.</string>
     <string name="ority_ai_set_own">Gamitin ang sarili kong API keys</string>
-    <string name="ority_ai_set_own_desc">Pagkakasunod: Gemini → Groq → FreeModel. Nananatili ang keys sa device na ito.</string>
+    <string name="ority_ai_set_own_desc">Pagkakasunod: Gemini → Groq at iba pang backup. Nananatili ang keys sa device na ito.</string>
     <string name="ority_ai_key_gemini">Gemini API key</string>
     <string name="ority_ai_key_groq">Groq API key</string>
     <string name="ority_ai_key_freemodel">FreeModel API key</string>
@@ -380,4 +380,10 @@
     <string name="ority_renderer_auto_summary">Pinipili ang pinakamahusay na renderer para sa teleponong ito at bersyon ng laro, na may ligtas na settings.</string>
     <string name="ority_ai_copy_log">Kopyahin ang log</string>
     <string name="ority_ai_key_coarena">Coarena API key</string>
+    <string name="ority_about_dialog_text">Ang Ority Launcher ay isang Minecraft launcher na gawa ni Natzxdev, batay sa Zalith Launcher 2 Plus na batay naman sa Zalith Launcher 2.</string>
+    <string name="ority_ack_zalith2plus_text">Ang launcher na pinagbatayan ng Ority, ni Star1xr</string>
+    <string name="ority_ack_zalith2_text">Ang launcher na pinagbatayan ng Zalith Launcher 2 Plus, ni MovTery</string>
+    <string name="ority_joystick_tip_title">Magdagdag ng joystick</string>
+    <string name="ority_joystick_tip_summary">Ang joystick ay ang universal joystick, available sa bawat control layout. I-on ito rito, saka ilipat o baguhin ang laki mula sa in-game menu. Sinusunod ng itsura nito ang joystick style ng layout na ito.</string>
+    <string name="ority_joystick_tip_enable">I-on ang joystick</string>
 </resources>

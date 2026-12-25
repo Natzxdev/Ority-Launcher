@@ -85,13 +85,13 @@ private fun presetName(p: OrityGradientPreset): String = stringResource(
  * Meant to sit in the middle of the launcher "appearance" settings group.
  */
 @Composable
-fun OrityAppearanceCards(modifier: Modifier = Modifier) {
+fun OrityAppearanceCards(modifier: Modifier = Modifier, position: CardPosition = CardPosition.Middle) {
     val selected = AllSettings.orityGradientPreset.state
     val customRaw = AllSettings.orityGradientCustom.state
 
     SettingsCard(
         modifier = modifier,
-        position = CardPosition.Middle
+        position = position
     ) {
         Column(
             modifier = Modifier

@@ -1311,7 +1311,7 @@
     <string name="ority_ai_set_enable">AIクラッシュ解析</string>
     <string name="ority_ai_set_enable_desc">ゲームがクラッシュしたとき、短く要約した情報(個人ファイルなし)をAIサービスに送信します。</string>
     <string name="ority_ai_set_own">自分のAPIキーを使う</string>
-    <string name="ority_ai_set_own_desc">順序: Gemini → Groq → FreeModel。キーはこの端末にのみ保存されます。</string>
+    <string name="ority_ai_set_own_desc">順序: Gemini → Groq とその他のバックアップ。キーはこの端末にのみ保存されます。</string>
     <string name="ority_ai_key_gemini">Gemini API key</string>
     <string name="ority_ai_key_groq">Groq API key</string>
     <string name="ority_ai_key_freemodel">FreeModel API key</string>
@@ -1319,4 +1319,10 @@
     <string name="ority_renderer_auto_summary">この端末とゲームバージョンに最適なレンダラーを、安全でバグの少ない設定で自動選択します。</string>
     <string name="ority_ai_copy_log">ログをコピー</string>
     <string name="ority_ai_key_coarena">Coarena API key</string>
+    <string name="ority_about_dialog_text">Ority LauncherはNatzxdevが作ったMinecraftランチャーで、Zalith Launcher 2 Plusをベースにしており、それはZalith Launcher 2をベースにしています。</string>
+    <string name="ority_ack_zalith2plus_text">Orityのベースとなったランチャー（Star1xr作）</string>
+    <string name="ority_ack_zalith2_text">Zalith Launcher 2 Plusのベースとなったランチャー（MovTery作）</string>
+    <string name="ority_joystick_tip_title">ジョイスティックを追加</string>
+    <string name="ority_joystick_tip_summary">ジョイスティックは全てのコントロールレイアウトで使える共通ジョイスティックです。ここでオンにして、位置やサイズはゲーム内メニューで調整してください。見た目はこのレイアウトのジョイスティックスタイルに従います。</string>
+    <string name="ority_joystick_tip_enable">ジョイスティックをオン</string>
 </resources>

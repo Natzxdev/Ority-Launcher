@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev and Ority Team
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -273,6 +274,8 @@ fun BoxWithConstraintsScope.ControlEditor(
         enableJoystick = viewModel.enableJoystick,
         onJoystickSwitch = { value ->
             viewModel.enableJoystick = value
+            //The joystick is the universal joystick: the switch really turns it on / off for the game
+            AllSettings.enableJoystickControl.save(value)
         },
         onJoystickTip = {
             viewModel.editorOperation = EditorOperation.TipJoystick
@@ -393,6 +396,9 @@ fun BoxWithConstraintsScope.ControlEditor(
             special.setJoystickStyle(DefaultObservableJoystickStyle)
             viewModel.editorOperation = EditorOperation.EditJoystickStyle
         },
+        onEnableJoystick = {
+            viewModel.enableJoystick = true
+        },
         onDeleteJoystickStyle = {
             special.setJoystickStyle(null)
             viewModel.editorOperation = EditorOperation.None
@@ -468,6 +474,7 @@ private fun EditorOperation(
     onCloneStyle: (ObservableButtonStyle) -> Unit,
     onDeleteStyle: (ObservableButtonStyle) -> Unit,
     onCreateJoystickStyle: () -> Unit,
+    onEnableJoystick: () -> Unit,
     onDeleteJoystickStyle: () -> Unit,
     styles: List<ObservableButtonStyle>
 ) {
@@ -562,8 +569,14 @@ private fun EditorOperation(
         }
         is EditorOperation.TipJoystick -> {
             SimpleAlertDialog(
-                title = stringResource(R.string.control_editor_special_joystick_style_tip_title),
-                text = stringResource(R.string.control_editor_special_joystick_style_tip_summary),
+                title = stringResource(R.string.ority_joystick_tip_title),
+                text = stringResource(R.string.ority_joystick_tip_summary),
+                confirmText = stringResource(R.string.ority_joystick_tip_enable),
+                onConfirm = {
+                    AllSettings.enableJoystickControl.save(true)
+                    onEnableJoystick()
+                    changeOperation(EditorOperation.None)
+                },
                 onDismiss = {
                     changeOperation(EditorOperation.None)
                 }

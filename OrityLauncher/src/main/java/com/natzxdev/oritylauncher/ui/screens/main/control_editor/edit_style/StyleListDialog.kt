@@ -20,6 +20,17 @@
 package com.natzxdev.oritylauncher.ui.screens.main.control_editor.edit_style
 
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.graphicsLayer
+import com.natzxdev.oritylauncher.ority.ui.orityGlassBorder
+import com.natzxdev.oritylauncher.ority.ui.orityGlassFill
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -87,15 +98,25 @@ fun StyleListDialog(
                 .fillMaxHeight(),
             contentAlignment = Alignment.Center
         ) {
+            //light enter animation: fade + small scale, one short tween
+            val enter = remember { Animatable(0f) }
+            LaunchedEffect(Unit) { enter.animateTo(1f, tween(220, easing = FastOutSlowInEasing)) }
             Surface(
                 modifier = Modifier
                     .padding(all = 3.dp)
                     .heightIn(max = maxHeight - 6.dp)
-                    .wrapContentHeight(),
-                shadowElevation = 3.dp,
-                color = MaterialTheme.colorScheme.surfaceContainerHigh, //solid: the glass color let the layout show through
+                    .wrapContentHeight()
+                    .graphicsLayer {
+                        val t = enter.value
+                        alpha = t
+                        scaleX = 0.94f + 0.06f * t
+                        scaleY = 0.94f + 0.06f * t
+                    },
+                shadowElevation = 0.dp,
+                color = orityGlassFill(MaterialTheme.colorScheme.surfaceContainerHigh),
                 contentColor = onCardColor(),
-                shape = MaterialTheme.shapes.extraLarge
+                border = orityGlassBorder() ?: BorderStroke(1.dp, onCardColor().copy(alpha = 0.12f)),
+                shape = RoundedCornerShape(28.dp)
             ) {
                 Column(
                     modifier = Modifier.padding(all = 16.dp),
@@ -148,6 +169,7 @@ fun StyleListDialog(
                     ) {
                         FilledTonalButton(
                             modifier = Modifier.weight(1f, fill = false),
+                            shape = CircleShape,
                             onClick = onCreate
                         ) {
                             MarqueeText(text = stringResource(R.string.control_manage_create_new))
@@ -155,6 +177,7 @@ fun StyleListDialog(
                         Spacer(Modifier.width(16.dp))
                         Button(
                             modifier = Modifier.weight(1f, fill = false),
+                            shape = CircleShape,
                             onClick = onClose
                         ) {
                             MarqueeText(text = stringResource(R.string.generic_close))

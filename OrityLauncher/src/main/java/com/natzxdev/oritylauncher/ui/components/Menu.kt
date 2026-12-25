@@ -84,6 +84,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.natzxdev.oritylauncher.R
+import com.natzxdev.oritylauncher.ority.ui.orityGlassFill
 import com.natzxdev.oritylauncher.setting.AllSettings
 import com.natzxdev.oritylauncher.ui.screens.content.elements.DisabledAlpha
 import com.natzxdev.oritylauncher.ui.screens.content.elements.backgroundGlass
@@ -243,7 +244,7 @@ fun DualMenuSubscreen(
                     influencedByBackground = false,
                     modifier = Modifier.fillMaxSize(),
                     colors = CardDefaults.cardColors(
-                        containerColor = backgroundColor(),
+                        containerColor = orityGlassFill(backgroundColor().copy(alpha = 0.55f)),
                         contentColor = onBackgroundColor()
                     ),
                     content = {
@@ -280,7 +281,7 @@ fun DualMenuSubscreen(
                     influencedByBackground = false,
                     modifier = Modifier.fillMaxSize(),
                     colors = CardDefaults.cardColors(
-                        containerColor = backgroundColor(),
+                        containerColor = orityGlassFill(backgroundColor().copy(alpha = 0.55f)),
                         contentColor = onBackgroundColor()
                     ),
                     content = {
@@ -304,7 +305,7 @@ private fun MenuTitleLayout(
         modifier = Modifier
             .height(height)
             .fillMaxWidth(),
-        color = cardTitleColor(),
+        color = Color.Transparent,
         contentColor = onCardColor()
     ) {
         Box(
@@ -313,7 +314,14 @@ private fun MenuTitleLayout(
             content = titleLayout
         )
     }
-    HorizontalDivider(modifier = Modifier.fillMaxWidth())
+    //Ority gradient accent line instead of a plain divider
+    Box(
+        modifier = Modifier
+            .padding(horizontal = 16.dp)
+            .fillMaxWidth()
+            .height(2.dp)
+            .background(LocalOrityGradient.current.horizontal(), RoundedCornerShape(1.dp))
+    )
 }
 
 @Composable

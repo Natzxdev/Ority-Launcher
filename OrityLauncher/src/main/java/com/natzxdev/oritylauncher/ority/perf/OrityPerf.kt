@@ -47,7 +47,7 @@ import kotlinx.coroutines.flow.asStateFlow
  */
 object OrityLogPipeline {
     const val CAPACITY = 300
-    const val FLUSH_MS = 1500L
+    const val FLUSH_MS = 1000L
 
     private val ring = arrayOfNulls<String>(CAPACITY)
     private var head = 0       // next write position

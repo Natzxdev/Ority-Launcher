@@ -860,7 +860,7 @@
     <string name="ority_ai_set_enable">AI 크래시 분석</string>
     <string name="ority_ai_set_enable_desc">게임이 크래시되면 짧게 요약한 정보(개인 파일 제외)를 AI 서비스로 보냅니다.</string>
     <string name="ority_ai_set_own">내 API 키 사용</string>
-    <string name="ority_ai_set_own_desc">순서: Gemini → Groq → FreeModel. 키는 이 기기에만 저장됩니다.</string>
+    <string name="ority_ai_set_own_desc">순서: Gemini → Groq 및 기타 백업. 키는 이 기기에만 저장됩니다.</string>
     <string name="ority_ai_key_gemini">Gemini API key</string>
     <string name="ority_ai_key_groq">Groq API key</string>
     <string name="ority_ai_key_freemodel">FreeModel API key</string>
@@ -868,4 +868,10 @@
     <string name="ority_renderer_auto_summary">이 기기와 게임 버전에 가장 알맞은 렌더러를 안전하고 버그가 적은 설정으로 자동 선택합니다.</string>
     <string name="ority_ai_copy_log">로그 복사</string>
     <string name="ority_ai_key_coarena">Coarena API key</string>
+    <string name="ority_about_dialog_text">Ority Launcher는 Natzxdev가 만든 마인크래프트 런처로, Zalith Launcher 2 Plus를 기반으로 하며 이는 Zalith Launcher 2를 기반으로 합니다.</string>
+    <string name="ority_ack_zalith2plus_text">Ority의 기반이 된 런처 (Star1xr 제작)</string>
+    <string name="ority_ack_zalith2_text">Zalith Launcher 2 Plus의 기반이 된 런처 (MovTery 제작)</string>
+    <string name="ority_joystick_tip_title">조이스틱 추가</string>
+    <string name="ority_joystick_tip_summary">조이스틱은 모든 컨트롤 레이아웃에서 쓸 수 있는 범용 조이스틱입니다. 여기서 켠 다음 게임 내 메뉴에서 위치와 크기를 조절하세요. 모양은 이 레이아웃의 조이스틱 스타일을 따릅니다.</string>
+    <string name="ority_joystick_tip_enable">조이스틱 켜기</string>
 </resources>

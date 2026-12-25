@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev and Ority Team
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -120,7 +121,7 @@ class EditorViewModel() : ViewModel() {
     /**
      * 预览控制布局时是否启用摇杆
      */
-    var enableJoystick by mutableStateOf(false)
+    var enableJoystick by mutableStateOf(com.natzxdev.oritylauncher.setting.AllSettings.enableJoystickControl.getValue())
 
 
 

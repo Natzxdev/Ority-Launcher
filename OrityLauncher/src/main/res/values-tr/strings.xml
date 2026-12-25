@@ -1710,7 +1710,7 @@
     <string name="ority_ai_set_enable">Yapay zekâ çökme analizi</string>
     <string name="ority_ai_set_enable_desc">Oyun çöktüğünde kısa bir çökme özetini (kişisel dosya olmadan) yapay zekâ servisine gönderir.</string>
     <string name="ority_ai_set_own">Kendi API anahtarlarımı kullan</string>
-    <string name="ority_ai_set_own_desc">Sıra: Gemini → Groq → FreeModel. Anahtarlar bu cihazda kalır.</string>
+    <string name="ority_ai_set_own_desc">Sıra: Gemini → Groq ve diğer yedekler. Anahtarlar bu cihazda kalır.</string>
     <string name="ority_ai_key_gemini">Gemini API key</string>
     <string name="ority_ai_key_groq">Groq API key</string>
     <string name="ority_ai_key_freemodel">FreeModel API key</string>
@@ -1718,4 +1718,10 @@
     <string name="ority_renderer_auto_summary">Bu telefon ve oyun sürümü için en iyi renderer\'ı güvenli, az hatalı ayarlarla seçer.</string>
     <string name="ority_ai_copy_log">Günlüğü kopyala</string>
     <string name="ority_ai_key_coarena">Coarena API key</string>
+    <string name="ority_about_dialog_text">Ority Launcher, Natzxdev tarafından yapılan, Zalith Launcher 2 Plus tabanlı bir Minecraft başlatıcısıdır; o da Zalith Launcher 2 tabanlıdır.</string>
+    <string name="ority_ack_zalith2plus_text">Ority\'nin dayandığı başlatıcı, Star1xr tarafından</string>
+    <string name="ority_ack_zalith2_text">Zalith Launcher 2 Plus\'ın dayandığı başlatıcı, MovTery tarafından</string>
+    <string name="ority_joystick_tip_title">Joystick ekle</string>
+    <string name="ority_joystick_tip_summary">Joystick, her kontrol düzeninde kullanılabilen evrensel joystick\'tir. Burada açın, sonra oyun içi menüden taşıyın veya yeniden boyutlandırın. Görünümü bu düzenin joystick stilini izler.</string>
+    <string name="ority_joystick_tip_enable">Joystick\'i aç</string>
 </resources>

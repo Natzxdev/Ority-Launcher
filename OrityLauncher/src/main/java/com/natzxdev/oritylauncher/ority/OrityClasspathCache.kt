@@ -26,6 +26,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import java.io.File
 import java.security.MessageDigest
 import java.util.Random
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Small "Checking cache..." signal for the UI. It is true only while a cache check/extraction runs;
@@ -55,6 +56,10 @@ object OrityCacheStatus {
 object OrityClasspathCache {
     private val dir: File get() = File(PathManager.DIR_CACHE, "ority_classpath")
     private const val RANDOM_CHECKS = 3
+
+    /** RAM only (no file): signature + classpath of versions already resolved in this session. */
+    private class MemEntry(val signature: String, val classpath: String)
+    private val memory = ConcurrentHashMap<String, MemEntry>()
 
     private fun fileFor(versionName: String): File {
         val safe = MessageDigest.getInstance("SHA-256")
@@ -86,6 +91,16 @@ object OrityClasspathCache {
      */
     fun read(versionName: String, signature: String, trustCache: Boolean = false): String? {
         if (signature.isEmpty()) return null
+        //Session cache first: same signature (version json, client jar, libraries folder unchanged) and the
+        //jars still exist. Anything else drops the RAM entry and falls through to the file cache / full scan.
+        try {
+            memory[versionName]?.let { entry ->
+                if (entry.signature == signature && allExist(entry.classpath.split(":"))) return entry.classpath
+                memory.remove(versionName)
+            }
+        } catch (_: Throwable) {
+            memory.remove(versionName)
+        }
         val file = fileFor(versionName)
         OrityCacheStatus.begin()
         return try {
@@ -94,6 +109,7 @@ object OrityClasspathCache {
             val valid = lines.size >= 2 && lines[0] == signature && lines[1].isNotEmpty() &&
                 (trustCache || allExist(lines[1].split(":")))
             if (valid) {
+                runCatching { memory[versionName] = MemEntry(signature, lines[1]) }
                 lines[1]
             } else {
                 file.delete() //stale or damaged: drop it, the normal scan writes a fresh one
@@ -110,6 +126,7 @@ object OrityClasspathCache {
     fun write(versionName: String, signature: String, classpath: String) {
         runCatching {
             if (signature.isEmpty() || classpath.isEmpty()) return
+            memory[versionName] = MemEntry(signature, classpath)
             dir.mkdirs()
             val target = fileFor(versionName)
             val tmp = File(dir, target.name + ".tmp")
@@ -120,6 +137,7 @@ object OrityClasspathCache {
 
     /** Forget the cache of a version (for example after a failed launch). */
     fun invalidate(versionName: String) {
+        runCatching { memory.remove(versionName) }
         runCatching { fileFor(versionName).delete() }
     }
 
