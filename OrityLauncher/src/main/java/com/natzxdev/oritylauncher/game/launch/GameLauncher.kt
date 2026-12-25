@@ -52,6 +52,8 @@ import com.natzxdev.oritylauncher.game.version.installed.VersionsManager
 import com.natzxdev.oritylauncher.game.versioninfo.models.GameManifest
 import com.natzxdev.oritylauncher.ority.ExperimentalModeManager
 import com.natzxdev.oritylauncher.ority.OrityClasspathCache
+import com.natzxdev.oritylauncher.ority.ai.OrityJvmAi
+import com.natzxdev.oritylauncher.ority.ai.OrityJvmLock
 import com.natzxdev.oritylauncher.path.LibPath
 import com.natzxdev.oritylauncher.path.PathManager
 import com.natzxdev.oritylauncher.setting.AllSettings
@@ -265,6 +267,11 @@ class GameLauncher(
     ): Int {
         val runtime = RuntimesManager.forceReload(javaRuntime)
 
+        //Ority: locked AI arguments were made for one runtime, drop what this one cannot take
+        val userArgs = if (OrityJvmLock.isLocked(version.getVersionConfig())) {
+            OrityJvmAi.forRuntime(customArgs, javaRuntime, runtime.javaVersion)
+        } else customArgs
+
         val gameDirPath = version.getGameDir()
 
         disableSplash(gameDirPath)
@@ -295,7 +302,7 @@ class GameLauncher(
             context = activity,
             jvmArgs = launchArgs,
             userHome = GamePathManager.getCurrentPath(),
-            userArgs = customArgs,
+            userArgs = userArgs,
             screenSize = screenSize
         )
     }

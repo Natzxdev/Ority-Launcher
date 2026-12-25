@@ -5,6 +5,7 @@
 - New default wallpaper (night cherry blossoms) for new installs. Your current wallpaper stays as it is
 - Control Editor: the floating menu button is now the Ority ring
 - Control Editor: the joystick can now be turned on straight from the editor (the old "Can't create a joystick?" dialog has a button to enable it)
+- AI Auto Custom JVM: a button in Game Settings, under Experimental, that builds JVM arguments for your phone, usable once every 90 hours. The result is locked so it can't be changed by accident
 
 ### Changed
 - Control Editor menu redesigned with the Ority glass look and a gradient accent, still easy to use

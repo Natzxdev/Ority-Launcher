@@ -422,6 +422,11 @@ object AllSettings : SettingsRegistry() {
     /** Ority: anonymous random id used only for the proxy rate limit */
     val aiDeviceId = stringSetting("aiDeviceId", "")
 
+    /** Ority "AI Auto Custom JVM": random install id (quota key), pending request and local cooldown. */
+    val aiJvmInstallId = stringSetting("aiJvmInstallId", "")
+    val aiJvmRequestId = stringSetting("aiJvmRequestId", "")
+    val aiJvmNextAt = longSetting("aiJvmNextAt", 0L)
+
 
 
     /** Ority: the bundled default wallpaper was already installed once */

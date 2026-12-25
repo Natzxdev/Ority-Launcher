@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -72,6 +73,17 @@ class VersionConfig(
     @SerializedName("jvmArgs")
     var jvmArgs: String = ""
         get() = getStringNotNull(field)
+    //"AI Auto Custom JVM" lock and backup, see OrityJvmLock. Nullable so untouched configs are written as before.
+    @SerializedName("aiJvmLocked")
+    var aiJvmLocked: Boolean? = null
+    @SerializedName("aiJvmArgs")
+    var aiJvmArgs: String? = null
+    @SerializedName("aiJvmRam")
+    var aiJvmRam: Int? = null
+    @SerializedName("aiJvmPrevArgs")
+    var aiJvmPrevArgs: String? = null
+    @SerializedName("aiJvmPrevRam")
+    var aiJvmPrevRam: Int? = null
     @SerializedName("renderer")
     var renderer: String = ""
         get() = getStringNotNull(field)
@@ -154,7 +166,15 @@ class VersionConfig(
         ramAllocation,
         touchVibrateDuration,
         touchVibrateKind,
-    )
+    ).also { it.copyAiJvmFrom(this) }
+
+    fun copyAiJvmFrom(other: VersionConfig) {
+        aiJvmLocked = other.aiJvmLocked
+        aiJvmArgs = other.aiJvmArgs
+        aiJvmRam = other.aiJvmRam
+        aiJvmPrevArgs = other.aiJvmPrevArgs
+        aiJvmPrevRam = other.aiJvmPrevRam
+    }
 
     fun save() {
         runCatching {
@@ -169,6 +189,9 @@ class VersionConfig(
         val orityVersionPath = getOrityVersionPath(versionPath)
         val configFile = File(orityVersionPath, "version.config")
         if (!orityVersionPath.exists()) orityVersionPath.mkdirs()
+
+        //locked AI arguments can only change through OrityJvmLock, whoever else wrote jvmArgs
+        if (aiJvmLocked == true) aiJvmArgs?.takeIf { it.isNotBlank() }?.let { jvmArgs = it }
 
         FileWriter(configFile, false).use {
             val json = GSON.toJson(this)
@@ -213,6 +236,11 @@ class VersionConfig(
             writeInt(ramAllocation)
             writeInt(touchVibrateDuration)
             writeInt(touchVibrateKind?.ordinal ?: -1)
+            writeInt(if (aiJvmLocked == true) 1 else 0)
+            writeString(aiJvmArgs)
+            writeInt(aiJvmRam ?: 0)
+            writeString(aiJvmPrevArgs)
+            writeInt(aiJvmPrevRam ?: -1)
         }
     }
 
@@ -234,6 +262,11 @@ class VersionConfig(
             val ramAllocation = parcel.readInt()
             val touchVibrateDuration = parcel.readInt()
             val touchVibrateKind = VibrationHandler.VibrateKind.entries.getOrNull(parcel.readInt())
+            val aiJvmLocked = (parcel.readInt() == 1).takeIf { it }
+            val aiJvmArgs = parcel.readString()
+            val aiJvmRam = parcel.readInt().takeIf { it > 0 }
+            val aiJvmPrevArgs = parcel.readString()
+            val aiJvmPrevRam = parcel.readInt()
 
             return VersionConfig(
                 versionPath,
@@ -252,7 +285,13 @@ class VersionConfig(
                 ramAllocation,
                 touchVibrateDuration,
                 touchVibrateKind,
-            )
+            ).also {
+                it.aiJvmLocked = aiJvmLocked
+                it.aiJvmArgs = aiJvmArgs
+                it.aiJvmRam = aiJvmRam
+                it.aiJvmPrevArgs = aiJvmPrevArgs
+                it.aiJvmPrevRam = aiJvmPrevRam.takeIf { aiJvmArgs != null }
+            }
         }
 
         override fun newArray(size: Int): Array<VersionConfig?> {
@@ -287,6 +326,18 @@ class VersionConfig(
         fun createIsolation(versionPath: File): VersionConfig {
             val config = VersionConfig(versionPath)
             config.isolationType = SettingState.ENABLE
+            //reinstalling or importing over a version must not wipe its AI arguments
+            runCatching {
+                val file = File(getOrityVersionPath(versionPath), "version.config")
+                if (file.exists()) {
+                    val old = GSON.fromJson(file.readText(), VersionConfig::class.java)
+                    if (old.aiJvmArgs != null) {
+                        config.copyAiJvmFrom(old)
+                        config.jvmArgs = old.jvmArgs
+                        if (old.aiJvmLocked == true) config.ramAllocation = old.ramAllocation
+                    }
+                }
+            }.onFailure { Logger.warning(TAG, "Could not keep the AI JVM settings.", it) }
             return config
         }
     }

@@ -57,6 +57,7 @@ import com.natzxdev.oritylauncher.ui.screens.NormalNavKey
 import com.natzxdev.oritylauncher.ui.screens.TitledNavKey
 import com.natzxdev.oritylauncher.ui.screens.content.elements.MemoryPreview
 import com.natzxdev.oritylauncher.ority.ui.ExperimentalModeCard
+import com.natzxdev.oritylauncher.ority.ui.OrityJvmAiCard
 import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.CardPosition
 import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.EnumSettingsCard
 import com.natzxdev.oritylauncher.setting.enums.RecorderAudio
@@ -95,6 +96,15 @@ fun GameSettingsScreen(
             //Experimental Mode: Turbo Performance & Fast Loading (Beta), OFF by default
             AnimatedItem(scope) { yOffset ->
                 ExperimentalModeCard(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .offset { IntOffset(x = 0, y = yOffset.roundToPx()) }
+                )
+            }
+
+            //Ority: AI Auto Custom JVM for the selected version
+            AnimatedItem(scope) { yOffset ->
+                OrityJvmAiCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .offset { IntOffset(x = 0, y = yOffset.roundToPx()) }
