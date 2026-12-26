@@ -11,6 +11,11 @@ jobs:
         arch: ["all", "arm", "arm64", "x86", "x86_64"]
       fail-fast: false
 
+    env:
+      CRASH_AI_URL: ${{ secrets.CRASH_AI_URL }}
+      JVM_AI_URL: ${{ secrets.JVM_AI_URL }}
+      AI_APP_TOKEN: ${{ secrets.AI_APP_TOKEN }}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v7

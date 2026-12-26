@@ -18,6 +18,7 @@
 
 package com.natzxdev.oritylauncher.ority.ai
 
+import com.natzxdev.oritylauncher.BuildKeys
 import com.natzxdev.oritylauncher.game.crash_analysis.CrashContext
 import com.natzxdev.oritylauncher.path.GLOBAL_CLIENT
 import com.natzxdev.oritylauncher.setting.AllSettings
@@ -52,9 +53,10 @@ import java.util.UUID
 
 /** Where the Ority AI proxy lives. The real API keys are secrets of this worker, not part of the app. */
 object OrityAiConfig {
-    const val PROXY_URL = "https://ority-crash-ai.adeleonjavi.workers.dev"
+    //filled in at build time (see buildKeys in build.gradle.kts), empty in builds without the secrets
+    val PROXY_URL: String get() = BuildKeys.CRASH_AI_URL
     //Light gate against casual abuse of the proxy; it is not a secret.
-    const val APP_TOKEN = "ory-k7Qp29xVdL4mTz81"
+    val APP_TOKEN: String get() = BuildKeys.AI_APP_TOKEN
 
     /** Own-key mode, in this order. */
     val DIRECT_PROVIDERS = listOf(
@@ -222,6 +224,7 @@ Rules: be specific and accurate, use exact mod ids from the data, never invent m
     }
 
     private suspend fun callProxy(system: String, user: String): Pair<String, String> = withTimeout(30_000) {
+        check(OrityAiConfig.PROXY_URL.isNotBlank()) { "AI server is not configured in this build" }
         val body = buildJsonObject { put("system", system); put("user", user) }.toString()
         val resp = GLOBAL_CLIENT.post(OrityAiConfig.PROXY_URL) {
             //The shared client throws on non-2xx; read the status and body ourselves so the real reason is shown

@@ -20,6 +20,12 @@ on:
         required: false
       CURSEFORGE_API_KEY:
         required: false
+      CRASH_AI_URL:
+        required: false
+      JVM_AI_URL:
+        required: false
+      AI_APP_TOKEN:
+        required: false
 
 jobs:
   build:
@@ -37,12 +43,27 @@ jobs:
       KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
       OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
       CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+      CRASH_AI_URL: ${{ secrets.CRASH_AI_URL }}
+      JVM_AI_URL: ${{ secrets.JVM_AI_URL }}
+      AI_APP_TOKEN: ${{ secrets.AI_APP_TOKEN }}
 
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
           submodules: recursive
+
+      - name: Check AI secrets
+        run: |
+          missing=""
+          for name in CRASH_AI_URL JVM_AI_URL AI_APP_TOKEN; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::warning::Missing secrets:$missing. AI features will not work in this APK."
+            # never publish a release with dead AI
+            if [ "$GITHUB_EVENT_NAME" = "release" ] || [ "$GITHUB_WORKFLOW" = "Release" ]; then exit 1; fi
+          fi
 
       - name: Set up JDK 17
         uses: actions/setup-java@v5

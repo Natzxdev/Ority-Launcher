@@ -354,6 +354,10 @@ buildKeys {
     string("URL_HOME", launcherUrl, true)
     string("CURSEFORGE_API", getKeyFromLocal("CURSEFORGE_API_KEY", ".curseforge_api.txt", defaultCurseForgeApiKey), true)
     string("BUILD_ARCH", projectArch)
+    //Ority AI workers: from GitHub Actions secrets (or a local, git ignored file), never written in the source
+    string("CRASH_AI_URL", getKeyFromLocal("CRASH_AI_URL", ".crash_ai_url.txt"), true)
+    string("JVM_AI_URL", getKeyFromLocal("JVM_AI_URL", ".jvm_ai_url.txt"), true)
+    string("AI_APP_TOKEN", getKeyFromLocal("AI_APP_TOKEN", ".ai_app_token.txt"), true)
 }
 
 dependencies {

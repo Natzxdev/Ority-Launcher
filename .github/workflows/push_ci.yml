@@ -18,3 +18,6 @@ jobs:
       KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
       OAUTH_CLIENT_ID: ${{ secrets.OAUTH_CLIENT_ID }}
       CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+      CRASH_AI_URL: ${{ secrets.CRASH_AI_URL }}
+      JVM_AI_URL: ${{ secrets.JVM_AI_URL }}
+      AI_APP_TOKEN: ${{ secrets.AI_APP_TOKEN }}

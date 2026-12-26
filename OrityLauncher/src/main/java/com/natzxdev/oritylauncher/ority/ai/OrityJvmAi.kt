@@ -23,6 +23,7 @@ import android.opengl.EGL14
 import android.opengl.EGLConfig
 import android.opengl.GLES20
 import android.os.Build
+import com.natzxdev.oritylauncher.BuildKeys
 import com.natzxdev.oritylauncher.game.addons.modloader.ModLoader
 import com.natzxdev.oritylauncher.game.multirt.RuntimesManager
 import com.natzxdev.oritylauncher.game.path.getVersionsHome
@@ -67,9 +68,9 @@ import java.util.Locale
 import java.util.UUID
 import java.util.concurrent.TimeUnit
 
-/** Where the "AI Auto Custom JVM" worker lives. worker-jvm/deploy.sh writes the address into [URL]. */
+/** Where the "AI Auto Custom JVM" worker lives. The address is filled in at build time (JVM_AI_URL). */
 object OrityJvmAiConfig {
-    const val URL = "https://ority-jvm-ai.rozikdev-8c4.workers.dev"
+    val URL: String get() = BuildKeys.JVM_AI_URL
     const val COOLDOWN_MS = 90L * 60L * 60L * 1000L
 }
 

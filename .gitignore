@@ -24,3 +24,8 @@ keystore.properties
 .curseforge_api.txt
 Ority-Launcher.wiki/
 wiki-files/
+
+# Ority AI build values
+.crash_ai_url.txt
+.jvm_ai_url.txt
+.ai_app_token.txt
