@@ -31,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.natzxdev.oritylauncher.R
@@ -56,7 +57,7 @@ fun DefaultSwitch(
                 if (checked) 0.0f else -(180.0f)
             )
             Crossfade(
-                modifier = Modifier.rotate(rotation),
+                modifier = Modifier.graphicsLayer { rotationZ = rotation },
                 targetState = checked
             ) {
                 Icon(

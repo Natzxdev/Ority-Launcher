@@ -540,7 +540,7 @@ private fun <E> MenuListHeader(
                 Icon(
                     modifier = Modifier
                         .size(28.dp)
-                        .rotate(rotation),
+                        .graphicsLayer { rotationZ = rotation },
                     painter = painterResource(R.drawable.ic_arrow_drop_down_rounded),
                     contentDescription = stringResource(if (expanded) R.string.generic_expand else R.string.generic_collapse)
                 )

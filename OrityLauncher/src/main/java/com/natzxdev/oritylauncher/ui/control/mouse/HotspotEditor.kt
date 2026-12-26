@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -61,6 +62,7 @@ import androidx.compose.ui.window.DialogProperties
 import com.natzxdev.oritylauncher.R
 import com.natzxdev.oritylauncher.bridge.CursorShape
 import com.natzxdev.oritylauncher.setting.unit.ParcelableSettingUnit
+import com.natzxdev.oritylauncher.ui.components.layerAlpha
 import com.natzxdev.oritylauncher.ui.screens.main.control_editor.InfoLayoutSliderItem
 import com.natzxdev.oritylauncher.ui.theme.cardColor
 import com.natzxdev.oritylauncher.ui.theme.onCardColor
@@ -209,7 +211,7 @@ private fun MouseHotspotPreview(
             Canvas(
                 modifier = Modifier
                     .fillMaxSize()
-                    .alpha(alpha)
+                    .layerAlpha { alpha }
             ) {
                 val radius = dotSize.toPx() / 2
                 val x = size.width * xPercent / 100f

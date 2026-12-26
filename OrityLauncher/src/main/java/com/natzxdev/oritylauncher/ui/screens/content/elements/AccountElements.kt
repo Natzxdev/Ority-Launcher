@@ -23,6 +23,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.SolidColor
 import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 import android.annotation.SuppressLint
 import android.content.Context
@@ -270,6 +271,9 @@ sealed interface OtherLoginOperation {
 @Composable
 fun rememberChromaBrush(): Brush {
     val mode = AllSettings.chromaMode.state
+    //No animation loop at all while the effect is off, the brush is not used then
+    if (mode == ChromaMode.NONE) return SolidColor(Color.White)
+
     val infiniteTransition = rememberInfiniteTransition(label = "Chroma")
     val offset by infiniteTransition.animateFloat(
         initialValue = 0f,

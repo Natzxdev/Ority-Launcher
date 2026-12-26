@@ -51,7 +51,9 @@ import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 import com.natzxdev.oritylauncher.utils.platform.bytesToMB
 import com.natzxdev.oritylauncher.utils.platform.getTotalMemory
 import com.natzxdev.oritylauncher.utils.platform.getUsedMemory
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 private val HudGood = Color(0xFF4ADE80)
 private val HudOk = Color(0xFFFBBF24)
@@ -97,8 +99,12 @@ fun OrityHudMemory(
     var usedMb by remember { mutableDoubleStateOf(0.0) }
     LaunchedEffect(Unit) {
         while (true) {
-            totalMb = getTotalMemory(context).bytesToMB()
-            usedMb = getUsedMemory(context).bytesToMB()
+            //system service call, keep it off the main thread
+            val (total, used) = withContext(Dispatchers.Default) {
+                getTotalMemory(context).bytesToMB() to getUsedMemory(context).bytesToMB()
+            }
+            totalMb = total
+            usedMb = used
             delay(1000L)
         }
     }

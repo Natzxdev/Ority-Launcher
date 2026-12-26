@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.game.elements
 
+import androidx.compose.ui.graphics.graphicsLayer
 import com.natzxdev.oritylauncher.ority.ui.OrityHudFps
 import com.natzxdev.oritylauncher.ority.ui.OrityHudMemory
 import androidx.compose.animation.AnimatedVisibility
@@ -198,7 +199,7 @@ private fun GameBallContent(
             Icon(
                 modifier = Modifier
                     .size(24.dp)
-                    .rotate(angle),
+                    .graphicsLayer { rotationZ = angle },
                 painter = painterResource(R.drawable.ic_ority_ring),
                 contentDescription = null
             )

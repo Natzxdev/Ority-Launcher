@@ -44,6 +44,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.graphicsLayer
 import com.natzxdev.oritylauncher.ority.ui.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -329,7 +330,7 @@ private fun <E> AddonListHeader(
                     Icon(
                         modifier = Modifier
                             .size(34.dp)
-                            .rotate(rotation),
+                            .graphicsLayer { rotationZ = rotation },
                         painter = painterResource(R.drawable.ic_arrow_drop_down_rounded),
                         contentDescription = stringResource(if (expanded) R.string.generic_expand else R.string.generic_collapse)
                     )

@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -60,11 +61,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.natzxdev.oritylauncher.R
@@ -299,7 +302,10 @@ fun OrityLaunchStage(
             Box(
                 modifier = Modifier
                     .size(84.dp)
-                    .scale(breath)
+                    .graphicsLayer {
+                        scaleX = breath
+                        scaleY = breath
+                    }
                     .alpha(0.35f)
                     .background(
                         Brush.radialGradient(listOf(gradient.mid, Color.Transparent)),
@@ -340,7 +346,7 @@ fun OrityLaunchStage(
         ) {
             Box(
                 modifier = Modifier
-                    .padding(start = (220f * 0.6f * glide).dp)
+                    .offset { IntOffset((220f * 0.6f * glide).dp.roundToPx(), 0) }
                     .width((220f * 0.4f).dp)
                     .height(3.dp)
                     .background(gradient.horizontal(), CircleShape)

@@ -70,6 +70,7 @@ import com.natzxdev.oritylauncher.R
 import com.natzxdev.oritylauncher.ui.components.EdgeDirection
 import com.natzxdev.oritylauncher.ui.components.MarqueeText
 import com.natzxdev.oritylauncher.ui.components.fadeEdge
+import com.natzxdev.oritylauncher.ui.components.layerAlpha
 import com.natzxdev.oritylauncher.ui.screens.TitledNavKey
 import com.natzxdev.oritylauncher.ui.screens.clearWith
 import com.natzxdev.oritylauncher.ui.screens.content.elements.CategoryItem
@@ -131,7 +132,7 @@ fun EditWidgetDialog(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .alpha(alpha),
+                .layerAlpha { alpha },
             contentAlignment = Alignment.Center
         ) {
             //防止底下的控件被点击

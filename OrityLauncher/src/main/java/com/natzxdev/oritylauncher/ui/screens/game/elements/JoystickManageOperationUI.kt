@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -53,6 +54,7 @@ import com.natzxdev.oritylauncher.setting.AllSettings
 import com.natzxdev.oritylauncher.setting.unit.floatRange
 import com.natzxdev.oritylauncher.ui.components.MarqueeText
 import com.natzxdev.oritylauncher.ui.components.fadeEdge
+import com.natzxdev.oritylauncher.ui.components.layerAlpha
 import com.natzxdev.oritylauncher.ui.components.verticalScrollWithBar
 import com.natzxdev.oritylauncher.ui.screens.content.elements.DisabledAlpha
 import com.natzxdev.oritylauncher.ui.screens.main.control_editor.InfoLayoutSliderItem
@@ -149,7 +151,7 @@ private fun JoystickManageDialog(
                 modifier = Modifier
                     .fillMaxHeight()
                     .fillMaxWidth(0.65f)
-                    .alpha(alpha),
+                    .layerAlpha { alpha },
                 contentAlignment = Alignment.Center
             ) {
                 Surface(

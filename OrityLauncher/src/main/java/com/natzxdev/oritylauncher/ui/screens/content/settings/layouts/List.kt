@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.settings.layouts
 
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -136,7 +137,7 @@ private fun <E> BaseListSettingsCard(
                         modifier = Modifier
                             .align(Alignment.CenterVertically)
                             .size(34.dp)
-                            .rotate(rotation),
+                            .graphicsLayer { rotationZ = rotation },
                         enabled = enabled,
                         onClick = { onExpandChange(!expanded) }
                     ) {

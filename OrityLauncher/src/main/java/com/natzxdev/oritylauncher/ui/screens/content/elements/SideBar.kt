@@ -66,6 +66,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -242,7 +243,10 @@ private fun SideBarToggle(
     Box(
         modifier = modifier
             .size(40.dp)
-            .scale(scale)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
@@ -282,7 +286,10 @@ private fun SideBarShortcut(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 6.dp)
-            .scale(scale)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
             .shadow(
                 elevation = if (isPressed) 1.dp else 4.dp,
                 shape = RoundedCornerShape(12.dp),

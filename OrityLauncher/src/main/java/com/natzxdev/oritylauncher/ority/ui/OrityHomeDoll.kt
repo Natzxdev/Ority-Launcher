@@ -25,6 +25,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.draw.alpha
+import com.natzxdev.oritylauncher.ui.components.layerAlpha
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -71,7 +72,7 @@ fun OrityHomeDoll(
         label = "HomeDollAlpha"
     )
 
-    Box(modifier = modifier.alpha(alpha)) {
+    Box(modifier = modifier.layerAlpha { alpha }) {
         if (ready) AndroidView(
             modifier = Modifier.fillMaxSize(),
             factory = { ctx ->

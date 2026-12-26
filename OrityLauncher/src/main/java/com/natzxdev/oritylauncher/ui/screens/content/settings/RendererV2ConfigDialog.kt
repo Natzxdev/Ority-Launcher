@@ -40,6 +40,7 @@ import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.ui.graphics.graphicsLayer
 import com.natzxdev.oritylauncher.ority.ui.Button
 import com.natzxdev.oritylauncher.ority.ui.Checkbox
 import androidx.compose.material3.Icon
@@ -258,7 +259,7 @@ private fun SelectableEnvItem(
                 animationSpec = getAnimateTween()
             )
             IconButton(
-                modifier = Modifier.rotate(rotation),
+                modifier = Modifier.graphicsLayer { rotationZ = rotation },
                 enabled = unit.isEnabled,
                 onClick = {
                     if (!hasCheckbox || unit.isEnabled) expanded = !expanded

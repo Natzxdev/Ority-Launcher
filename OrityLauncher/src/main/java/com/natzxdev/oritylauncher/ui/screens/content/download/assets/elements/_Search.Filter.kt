@@ -47,6 +47,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.graphics.graphicsLayer
 import com.natzxdev.oritylauncher.ority.ui.Checkbox
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -814,7 +815,7 @@ private fun FilterHeader(
             Icon(
                 modifier = Modifier
                     .size(28.dp)
-                    .rotate(rotation),
+                    .graphicsLayer { rotationZ = rotation },
                 painter = painterResource(R.drawable.ic_arrow_drop_down_rounded),
                 contentDescription = null
             )

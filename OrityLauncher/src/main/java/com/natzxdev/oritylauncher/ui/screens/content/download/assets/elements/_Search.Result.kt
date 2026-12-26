@@ -92,6 +92,7 @@ import com.natzxdev.oritylauncher.ui.AndroidStringText
 import com.natzxdev.oritylauncher.ui.buildAppendedText
 import com.natzxdev.oritylauncher.ui.components.ScalingLabel
 import com.natzxdev.oritylauncher.ui.components.SmallOutlinedEditField
+import com.natzxdev.oritylauncher.ui.components.layerAlpha
 import com.natzxdev.oritylauncher.ui.screens.content.elements.backgroundGlass
 import com.natzxdev.oritylauncher.ui.theme.cardColor
 import com.natzxdev.oritylauncher.ui.theme.onCardColor
@@ -175,7 +176,7 @@ fun ResultListLayout(
                         .height(controllerHeight)
                         .align(Alignment.TopEnd)
                         .padding(top = 12.dp, end = 6.dp)
-                        .alpha(animatedAlpha)
+                        .layerAlpha { animatedAlpha }
                         .graphicsLayer {
                             scaleX = animatedScale
                             scaleY = animatedScale
