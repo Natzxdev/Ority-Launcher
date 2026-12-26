@@ -9,6 +9,7 @@
 - AI Auto Custom JVM: tombol di Pengaturan Game yang membuat argumen JVM sesuai HP kamu, bisa dipakai sekali tiap 90 jam. Ada pilihan Hemat, Sedang, atau Performa. Hasilnya dikunci supaya tidak terubah tanpa sengaja
 
 ### Diubah
+- Tampilan dan sentuhan lebih ringan: scroll, tekan tombol, dan animasi berulang kini jauh lebih hemat kerja per frame, dengan animasi yang sama seperti sebelumnya. Tampilan RAM di dalam game tidak lagi membaca memori di thread utama
 - Tentang > Pustaka kini mencantumkan jauh lebih banyak komponen yang dipakai launcher
 - Mode Experimental: penalaan kelancaran lebih kuat, dan peluncuran berikutnya lebih aman kalau game dimatikan paksa
 - Menu Editor Kontrol didesain ulang dengan tampilan kaca Ority dan aksen gradien, tetap enak dipakai
@@ -20,4 +21,5 @@
 - Lebih cepat dan mulus, semuanya gagal-diam: ukuran heap awal disamakan dengan heap maksimum, classpath versi yang sudah di-resolve disimpan di RAM selama sesi, dashboard memanaskan file game ke cache sistem saat diam (langsung dibatalkan saat Play ditekan atau pindah halaman), thread game berjalan di prioritas display, dan tampilan log diperbarui paling cepat sekali per detik
 
 ### Diperbaiki
+- Runtime Java bawaan yang sudah terpasang tapi tidak terbaca lagi (crash: "arch is null") kini diekstrak ulang saat launcher dibuka berikutnya
 - Perbaikan crash AI (pasang mod yang tepat / nonaktifkan mod bermasalah) kini memakai folder mods dari versi yang crash, bukan folder .minecraft bersama

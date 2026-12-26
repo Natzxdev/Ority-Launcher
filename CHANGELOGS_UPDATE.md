@@ -9,6 +9,7 @@
 - AI Auto Custom JVM: a button in Game Settings that builds JVM arguments for your phone, usable once every 90 hours. Pick Power saver, Balanced or Performance. The result is locked so it can't be changed by accident
 
 ### Changed
+- Lighter interface and touch response: scrolling, button presses and looping animations now do much less work per frame, with the same animations as before. The in-game RAM display no longer reads memory on the main thread
 - About > Libraries now lists many more of the components the launcher uses
 - Experimental Mode: stronger smoothness tuning, with a safer next launch if the game is killed
 - Control Editor menu redesigned with the Ority glass look and a gradient accent, still easy to use
@@ -20,4 +21,5 @@
 - Faster and smoother, all fail-silent: heap start size matches the max heap, the classpath of an already resolved version is kept in RAM for the session, the dashboard warms the game files into the system cache while idle (cancelled the moment you press Play or leave), the game thread runs at display priority, and the log view refreshes at most once per second
 
 ### Fixed
+- A built-in Java runtime that was installed but can no longer be read (crash: "arch is null") is now unpacked again the next time the launcher opens
 - AI crash fixes (install the right mod build / disable a bad mod) now use the mods folder of the version that crashed, not the shared .minecraft folder
