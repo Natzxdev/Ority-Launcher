@@ -18,6 +18,11 @@
 
 package com.natzxdev.oritylauncher.ority.ui
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.layout.layout
 import com.natzxdev.oritylauncher.R
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
@@ -105,17 +110,30 @@ fun OrityGameDeck(
             )
         }
 
-        AnimatedVisibility(
-            modifier = Modifier
-                .align(Alignment.Center)
-                .fillMaxWidth(0.9f)
-                .fillMaxHeight(0.9f),
-            visible = visible,
-            enter = fadeIn(tween(120)),
-            exit = fadeOut(tween(100))
-        ) {
+        //Building the cards takes a few hundred ms on a weak phone, so after the first opening they stay composed.
+        //While closed they are measured but not placed: nothing is drawn and no touch reaches them.
+        val cardsAlpha = animateFloatAsState(
+            targetValue = if (visible) 1f else 0f,
+            animationSpec = tween(if (visible) 120 else 100),
+            label = "ority_deck_alpha"
+        )
+        var opened by remember { mutableStateOf(false) }
+        if (visible) opened = true
+
+        if (opened) {
             Row(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .fillMaxWidth(0.9f)
+                    .fillMaxHeight(0.9f)
+                    .layout { measurable, constraints ->
+                        val placeable = measurable.measure(constraints)
+                        layout(placeable.width, placeable.height) {
+                            if (visible || cardsAlpha.value > 0f) {
+                                placeable.placeWithLayer(0, 0) { alpha = cardsAlpha.value }
+                            }
+                        }
+                    },
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 //Navigation card
