@@ -20,8 +20,6 @@ package com.natzxdev.oritylauncher.ority.ui
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.layout.layout
 import com.natzxdev.oritylauncher.R
 import androidx.annotation.DrawableRes
@@ -110,118 +108,114 @@ fun OrityGameDeck(
             )
         }
 
-        //Building the cards takes a few hundred ms on a weak phone, so after the first opening they stay composed.
-        //While closed they are measured but not placed: nothing is drawn and no touch reaches them.
+        //Building the cards takes a few hundred ms on a weak phone, so it is done once, together with the game
+        //screen itself (before anything is animating), and they stay composed. While closed they are measured but
+        //not placed: nothing is drawn and no touch reaches them.
         val cardsAlpha = animateFloatAsState(
             targetValue = if (visible) 1f else 0f,
             animationSpec = tween(if (visible) 120 else 100),
             label = "ority_deck_alpha"
         )
-        var opened by remember { mutableStateOf(false) }
-        if (visible) opened = true
-
-        if (opened) {
-            Row(
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .fillMaxWidth(0.9f)
-                    .fillMaxHeight(0.9f)
-                    .layout { measurable, constraints ->
-                        val placeable = measurable.measure(constraints)
-                        layout(placeable.width, placeable.height) {
-                            if (visible || cardsAlpha.value > 0f) {
-                                placeable.placeWithLayer(0, 0) { alpha = cardsAlpha.value }
-                            }
+        Row(
+            modifier = Modifier
+                .align(Alignment.Center)
+                .fillMaxWidth(0.9f)
+                .fillMaxHeight(0.9f)
+                .layout { measurable, constraints ->
+                    val placeable = measurable.measure(constraints)
+                    layout(placeable.width, placeable.height) {
+                        if (visible || cardsAlpha.value > 0f) {
+                            placeable.placeWithLayer(0, 0) { alpha = cardsAlpha.value }
                         }
-                    },
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    }
+                },
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            //Navigation card
+            BackgroundCard(
+                modifier = Modifier
+                    .width(176.dp)
+                    .fillMaxHeight(),
+                shape = RoundedCornerShape(26.dp),
+                influencedByBackground = false,
+                border = hairline
             ) {
-                //Navigation card
-                BackgroundCard(
+                Column(
                     modifier = Modifier
-                        .width(176.dp)
-                        .fillMaxHeight(),
-                    shape = RoundedCornerShape(26.dp),
-                    influencedByBackground = false,
-                    border = hairline
+                        .fillMaxSize()
+                        .padding(10.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
+                    Text(
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                        text = title,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        style = MaterialTheme.typography.titleSmall.copy(
+                            brush = gradient.horizontal(),
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 0.5.sp
+                        )
+                    )
                     Column(
                         modifier = Modifier
-                            .fillMaxSize()
-                            .padding(10.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                            .weight(1f)
+                            .verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
-                        Text(
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
-                            text = title,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            style = MaterialTheme.typography.titleSmall.copy(
-                                brush = gradient.horizontal(),
-                                fontWeight = FontWeight.Bold,
-                                letterSpacing = 0.5.sp
-                            )
-                        )
-                        Column(
-                            modifier = Modifier
-                                .weight(1f)
-                                .verticalScroll(rememberScrollState()),
-                            verticalArrangement = Arrangement.spacedBy(2.dp)
-                        ) {
-                            tabs.forEachIndexed { index, tab ->
-                                DeckRow(tab = tab, selected = index == selectedTab) { onSelectTab(index) }
-                            }
+                        tabs.forEachIndexed { index, tab ->
+                            DeckRow(tab = tab, selected = index == selectedTab) { onSelectTab(index) }
                         }
-                        Spacer(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(1.dp)
-                                .background(onSurface.copy(alpha = 0.10f))
-                        )
-                        Column(
-                            modifier = Modifier.padding(top = 4.dp),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
-                        ) { quickActions() }
                     }
+                    Spacer(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(1.dp)
+                            .background(onSurface.copy(alpha = 0.10f))
+                    )
+                    Column(
+                        modifier = Modifier.padding(top = 4.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) { quickActions() }
                 }
+            }
 
-                //Content card
-                BackgroundCard(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                    shape = RoundedCornerShape(26.dp),
-                    influencedByBackground = false,
-                    border = hairline
-                ) {
-                    Column(modifier = Modifier.fillMaxSize()) {
-                        Row(
+            //Content card
+            BackgroundCard(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(),
+                shape = RoundedCornerShape(26.dp),
+                influencedByBackground = false,
+                border = hairline
+            ) {
+                Column(modifier = Modifier.fillMaxSize()) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(56.dp)
+                            .padding(horizontal = 18.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Box(
                             modifier = Modifier
-                                .fillMaxWidth()
-                                .height(56.dp)
-                                .padding(horizontal = 18.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .width(4.dp)
-                                    .height(16.dp)
-                                    .background(gradient.vertical(), CircleShape)
-                            )
-                            Text(
-                                modifier = Modifier.weight(1f),
-                                text = tabs.getOrNull(selectedTab)?.label.orEmpty(),
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.SemiBold,
-                                maxLines = 1
-                            )
-                            //top right corner: Force Close and Log
-                            topActions()
-                        }
-                        Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-                            content(selectedTab)
-                        }
+                                .width(4.dp)
+                                .height(16.dp)
+                                .background(gradient.vertical(), CircleShape)
+                        )
+                        Text(
+                            modifier = Modifier.weight(1f),
+                            text = tabs.getOrNull(selectedTab)?.label.orEmpty(),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1
+                        )
+                        //top right corner: Force Close and Log
+                        topActions()
+                    }
+                    Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                        content(selectedTab)
                     }
                 }
             }
