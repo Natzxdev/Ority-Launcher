@@ -18,29 +18,22 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.settings
 
-import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.natzxdev.oritylauncher.R
-import com.natzxdev.oritylauncher.ority.OrityRefreshRate
 import com.natzxdev.oritylauncher.ority.ui.ExperimentalModeCard
-import com.natzxdev.oritylauncher.setting.AllSettings
 import com.natzxdev.oritylauncher.ui.base.BaseScreen
 import com.natzxdev.oritylauncher.ui.components.AnimatedColumn
 import com.natzxdev.oritylauncher.ui.components.verticalScrollWithBar
 import com.natzxdev.oritylauncher.ui.screens.NestedNavKey
 import com.natzxdev.oritylauncher.ui.screens.NormalNavKey
 import com.natzxdev.oritylauncher.ui.screens.TitledNavKey
-import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.CardPosition
-import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.SettingsCardColumn
-import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.SwitchSettingsCard
 
 @Composable
 fun ExperimentalSettingsScreen(
@@ -52,7 +45,6 @@ fun ExperimentalSettingsScreen(
         Triple(key, mainScreenKey, false),
         Triple(NormalNavKey.Settings.Experimental, settingsScreenKey, false)
     ) { isVisible ->
-        val activity = LocalActivity.current
 
         AnimatedColumn(
             modifier = Modifier
@@ -68,25 +60,6 @@ fun ExperimentalSettingsScreen(
                         .fillMaxWidth()
                         .offset { IntOffset(x = 0, y = yOffset.roundToPx()) }
                 )
-            }
-
-            AnimatedItem(scope) { yOffset ->
-                SettingsCardColumn(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .offset { IntOffset(x = 0, y = yOffset.roundToPx()) }
-                ) {
-                    SwitchSettingsCard(
-                        modifier = Modifier.fillMaxWidth(),
-                        position = CardPosition.Single,
-                        unit = AllSettings.maxRefreshRate,
-                        title = stringResource(R.string.settings_experimental_refresh_rate_title),
-                        summary = stringResource(R.string.settings_experimental_refresh_rate_summary),
-                        onCheckedChange = { value ->
-                            activity?.let { OrityRefreshRate.apply(it, value) }
-                        }
-                    )
-                }
             }
         }
     }

@@ -19,9 +19,11 @@
 
 package com.natzxdev.oritylauncher.ui.screens.game.elements
 
+import android.app.Activity
 import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.natzxdev.oritylauncher.ority.OrityRefreshRate
 import com.natzxdev.oritylauncher.ui.components.MenuActionTile
 import com.natzxdev.oritylauncher.ui.components.MenuSectionHeader
 import android.content.Context
@@ -307,6 +309,20 @@ private fun GameActionContent(
                 suffix = "%",
                 color = color,
                 contentColor = contentColor,
+            )
+        }
+        item {
+            val activity = LocalContext.current as? Activity
+            MenuSwitchButton(
+                modifier = Modifier.fillMaxWidth(),
+                text = stringResource(R.string.settings_experimental_refresh_rate_title),
+                switch = AllSettings.maxRefreshRate.state,
+                onSwitch = { value ->
+                    AllSettings.maxRefreshRate.save(value)
+                    activity?.let { OrityRefreshRate.apply(it, value) }
+                },
+                color = color,
+                contentColor = contentColor
             )
         }
         item {

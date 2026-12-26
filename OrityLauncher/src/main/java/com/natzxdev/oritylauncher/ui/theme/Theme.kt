@@ -21,6 +21,7 @@ package com.natzxdev.oritylauncher.ui.theme
 
 import android.os.Build
 import com.natzxdev.oritylauncher.ority.theme.OrityGradient
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialExpressiveTheme
@@ -606,17 +607,29 @@ private fun customDark(
 }
 
 /**
- * Labels and chips use the tertiary colors. They follow the first color of the Ority gradient in every color theme,
- * with whichever text color (dark navy or white) stays readable on it.
+ * Everything accent colored (icons, sliders, progress, checkboxes, labels, chips) follows the first color of the
+ * Ority gradient, with whichever text color (dark navy or white) stays readable on it.
  */
-private fun ColorScheme.withGradientAccent(gradient: OrityGradient): ColorScheme {
+private fun ColorScheme.withGradientAccent(gradient: OrityGradient, darkTheme: Boolean): ColorScheme {
     val accent = gradient.primary
-    val onAccent = if (accent.luminance() > 0.2f) gradient.onGradient else Color.White
+    fun on(color: Color) = if (color.luminance() > 0.2f) gradient.onGradient else Color.White
+    // primary and secondary are also used for text on the plain background: keep them visible there
+    val readable = when {
+        darkTheme && accent.luminance() < 0.08f -> lerp(accent, Color.White, 0.35f)
+        !darkTheme && accent.luminance() > 0.35f -> lerp(accent, Color.Black, 0.45f)
+        else -> accent
+    }
     return copy(
+        primary = readable,
+        onPrimary = on(readable),
+        secondary = readable,
+        onSecondary = on(readable),
+        surfaceTint = readable,
+        inversePrimary = accent,
         tertiary = accent,
-        onTertiary = onAccent,
+        onTertiary = on(accent),
         tertiaryContainer = accent,
-        onTertiaryContainer = onAccent
+        onTertiaryContainer = on(accent)
     )
 }
 
@@ -629,7 +642,8 @@ fun OrityLauncherTheme(
     festivals: List<Festival> = emptyList(),
     content: @Composable () -> Unit
 ) {
-    val colorTheme = AllSettings.launcherColorTheme.state
+    // There is no color theme picker anymore: a theme saved by an older version must not keep the app blue
+    val colorTheme = ColorThemeType.ORITY
     val customColorInt = AllSettings.launcherCustomColor.state
     val customColor = Color(customColorInt)
     val customPaletteStyle = AllSettings.launcherCustomPaletteStyle.state
@@ -690,8 +704,8 @@ fun OrityLauncherTheme(
         }
     }
 
-    val accentedColorScheme = remember(targetColorScheme, orityGradient) {
-        targetColorScheme.withGradientAccent(orityGradient)
+    val accentedColorScheme = remember(targetColorScheme, orityGradient, darkTheme) {
+        targetColorScheme.withGradientAccent(orityGradient, darkTheme)
     }
 
     var currentDarkTheme by remember { mutableStateOf(darkTheme) }
