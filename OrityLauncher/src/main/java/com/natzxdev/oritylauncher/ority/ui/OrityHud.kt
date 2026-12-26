@@ -35,7 +35,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableDoubleStateOf
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -51,6 +52,7 @@ import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 import com.natzxdev.oritylauncher.utils.platform.bytesToMB
 import com.natzxdev.oritylauncher.utils.platform.getTotalMemory
 import com.natzxdev.oritylauncher.utils.platform.getUsedMemory
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -95,21 +97,26 @@ fun OrityHudMemory(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    var totalMb by remember { mutableDoubleStateOf(0.0) }
-    var usedMb by remember { mutableDoubleStateOf(0.0) }
+    //Only what is visible is kept as state: a reading that changes neither the text nor the bar redraws nothing
+    var label by remember { mutableStateOf("") }
+    var barTarget by remember { mutableFloatStateOf(0f) }
     LaunchedEffect(Unit) {
         while (true) {
             //system service call, keep it off the main thread
             val (total, used) = withContext(Dispatchers.Default) {
                 getTotalMemory(context).bytesToMB() to getUsedMemory(context).bytesToMB()
             }
-            totalMb = total
-            usedMb = used
+            fun format(mb: Double): String =
+                if (total >= 1024) "%.1f".format(mb / 1024.0) else "%d".format(mb.toInt())
+            val unit = if (total >= 1024) "GB" else "MB"
+            label = "${format(used)}/${format(total)} $unit"
+            //steps of 1/224 of the 112 dp bar = half a dp
+            barTarget = if (total > 0) ((used / total).toFloat().coerceIn(0f, 1f) * 224).roundToInt() / 224f else 0f
             delay(1000L)
         }
     }
     val ratio by animateFloatAsState(
-        targetValue = if (totalMb > 0) (usedMb / totalMb).toFloat().coerceIn(0f, 1f) else 0f,
+        targetValue = barTarget,
         label = "ority_hud_memory"
     )
     val gradient = LocalOrityGradient.current
@@ -118,10 +125,6 @@ fun OrityHudMemory(
     } else {
         gradient.horizontal()
     }
-
-    fun format(mb: Double): String =
-        if (totalMb >= 1024) "%.1f".format(mb / 1024.0) else "%d".format(mb.toInt())
-    val unit = if (totalMb >= 1024) "GB" else "MB"
 
     Column(
         modifier = modifier.width(112.dp),
@@ -138,7 +141,7 @@ fun OrityHudMemory(
                 modifier = Modifier.alpha(0.7f)
             )
             Text(
-                text = "${format(usedMb)}/${format(totalMb)} $unit",
+                text = label,
                 style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1

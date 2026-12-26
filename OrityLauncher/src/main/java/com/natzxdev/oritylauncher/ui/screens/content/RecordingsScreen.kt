@@ -81,6 +81,7 @@ import com.natzxdev.oritylauncher.ui.base.BaseScreen
 import com.natzxdev.oritylauncher.ui.components.RecordingPlayerOverlay
 import com.natzxdev.oritylauncher.ui.screens.NormalNavKey
 import com.natzxdev.oritylauncher.viewmodel.ScreenBackStackViewModel
+import kotlin.math.ceil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -442,8 +443,23 @@ private fun loadThumbnail(context: Context, uri: Uri): Bitmap? = runCatching {
     MediaMetadataRetriever().use { r ->
         r.setDataSource(context, uri)
         r.getFrameAtTime(0L, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
-    }
+    }?.let { shrinkToThumbnail(context, it) }
 }.getOrNull()
+
+/** The card shows 120 x 67.5 dp (cropped): keeping full video frames would only fill the RAM. */
+private fun shrinkToThumbnail(context: Context, frame: Bitmap): Bitmap = runCatching {
+    val density = context.resources.displayMetrics.density
+    val scale = maxOf(120f * density / frame.width, 67.5f * density / frame.height)
+    if (scale >= 1f) return@runCatching frame
+    val small = Bitmap.createScaledBitmap(
+        frame,
+        ceil(frame.width * scale).toInt(),
+        ceil(frame.height * scale).toInt(),
+        true
+    )
+    if (small !== frame) frame.recycle()
+    small
+}.getOrDefault(frame)
 
 private fun formatDuration(ms: Long): String {
     if (ms <= 0L) return ""

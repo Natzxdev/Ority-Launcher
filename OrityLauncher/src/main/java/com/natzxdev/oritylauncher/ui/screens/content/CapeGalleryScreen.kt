@@ -258,23 +258,25 @@ private fun OfficialCapeCard(
                     connection.connectTimeout = 5000
                     connection.getInputStream().readBytes()
                 }
-                val opts = BitmapFactory.Options().apply { inScaled = false }
-                val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
-                if (bitmap != null) {
-                    val scaleFactor = bitmap.width / 64f
-                    val start = (1 * scaleFactor).roundToInt()
-                    val capeW = (10 * scaleFactor).roundToInt()
-                    val capeH = (16 * scaleFactor).roundToInt()
-                    val targetW = (targetH.toFloat() * capeW / capeH).roundToInt()
-                    val scaled = Bitmap.createBitmap(targetW, targetH, Bitmap.Config.ARGB_8888)
-                    Canvas(scaled).drawBitmap(
-                        bitmap,
-                        Rect(start, start, start + capeW, start + capeH),
-                        RectF(0f, 0f, targetW.toFloat(), targetH.toFloat()),
-                        Paint().apply { isFilterBitmap = true }
-                    )
-                    if (bitmap !== scaled) bitmap.recycle()
-                    capeBitmap = scaled
+                capeBitmap = withContext(Dispatchers.Default) {
+                    val opts = BitmapFactory.Options().apply { inScaled = false }
+                    val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
+                    bitmap?.let {
+                        val scaleFactor = bitmap.width / 64f
+                        val start = (1 * scaleFactor).roundToInt()
+                        val capeW = (10 * scaleFactor).roundToInt()
+                        val capeH = (16 * scaleFactor).roundToInt()
+                        val targetW = (targetH.toFloat() * capeW / capeH).roundToInt()
+                        val scaled = Bitmap.createBitmap(targetW, targetH, Bitmap.Config.ARGB_8888)
+                        Canvas(scaled).drawBitmap(
+                            bitmap,
+                            Rect(start, start, start + capeW, start + capeH),
+                            RectF(0f, 0f, targetW.toFloat(), targetH.toFloat()),
+                            Paint().apply { isFilterBitmap = true }
+                        )
+                        if (bitmap !== scaled) bitmap.recycle()
+                        scaled
+                    }
                 }
             } catch (_: Exception) { }
         }

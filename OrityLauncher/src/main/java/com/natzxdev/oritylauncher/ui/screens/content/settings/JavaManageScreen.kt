@@ -191,7 +191,7 @@ fun JavaManageScreen(
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
                 state = scrollState,
             ) {
-                items(runtimes) { runtime ->
+                items(runtimes, key = { it.name }) { runtime ->
                     JavaRuntimeItem(
                         runtime = runtime,
                         modifier = Modifier

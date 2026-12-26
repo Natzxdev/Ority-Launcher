@@ -6,6 +6,7 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.RectF
+import android.util.LruCache
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -29,6 +30,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.StarBorder
+import androidx.compose.runtime.produceState
 import com.natzxdev.oritylauncher.ority.ui.Button
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -70,6 +72,11 @@ import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.CardPositi
 import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.SettingsCard
 import java.io.File
 import java.io.FileOutputStream
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+/** Cropped cape previews of this session, so scrolling does not decode the same file again. */
+private val capeThumbnails = LruCache<String, Bitmap>(64)
 
 @Composable
 fun CapeSelectorDialog(
@@ -303,25 +310,30 @@ private fun CapeEntryCard(
                     val capeFile = File(AccountCapeCollection.getCollectionDir(accountUUID), "${entry.id}.${entry.ext}")
                     val density = LocalDensity.current
                     val targetH = with(density) { 40.dp.toPx() }.roundToInt()
-                    val capeBitmap = remember(capeFile, density) {
-                        runCatching {
-                            val opts = BitmapFactory.Options().apply { inScaled = false }
-                            val bitmap = BitmapFactory.decodeFile(capeFile.absolutePath, opts) ?: return@runCatching null
-                            val scaleFactor = bitmap.width / 64f
-                            val start = (1 * scaleFactor).roundToInt()
-                            val capeW = (10 * scaleFactor).roundToInt()
-                            val capeH = (16 * scaleFactor).roundToInt()
-                            val targetW = (targetH.toFloat() * capeW / capeH).roundToInt()
-                            val scaled = Bitmap.createBitmap(targetW, targetH, Bitmap.Config.ARGB_8888)
-                            Canvas(scaled).drawBitmap(
-                                bitmap,
-                                Rect(start, start, start + capeW, start + capeH),
-                                RectF(0f, 0f, targetW.toFloat(), targetH.toFloat()),
-                                Paint().apply { isFilterBitmap = true }
-                            )
-                            if (bitmap !== scaled) bitmap.recycle()
-                            scaled
-                        }.getOrNull()
+                    val cacheKey = "${capeFile.absolutePath}|${capeFile.lastModified()}|$targetH"
+                    val capeBitmap by produceState<Bitmap?>(capeThumbnails.get(cacheKey), cacheKey) {
+                        if (value == null) {
+                            value = withContext(Dispatchers.IO) {
+                                runCatching {
+                                    val opts = BitmapFactory.Options().apply { inScaled = false }
+                                    val bitmap = BitmapFactory.decodeFile(capeFile.absolutePath, opts) ?: return@runCatching null
+                                    val scaleFactor = bitmap.width / 64f
+                                    val start = (1 * scaleFactor).roundToInt()
+                                    val capeW = (10 * scaleFactor).roundToInt()
+                                    val capeH = (16 * scaleFactor).roundToInt()
+                                    val targetW = (targetH.toFloat() * capeW / capeH).roundToInt()
+                                    val scaled = Bitmap.createBitmap(targetW, targetH, Bitmap.Config.ARGB_8888)
+                                    Canvas(scaled).drawBitmap(
+                                        bitmap,
+                                        Rect(start, start, start + capeW, start + capeH),
+                                        RectF(0f, 0f, targetW.toFloat(), targetH.toFloat()),
+                                        Paint().apply { isFilterBitmap = true }
+                                    )
+                                    if (bitmap !== scaled) bitmap.recycle()
+                                    scaled
+                                }.getOrNull()
+                            }?.also { capeThumbnails.put(cacheKey, it) }
+                        }
                     }
                     val bmp = capeBitmap
                     if (bmp != null) {
