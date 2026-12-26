@@ -18,92 +18,69 @@
 
 package com.natzxdev.oritylauncher.ority.ai
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.setValue
-import com.natzxdev.oritylauncher.game.version.installed.VersionConfig
+import com.natzxdev.oritylauncher.setting.AllSettings
 
 /**
- * Lock and one-slot backup of the AI JVM arguments of a version, stored in its version config.
+ * Lock and one-slot backup of the AI JVM arguments, which apply globally.
  * The UI is the only caller and must confirm with the user before [delete] or [restore].
  */
 object OrityJvmLock {
-    /** Bumped after every change so Compose screens re-read the plain config fields. */
-    var revision by mutableIntStateOf(0)
-        private set
+    fun isLocked(): Boolean = AllSettings.aiJvmLocked.state
 
-    fun isLocked(config: VersionConfig): Boolean = config.aiJvmLocked == true
+    fun hasBackup(): Boolean = !isLocked() && AllSettings.aiJvmArgs.state.isNotBlank()
 
-    fun hasBackup(config: VersionConfig): Boolean = !isLocked(config) && !config.aiJvmArgs.isNullOrBlank()
-
-    @Throws(Throwable::class)
-    fun apply(config: VersionConfig, plan: OrityJvmWhitelist.Plan) = change(config) {
-        if (!isLocked(config)) rememberCurrent(config)
-        else restoreRam(config)
-        config.aiJvmArgs = plan.argsLine()
-        config.aiJvmRam = plan.heapMb.takeIf { it > 0 }
-        lockNow(config)
+    fun apply(plan: OrityJvmWhitelist.Plan) {
+        if (!isLocked()) rememberCurrent()
+        else restoreRam()
+        AllSettings.aiJvmArgs.save(plan.argsLine())
+        AllSettings.aiJvmRam.save(if (plan.heapMb > 0) plan.heapMb else -1)
+        lockNow()
     }
 
     /** "Edit manually": the lock and badge go away, the AI result stays in the backup slot. */
-    @Throws(Throwable::class)
-    fun unlock(config: VersionConfig) = change(config) {
-        config.aiJvmLocked = null
+    fun unlock() {
+        AllSettings.aiJvmLocked.save(false)
     }
 
-    @Throws(Throwable::class)
-    fun restore(config: VersionConfig) = change(config) {
-        if (hasBackup(config)) {
-            rememberCurrent(config)
-            lockNow(config)
+    fun restore() {
+        if (hasBackup()) {
+            rememberCurrent()
+            lockNow()
         }
     }
 
-    /** Removes the AI result and brings back what the version used before it. */
-    @Throws(Throwable::class)
-    fun delete(config: VersionConfig) = change(config) {
-        config.aiJvmLocked = null
-        config.jvmArgs = config.aiJvmPrevArgs.orEmpty()
-        restoreRam(config)
-        config.aiJvmArgs = null
-        config.aiJvmRam = null
-        config.aiJvmPrevArgs = null
-        config.aiJvmPrevRam = null
+    /** Removes the AI result and brings back what was used before it. */
+    fun delete() {
+        AllSettings.aiJvmLocked.save(false)
+        AllSettings.jvmArgs.save(AllSettings.aiJvmPrevArgs.getValue())
+        restoreRam()
+        AllSettings.aiJvmArgs.reset()
+        AllSettings.aiJvmRam.reset()
+        AllSettings.aiJvmPrevArgs.reset()
+        AllSettings.aiJvmPrevRam.reset()
     }
 
-    private fun rememberCurrent(config: VersionConfig) {
-        config.aiJvmPrevArgs = config.jvmArgs
+    private fun rememberCurrent() {
+        AllSettings.aiJvmPrevArgs.save(AllSettings.jvmArgs.getValue())
         //a RAM value that is still the AI one is not the user's own, keep the older one
-        if (config.aiJvmRam == null || config.ramAllocation != config.aiJvmRam) {
-            config.aiJvmPrevRam = config.ramAllocation
-        }
+        val ai = AllSettings.aiJvmRam.getValue()
+        val ram = AllSettings.ramAllocation.getValue()
+        if (ai <= 0 || ram != ai) AllSettings.aiJvmPrevRam.save(ram ?: -1)
     }
 
     /** Only undo the RAM value if the user has not changed it since the AI set it. */
-    private fun restoreRam(config: VersionConfig) {
-        if (config.aiJvmRam != null && config.ramAllocation == config.aiJvmRam) {
-            config.ramAllocation = config.aiJvmPrevRam ?: -1
-        }
+    private fun restoreRam() {
+        val ai = AllSettings.aiJvmRam.getValue()
+        if (ai <= 0 || AllSettings.ramAllocation.getValue() != ai) return
+        val previous = AllSettings.aiJvmPrevRam.getValue()
+        if (previous > 0) AllSettings.ramAllocation.save(previous)
+        else AllSettings.ramAllocation.reset()
     }
 
-    private fun lockNow(config: VersionConfig) {
-        config.jvmArgs = config.aiJvmArgs.orEmpty()
-        config.aiJvmRam?.let { config.ramAllocation = it }
-        config.aiJvmLocked = true
-    }
-
-    private inline fun change(config: VersionConfig, block: () -> Unit) {
-        val before = config.copy()
-        try {
-            block()
-            config.saveWithThrowable()
-        } catch (e: Throwable) {
-            config.jvmArgs = before.jvmArgs
-            config.ramAllocation = before.ramAllocation
-            config.copyAiJvmFrom(before)
-            throw e
-        } finally {
-            revision++
-        }
+    private fun lockNow() {
+        AllSettings.jvmArgs.save(AllSettings.aiJvmArgs.getValue())
+        val ram = AllSettings.aiJvmRam.getValue()
+        if (ram > 0) AllSettings.ramAllocation.save(ram)
+        AllSettings.aiJvmLocked.save(true)
     }
 }

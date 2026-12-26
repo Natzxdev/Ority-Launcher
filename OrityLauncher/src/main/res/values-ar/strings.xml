@@ -665,7 +665,7 @@
     <string name="ority_joystick_tip_title">إضافة عصا تحكم</string>
     <string name="ority_joystick_tip_summary">عصا التحكم هي العصا العامة المتاحة في كل تخطيط تحكم. فعّلها هنا ثم حرّكها أو غيّر حجمها من قائمة اللعبة. يتبع شكلها نمط العصا في هذا التخطيط.</string>
     <string name="ority_joystick_tip_enable">تفعيل عصا التحكم</string>
-    <string name="ority_jvmai_summary">ينشئ الذكاء الاصطناعي معاملات JVM لهذا الهاتف وللإصدار “%1$s”.</string>
+    <string name="ority_jvmai_summary">ينشئ الذكاء الاصطناعي معاملات JVM لهذا الهاتف وتُطبَّق على جميع الإصدارات.</string>
     <string name="ority_jvmai_no_version">اختر إصدار اللعبة أولاً.</string>
     <string name="ority_jvmai_generate">إنشاء معاملات JVM</string>
     <string name="ority_jvmai_loading">جارٍ تجهيز المعاملات لهاتفك…</string>
@@ -676,8 +676,8 @@
     <string name="ority_jvmai_unavailable">AI Auto Custom JVM غير متاح في هذه النسخة.</string>
     <string name="ority_jvmai_failed">تعذر الوصول إلى الذكاء الاصطناعي. لم تُستهلك حصتك. (%1$s)</string>
     <string name="ority_jvmai_preview_title">المعاملات المقترحة</string>
-    <string name="ority_jvmai_preview_note">استُخدمت حصة الـ90 ساعة لهذه النتيجة. وتُطبق على الإصدار المحدد فقط.</string>
-    <string name="ority_jvmai_heap_note">يُحفظ كإعداد الذاكرة لهذا الإصدار.</string>
+    <string name="ority_jvmai_preview_note">استُخدمت حصة 90 ساعة لهذه النتيجة. تُطبَّق على كل إصدار ليس له معاملات خاصة.</string>
+    <string name="ority_jvmai_heap_note">يُحفظ كإعداد الذاكرة العام.</string>
     <string name="ority_jvmai_reason_default">ضبط لجمع قمامة أكثر سلاسة.</string>
     <string name="ority_jvmai_replaces">سيحل محل: %1$s</string>
     <string name="ority_jvmai_apply">تطبيق</string>
@@ -688,5 +688,14 @@
     <string name="ority_jvmai_edit_manual">التعديل يدويًا بدلاً من ذلك</string>
     <string name="ority_jvmai_restore">استعادة JVM الذكي</string>
     <string name="ority_jvmai_restore_message">ستحل معاملات الذكاء المحفوظة محل الحالية وتُقفل مجددًا.</string>
-    <string name="ority_jvmai_save_failed">تعذر حفظ إعدادات الإصدار. لم يتغير شيء.</string>
+    <string name="ority_jvmai_save_failed">تعذّر حفظ الإعدادات. لم يتغير شيء.</string>
+    <string name="ority_jvmai_mode_title">اختر الوضع</string>
+    <string name="ority_jvmai_mode_saver">توفير</string>
+    <string name="ority_jvmai_mode_balanced">متوازن</string>
+    <string name="ority_jvmai_mode_performance">أداء</string>
+    <string name="ority_jvmai_mode_saver_desc">ذاكرة أقل وهاتف أبرد.</string>
+    <string name="ority_jvmai_mode_balanced_desc">مناسب لمعظم الهواتف.</string>
+    <string name="ority_jvmai_mode_performance_desc">إطارات أكثر سلاسة وذاكرة أكثر.</string>
+    <string name="ority_jvmai_device_code">رمز الجهاز: %1$s</string>
+    <string name="ority_jvmai_global_locked">ضبطها وقفلها AI Auto Custom JVM. استخدم زر التغيير الخاص به للتعديل.</string>
 </resources>

@@ -1732,7 +1732,7 @@
     <string name="ority_joystick_tip_title">Tambahkan joystick</string>
     <string name="ority_joystick_tip_summary">Joystick ini adalah joystick universal yang tersedia di setiap layout kontrol. Aktifkan di sini, lalu geser atau ubah ukurannya lewat menu di dalam game. Tampilannya mengikuti gaya joystick layout ini.</string>
     <string name="ority_joystick_tip_enable">Aktifkan joystick</string>
-    <string name="ority_jvmai_summary">AI membuat argumen JVM untuk HP ini dan versi “%1$s”.</string>
+    <string name="ority_jvmai_summary">AI membuat argumen JVM untuk HP ini. Berlaku untuk semua versi.</string>
     <string name="ority_jvmai_no_version">Pilih versi game dulu.</string>
     <string name="ority_jvmai_generate">Buat argumen JVM</string>
     <string name="ority_jvmai_loading">Menyiapkan argumen untuk HP kamu…</string>
@@ -1743,8 +1743,8 @@
     <string name="ority_jvmai_unavailable">AI Auto Custom JVM belum tersedia di build ini.</string>
     <string name="ority_jvmai_failed">AI tidak bisa dihubungi. Jatah kamu tidak terpakai. (%1$s)</string>
     <string name="ority_jvmai_preview_title">Argumen yang disarankan</string>
-    <string name="ority_jvmai_preview_note">Jatah 90 jam kamu sudah terpakai untuk hasil ini. Hanya berlaku untuk versi yang dipilih.</string>
-    <string name="ority_jvmai_heap_note">Disimpan sebagai pengaturan RAM versi ini.</string>
+    <string name="ority_jvmai_preview_note">Kuota 90 jam sudah terpakai untuk hasil ini. Berlaku untuk semua versi yang tidak punya argumen sendiri.</string>
+    <string name="ority_jvmai_heap_note">Disimpan sebagai pengaturan RAM global.</string>
     <string name="ority_jvmai_reason_default">Penyetelan agar pengelolaan memori lebih mulus.</string>
     <string name="ority_jvmai_replaces">Akan mengganti: %1$s</string>
     <string name="ority_jvmai_apply">Terapkan</string>
@@ -1755,5 +1755,14 @@
     <string name="ority_jvmai_edit_manual">Ubah manual saja</string>
     <string name="ority_jvmai_restore">Kembalikan JVM AI</string>
     <string name="ority_jvmai_restore_message">Argumen AI yang tersimpan akan mengganti argumen saat ini dan dikunci lagi.</string>
-    <string name="ority_jvmai_save_failed">Gagal menyimpan pengaturan versi. Tidak ada yang berubah.</string>
+    <string name="ority_jvmai_save_failed">Pengaturan gagal disimpan. Tidak ada yang diubah.</string>
+    <string name="ority_jvmai_mode_title">Pilih mode</string>
+    <string name="ority_jvmai_mode_saver">Hemat</string>
+    <string name="ority_jvmai_mode_balanced">Sedang</string>
+    <string name="ority_jvmai_mode_performance">Performa</string>
+    <string name="ority_jvmai_mode_saver_desc">Memori lebih kecil, HP lebih adem.</string>
+    <string name="ority_jvmai_mode_balanced_desc">Cocok untuk kebanyakan HP.</string>
+    <string name="ority_jvmai_mode_performance_desc">Lebih lancar, memori lebih banyak.</string>
+    <string name="ority_jvmai_device_code">Kode perangkat: %1$s</string>
+    <string name="ority_jvmai_global_locked">Diisi dan dikunci oleh AI Auto Custom JVM. Ubah lewat tombol di kartunya.</string>
 </resources>

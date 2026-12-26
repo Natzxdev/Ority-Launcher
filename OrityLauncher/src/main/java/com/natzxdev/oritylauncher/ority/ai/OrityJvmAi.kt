@@ -73,6 +73,13 @@ object OrityJvmAiConfig {
     const val COOLDOWN_MS = 90L * 60L * 60L * 1000L
 }
 
+/** What the user wants from the arguments; [heapPercent] is applied to the largest safe heap. */
+enum class JvmAiMode(val id: String, val heapPercent: Int) {
+    SAVER("saver", 60),
+    BALANCED("balanced", 75),
+    PERFORMANCE("performance", 90)
+}
+
 sealed interface JvmAiOutcome {
     data class Success(val plan: OrityJvmWhitelist.Plan) : JvmAiOutcome
     data class Cooldown(val remainingMs: Long) : JvmAiOutcome
@@ -110,10 +117,13 @@ object OrityJvmAi {
         AllSettings.aiJvmRequestId.save("")
     }
 
-    suspend fun generate(context: Context, version: Version): JvmAiOutcome = withContext(Dispatchers.IO) {
+    /** Short code of this install, only used to mark a test device on the server. */
+    fun deviceCode(): String = installHash().take(12)
+
+    suspend fun generate(context: Context, version: Version, mode: JvmAiMode): JvmAiOutcome = withContext(Dispatchers.IO) {
         if (OrityJvmAiConfig.URL.isBlank()) return@withContext JvmAiOutcome.NotAvailable
         try {
-            request(context, version)
+            request(context, version, mode)
         } catch (e: kotlinx.coroutines.TimeoutCancellationException) {
             JvmAiOutcome.Failed("timeout")
         } catch (e: CancellationException) {
@@ -123,7 +133,7 @@ object OrityJvmAi {
         }
     }
 
-    private suspend fun request(context: Context, version: Version): JvmAiOutcome {
+    private suspend fun request(context: Context, version: Version, mode: JvmAiMode): JvmAiOutcome {
         val runtimeName = resolveRuntime(version)
         val javaVersion = RuntimesManager.loadRuntime(runtimeName).javaVersion.takeIf { it > 0 } ?: 8
         val totalMb = (getTotalMemory(context) / (1024L * 1024L)).toInt()
@@ -132,6 +142,7 @@ object OrityJvmAi {
         val spare = totalMb - maxOf(1536, totalMb * 2 / 5)
         var maxHeap = minOf(getMaxMemoryForSettings(context), maxOf(512, spare))
         if (Architecture.is32BitsDevice) maxHeap = minOf(maxHeap, 1024)
+        maxHeap = maxOf(minOf(512, maxHeap), maxHeap * mode.heapPercent / 100)
         val limits = OrityJvmWhitelist.Limits(
             javaVersion = javaVersion,
             cores = cores,
@@ -151,6 +162,7 @@ object OrityJvmAi {
         val body = buildJsonObject {
             put("install", installHash())
             put("requestId", requestId)
+            put("mode", mode.id)
             put("ramMb", totalMb)
             put("maxHeapMb", maxHeap)
             put("cores", cores)

@@ -427,6 +427,13 @@ object AllSettings : SettingsRegistry() {
     val aiJvmRequestId = stringSetting("aiJvmRequestId", "")
     val aiJvmNextAt = longSetting("aiJvmNextAt", 0L)
 
+    //Lock and one-slot backup of the AI arguments, which are written to the global jvmArgs and RAM
+    val aiJvmLocked = boolSetting("aiJvmLocked", false)
+    val aiJvmArgs = stringSetting("aiJvmArgs", "")
+    val aiJvmRam = intSetting("aiJvmRam", -1, min = -1)
+    val aiJvmPrevArgs = stringSetting("aiJvmPrevArgs", "")
+    val aiJvmPrevRam = intSetting("aiJvmPrevRam", -1, min = -1)
+
 
 
     /** Ority: the bundled default wallpaper was already installed once */

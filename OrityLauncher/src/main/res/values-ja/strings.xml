@@ -1325,7 +1325,7 @@
     <string name="ority_joystick_tip_title">ジョイスティックを追加</string>
     <string name="ority_joystick_tip_summary">ジョイスティックは全てのコントロールレイアウトで使える共通ジョイスティックです。ここでオンにして、位置やサイズはゲーム内メニューで調整してください。見た目はこのレイアウトのジョイスティックスタイルに従います。</string>
     <string name="ority_joystick_tip_enable">ジョイスティックをオン</string>
-    <string name="ority_jvmai_summary">AI がこの端末とバージョン「%1$s」向けの JVM 引数を作成します。</string>
+    <string name="ority_jvmai_summary">AI がこの端末向けの JVM 引数を作成します。すべてのバージョンに適用されます。</string>
     <string name="ority_jvmai_no_version">先にゲームバージョンを選択してください。</string>
     <string name="ority_jvmai_generate">JVM 引数を生成</string>
     <string name="ority_jvmai_loading">端末向けの引数を準備中…</string>
@@ -1336,8 +1336,8 @@
     <string name="ority_jvmai_unavailable">このビルドでは AI Auto Custom JVM を利用できません。</string>
     <string name="ority_jvmai_failed">AI に接続できませんでした。利用枠は消費されていません。(%1$s)</string>
     <string name="ority_jvmai_preview_title">おすすめの引数</string>
-    <string name="ority_jvmai_preview_note">この結果に90時間分の利用枠を使いました。選択中のバージョンにのみ適用されます。</string>
-    <string name="ority_jvmai_heap_note">このバージョンの RAM 設定として保存します。</string>
+    <string name="ority_jvmai_preview_note">この結果で90時間分の利用枠を使いました。独自の引数がないすべてのバージョンに適用されます。</string>
+    <string name="ority_jvmai_heap_note">全体のRAM設定として保存されます。</string>
     <string name="ority_jvmai_reason_default">メモリ回収をなめらかにする調整です。</string>
     <string name="ority_jvmai_replaces">置き換えられる内容: %1$s</string>
     <string name="ority_jvmai_apply">適用</string>
@@ -1348,5 +1348,14 @@
     <string name="ority_jvmai_edit_manual">代わりに手動で編集</string>
     <string name="ority_jvmai_restore">AI JVM を復元</string>
     <string name="ority_jvmai_restore_message">保存した AI 引数で現在の内容を置き換え、再びロックします。</string>
-    <string name="ority_jvmai_save_failed">バージョン設定を保存できませんでした。変更はありません。</string>
+    <string name="ority_jvmai_save_failed">設定を保存できませんでした。何も変更されていません。</string>
+    <string name="ority_jvmai_mode_title">モードを選択</string>
+    <string name="ority_jvmai_mode_saver">省電力</string>
+    <string name="ority_jvmai_mode_balanced">バランス</string>
+    <string name="ority_jvmai_mode_performance">パフォーマンス</string>
+    <string name="ority_jvmai_mode_saver_desc">メモリを抑え、発熱を減らします。</string>
+    <string name="ority_jvmai_mode_balanced_desc">ほとんどの端末に適しています。</string>
+    <string name="ority_jvmai_mode_performance_desc">より滑らかですが、メモリを多く使います。</string>
+    <string name="ority_jvmai_device_code">端末コード: %1$s</string>
+    <string name="ority_jvmai_global_locked">AI Auto Custom JVM が設定してロックしています。編集はそのカードの変更ボタンから行ってください。</string>
 </resources>

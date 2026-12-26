@@ -874,7 +874,7 @@
     <string name="ority_joystick_tip_title">조이스틱 추가</string>
     <string name="ority_joystick_tip_summary">조이스틱은 모든 컨트롤 레이아웃에서 쓸 수 있는 범용 조이스틱입니다. 여기서 켠 다음 게임 내 메뉴에서 위치와 크기를 조절하세요. 모양은 이 레이아웃의 조이스틱 스타일을 따릅니다.</string>
     <string name="ority_joystick_tip_enable">조이스틱 켜기</string>
-    <string name="ority_jvmai_summary">AI가 이 휴대폰과 “%1$s” 버전에 맞는 JVM 인수를 만듭니다.</string>
+    <string name="ority_jvmai_summary">AI가 이 휴대폰에 맞는 JVM 인수를 만듭니다. 모든 버전에 적용됩니다.</string>
     <string name="ority_jvmai_no_version">먼저 게임 버전을 선택하세요.</string>
     <string name="ority_jvmai_generate">JVM 인수 생성</string>
     <string name="ority_jvmai_loading">휴대폰에 맞는 인수를 준비하는 중…</string>
@@ -885,8 +885,8 @@
     <string name="ority_jvmai_unavailable">이 빌드에서는 AI Auto Custom JVM을 사용할 수 없습니다.</string>
     <string name="ority_jvmai_failed">AI에 연결할 수 없습니다. 사용 횟수는 차감되지 않았습니다. (%1$s)</string>
     <string name="ority_jvmai_preview_title">추천 인수</string>
-    <string name="ority_jvmai_preview_note">이 결과에 90시간 사용 횟수가 쓰였습니다. 선택한 버전에만 적용됩니다.</string>
-    <string name="ority_jvmai_heap_note">이 버전의 RAM 설정으로 저장됩니다.</string>
+    <string name="ority_jvmai_preview_note">이 결과에 90시간 할당량을 사용했습니다. 자체 인수가 없는 모든 버전에 적용됩니다.</string>
+    <string name="ority_jvmai_heap_note">전역 RAM 설정으로 저장됩니다.</string>
     <string name="ority_jvmai_reason_default">더 부드러운 메모리 정리를 위한 설정입니다.</string>
     <string name="ority_jvmai_replaces">다음을 대체합니다: %1$s</string>
     <string name="ority_jvmai_apply">적용</string>
@@ -897,5 +897,14 @@
     <string name="ority_jvmai_edit_manual">대신 직접 수정</string>
     <string name="ority_jvmai_restore">AI JVM 복원</string>
     <string name="ority_jvmai_restore_message">저장된 AI 인수가 현재 인수를 대체하고 다시 잠깁니다.</string>
-    <string name="ority_jvmai_save_failed">버전 설정을 저장하지 못했습니다. 변경된 것은 없습니다.</string>
+    <string name="ority_jvmai_save_failed">설정을 저장하지 못했습니다. 변경된 내용이 없습니다.</string>
+    <string name="ority_jvmai_mode_title">모드 선택</string>
+    <string name="ority_jvmai_mode_saver">절약</string>
+    <string name="ority_jvmai_mode_balanced">균형</string>
+    <string name="ority_jvmai_mode_performance">성능</string>
+    <string name="ority_jvmai_mode_saver_desc">메모리를 덜 쓰고 발열을 줄입니다.</string>
+    <string name="ority_jvmai_mode_balanced_desc">대부분의 휴대폰에 적합합니다.</string>
+    <string name="ority_jvmai_mode_performance_desc">더 부드럽지만 메모리를 더 씁니다.</string>
+    <string name="ority_jvmai_device_code">기기 코드: %1$s</string>
+    <string name="ority_jvmai_global_locked">AI Auto Custom JVM이 설정하고 잠갔습니다. 해당 변경 버튼으로 수정하세요.</string>
 </resources>

@@ -1785,7 +1785,7 @@
     <string name="ority_joystick_tip_title">Thêm joystick</string>
     <string name="ority_joystick_tip_summary">Joystick là joystick đa năng, dùng được trong mọi bố cục điều khiển. Bật ở đây rồi di chuyển hoặc đổi kích thước trong menu trong game. Giao diện theo kiểu joystick của bố cục này.</string>
     <string name="ority_joystick_tip_enable">Bật joystick</string>
-    <string name="ority_jvmai_summary">AI tạo tham số JVM cho máy này và phiên bản “%1$s”.</string>
+    <string name="ority_jvmai_summary">AI tạo tham số JVM cho máy này, áp dụng cho mọi phiên bản.</string>
     <string name="ority_jvmai_no_version">Hãy chọn phiên bản game trước.</string>
     <string name="ority_jvmai_generate">Tạo tham số JVM</string>
     <string name="ority_jvmai_loading">Đang chuẩn bị tham số cho máy bạn…</string>
@@ -1796,8 +1796,8 @@
     <string name="ority_jvmai_unavailable">Bản dựng này chưa có AI Auto Custom JVM.</string>
     <string name="ority_jvmai_failed">Không kết nối được AI. Lượt của bạn chưa bị trừ. (%1$s)</string>
     <string name="ority_jvmai_preview_title">Tham số đề xuất</string>
-    <string name="ority_jvmai_preview_note">Kết quả này đã dùng lượt 90 giờ. Chỉ áp dụng cho phiên bản đang chọn.</string>
-    <string name="ority_jvmai_heap_note">Lưu thành mức RAM của phiên bản này.</string>
+    <string name="ority_jvmai_preview_note">Đã dùng lượt 90 giờ. Áp dụng cho mọi phiên bản không có tham số riêng.</string>
+    <string name="ority_jvmai_heap_note">Được lưu làm RAM chung.</string>
     <string name="ority_jvmai_reason_default">Tinh chỉnh để dọn bộ nhớ mượt hơn.</string>
     <string name="ority_jvmai_replaces">Sẽ thay thế: %1$s</string>
     <string name="ority_jvmai_apply">Áp dụng</string>
@@ -1809,4 +1809,13 @@
     <string name="ority_jvmai_restore">Khôi phục JVM của AI</string>
     <string name="ority_jvmai_restore_message">Tham số AI đã lưu sẽ thay tham số hiện tại và được khóa lại.</string>
     <string name="ority_jvmai_save_failed">Không lưu được cài đặt. Không có gì thay đổi.</string>
+    <string name="ority_jvmai_mode_title">Chọn chế độ</string>
+    <string name="ority_jvmai_mode_saver">Tiết kiệm</string>
+    <string name="ority_jvmai_mode_balanced">Cân bằng</string>
+    <string name="ority_jvmai_mode_performance">Hiệu năng</string>
+    <string name="ority_jvmai_mode_saver_desc">Ít bộ nhớ hơn, máy mát hơn.</string>
+    <string name="ority_jvmai_mode_balanced_desc">Hợp với đa số máy.</string>
+    <string name="ority_jvmai_mode_performance_desc">Mượt hơn, tốn bộ nhớ hơn.</string>
+    <string name="ority_jvmai_device_code">Mã thiết bị: %1$s</string>
+    <string name="ority_jvmai_global_locked">Do AI Auto Custom JVM đặt và khóa. Dùng nút thay đổi của nó để sửa.</string>
 </resources>

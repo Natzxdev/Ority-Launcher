@@ -68,17 +68,21 @@ private const val TAG = "ExperimentalMode"
 object ExperimentalModeManager {
     private const val KEY_VERIFIED_PREFIX = "experimental_verified_"
     private const val KEY_MODS_PREFIX = "experimental_mods_"
+    private const val KEY_SAFE_ONCE = "experimental_safe_once"
 
     private const val DAY_MS = 24L * 60 * 60 * 1000
     private const val SHADER_CACHE_MAX_AGE_MS = 14 * DAY_MS
     private const val ROTATED_LOG_MAX_AGE_MS = 7 * DAY_MS
     private const val LOG_TAIL_BYTES = 64 * 1024L
 
-    /** Flags this mode sets itself: a user flag that clashes with one of them (for example another GC) is dropped. */
+    /**
+     * User flags that are dropped while this mode is ON: they slow the game down or break its start.
+     * G1 and a pause target stay, so the choice of the user (or of the AI arguments) is kept.
+     */
     private val CONFLICTING_PREFIXES = listOf(
         "-XX:+UseSerialGC", "-XX:+UseParallelGC", "-XX:+UseParallelOldGC", "-XX:+UseConcMarkSweepGC",
-        "-XX:+UseZGC", "-XX:+UseShenandoahGC", "-XX:+UseEpsilonGC", "-XX:+UseG1GC", "-XX:-UseG1GC",
-        "-XX:TieredStopAtLevel", "-XX:MaxGCPauseMillis",
+        "-XX:+UseZGC", "-XX:+UseShenandoahGC", "-XX:+UseEpsilonGC", "-XX:-UseG1GC",
+        "-XX:TieredStopAtLevel",
         "-XX:+AlwaysPreTouch", "-XX:-AlwaysPreTouch",
         "-XX:+UseCompressedOops", "-XX:-UseCompressedOops",
         "-XX:+BytecodeVerificationRemote", "-XX:-BytecodeVerificationRemote",
@@ -117,6 +121,7 @@ object ExperimentalModeManager {
             Logger.warning(TAG, "Could not save the OFF state", t)
         }
         clearAllCaches()
+        runCatching { launcherMMKV().removeValueForKey(KEY_SAFE_ONCE) }
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -124,37 +129,67 @@ object ExperimentalModeManager {
     // ---------------------------------------------------------------------------------------------
 
     /**
-     * The JVM arguments of this mode, or an empty list while it is OFF or when anything goes wrong.
-     *
-     * @param heapMb the heap size the game will get, used to decide if pre-touching the heap is safe
-     * @param javaVersion major version of the Java runtime (8, 17, 21...)
+     * The JVM arguments of this mode. A flag already present in [current] is skipped, so the value chosen by
+     * the user or by the AI arguments always wins. After a launch that was killed or rejected a flag, the next
+     * one gets only the baseline flags.
      */
-    fun jvmArgs(context: Context, heapMb: Int, javaVersion: Int): List<String> {
-        if (!isEnabled()) return emptyList()
-        return try {
-            buildList {
-                //Unknown flags on this particular JVM are skipped instead of aborting its start
-                add("-XX:+IgnoreUnrecognizedVMOptions")
+    private fun jvmArgs(current: List<String>, heapMb: Int, javaVersion: Int): List<String> {
+        val base = listOf(
+            //Unknown flags on this particular JVM are skipped instead of aborting its start
+            "-XX:+IgnoreUnrecognizedVMOptions",
+            "-Xshare:auto"
+        )
+        if (consumeSafeLaunch()) return base
 
-                //Only flags that every Android JVM build accepts. Earlier 1.2.0 builds also forced the C1-only
-                //compiler, no bytecode verification, G1 tuning and heap pre-touch, which crashed the game on
-                //many devices, so they are gone. Faster loading comes from the caches below instead.
-                add("-Xshare:auto")
+        //Earlier 1.2.0 builds forced the C1-only compiler, no bytecode verification, another collector and
+        //heap pre-touch, which crashed the game on many devices. None of that may come back here.
+        val turbo = mutableListOf(
+            //no statistics file that the kernel can stall the game on
+            "-XX:+PerfDisableSharedMem",
+            //fewer full collections while mods are loading
+            "-XX:MetaspaceSize=128M",
+            //temporary native buffers are not kept forever
+            "-Djdk.nio.maxCachedBufferSize=262144"
+        )
+        //G1 is the default from Java 11 on, older runtimes only get its tuning when G1 was chosen
+        if (javaVersion >= 11 || "-XX:+UseG1GC" in current) {
+            turbo += "-XX:MaxGCPauseMillis=50"
+            turbo += "-XX:+ParallelRefProcEnabled"
+            turbo += "-XX:+ExplicitGCInvokesConcurrent"
+            turbo += "-XX:G1ReservePercent=20"
+            if (heapMb >= 1024) {
+                //a bigger young generation means fewer short-lived objects reach the old one
+                turbo += "-XX:+UnlockExperimentalVMOptions"
+                turbo += "-XX:G1NewSizePercent=20"
             }
-        } catch (t: Throwable) {
-            Logger.warning(TAG, "Could not build the experimental JVM arguments, using the standard ones", t)
-            emptyList()
         }
+        val taken = current.mapTo(HashSet()) { flagName(it) }
+        return base + turbo.filter { flagName(it) !in taken }
     }
 
-    /** Adds [jvmArgs] to [args] (which must still be in front of the main class). */
-    fun applyJvmArgs(args: MutableList<String>, context: Context, heapMb: Int, javaVersion: Int) {
+    /** "-XX:+Foo", "-XX:-Foo" and "-XX:Foo=1" all name Foo, "-Dkey=value" names -Dkey. */
+    private fun flagName(arg: String): String =
+        arg.removePrefix("-XX:").removePrefix("+").let { if (arg.startsWith("-XX:-")) it.removePrefix("-") else it }
+            .substringBefore('=')
+
+    /** True once after a launch that ended in a way these flags could have caused. */
+    private fun consumeSafeLaunch(): Boolean = try {
+        val kv = launcherMMKV()
+        kv.decodeBool(KEY_SAFE_ONCE, false).also { if (it) kv.removeValueForKey(KEY_SAFE_ONCE) }
+    } catch (_: Throwable) {
+        false
+    }
+
+    /**
+     * Adds [jvmArgs] to [args] (which must still be in front of the main class).
+     *
+     * @param keepUserFlags true for locked AI arguments, which were already checked for this device
+     */
+    fun applyJvmArgs(args: MutableList<String>, heapMb: Int, javaVersion: Int, keepUserFlags: Boolean) {
         if (!isEnabled()) return
         try {
-            val extra = jvmArgs(context, heapMb, javaVersion)
-            if (extra.isEmpty()) return
-            args.removeAll { arg -> CONFLICTING_PREFIXES.any { prefix -> arg.startsWith(prefix) } }
-            args.addAll(extra)
+            if (!keepUserFlags) args.removeAll { arg -> CONFLICTING_PREFIXES.any { prefix -> arg.startsWith(prefix) } }
+            args.addAll(jvmArgs(args, heapMb, javaVersion))
         } catch (t: Throwable) {
             Logger.warning(TAG, "Could not apply the experimental JVM arguments", t)
         }
@@ -369,6 +404,8 @@ object ExperimentalModeManager {
                     "Probable cause: ${if (flagRejected) "a JVM flag was rejected" else "not clear from the log"}. " +
                     "Fast-path caches were dropped."
             )
+            //killed (often out of memory) or a flag was rejected: start the next launch without the turbo flags
+            if (isSignal || flagRejected) launcherMMKV().encode(KEY_SAFE_ONCE, true)
         } catch (t: Throwable) {
             Logger.warning(TAG, "Could not record the failed launch", t)
         }

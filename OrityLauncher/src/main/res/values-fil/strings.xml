@@ -386,7 +386,7 @@
     <string name="ority_joystick_tip_title">Magdagdag ng joystick</string>
     <string name="ority_joystick_tip_summary">Ang joystick ay ang universal joystick, available sa bawat control layout. I-on ito rito, saka ilipat o baguhin ang laki mula sa in-game menu. Sinusunod ng itsura nito ang joystick style ng layout na ito.</string>
     <string name="ority_joystick_tip_enable">I-on ang joystick</string>
-    <string name="ority_jvmai_summary">Gagawa ang AI ng JVM arguments para sa phone na ito at sa bersyong “%1$s”.</string>
+    <string name="ority_jvmai_summary">Gumagawa ang AI ng JVM arguments para sa phone na ito. Para ito sa lahat ng bersyon.</string>
     <string name="ority_jvmai_no_version">Pumili muna ng bersyon ng laro.</string>
     <string name="ority_jvmai_generate">Gumawa ng JVM arguments</string>
     <string name="ority_jvmai_loading">Inihahanda ang arguments para sa phone mo…</string>
@@ -397,8 +397,8 @@
     <string name="ority_jvmai_unavailable">Walang AI Auto Custom JVM sa build na ito.</string>
     <string name="ority_jvmai_failed">Hindi maabot ang AI. Hindi nagamit ang quota mo. (%1$s)</string>
     <string name="ority_jvmai_preview_title">Mga iminungkahing argument</string>
-    <string name="ority_jvmai_preview_note">Nagamit ang 90-oras mong quota para rito. Sa napiling bersyon lang ito.</string>
-    <string name="ority_jvmai_heap_note">Ise-save bilang RAM setting ng bersyong ito.</string>
+    <string name="ority_jvmai_preview_note">Nagamit na ang 90 oras mong quota. Para ito sa bawat bersyong walang sariling arguments.</string>
+    <string name="ority_jvmai_heap_note">Ise-save bilang global na RAM.</string>
     <string name="ority_jvmai_reason_default">Pag-tune para mas maayos na garbage collection.</string>
     <string name="ority_jvmai_replaces">Papalitan: %1$s</string>
     <string name="ority_jvmai_apply">I-apply</string>
@@ -409,5 +409,14 @@
     <string name="ority_jvmai_edit_manual">Mag-edit na lang nang manu-mano</string>
     <string name="ority_jvmai_restore">Ibalik ang AI JVM</string>
     <string name="ority_jvmai_restore_message">Papalitan ng naka-save na AI arguments ang kasalukuyan at ila-lock ulit.</string>
-    <string name="ority_jvmai_save_failed">Hindi na-save ang settings. Walang nabago.</string>
+    <string name="ority_jvmai_save_failed">Hindi na-save ang settings. Walang binago.</string>
+    <string name="ority_jvmai_mode_title">Pumili ng mode</string>
+    <string name="ority_jvmai_mode_saver">Matipid</string>
+    <string name="ority_jvmai_mode_balanced">Balanse</string>
+    <string name="ority_jvmai_mode_performance">Performance</string>
+    <string name="ority_jvmai_mode_saver_desc">Mas kaunting memory, hindi gaanong mainit.</string>
+    <string name="ority_jvmai_mode_balanced_desc">Bagay sa karamihan ng phone.</string>
+    <string name="ority_jvmai_mode_performance_desc">Mas smooth, mas maraming memory ang gamit.</string>
+    <string name="ority_jvmai_device_code">Code ng device: %1$s</string>
+    <string name="ority_jvmai_global_locked">Itinakda at naka-lock ng AI Auto Custom JVM. Gamitin ang pindutang pampalit nito.</string>
 </resources>

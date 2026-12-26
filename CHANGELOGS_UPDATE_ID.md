@@ -5,9 +5,10 @@
 - Wallpaper default baru (sakura malam) untuk instalasi baru. Wallpaper kamu yang sekarang tidak berubah
 - Editor Kontrol: tombol menu melayang kini berupa Ority ring
 - Editor Kontrol: joystick kini bisa langsung diaktifkan dari editor (dialog "Tidak bisa membuat joystick?" punya tombol untuk mengaktifkannya)
-- AI Auto Custom JVM: tombol di Pengaturan Game, di bawah Experimental, yang membuat argumen JVM sesuai HP kamu, bisa dipakai sekali tiap 90 jam. Hasilnya dikunci supaya tidak terubah tanpa sengaja
+- AI Auto Custom JVM: tombol di Pengaturan Game, di bawah Experimental, yang membuat argumen JVM sesuai HP kamu, bisa dipakai sekali tiap 90 jam. Ada pilihan Hemat, Sedang, atau Performa. Hasilnya dikunci supaya tidak terubah tanpa sengaja
 
 ### Diubah
+- Mode Experimental: penalaan kelancaran lebih kuat, dan peluncuran berikutnya lebih aman kalau game dimatikan paksa
 - Menu Editor Kontrol didesain ulang dengan tampilan kaca Ority dan aksen gradien, tetap enak dipakai
 - Dialog daftar tampilan kontrol kini bergaya liquid glass dengan animasi yang ringan dan halus
 - Pengelola File dan Rekaman kini punya animasi masuk yang halus seperti halaman lain

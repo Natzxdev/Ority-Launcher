@@ -1786,7 +1786,7 @@
     <string name="ority_joystick_tip_title">添加摇杆</string>
     <string name="ority_joystick_tip_summary">摇杆是通用摇杆，所有控制布局都可使用。在此开启，然后在游戏内菜单中移动或调整大小。外观遵循此布局的摇杆样式。</string>
     <string name="ority_joystick_tip_enable">开启摇杆</string>
-    <string name="ority_jvmai_summary">AI 为本机和版本“%1$s”生成 JVM 参数。</string>
+    <string name="ority_jvmai_summary">AI 为这部手机生成 JVM 参数，适用于所有版本。</string>
     <string name="ority_jvmai_no_version">请先选择游戏版本。</string>
     <string name="ority_jvmai_generate">生成 JVM 参数</string>
     <string name="ority_jvmai_loading">正在为你的手机准备参数…</string>
@@ -1797,8 +1797,8 @@
     <string name="ority_jvmai_unavailable">此版本暂不提供 AI Auto Custom JVM。</string>
     <string name="ority_jvmai_failed">无法连接 AI。次数未扣除。(%1$s)</string>
     <string name="ority_jvmai_preview_title">建议参数</string>
-    <string name="ority_jvmai_preview_note">此结果已使用 90 小时内的次数，仅应用于所选版本。</string>
-    <string name="ority_jvmai_heap_note">保存为此版本的内存设置。</string>
+    <string name="ority_jvmai_preview_note">本次结果已使用 90 小时配额。适用于所有未设置单独参数的版本。</string>
+    <string name="ority_jvmai_heap_note">将保存为全局内存设置。</string>
     <string name="ority_jvmai_reason_default">让内存回收更平顺的调整。</string>
     <string name="ority_jvmai_replaces">将替换：%1$s</string>
     <string name="ority_jvmai_apply">应用</string>
@@ -1809,5 +1809,14 @@
     <string name="ority_jvmai_edit_manual">改为手动编辑</string>
     <string name="ority_jvmai_restore">恢复 AI JVM</string>
     <string name="ority_jvmai_restore_message">已保存的 AI 参数将替换当前内容并重新锁定。</string>
-    <string name="ority_jvmai_save_failed">无法保存版本设置，未做任何更改。</string>
+    <string name="ority_jvmai_save_failed">无法保存设置，未做任何更改。</string>
+    <string name="ority_jvmai_mode_title">选择模式</string>
+    <string name="ority_jvmai_mode_saver">省电</string>
+    <string name="ority_jvmai_mode_balanced">均衡</string>
+    <string name="ority_jvmai_mode_performance">性能</string>
+    <string name="ority_jvmai_mode_saver_desc">占用内存更少，手机更凉。</string>
+    <string name="ority_jvmai_mode_balanced_desc">适合大多数手机。</string>
+    <string name="ority_jvmai_mode_performance_desc">帧数更流畅，占用内存更多。</string>
+    <string name="ority_jvmai_device_code">设备代码：%1$s</string>
+    <string name="ority_jvmai_global_locked">由 AI Auto Custom JVM 设置并锁定。请用它的更改按钮编辑。</string>
 </resources>

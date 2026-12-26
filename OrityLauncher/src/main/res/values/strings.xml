@@ -1804,7 +1804,7 @@
     <string name="ority_joystick_tip_summary">The joystick is the universal joystick, available in every control layout. Turn it on here, then move or resize it from the in-game menu. Its look follows the joystick style of this layout.</string>
     <string name="ority_joystick_tip_enable">Turn on joystick</string>
     <string name="ority_jvmai_title" translatable="false">AI Auto Custom JVM</string>
-    <string name="ority_jvmai_summary">AI builds JVM arguments for this phone and version “%1$s”.</string>
+    <string name="ority_jvmai_summary">AI builds JVM arguments for this phone. They apply to all versions.</string>
     <string name="ority_jvmai_no_version">Select a game version first.</string>
     <string name="ority_jvmai_generate">Generate JVM arguments</string>
     <string name="ority_jvmai_loading">Preparing arguments for your phone…</string>
@@ -1815,8 +1815,8 @@
     <string name="ority_jvmai_unavailable">AI Auto Custom JVM is not available in this build.</string>
     <string name="ority_jvmai_failed">AI could not be reached. Your quota was not used. (%1$s)</string>
     <string name="ority_jvmai_preview_title">Suggested arguments</string>
-    <string name="ority_jvmai_preview_note">Your 90 hour quota was used for this result. It applies to the selected version only.</string>
-    <string name="ority_jvmai_heap_note">Saved as this version’s RAM setting.</string>
+    <string name="ority_jvmai_preview_note">Your 90 hour quota was used for this result. It applies to every version without its own arguments.</string>
+    <string name="ority_jvmai_heap_note">Saved as the global RAM setting.</string>
     <string name="ority_jvmai_reason_default">Tuning for smoother garbage collection.</string>
     <string name="ority_jvmai_replaces">Will replace: %1$s</string>
     <string name="ority_jvmai_apply">Apply</string>
@@ -1827,5 +1827,14 @@
     <string name="ority_jvmai_edit_manual">Edit manually instead</string>
     <string name="ority_jvmai_restore">Restore AI JVM</string>
     <string name="ority_jvmai_restore_message">The saved AI arguments will replace the current ones and be locked again.</string>
-    <string name="ority_jvmai_save_failed">Could not save the version settings. Nothing was changed.</string>
+    <string name="ority_jvmai_save_failed">Could not save the settings. Nothing was changed.</string>
+    <string name="ority_jvmai_mode_title">Choose a mode</string>
+    <string name="ority_jvmai_mode_saver">Power saver</string>
+    <string name="ority_jvmai_mode_balanced">Balanced</string>
+    <string name="ority_jvmai_mode_performance">Performance</string>
+    <string name="ority_jvmai_mode_saver_desc">Less memory, cooler phone.</string>
+    <string name="ority_jvmai_mode_balanced_desc">Good for most phones.</string>
+    <string name="ority_jvmai_mode_performance_desc">Smoother frames, uses more memory.</string>
+    <string name="ority_jvmai_device_code">Device code: %1$s</string>
+    <string name="ority_jvmai_global_locked">Set and locked by AI Auto Custom JVM. Use its change button to edit.</string>
 </resources>

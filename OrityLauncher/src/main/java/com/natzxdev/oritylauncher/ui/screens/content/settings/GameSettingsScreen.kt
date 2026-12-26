@@ -57,6 +57,7 @@ import com.natzxdev.oritylauncher.ui.screens.NormalNavKey
 import com.natzxdev.oritylauncher.ui.screens.TitledNavKey
 import com.natzxdev.oritylauncher.ui.screens.content.elements.MemoryPreview
 import com.natzxdev.oritylauncher.ority.ui.ExperimentalModeCard
+import com.natzxdev.oritylauncher.ority.ui.OrityGlobalJvmArgsCard
 import com.natzxdev.oritylauncher.ority.ui.OrityJvmAiCard
 import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.CardPosition
 import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.EnumSettingsCard
@@ -271,13 +272,19 @@ fun GameSettingsScreen(
                         }
                     )
 
-                    TextInputSettingsCard(
+                    //Ority: locked while the selected version runs AI arguments
+                    OrityGlobalJvmArgsCard(
                         modifier = Modifier.fillMaxWidth(),
-                        position = CardPosition.Bottom,
-                        unit = AllSettings.jvmArgs,
-                        title = stringResource(R.string.settings_game_jvm_args_title),
-                        summary = stringResource(R.string.settings_game_jvm_args_summary)
-                    )
+                        position = CardPosition.Bottom
+                    ) {
+                        TextInputSettingsCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            position = CardPosition.Bottom,
+                            unit = AllSettings.jvmArgs,
+                            title = stringResource(R.string.settings_game_jvm_args_title),
+                            summary = stringResource(R.string.settings_game_jvm_args_summary)
+                        )
+                    }
                 }
             }
 

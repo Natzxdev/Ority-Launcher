@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -67,13 +68,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.natzxdev.oritylauncher.R
-import com.natzxdev.oritylauncher.game.version.installed.VersionConfig
 import com.natzxdev.oritylauncher.game.version.installed.VersionsManager
+import com.natzxdev.oritylauncher.ority.ai.JvmAiMode
 import com.natzxdev.oritylauncher.ority.ai.JvmAiOutcome
 import com.natzxdev.oritylauncher.ority.ai.OrityJvmAi
 import com.natzxdev.oritylauncher.ority.ai.OrityJvmLock
 import com.natzxdev.oritylauncher.ority.ai.OrityJvmWhitelist
 import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
+import com.natzxdev.oritylauncher.setting.AllSettings
 import com.natzxdev.oritylauncher.ui.components.ScalingActionButton
 import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.CardPosition
 import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.SettingsCard
@@ -88,7 +90,8 @@ private const val HOLD_MS = 1000L
 private sealed interface JvmStep {
     data object Idle : JvmStep
     data object Loading : JvmStep
-    data class Preview(val plan: OrityJvmWhitelist.Plan, val config: VersionConfig) : JvmStep
+    data object Choose : JvmStep
+    data class Preview(val plan: OrityJvmWhitelist.Plan) : JvmStep
     data class Message(val outcome: JvmAiOutcome?) : JvmStep
 }
 
@@ -103,7 +106,7 @@ fun OrityJvmAiCard(modifier: Modifier = Modifier) {
     val version by VersionsManager.currentVersion.collectAsStateWithLifecycle()
     var step by remember { mutableStateOf<JvmStep>(JvmStep.Idle) }
     var job by remember { mutableStateOf<Job?>(null) }
-    val revision = OrityJvmLock.revision
+    val locked = OrityJvmLock.isLocked()
 
     Column(modifier = modifier.animateContentSize(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         SettingsCard(
@@ -127,12 +130,12 @@ fun OrityJvmAiCard(modifier: Modifier = Modifier) {
                     style = MaterialTheme.typography.titleSmall
                 )
                 Text(
-                    text = version?.let { stringResource(R.string.ority_jvmai_summary, it.getVersionName()) }
-                        ?: stringResource(R.string.ority_jvmai_no_version),
+                    text = if (version != null) stringResource(R.string.ority_jvmai_summary)
+                    else stringResource(R.string.ority_jvmai_no_version),
                     style = MaterialTheme.typography.labelSmall
                 )
                 //re-read after every generation or lock change
-                val remaining = remember(step, revision) { OrityJvmAi.localRemainingMs() }
+                val remaining = remember(step, locked) { OrityJvmAi.localRemainingMs() }
                 if (remaining > 0L) {
                     Text(
                         text = stringResource(R.string.ority_jvmai_cooldown, hoursLeft(remaining)),
@@ -143,35 +146,47 @@ fun OrityJvmAiCard(modifier: Modifier = Modifier) {
                 ScalingActionButton(
                     modifier = Modifier.fillMaxWidth(),
                     enabled = version != null && step == JvmStep.Idle,
-                    onClick = {
-                        val target = version ?: return@ScalingActionButton
-                        step = JvmStep.Loading
-                        job = scope.launch {
-                            step = when (val outcome = OrityJvmAi.generate(context, target)) {
-                                is JvmAiOutcome.Success -> JvmStep.Preview(outcome.plan, target.getVersionConfig())
-                                else -> JvmStep.Message(outcome)
-                            }
-                        }
-                    }
+                    onClick = { step = JvmStep.Choose }
                 ) {
                     Text(text = stringResource(R.string.ority_jvmai_generate))
+                }
+                val code = remember { OrityJvmAi.deviceCode() }
+                SelectionContainer {
+                    Text(
+                        text = stringResource(R.string.ority_jvmai_device_code, code),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             }
         }
 
-        version?.getVersionConfig()?.let { config ->
-            androidx.compose.runtime.key(revision, config) {
-                if (OrityJvmLock.isLocked(config)) {
-                    OrityJvmLockedCard(Modifier.fillMaxWidth(), CardPosition.Single, config)
-                } else {
-                    OrityJvmRestoreCard(Modifier.fillMaxWidth(), CardPosition.Single, config)
-                }
-            }
+        if (locked) {
+            OrityJvmLockedCard(Modifier.fillMaxWidth(), CardPosition.Single)
+        } else {
+            OrityJvmRestoreCard(Modifier.fillMaxWidth(), CardPosition.Single)
         }
     }
 
     when (val current = step) {
         JvmStep.Idle -> {}
+        JvmStep.Choose -> ModeDialog(
+            onCancel = { step = JvmStep.Idle },
+            onPick = { mode ->
+                val target = version
+                if (target == null) {
+                    step = JvmStep.Idle
+                } else {
+                    step = JvmStep.Loading
+                    job = scope.launch {
+                        step = when (val outcome = OrityJvmAi.generate(context, target, mode)) {
+                            is JvmAiOutcome.Success -> JvmStep.Preview(outcome.plan)
+                            else -> JvmStep.Message(outcome)
+                        }
+                    }
+                }
+            }
+        )
         JvmStep.Loading -> {
             val cancel = {
                 job?.cancel()
@@ -194,10 +209,9 @@ fun OrityJvmAiCard(modifier: Modifier = Modifier) {
         }
         is JvmStep.Preview -> PreviewDialog(
             plan = current.plan,
-            config = current.config,
             onApply = {
                 step = try {
-                    OrityJvmLock.apply(current.config, current.plan)
+                    OrityJvmLock.apply(current.plan)
                     OrityJvmAi.finishRequest()
                     JvmStep.Idle
                 } catch (e: Throwable) {
@@ -235,13 +249,77 @@ fun OrityJvmAiCard(modifier: Modifier = Modifier) {
 }
 
 @Composable
+private fun ModeDialog(onCancel: () -> Unit, onPick: (JvmAiMode) -> Unit) {
+    OrityDialog(
+        onDismissRequest = onCancel,
+        title = stringResource(R.string.ority_jvmai_mode_title),
+        confirmButton = { TextButton(onClick = onCancel) { Text(stringResource(R.string.generic_cancel)) } }
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            listOf(
+                Triple(JvmAiMode.SAVER, R.string.ority_jvmai_mode_saver, R.string.ority_jvmai_mode_saver_desc),
+                Triple(JvmAiMode.BALANCED, R.string.ority_jvmai_mode_balanced, R.string.ority_jvmai_mode_balanced_desc),
+                Triple(JvmAiMode.PERFORMANCE, R.string.ority_jvmai_mode_performance, R.string.ority_jvmai_mode_performance_desc)
+            ).forEach { (mode, name, description) ->
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    ScalingActionButton(modifier = Modifier.fillMaxWidth(), onClick = { onPick(mode) }) {
+                        Text(stringResource(name))
+                    }
+                    Text(
+                        text = stringResource(description),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** The global JVM arguments field, replaced by a note while the AI arguments are locked into it. */
+@Composable
+fun OrityGlobalJvmArgsCard(modifier: Modifier, position: CardPosition, content: @Composable () -> Unit) {
+    if (!OrityJvmLock.isLocked()) {
+        content()
+        return
+    }
+    SettingsCard(modifier = modifier, position = position) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 13.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    modifier = Modifier.size(14.dp),
+                    painter = painterResource(R.drawable.ic_lock_filled),
+                    contentDescription = null
+                )
+                Text(
+                    text = stringResource(R.string.settings_game_jvm_args_title),
+                    style = MaterialTheme.typography.titleSmall
+                )
+            }
+            Text(
+                text = stringResource(R.string.ority_jvmai_global_locked),
+                style = MaterialTheme.typography.labelSmall
+            )
+        }
+    }
+}
+
+@Composable
 private fun PreviewDialog(
     plan: OrityJvmWhitelist.Plan,
-    config: VersionConfig,
     onApply: () -> Unit,
     onCancel: () -> Unit
 ) {
-    val locked = OrityJvmLock.isLocked(config)
+    val locked = OrityJvmLock.isLocked()
+    val current = AllSettings.jvmArgs.state
     OrityDialog(
         onDismissRequest = onCancel,
         title = stringResource(R.string.ority_jvmai_preview_title),
@@ -266,9 +344,9 @@ private fun PreviewDialog(
             plan.args.forEach { arg ->
                 ArgRow(arg.flag, arg.reason.ifBlank { stringResource(R.string.ority_jvmai_reason_default) })
             }
-            if (config.jvmArgs.isNotBlank()) {
+            if (current.isNotBlank()) {
                 Text(
-                    text = stringResource(R.string.ority_jvmai_replaces, config.jvmArgs),
+                    text = stringResource(R.string.ority_jvmai_replaces, current),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.error
                 )
@@ -293,7 +371,7 @@ private enum class Ask { NONE, DELETE, RESTORE, FAILED }
 
 /** Read-only view of locked AI arguments with the only button that can change them. */
 @Composable
-fun OrityJvmLockedCard(modifier: Modifier, position: CardPosition, config: VersionConfig) {
+fun OrityJvmLockedCard(modifier: Modifier, position: CardPosition) {
     val gradient = LocalOrityGradient.current
     var ask by remember { mutableStateOf(Ask.NONE) }
 
@@ -340,7 +418,7 @@ fun OrityJvmLockedCard(modifier: Modifier, position: CardPosition, config: Versi
                 )
             }
             Text(
-                text = config.jvmArgs,
+                text = AllSettings.jvmArgs.state,
                 style = MaterialTheme.typography.labelSmall,
                 fontFamily = FontFamily.Monospace
             )
@@ -363,7 +441,7 @@ fun OrityJvmLockedCard(modifier: Modifier, position: CardPosition, config: Versi
                 dismissButton = {
                     HoldButton(
                         text = stringResource(R.string.ority_jvmai_delete_hold),
-                        onConfirm = { run { OrityJvmLock.delete(config) } }
+                        onConfirm = { run { OrityJvmLock.delete() } }
                     )
                 },
                 confirmButton = {
@@ -378,7 +456,7 @@ fun OrityJvmLockedCard(modifier: Modifier, position: CardPosition, config: Versi
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(stringResource(R.string.ority_jvmai_delete_message))
                     //kept apart from Delete on purpose
-                    TextButton(onClick = { run { OrityJvmLock.unlock(config) } }) {
+                    TextButton(onClick = { run { OrityJvmLock.unlock() } }) {
                         Text(stringResource(R.string.ority_jvmai_edit_manual))
                     }
                 }
@@ -390,15 +468,15 @@ fun OrityJvmLockedCard(modifier: Modifier, position: CardPosition, config: Versi
 
 /** Shown after "edit manually": brings the backed up AI arguments back after a confirmation. */
 @Composable
-fun OrityJvmRestoreCard(modifier: Modifier, position: CardPosition, config: VersionConfig) {
-    if (!OrityJvmLock.hasBackup(config)) return
+fun OrityJvmRestoreCard(modifier: Modifier, position: CardPosition) {
+    if (!OrityJvmLock.hasBackup()) return
     var ask by remember { mutableStateOf(Ask.NONE) }
 
     SettingsCard(
         modifier = modifier,
         position = position,
         title = stringResource(R.string.ority_jvmai_restore),
-        summary = config.aiJvmArgs,
+        summary = AllSettings.aiJvmArgs.state,
         onClick = { ask = Ask.RESTORE }
     )
 
@@ -414,7 +492,7 @@ fun OrityJvmRestoreCard(modifier: Modifier, position: CardPosition, config: Vers
                     ScalingActionButton(
                         onClick = {
                             ask = try {
-                                OrityJvmLock.restore(config)
+                                OrityJvmLock.restore()
                                 Ask.NONE
                             } catch (e: Throwable) {
                                 Logger.error(TAG, "Failed to restore the AI JVM arguments", e)

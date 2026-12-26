@@ -237,6 +237,9 @@ class GameLauncher(
         }
     }
 
+    /** The locked AI arguments are global: a version with its own arguments keeps using those. */
+    private fun usesAiArgs(): Boolean = version.getJvmArgs().isBlank() && OrityJvmLock.isLocked()
+
     override fun progressFinalUserArgs(args: MutableList<String>, ramAllocation: Int) {
         val heapMb = version.getRamAllocation(activity)
         super.progressFinalUserArgs(args, heapMb)
@@ -256,7 +259,10 @@ class GameLauncher(
         }
 
         //Experimental Mode: turbo JVM flags, still in front of the main class (does nothing while OFF)
-        ExperimentalModeManager.applyJvmArgs(args, activity, heapMb, runtime.javaVersion)
+        ExperimentalModeManager.applyJvmArgs(
+            args, heapMb, runtime.javaVersion,
+            keepUserFlags = usesAiArgs()
+        )
     }
 
     private suspend fun launchGame(
@@ -268,7 +274,7 @@ class GameLauncher(
         val runtime = RuntimesManager.forceReload(javaRuntime)
 
         //Ority: locked AI arguments were made for one runtime, drop what this one cannot take
-        val userArgs = if (OrityJvmLock.isLocked(version.getVersionConfig())) {
+        val userArgs = if (usesAiArgs()) {
             OrityJvmAi.forRuntime(customArgs, javaRuntime, runtime.javaVersion)
         } else customArgs
 

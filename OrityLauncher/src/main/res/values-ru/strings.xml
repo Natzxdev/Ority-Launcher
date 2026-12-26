@@ -1372,7 +1372,7 @@
     <string name="ority_joystick_tip_title">Добавить джойстик</string>
     <string name="ority_joystick_tip_summary">Джойстик — универсальный, он доступен в любой раскладке управления. Включите его здесь, затем перемещайте и меняйте размер в игровом меню. Внешний вид соответствует стилю джойстика этой раскладки.</string>
     <string name="ority_joystick_tip_enable">Включить джойстик</string>
-    <string name="ority_jvmai_summary">ИИ создаст аргументы JVM для этого телефона и версии «%1$s».</string>
+    <string name="ority_jvmai_summary">ИИ создаёт аргументы JVM для этого телефона. Они действуют для всех версий.</string>
     <string name="ority_jvmai_no_version">Сначала выберите версию игры.</string>
     <string name="ority_jvmai_generate">Создать аргументы JVM</string>
     <string name="ority_jvmai_loading">Готовим аргументы для вашего телефона…</string>
@@ -1383,8 +1383,8 @@
     <string name="ority_jvmai_unavailable">AI Auto Custom JVM недоступен в этой сборке.</string>
     <string name="ority_jvmai_failed">Не удалось связаться с ИИ. Лимит не израсходован. (%1$s)</string>
     <string name="ority_jvmai_preview_title">Предложенные аргументы</string>
-    <string name="ority_jvmai_preview_note">На этот результат израсходован лимит на 90 часов. Только для выбранной версии.</string>
-    <string name="ority_jvmai_heap_note">Сохраняется как объём ОЗУ этой версии.</string>
+    <string name="ority_jvmai_preview_note">Использована квота на 90 часов. Действует для всех версий без собственных аргументов.</string>
+    <string name="ority_jvmai_heap_note">Сохраняется как общая настройка ОЗУ.</string>
     <string name="ority_jvmai_reason_default">Настройка для более плавной сборки мусора.</string>
     <string name="ority_jvmai_replaces">Заменит: %1$s</string>
     <string name="ority_jvmai_apply">Применить</string>
@@ -1396,4 +1396,13 @@
     <string name="ority_jvmai_restore">Вернуть JVM от ИИ</string>
     <string name="ority_jvmai_restore_message">Сохранённые аргументы ИИ заменят текущие и снова будут заблокированы.</string>
     <string name="ority_jvmai_save_failed">Не удалось сохранить настройки. Ничего не изменено.</string>
+    <string name="ority_jvmai_mode_title">Выберите режим</string>
+    <string name="ority_jvmai_mode_saver">Экономия</string>
+    <string name="ority_jvmai_mode_balanced">Баланс</string>
+    <string name="ority_jvmai_mode_performance">Производительность</string>
+    <string name="ority_jvmai_mode_saver_desc">Меньше памяти и нагрева.</string>
+    <string name="ority_jvmai_mode_balanced_desc">Подходит большинству телефонов.</string>
+    <string name="ority_jvmai_mode_performance_desc">Плавнее, но расходует больше памяти.</string>
+    <string name="ority_jvmai_device_code">Код устройства: %1$s</string>
+    <string name="ority_jvmai_global_locked">Заданы и заблокированы AI Auto Custom JVM. Изменить можно его кнопкой.</string>
 </resources>

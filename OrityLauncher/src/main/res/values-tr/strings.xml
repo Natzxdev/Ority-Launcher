@@ -1724,7 +1724,7 @@
     <string name="ority_joystick_tip_title">Joystick ekle</string>
     <string name="ority_joystick_tip_summary">Joystick, her kontrol düzeninde kullanılabilen evrensel joystick\'tir. Burada açın, sonra oyun içi menüden taşıyın veya yeniden boyutlandırın. Görünümü bu düzenin joystick stilini izler.</string>
     <string name="ority_joystick_tip_enable">Joystick\'i aç</string>
-    <string name="ority_jvmai_summary">Yapay zekâ bu telefon ve “%1$s” sürümü için JVM argümanları oluşturur.</string>
+    <string name="ority_jvmai_summary">Yapay zekâ bu telefon için JVM argümanları oluşturur. Tüm sürümlerde geçerlidir.</string>
     <string name="ority_jvmai_no_version">Önce bir oyun sürümü seçin.</string>
     <string name="ority_jvmai_generate">JVM argümanları oluştur</string>
     <string name="ority_jvmai_loading">Telefonunuz için argümanlar hazırlanıyor…</string>
@@ -1735,8 +1735,8 @@
     <string name="ority_jvmai_unavailable">AI Auto Custom JVM bu derlemede kullanılamıyor.</string>
     <string name="ority_jvmai_failed">Yapay zekâya ulaşılamadı. Hakkınız kullanılmadı. (%1$s)</string>
     <string name="ority_jvmai_preview_title">Önerilen argümanlar</string>
-    <string name="ority_jvmai_preview_note">Bu sonuç için 90 saatlik hakkınız kullanıldı. Yalnızca seçili sürüme uygulanır.</string>
-    <string name="ority_jvmai_heap_note">Bu sürümün RAM ayarı olarak kaydedilir.</string>
+    <string name="ority_jvmai_preview_note">90 saatlik hakkınız kullanıldı. Kendi argümanı olmayan tüm sürümlerde geçerlidir.</string>
+    <string name="ority_jvmai_heap_note">Genel RAM ayarı olarak kaydedilir.</string>
     <string name="ority_jvmai_reason_default">Daha akıcı bellek temizliği için ayar.</string>
     <string name="ority_jvmai_replaces">Şunun yerine geçecek: %1$s</string>
     <string name="ority_jvmai_apply">Uygula</string>
@@ -1748,4 +1748,13 @@
     <string name="ority_jvmai_restore">AI JVM’yi geri yükle</string>
     <string name="ority_jvmai_restore_message">Kayıtlı AI argümanları mevcutların yerini alır ve yeniden kilitlenir.</string>
     <string name="ority_jvmai_save_failed">Ayarlar kaydedilemedi. Hiçbir şey değişmedi.</string>
+    <string name="ority_jvmai_mode_title">Bir mod seçin</string>
+    <string name="ority_jvmai_mode_saver">Tasarruf</string>
+    <string name="ority_jvmai_mode_balanced">Dengeli</string>
+    <string name="ority_jvmai_mode_performance">Performans</string>
+    <string name="ority_jvmai_mode_saver_desc">Daha az bellek, daha serin telefon.</string>
+    <string name="ority_jvmai_mode_balanced_desc">Çoğu telefon için uygun.</string>
+    <string name="ority_jvmai_mode_performance_desc">Daha akıcı, daha fazla bellek kullanır.</string>
+    <string name="ority_jvmai_device_code">Cihaz kodu: %1$s</string>
+    <string name="ority_jvmai_global_locked">AI Auto Custom JVM tarafından ayarlanıp kilitlendi. Düzenlemek için onun düğmesini kullanın.</string>
 </resources>

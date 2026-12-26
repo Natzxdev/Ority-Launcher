@@ -220,6 +220,27 @@ fun AboutInfoScreen(
                             openLink = { openLink("https://github.com/HMCL-dev/HMCL") }
                         )
                         LinkIconItem(
+                            icon = painterResource(R.drawable.img_launcher_zalith),
+                            title = "Zalith Launcher 2 Plus",
+                            text = stringResource(R.string.ority_ack_zalith2plus_text),
+                            openLicense = { openLicense(R.raw.gpl_3_license) },
+                            openLink = { openLink("https://github.com/Star1xr/ZalithLauncher2Plus") }
+                        )
+                        LinkIconItem(
+                            icon = painterResource(R.drawable.img_launcher_zalith),
+                            title = "Zalith Launcher 2",
+                            text = stringResource(R.string.ority_ack_zalith2_text),
+                            openLicense = { openLicense(R.raw.gpl_3_license) },
+                            openLink = { openLink("https://github.com/ZalithLauncher/ZalithLauncher2") }
+                        )
+                        LinkIconItem(
+                            icon = painterResource(R.drawable.img_launcher_pojav),
+                            title = "PojavLauncher",
+                            text = stringResource(R.string.about_acknowledgements_pojav_text, BuildKeys.LAUNCHER_SHORT_NAME),
+                            openLicense = { openLicense(R.raw.lgpl_3_license) },
+                            openLink = { openLink("https://github.com/PojavLauncherTeam/PojavLauncher") }
+                        )
+                        LinkIconItem(
                             icon = painterResource(R.drawable.img_platform_mcmod),
                             title = stringResource(R.string.about_acknowledgements_mcmod),
                             text = stringResource(R.string.about_acknowledgements_mcmod_text, BuildKeys.LAUNCHER_SHORT_NAME),
@@ -242,29 +263,6 @@ fun AboutInfoScreen(
                             title = "Plain Craft Launcher 2",
                             text = stringResource(R.string.about_acknowledgements_pcl_text, BuildKeys.LAUNCHER_SHORT_NAME),
                             openLink = { openLink("https://github.com/Meloong-Git/PCL") }
-                        )
-                        LinkIconItem(
-                            icon = painterResource(R.drawable.ic_github),
-                            title = "Zalith Launcher 2 Plus",
-                            text = stringResource(R.string.ority_ack_zalith2plus_text),
-                            openLicense = { openLicense(R.raw.gpl_3_license) },
-                            openLink = { openLink("https://github.com/Star1xr/ZalithLauncher2Plus") },
-                            useImage = false
-                        )
-                        LinkIconItem(
-                            icon = painterResource(R.drawable.ic_github),
-                            title = "Zalith Launcher 2",
-                            text = stringResource(R.string.ority_ack_zalith2_text),
-                            openLicense = { openLicense(R.raw.gpl_3_license) },
-                            openLink = { openLink("https://github.com/ZalithLauncher/ZalithLauncher2") },
-                            useImage = false
-                        )
-                        LinkIconItem(
-                            icon = painterResource(R.drawable.img_launcher_pojav),
-                            title = "PojavLauncher",
-                            text = stringResource(R.string.about_acknowledgements_pojav_text, BuildKeys.LAUNCHER_SHORT_NAME),
-                            openLicense = { openLicense(R.raw.lgpl_3_license) },
-                            openLink = { openLink("https://github.com/PojavLauncherTeam/PojavLauncher") }
                         )
                         LinkIconItem(
                             icon = painterResource(R.drawable.ic_github),

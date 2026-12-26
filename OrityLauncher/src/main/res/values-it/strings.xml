@@ -310,7 +310,7 @@
     <string name="ority_joystick_tip_title">Aggiungi un joystick</string>
     <string name="ority_joystick_tip_summary">Il joystick è il joystick universale, disponibile in ogni layout dei controlli. Attivalo qui, poi spostalo o ridimensionalo dal menu di gioco. Il suo aspetto segue lo stile joystick di questo layout.</string>
     <string name="ority_joystick_tip_enable">Attiva joystick</string>
-    <string name="ority_jvmai_summary">L’IA crea argomenti JVM per questo telefono e la versione “%1$s”.</string>
+    <string name="ority_jvmai_summary">L’IA crea argomenti JVM per questo telefono. Valgono per tutte le versioni.</string>
     <string name="ority_jvmai_no_version">Seleziona prima una versione del gioco.</string>
     <string name="ority_jvmai_generate">Genera argomenti JVM</string>
     <string name="ority_jvmai_loading">Preparo gli argomenti per il tuo telefono…</string>
@@ -321,8 +321,8 @@
     <string name="ority_jvmai_unavailable">AI Auto Custom JVM non è disponibile in questa build.</string>
     <string name="ority_jvmai_failed">Impossibile contattare l’IA. La tua quota non è stata usata. (%1$s)</string>
     <string name="ority_jvmai_preview_title">Argomenti suggeriti</string>
-    <string name="ority_jvmai_preview_note">Questo risultato ha usato la quota di 90 ore. Vale solo per la versione selezionata.</string>
-    <string name="ority_jvmai_heap_note">Salvato come impostazione RAM di questa versione.</string>
+    <string name="ority_jvmai_preview_note">La quota di 90 ore è stata usata. Vale per ogni versione senza argomenti propri.</string>
+    <string name="ority_jvmai_heap_note">Salvata come RAM globale.</string>
     <string name="ority_jvmai_reason_default">Regolazione per una gestione della memoria più fluida.</string>
     <string name="ority_jvmai_replaces">Sostituirà: %1$s</string>
     <string name="ority_jvmai_apply">Applica</string>
@@ -334,4 +334,13 @@
     <string name="ority_jvmai_restore">Ripristina JVM IA</string>
     <string name="ority_jvmai_restore_message">Gli argomenti IA salvati sostituiranno quelli attuali e saranno di nuovo bloccati.</string>
     <string name="ority_jvmai_save_failed">Impossibile salvare le impostazioni. Nulla è cambiato.</string>
+    <string name="ority_jvmai_mode_title">Scegli una modalità</string>
+    <string name="ority_jvmai_mode_saver">Risparmio</string>
+    <string name="ority_jvmai_mode_balanced">Bilanciato</string>
+    <string name="ority_jvmai_mode_performance">Prestazioni</string>
+    <string name="ority_jvmai_mode_saver_desc">Meno memoria, telefono più fresco.</string>
+    <string name="ority_jvmai_mode_balanced_desc">Adatto alla maggior parte dei telefoni.</string>
+    <string name="ority_jvmai_mode_performance_desc">Più fluido, usa più memoria.</string>
+    <string name="ority_jvmai_device_code">Codice dispositivo: %1$s</string>
+    <string name="ority_jvmai_global_locked">Impostati e bloccati da AI Auto Custom JVM. Usa il suo pulsante di modifica.</string>
 </resources>

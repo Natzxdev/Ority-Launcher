@@ -947,7 +947,7 @@
     <string name="ority_joystick_tip_title">Adicionar um joystick</string>
     <string name="ority_joystick_tip_summary">O joystick é o joystick universal, disponível em todos os layouts de controlos. Ative aqui e depois mova ou redimensione pelo menu do jogo. O aspeto segue o estilo de joystick deste layout.</string>
     <string name="ority_joystick_tip_enable">Ativar joystick</string>
-    <string name="ority_jvmai_summary">A IA cria argumentos JVM para este telemóvel e a versão “%1$s”.</string>
+    <string name="ority_jvmai_summary">A IA cria argumentos JVM para este telemóvel. Aplicam-se a todas as versões.</string>
     <string name="ority_jvmai_no_version">Selecione primeiro uma versão do jogo.</string>
     <string name="ority_jvmai_generate">Gerar argumentos JVM</string>
     <string name="ority_jvmai_loading">A preparar argumentos para o seu telemóvel…</string>
@@ -958,8 +958,8 @@
     <string name="ority_jvmai_unavailable">AI Auto Custom JVM não está disponível nesta compilação.</string>
     <string name="ority_jvmai_failed">Não foi possível contactar a IA. A sua quota não foi usada. (%1$s)</string>
     <string name="ority_jvmai_preview_title">Argumentos sugeridos</string>
-    <string name="ority_jvmai_preview_note">Este resultado usou a sua quota de 90 horas. Aplica-se apenas à versão selecionada.</string>
-    <string name="ority_jvmai_heap_note">Guardado como a RAM desta versão.</string>
+    <string name="ority_jvmai_preview_note">A sua quota de 90 horas foi usada. Aplica-se a todas as versões sem argumentos próprios.</string>
+    <string name="ority_jvmai_heap_note">Guardada como a RAM global.</string>
     <string name="ority_jvmai_reason_default">Ajuste para uma recolha de memória mais suave.</string>
     <string name="ority_jvmai_replaces">Vai substituir: %1$s</string>
     <string name="ority_jvmai_apply">Aplicar</string>
@@ -971,4 +971,13 @@
     <string name="ority_jvmai_restore">Restaurar JVM da IA</string>
     <string name="ority_jvmai_restore_message">Os argumentos da IA guardados substituirão os atuais e voltam a ficar bloqueados.</string>
     <string name="ority_jvmai_save_failed">Não foi possível guardar. Nada foi alterado.</string>
+    <string name="ority_jvmai_mode_title">Escolha um modo</string>
+    <string name="ority_jvmai_mode_saver">Poupança</string>
+    <string name="ority_jvmai_mode_balanced">Equilibrado</string>
+    <string name="ority_jvmai_mode_performance">Desempenho</string>
+    <string name="ority_jvmai_mode_saver_desc">Menos memória e menos calor.</string>
+    <string name="ority_jvmai_mode_balanced_desc">Bom para a maioria dos telemóveis.</string>
+    <string name="ority_jvmai_mode_performance_desc">Mais fluidez, usa mais memória.</string>
+    <string name="ority_jvmai_device_code">Código do dispositivo: %1$s</string>
+    <string name="ority_jvmai_global_locked">Definidos e bloqueados pelo AI Auto Custom JVM. Use o respetivo botão de alterar.</string>
 </resources>

@@ -509,7 +509,7 @@
     <string name="ority_joystick_tip_title">เพิ่มจอยสติ๊ก</string>
     <string name="ority_joystick_tip_summary">จอยสติ๊กเป็นจอยสติ๊กสากลที่ใช้ได้ในทุกเลย์เอาต์ควบคุม เปิดที่นี่ แล้วย้ายหรือปรับขนาดจากเมนูในเกม รูปลักษณ์จะตามสไตล์จอยสติ๊กของเลย์เอาต์นี้</string>
     <string name="ority_joystick_tip_enable">เปิดจอยสติ๊ก</string>
-    <string name="ority_jvmai_summary">AI สร้างอาร์กิวเมนต์ JVM สำหรับมือถือเครื่องนี้และเวอร์ชัน “%1$s”</string>
+    <string name="ority_jvmai_summary">AI สร้างอาร์กิวเมนต์ JVM สำหรับมือถือเครื่องนี้ ใช้กับทุกเวอร์ชัน</string>
     <string name="ority_jvmai_no_version">เลือกเวอร์ชันเกมก่อน</string>
     <string name="ority_jvmai_generate">สร้างอาร์กิวเมนต์ JVM</string>
     <string name="ority_jvmai_loading">กำลังเตรียมอาร์กิวเมนต์สำหรับมือถือของคุณ…</string>
@@ -520,8 +520,8 @@
     <string name="ority_jvmai_unavailable">บิลด์นี้ยังใช้ AI Auto Custom JVM ไม่ได้</string>
     <string name="ority_jvmai_failed">ติดต่อ AI ไม่ได้ โควตายังไม่ถูกใช้ (%1$s)</string>
     <string name="ority_jvmai_preview_title">อาร์กิวเมนต์ที่แนะนำ</string>
-    <string name="ority_jvmai_preview_note">ผลลัพธ์นี้ใช้โควตา 90 ชั่วโมงแล้ว ใช้กับเวอร์ชันที่เลือกเท่านั้น</string>
-    <string name="ority_jvmai_heap_note">บันทึกเป็นค่า RAM ของเวอร์ชันนี้</string>
+    <string name="ority_jvmai_preview_note">ใช้โควตา 90 ชั่วโมงแล้ว ใช้กับทุกเวอร์ชันที่ไม่มีอาร์กิวเมนต์ของตัวเอง</string>
+    <string name="ority_jvmai_heap_note">บันทึกเป็นค่า RAM ส่วนกลาง</string>
     <string name="ority_jvmai_reason_default">ปรับให้การจัดการหน่วยความจำลื่นขึ้น</string>
     <string name="ority_jvmai_replaces">จะแทนที่: %1$s</string>
     <string name="ority_jvmai_apply">นำไปใช้</string>
@@ -533,4 +533,13 @@
     <string name="ority_jvmai_restore">คืนค่า JVM จาก AI</string>
     <string name="ority_jvmai_restore_message">อาร์กิวเมนต์ AI ที่เก็บไว้จะแทนที่ของปัจจุบันและถูกล็อกอีกครั้ง</string>
     <string name="ority_jvmai_save_failed">บันทึกการตั้งค่าไม่ได้ ไม่มีอะไรเปลี่ยน</string>
+    <string name="ority_jvmai_mode_title">เลือกโหมด</string>
+    <string name="ority_jvmai_mode_saver">ประหยัด</string>
+    <string name="ority_jvmai_mode_balanced">สมดุล</string>
+    <string name="ority_jvmai_mode_performance">ประสิทธิภาพ</string>
+    <string name="ority_jvmai_mode_saver_desc">ใช้หน่วยความจำน้อย เครื่องร้อนน้อยกว่า</string>
+    <string name="ority_jvmai_mode_balanced_desc">เหมาะกับมือถือส่วนใหญ่</string>
+    <string name="ority_jvmai_mode_performance_desc">ลื่นขึ้น แต่ใช้หน่วยความจำมากขึ้น</string>
+    <string name="ority_jvmai_device_code">รหัสอุปกรณ์: %1$s</string>
+    <string name="ority_jvmai_global_locked">AI Auto Custom JVM ตั้งค่าและล็อกไว้ ใช้ปุ่มเปลี่ยนของมันเพื่อแก้ไข</string>
 </resources>

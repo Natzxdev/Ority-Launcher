@@ -1,7 +1,6 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
- * Modifications Copyright (C) 2026 Natzxdev
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -30,7 +29,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -51,9 +49,6 @@ import com.natzxdev.oritylauncher.game.support.touch_controller.VibrationHandler
 import com.natzxdev.oritylauncher.game.version.installed.GraphicsApi
 import com.natzxdev.oritylauncher.game.version.installed.Version
 import com.natzxdev.oritylauncher.game.version.installed.VersionConfig
-import com.natzxdev.oritylauncher.ority.ai.OrityJvmLock
-import com.natzxdev.oritylauncher.ority.ui.OrityJvmLockedCard
-import com.natzxdev.oritylauncher.ority.ui.OrityJvmRestoreCard
 import com.natzxdev.oritylauncher.setting.AllSettings
 import com.natzxdev.oritylauncher.setting.unit.floatRange
 import com.natzxdev.oritylauncher.setting.unit.getOrMin
@@ -387,40 +382,24 @@ private fun GameConfigs(
             }
         )
 
-        //Ority: AI arguments are locked (read only) until the user unlocks or deletes them
-        key(OrityJvmLock.revision) {
-            if (OrityJvmLock.isLocked(config)) {
-                OrityJvmLockedCard(
-                    modifier = Modifier.fillMaxWidth(),
-                    position = CardPosition.Middle,
-                    config = config
-                )
-            } else {
-                var jvmArgs by remember { mutableStateOf(config.jvmArgs) }
-                TextInputSettingsCard(
-                    modifier = Modifier.fillMaxWidth(),
-                    position = CardPosition.Middle,
-                    value = jvmArgs,
-                    title = stringResource(R.string.settings_game_jvm_args_title),
-                    summary = stringResource(R.string.settings_game_jvm_args_summary),
-                    onValueChange = { value ->
-                        jvmArgs = value
-                        if (config.jvmArgs != value) {
-                            config.jvmArgs = value
-                            config.saveOrShowError(submitError)
-                        }
-                    },
-                    label = {
-                        Text(text = stringResource(R.string.versions_config_follow_global_if_blank))
-                    }
-                )
-                OrityJvmRestoreCard(
-                    modifier = Modifier.fillMaxWidth(),
-                    position = CardPosition.Middle,
-                    config = config
-                )
+        var jvmArgs by remember { mutableStateOf(config.jvmArgs) }
+        TextInputSettingsCard(
+            modifier = Modifier.fillMaxWidth(),
+            position = CardPosition.Middle,
+            value = jvmArgs,
+            title = stringResource(R.string.settings_game_jvm_args_title),
+            summary = stringResource(R.string.settings_game_jvm_args_summary),
+            onValueChange = { value ->
+                jvmArgs = value
+                if (config.jvmArgs != value) {
+                    config.jvmArgs = value
+                    config.saveOrShowError(submitError)
+                }
+            },
+            label = {
+                Text(text = stringResource(R.string.versions_config_follow_global_if_blank))
             }
-        }
+        )
 
         var serverIp by remember { mutableStateOf(config.serverIp) }
         TextInputSettingsCard(
