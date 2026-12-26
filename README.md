@@ -195,6 +195,8 @@ Ority Launcher is free software licensed under the **GNU General Public License 
 See [LICENSE](LICENSE). If you distribute a modified build, you must publish its source under the same license and
 keep the original copyright notices.
 
+Third-party libraries and other licensed components are listed in [LIBRARY.md](LIBRARY.md).
+
 ## Credits
 
 Ority Launcher is based on [ZalithLauncher2Plus](https://github.com/Star1xr/ZalithLauncher2Plus),

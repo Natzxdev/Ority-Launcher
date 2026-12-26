@@ -8,6 +8,7 @@
 - AI Auto Custom JVM: tombol di Pengaturan Game, di bawah Experimental, yang membuat argumen JVM sesuai HP kamu, bisa dipakai sekali tiap 90 jam. Ada pilihan Hemat, Sedang, atau Performa. Hasilnya dikunci supaya tidak terubah tanpa sengaja
 
 ### Diubah
+- Tentang > Pustaka kini mencantumkan jauh lebih banyak komponen yang dipakai launcher
 - Mode Experimental: penalaan kelancaran lebih kuat, dan peluncuran berikutnya lebih aman kalau game dimatikan paksa
 - Menu Editor Kontrol didesain ulang dengan tampilan kaca Ority dan aksen gradien, tetap enak dipakai
 - Dialog daftar tampilan kontrol kini bergaya liquid glass dengan animasi yang ringan dan halus

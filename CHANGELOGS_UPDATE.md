@@ -8,6 +8,7 @@
 - AI Auto Custom JVM: a button in Game Settings, under Experimental, that builds JVM arguments for your phone, usable once every 90 hours. Pick Power saver, Balanced or Performance. The result is locked so it can't be changed by accident
 
 ### Changed
+- About > Libraries now lists many more of the components the launcher uses
 - Experimental Mode: stronger smoothness tuning, with a safer next launch if the game is killed
 - Control Editor menu redesigned with the Ority glass look and a gradient accent, still easy to use
 - The control style list dialog is now liquid glass with a light, smooth animation
