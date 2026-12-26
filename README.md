@@ -73,11 +73,26 @@ When the game crashes, the analyzer shows the likely cause, how to fix it and a 
 - Install the missing or correct mod version
 - Disable a problem mod (moved to `mods_backup`, never deleted)
 - Open the Renderer, Game or Java settings
+- Turn off Experimental Mode, or restart the game
 
-It tries Gemini, then Groq, then several other backups. You can turn it off or use your own API keys in **Settings > Launcher**.
+If one AI service is busy or out of quota, a backup is tried automatically. You can turn the analyzer off or use your own
+API keys in **Settings > Launcher**.
 
 **Privacy:** to analyze a crash, a short digest of it (environment, error lines, end of the log and mod list) is sent
 to the AI provider, through the Ority proxy unless you use your own keys. AI answers can be wrong.
+
+#### AI Auto Custom JVM
+
+**Settings > Game > AI Auto Custom JVM** lets AI build JVM arguments and a RAM size for your phone.
+
+- Pick **Power saver**, **Balanced** or **Performance**, then check the preview before you apply it
+- It applies to every version that has no JVM arguments of its own
+- The result is locked against accidental edits; you can still delete it, edit manually and restore it later
+- One result every 90 hours; a failed or rejected request does not use your quota
+- Only options from a safe list are accepted
+
+**Privacy:** only device and game specs are sent (such as RAM, CPU, GPU, Android, Java, Minecraft version, loader and
+renderer) with an anonymous install code. No account or file paths.
 
 ### Built to stay light
 
