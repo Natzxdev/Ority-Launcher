@@ -1409,4 +1409,7 @@
     <string name="ority_jvmai_mode_performance_desc">Mais fluidez, usa mais memória.</string>
     <string name="ority_jvmai_device_code">Código do aparelho: %1$s</string>
     <string name="ority_jvmai_global_locked">Definidos e bloqueados pelo AI Auto Custom JVM. Use o botão de alterar dele.</string>
+    <string name="settings_tab_experimental">Experimental</string>
+    <string name="settings_experimental_refresh_rate_title">Taxa de atualização máxima</string>
+    <string name="settings_experimental_refresh_rate_summary">Pede ao celular a maior taxa de atualização no launcher e no jogo. O sistema ainda pode limitá-la e gasta mais bateria.</string>
 </resources>

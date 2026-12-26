@@ -542,4 +542,7 @@
     <string name="ority_jvmai_mode_performance_desc">ลื่นขึ้น แต่ใช้หน่วยความจำมากขึ้น</string>
     <string name="ority_jvmai_device_code">รหัสอุปกรณ์: %1$s</string>
     <string name="ority_jvmai_global_locked">AI Auto Custom JVM ตั้งค่าและล็อกไว้ ใช้ปุ่มเปลี่ยนของมันเพื่อแก้ไข</string>
+    <string name="settings_tab_experimental">ทดลอง</string>
+    <string name="settings_experimental_refresh_rate_title">อัตรารีเฟรชสูงสุด</string>
+    <string name="settings_experimental_refresh_rate_summary">ขออัตรารีเฟรชสูงสุดจากโทรศัพท์ทั้งในลอนเชอร์และเกม ระบบยังจำกัดได้ และใช้แบตเตอรี่มากขึ้น</string>
 </resources>

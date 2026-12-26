@@ -1765,4 +1765,7 @@
     <string name="ority_jvmai_mode_performance_desc">Lebih lancar, memori lebih banyak.</string>
     <string name="ority_jvmai_device_code">Kode perangkat: %1$s</string>
     <string name="ority_jvmai_global_locked">Diisi dan dikunci oleh AI Auto Custom JVM. Ubah lewat tombol di kartunya.</string>
+    <string name="settings_tab_experimental">Eksperimental</string>
+    <string name="settings_experimental_refresh_rate_title">Refresh rate maksimal</string>
+    <string name="settings_experimental_refresh_rate_summary">Meminta refresh rate tertinggi ke HP di launcher dan game. Sistem masih bisa membatasinya, dan baterai lebih boros.</string>
 </resources>

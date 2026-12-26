@@ -698,4 +698,7 @@
     <string name="ority_jvmai_mode_performance_desc">إطارات أكثر سلاسة وذاكرة أكثر.</string>
     <string name="ority_jvmai_device_code">رمز الجهاز: %1$s</string>
     <string name="ority_jvmai_global_locked">ضبطها وقفلها AI Auto Custom JVM. استخدم زر التغيير الخاص به للتعديل.</string>
+    <string name="settings_tab_experimental">تجريبي</string>
+    <string name="settings_experimental_refresh_rate_title">أقصى معدل تحديث</string>
+    <string name="settings_experimental_refresh_rate_summary">يطلب من هاتفك أعلى معدل تحديث في المشغّل واللعبة. قد يحدّه النظام، ويستهلك بطارية أكثر.</string>
 </resources>

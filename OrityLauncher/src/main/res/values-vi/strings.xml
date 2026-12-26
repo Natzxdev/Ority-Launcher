@@ -1818,4 +1818,7 @@
     <string name="ority_jvmai_mode_performance_desc">Mượt hơn, tốn bộ nhớ hơn.</string>
     <string name="ority_jvmai_device_code">Mã thiết bị: %1$s</string>
     <string name="ority_jvmai_global_locked">Do AI Auto Custom JVM đặt và khóa. Dùng nút thay đổi của nó để sửa.</string>
+    <string name="settings_tab_experimental">Thử nghiệm</string>
+    <string name="settings_experimental_refresh_rate_title">Tần số quét tối đa</string>
+    <string name="settings_experimental_refresh_rate_summary">Yêu cầu điện thoại dùng tần số quét cao nhất trong trình khởi chạy và trò chơi. Hệ thống vẫn có thể giới hạn, và tốn pin hơn.</string>
 </resources>

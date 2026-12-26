@@ -1405,4 +1405,7 @@
     <string name="ority_jvmai_mode_performance_desc">Плавнее, но расходует больше памяти.</string>
     <string name="ority_jvmai_device_code">Код устройства: %1$s</string>
     <string name="ority_jvmai_global_locked">Заданы и заблокированы AI Auto Custom JVM. Изменить можно его кнопкой.</string>
+    <string name="settings_tab_experimental">Эксперименты</string>
+    <string name="settings_experimental_refresh_rate_title">Максимальная частота обновления</string>
+    <string name="settings_experimental_refresh_rate_summary">Запрашивает у телефона максимальную частоту обновления в лаунчере и игре. Система может её ограничить, расход батареи выше.</string>
 </resources>

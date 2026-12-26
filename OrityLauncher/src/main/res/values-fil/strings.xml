@@ -419,4 +419,7 @@
     <string name="ority_jvmai_mode_performance_desc">Mas smooth, mas maraming memory ang gamit.</string>
     <string name="ority_jvmai_device_code">Code ng device: %1$s</string>
     <string name="ority_jvmai_global_locked">Itinakda at naka-lock ng AI Auto Custom JVM. Gamitin ang pindutang pampalit nito.</string>
+    <string name="settings_tab_experimental">Eksperimental</string>
+    <string name="settings_experimental_refresh_rate_title">Pinakamataas na refresh rate</string>
+    <string name="settings_experimental_refresh_rate_summary">Hinihiling sa telepono ang pinakamataas nitong refresh rate sa launcher at laro. Maaari pa rin itong limitahan ng system, at mas malakas sa baterya.</string>
 </resources>

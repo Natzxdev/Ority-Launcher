@@ -1819,4 +1819,7 @@
     <string name="ority_jvmai_mode_performance_desc">帧数更流畅，占用内存更多。</string>
     <string name="ority_jvmai_device_code">设备代码：%1$s</string>
     <string name="ority_jvmai_global_locked">由 AI Auto Custom JVM 设置并锁定。请用它的更改按钮编辑。</string>
+    <string name="settings_tab_experimental">实验功能</string>
+    <string name="settings_experimental_refresh_rate_title">最高刷新率</string>
+    <string name="settings_experimental_refresh_rate_summary">在启动器和游戏中向手机请求最高刷新率。系统仍可能限制，且更耗电。</string>
 </resources>

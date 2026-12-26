@@ -1,11 +1,12 @@
 # Ority Launcher 1.2.3
 
 ### Added
+- New Experimental tab in Settings: Experimental Mode moved there, plus an option to ask your phone for its highest refresh rate
 - AI Crash Analyzer now has extra backup providers: if one is busy or out of quota, the next one is tried automatically, and cheap fast models are picked for you
 - New default wallpaper (night cherry blossoms) for new installs. Your current wallpaper stays as it is
 - Control Editor: the floating menu button is now the Ority ring
 - Control Editor: the joystick can now be turned on straight from the editor (the old "Can't create a joystick?" dialog has a button to enable it)
-- AI Auto Custom JVM: a button in Game Settings, under Experimental, that builds JVM arguments for your phone, usable once every 90 hours. Pick Power saver, Balanced or Performance. The result is locked so it can't be changed by accident
+- AI Auto Custom JVM: a button in Game Settings that builds JVM arguments for your phone, usable once every 90 hours. Pick Power saver, Balanced or Performance. The result is locked so it can't be changed by accident
 
 ### Changed
 - About > Libraries now lists many more of the components the launcher uses

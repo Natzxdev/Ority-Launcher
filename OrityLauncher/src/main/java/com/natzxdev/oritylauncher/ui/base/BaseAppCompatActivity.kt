@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -23,6 +24,8 @@ import androidx.annotation.CallSuper
 import com.natzxdev.oritylauncher.context.refreshContext
 import com.natzxdev.oritylauncher.game.account.AccountsManager
 import com.natzxdev.oritylauncher.game.path.GamePathManager
+import com.natzxdev.oritylauncher.ority.OrityRefreshRate
+import com.natzxdev.oritylauncher.setting.AllSettings
 import com.natzxdev.oritylauncher.setting.loadAllSettings
 import com.natzxdev.oritylauncher.utils.checkStoragePermissionsForInit
 import dagger.hilt.android.AndroidEntryPoint
@@ -41,6 +44,7 @@ open class BaseAppCompatActivity : FullScreenAppCompatActivity() {
     override fun onResume() {
         super.onResume()
         loadAllSettings(this, true)
+        OrityRefreshRate.apply(this, AllSettings.maxRefreshRate.getValue())
         checkStoragePermissions()
     }
 

@@ -100,6 +100,11 @@ object AllSettings : SettingsRegistry() {
     val sustainedPerformance = boolSetting("sustainedPerformance", false)
 
     /**
+     * Ask the phone for its highest refresh rate (launcher and game)
+     */
+    val maxRefreshRate = boolSetting("maxRefreshRate", false)
+
+    /**
      * 使用系统的 Vulkan 驱动
      */
     val zinkPreferSystemDriver = boolSetting("zinkPreferSystemDriver", false)

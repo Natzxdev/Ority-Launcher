@@ -64,6 +64,7 @@ import com.natzxdev.oritylauncher.ui.screens.content.elements.CategoryItem
 import com.natzxdev.oritylauncher.ui.screens.content.settings.AboutInfoScreen
 import com.natzxdev.oritylauncher.ui.screens.content.settings.ControlManageScreen
 import com.natzxdev.oritylauncher.ui.screens.content.settings.ControlSettingsScreen
+import com.natzxdev.oritylauncher.ui.screens.content.settings.ExperimentalSettingsScreen
 import com.natzxdev.oritylauncher.ui.screens.content.settings.GameSettingsScreen
 import com.natzxdev.oritylauncher.ui.screens.content.settings.GamepadSettingsScreen
 import com.natzxdev.oritylauncher.ui.screens.content.settings.JavaManageScreen
@@ -134,6 +135,7 @@ private val settingItems = listOf(
     CategoryItem(NormalNavKey.Settings.ControlManager, { CategoryIcon(R.drawable.ic_o_layout, R.string.settings_tab_control_manage) }, R.string.settings_tab_control_manage),
     CategoryItem(NormalNavKey.Settings.JavaManager, { CategoryIcon(R.drawable.ic_o_java, R.string.settings_tab_java_manage) }, R.string.settings_tab_java_manage, division = true),
     CategoryItem(NormalNavKey.Settings.Launcher, { CategoryIcon(R.drawable.ic_o_launcher, R.string.settings_tab_launcher) }, R.string.settings_tab_launcher),
+    CategoryItem(NormalNavKey.Settings.Experimental, { CategoryIcon(R.drawable.ic_o_experimental, R.string.settings_tab_experimental) }, R.string.settings_tab_experimental),
     CategoryItem(NormalNavKey.Settings.AboutInfo, { CategoryIcon(R.drawable.ic_o_info, R.string.settings_tab_info_about) }, R.string.settings_tab_info_about, division = true)
 )
 
@@ -257,6 +259,9 @@ private fun NavigationUI(
                             toHomePageEditor = toHomePageEditor,
                             submitError = submitError,
                         )
+                    }
+                    entry<NormalNavKey.Settings.Experimental> {
+                        ExperimentalSettingsScreen(key, settingsScreenKey, mainScreenKey)
                     }
                     entry<NormalNavKey.Settings.JavaManager> {
                         JavaManageScreen(key, settingsScreenKey, mainScreenKey, eventViewModel, submitError)

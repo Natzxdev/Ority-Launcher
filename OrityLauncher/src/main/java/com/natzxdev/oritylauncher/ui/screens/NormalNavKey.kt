@@ -121,6 +121,10 @@ sealed interface NormalNavKey : TitledNavKey {
         @Serializable data object ControlManager : Settings {
             @Contextual override val title: AndroidStringText = androidText(R.string.settings_tab_control_manage)
         }
+        /** Experimental settings */
+        @Serializable data object Experimental : Settings {
+            @Contextual override val title: AndroidStringText = androidText(R.string.settings_tab_experimental)
+        }
         /** 关于屏幕 */
         @Serializable data object AboutInfo : Settings {
             @Contextual override val title: AndroidStringText = androidText(R.string.settings_tab_info_about)

@@ -907,4 +907,7 @@
     <string name="ority_jvmai_mode_performance_desc">더 부드럽지만 메모리를 더 씁니다.</string>
     <string name="ority_jvmai_device_code">기기 코드: %1$s</string>
     <string name="ority_jvmai_global_locked">AI Auto Custom JVM이 설정하고 잠갔습니다. 해당 변경 버튼으로 수정하세요.</string>
+    <string name="settings_tab_experimental">실험실</string>
+    <string name="settings_experimental_refresh_rate_title">최대 주사율</string>
+    <string name="settings_experimental_refresh_rate_summary">런처와 게임에서 휴대폰의 최대 주사율을 요청합니다. 시스템이 제한할 수 있으며 배터리를 더 사용합니다.</string>
 </resources>

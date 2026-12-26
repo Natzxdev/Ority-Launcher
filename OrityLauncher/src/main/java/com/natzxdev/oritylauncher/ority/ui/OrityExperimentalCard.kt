@@ -54,7 +54,7 @@ import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.SwitchSett
 private val CardShape = 20.dp
 
 /**
- * The "Experimental Mode" card of the game settings: a Liquid Glass settings card whose switch (the
+ * The "Experimental Mode" card of the Experimental settings: a Liquid Glass settings card whose switch (the
  * launcher's own gradient switch) follows the gradient the user picked. While ON it gets a thin gradient
  * edge, a soft glow and a small TURBO badge. The disclaimer sits under the switch.
  *

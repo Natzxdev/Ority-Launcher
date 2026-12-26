@@ -1757,4 +1757,7 @@
     <string name="ority_jvmai_mode_performance_desc">Daha akıcı, daha fazla bellek kullanır.</string>
     <string name="ority_jvmai_device_code">Cihaz kodu: %1$s</string>
     <string name="ority_jvmai_global_locked">AI Auto Custom JVM tarafından ayarlanıp kilitlendi. Düzenlemek için onun düğmesini kullanın.</string>
+    <string name="settings_tab_experimental">Deneysel</string>
+    <string name="settings_experimental_refresh_rate_title">En yüksek yenileme hızı</string>
+    <string name="settings_experimental_refresh_rate_summary">Başlatıcıda ve oyunda telefondan en yüksek yenileme hızını ister. Sistem yine de sınırlayabilir ve daha fazla pil harcar.</string>
 </resources>

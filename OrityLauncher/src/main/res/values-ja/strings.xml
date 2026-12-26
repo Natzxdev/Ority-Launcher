@@ -1358,4 +1358,7 @@
     <string name="ority_jvmai_mode_performance_desc">より滑らかですが、メモリを多く使います。</string>
     <string name="ority_jvmai_device_code">端末コード: %1$s</string>
     <string name="ority_jvmai_global_locked">AI Auto Custom JVM が設定してロックしています。編集はそのカードの変更ボタンから行ってください。</string>
+    <string name="settings_tab_experimental">実験的</string>
+    <string name="settings_experimental_refresh_rate_title">最大リフレッシュレート</string>
+    <string name="settings_experimental_refresh_rate_summary">ランチャーとゲームで端末の最大リフレッシュレートを要求します。システムが制限する場合があり、バッテリー消費が増えます。</string>
 </resources>

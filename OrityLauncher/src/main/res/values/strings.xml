@@ -1837,4 +1837,7 @@
     <string name="ority_jvmai_mode_performance_desc">Smoother frames, uses more memory.</string>
     <string name="ority_jvmai_device_code">Device code: %1$s</string>
     <string name="ority_jvmai_global_locked">Set and locked by AI Auto Custom JVM. Use its change button to edit.</string>
+    <string name="settings_tab_experimental">Experimental</string>
+    <string name="settings_experimental_refresh_rate_title">Maximum refresh rate</string>
+    <string name="settings_experimental_refresh_rate_summary">Asks your phone for its highest refresh rate in the launcher and the game. The system can still limit it, and it uses more battery.</string>
 </resources>

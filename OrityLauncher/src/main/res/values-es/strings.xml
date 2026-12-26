@@ -1197,4 +1197,7 @@
     <string name="ority_jvmai_mode_performance_desc">Más fluidez, usa más memoria.</string>
     <string name="ority_jvmai_device_code">Código del dispositivo: %1$s</string>
     <string name="ority_jvmai_global_locked">Fijados y bloqueados por AI Auto Custom JVM. Usa su botón de cambio para editar.</string>
+    <string name="settings_tab_experimental">Experimental</string>
+    <string name="settings_experimental_refresh_rate_title">Frecuencia de actualización máxima</string>
+    <string name="settings_experimental_refresh_rate_summary">Pide al teléfono su frecuencia más alta en el launcher y el juego. El sistema aún puede limitarla y consume más batería.</string>
 </resources>

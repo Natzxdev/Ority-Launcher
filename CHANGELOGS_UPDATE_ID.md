@@ -1,11 +1,12 @@
 # Ority Launcher 1.2.3
 
 ### Ditambahkan
+- Tab Eksperimental baru di Pengaturan: Mode Experimental dipindah ke sana, plus opsi meminta refresh rate tertinggi ke HP kamu
 - AI Crash Analyzer kini punya penyedia cadangan tambahan: kalau satu sibuk atau kuotanya habis, otomatis lanjut ke berikutnya, dan model murah yang cepat dipilihkan otomatis
 - Wallpaper default baru (sakura malam) untuk instalasi baru. Wallpaper kamu yang sekarang tidak berubah
 - Editor Kontrol: tombol menu melayang kini berupa Ority ring
 - Editor Kontrol: joystick kini bisa langsung diaktifkan dari editor (dialog "Tidak bisa membuat joystick?" punya tombol untuk mengaktifkannya)
-- AI Auto Custom JVM: tombol di Pengaturan Game, di bawah Experimental, yang membuat argumen JVM sesuai HP kamu, bisa dipakai sekali tiap 90 jam. Ada pilihan Hemat, Sedang, atau Performa. Hasilnya dikunci supaya tidak terubah tanpa sengaja
+- AI Auto Custom JVM: tombol di Pengaturan Game yang membuat argumen JVM sesuai HP kamu, bisa dipakai sekali tiap 90 jam. Ada pilihan Hemat, Sedang, atau Performa. Hasilnya dikunci supaya tidak terubah tanpa sengaja
 
 ### Diubah
 - Tentang > Pustaka kini mencantumkan jauh lebih banyak komponen yang dipakai launcher
