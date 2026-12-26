@@ -20,6 +20,8 @@
 package com.natzxdev.oritylauncher.ui.theme
 
 import android.os.Build
+import com.natzxdev.oritylauncher.ority.theme.OrityGradient
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MotionScheme
@@ -603,6 +605,21 @@ private fun customDark(
     )
 }
 
+/**
+ * Labels and chips use the tertiary colors. They follow the first color of the Ority gradient in every color theme,
+ * with whichever text color (dark navy or white) stays readable on it.
+ */
+private fun ColorScheme.withGradientAccent(gradient: OrityGradient): ColorScheme {
+    val accent = gradient.primary
+    val onAccent = if (accent.luminance() > 0.2f) gradient.onGradient else Color.White
+    return copy(
+        tertiary = accent,
+        onTertiary = onAccent,
+        tertiaryContainer = accent,
+        onTertiaryContainer = onAccent
+    )
+}
+
 @Composable
 fun OrityLauncherTheme(
     darkTheme: Boolean = isLauncherInDarkTheme(),
@@ -673,15 +690,19 @@ fun OrityLauncherTheme(
         }
     }
 
-    var currentDarkTheme by remember { mutableStateOf(darkTheme) }
-    var currentDisplayScheme by remember { mutableStateOf(targetColorScheme) }
+    val accentedColorScheme = remember(targetColorScheme, orityGradient) {
+        targetColorScheme.withGradientAccent(orityGradient)
+    }
 
-    LaunchedEffect(darkTheme, targetColorScheme) {
+    var currentDarkTheme by remember { mutableStateOf(darkTheme) }
+    var currentDisplayScheme by remember { mutableStateOf(accentedColorScheme) }
+
+    LaunchedEffect(darkTheme, accentedColorScheme) {
         if (darkTheme != currentDarkTheme) {
             context.activeMaskView(
                 maskComplete = {
                     currentDarkTheme = darkTheme
-                    currentDisplayScheme = targetColorScheme
+                    currentDisplayScheme = accentedColorScheme
                 },
                 maskAnimFinish = {
 
@@ -689,7 +710,7 @@ fun OrityLauncherTheme(
             )
         } else {
             currentDarkTheme = darkTheme
-            currentDisplayScheme = targetColorScheme
+            currentDisplayScheme = accentedColorScheme
         }
     }
 
