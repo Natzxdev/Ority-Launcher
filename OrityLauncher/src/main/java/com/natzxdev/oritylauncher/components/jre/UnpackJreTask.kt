@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -64,6 +65,9 @@ class UnpackJreTask(
                 //未安装该环境
                 installedRuntimeVersion == null -> InstallableItem.State.NOT_STARTED
                 launcherRuntimeVersion != installedRuntimeVersion -> InstallableItem.State.PENDING
+                //the version file alone is not proof: without a readable "release" file the runtime
+                //cannot start anything ("arch is null"), so unpack it again
+                RuntimesManager.forceReload(jre.jreName).versionString == null -> InstallableItem.State.PENDING
                 else -> InstallableItem.State.FINISHED
             }
         }.onFailure { e ->
