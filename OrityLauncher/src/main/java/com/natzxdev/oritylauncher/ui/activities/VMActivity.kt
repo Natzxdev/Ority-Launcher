@@ -67,7 +67,6 @@ import com.natzxdev.oritylauncher.R
 import com.natzxdev.oritylauncher.bridge.CURSOR_DISABLED
 import com.natzxdev.oritylauncher.bridge.LoggerBridge
 import com.natzxdev.oritylauncher.ority.perf.OrityMemory
-import com.natzxdev.oritylauncher.ority.perf.OrityThreads
 import com.natzxdev.oritylauncher.ority.perf.OrityUiSuspend
 import com.natzxdev.oritylauncher.bridge.ZLBridge
 import com.natzxdev.oritylauncher.bridge.ZLBridgeStates
@@ -359,7 +358,6 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
         //Ority: free UI image memory and pause launcher UI work while the game runs (both fail-silent)
         OrityMemory.releaseUiBitmaps(this)
         OrityUiSuspend.enter()
-        OrityThreads.boostInput()
         //加载渲染器
         Renderers.init()
         //加载插件
@@ -597,7 +595,6 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
 
     override fun onDestroy() {
         OrityUiSuspend.leave()
-        OrityThreads.restoreInput()
         GameSurfaceRegistry.unregister()
         stopAllService()
         withHandler { onDestroy() }

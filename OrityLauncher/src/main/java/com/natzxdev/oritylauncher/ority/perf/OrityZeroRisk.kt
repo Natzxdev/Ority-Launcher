@@ -59,23 +59,8 @@ import java.util.concurrent.atomic.AtomicBoolean
 // -------------------------------------------------------------------------------------------------
 
 object OrityThreads {
-    @Volatile private var savedInputPriority: Int? = null
-
     private fun set(priority: Int) {
         try { Process.setThreadPriority(priority) } catch (_: Throwable) { /* not allowed on this device: ignore */ }
-    }
-
-    private fun current(): Int = try { Process.getThreadPriority(Process.myTid()) } catch (_: Throwable) { Process.THREAD_PRIORITY_DEFAULT }
-
-    /** Touch / input thread: the most urgent priority a normal app may ask for. Call [restoreInput] when done. */
-    fun boostInput() {
-        if (savedInputPriority == null) savedInputPriority = current()
-        set(Process.THREAD_PRIORITY_URGENT_DISPLAY)
-    }
-
-    fun restoreInput() {
-        savedInputPriority?.let { set(it) }
-        savedInputPriority = null
     }
 
     /** Runs [block] at [priority] on the calling thread and puts the old priority back afterwards. */
@@ -339,6 +324,8 @@ object OrityJvmArgs {
         "--limit-modules", "-jar", "-m", "--module"
     )
     private val SIZE_OPTIONS = listOf("-Xmx", "-Xms", "-Xss", "-Xmn")
+    /** -XX options that may appear several times with different values: only exact copies are dropped. */
+    private val REPEATABLE_XX = listOf("CompileCommand", "CompileOnly", "OnError", "OnOutOfMemoryError")
 
     /** Key that identifies "the same setting"; the last one wins. Null = keep as it is. */
     private fun keyOf(arg: String): String? = when {
@@ -346,6 +333,7 @@ object OrityJvmArgs {
         arg.startsWith("-Xshare:") -> "-Xshare"
         arg.startsWith("-Xverify") -> "-Xverify"
         arg.startsWith("-D") -> "-D" + arg.substring(2).substringBefore('=')
+        REPEATABLE_XX.any { arg.startsWith("-XX:$it=") } -> arg
         arg.startsWith("-XX:+") || arg.startsWith("-XX:-") -> "-XX:" + arg.substring(5)
         arg.startsWith("-XX:") -> "-XX:" + arg.substring(4).substringBefore('=').substringBefore(':')
         arg.startsWith("-") -> arg //anything else: only exact copies are dropped
