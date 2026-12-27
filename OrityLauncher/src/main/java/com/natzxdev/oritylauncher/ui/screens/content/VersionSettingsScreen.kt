@@ -18,28 +18,19 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content
 
+import com.natzxdev.oritylauncher.ority.ui.OrityCategoryBar
 import android.content.Context
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import com.natzxdev.oritylauncher.ority.ui.Button
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -51,7 +42,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
@@ -236,7 +226,7 @@ fun VersionSettingsScreen(
         screenKey = key,
         currentKey = backScreenViewModel.mainScreen.currentKey
     ) { isVisible ->
-        Row(modifier = Modifier.fillMaxSize()) {
+        Column(modifier = Modifier.fillMaxSize()) {
             val loaderInfo = remember(key) {
                 key.version.getVersionInfo()?.loaderInfo
             }
@@ -247,11 +237,15 @@ fun VersionSettingsScreen(
                 versionsScreenKey = key.currentKey,
                 canUpdateLoader = loaderInfo == null || loaderInfo.loader.autoDownloadable,
                 isUpdateLoader = loaderInfo != null && loaderInfo.loader.autoDownloadable,
-                modifier = Modifier.fillMaxHeight()
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 12.dp, end = 12.dp, bottom = 8.dp)
             )
 
             NavigationUI(
-                modifier = Modifier.fillMaxHeight(),
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
                 key = key,
                 viewModel = viewModel,
                 backScreenViewModel = backScreenViewModel,
@@ -290,78 +284,30 @@ private fun TabMenu(
     isUpdateLoader: Boolean,
     modifier: Modifier = Modifier
 ) {
-    val xOffset by swapAnimateDpAsState(
+    val yOffset by swapAnimateDpAsState(
         targetValue = (-40).dp,
-        swapIn = isVisible,
-        isHorizontal = true
+        swapIn = isVisible
     )
 
-    val scrollState = rememberScrollState()
-    Column(
-        modifier = modifier
-            .fadeEdge(scrollState)
-            .width(IntrinsicSize.Min)
-            .padding(start = 8.dp)
-            .offset { IntOffset(x = xOffset.roundToPx(), y = 0) }
-            .verticalScroll(scrollState),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Spacer(modifier = Modifier.height(12.dp))
-        settingItems.forEach { item ->
-            if (item.key == NormalNavKey.Versions.UpdateLoader && !canUpdateLoader) {
-                //不支持自动更新安装，不放置“更新加载器/安装加载器”入口
-                return@forEach
+    //without automatic install support there is no "update / install loader" entry
+    val items = if (canUpdateLoader) settingItems
+    else settingItems.filter { it.key != NormalNavKey.Versions.UpdateLoader }
+    val loaderTitle = if (isUpdateLoader) R.string.versions_update_loader else R.string.versions_install_loader
+
+    OrityCategoryBar(
+        items = items,
+        selectedIndex = items.indexOfFirst { it.key === versionsScreenKey },
+        onSelect = { item ->
+            if (item.key == NormalNavKey.Versions.UpdateLoader) {
+                NormalNavKey.Versions.UpdateLoader.title = androidText(loaderTitle)
             }
-
-            if (item.division) {
-                HorizontalDivider(
-                    modifier = Modifier
-                        .padding(vertical = 12.dp)
-                        .fillMaxWidth(0.4f)
-                        .alpha(0.4f),
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-            }
-
-            NavigationRailItem(
-                selected = versionsScreenKey === item.key,
-                onClick = {
-                    if (item.key == NormalNavKey.Versions.UpdateLoader) {
-                        if (isUpdateLoader) {
-                            NormalNavKey.Versions.UpdateLoader.title = androidText(R.string.versions_update_loader)
-                        } else {
-                            NormalNavKey.Versions.UpdateLoader.title = androidText(R.string.versions_install_loader)
-                        }
-                    }
-                    backStack.navigateOnce(item.key)
-                },
-                icon = {
-                    item.icon()
-                },
-                label = {
-                    val text = if (item.key == NormalNavKey.Versions.UpdateLoader) {
-                        if (isUpdateLoader) {
-                            NormalNavKey.Versions.UpdateLoader.title = androidText(R.string.versions_update_loader)
-                            stringResource(item.textRes)
-                        } else {
-                            NormalNavKey.Versions.UpdateLoader.title = androidText(R.string.versions_install_loader)
-                            stringResource(R.string.versions_install_loader)
-                        }
-                    } else {
-                        stringResource(item.textRes)
-                    }
-                    Text(
-                        modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
-                        text = text,
-                        maxLines = 1,
-                        style = MaterialTheme.typography.labelMedium
-                    )
-                }
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-        }
-    }
+            backStack.navigateOnce(item.key)
+        },
+        label = { item ->
+            stringResource(if (item.key == NormalNavKey.Versions.UpdateLoader) loaderTitle else item.textRes)
+        },
+        modifier = modifier.offset { IntOffset(x = 0, y = yOffset.roundToPx()) }
+    )
 }
 
 @Composable

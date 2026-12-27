@@ -94,20 +94,11 @@ fun MultiplayerScreen(
             delayIncrement = 0 //同时进行
         ) { scope ->
             AnimatedItem(scope) { xOffset ->
-                TutorialMenu(
-                    modifier = Modifier
-                        .weight(0.5f)
-                        .offset { IntOffset(x = -xOffset.roundToPx(), y = 0) }
-                        .padding(start = 12.dp)
-                )
-            }
-
-            AnimatedItem(scope) { xOffset ->
                 MainMenu(
                     modifier = Modifier
-                        .weight(0.5f)
-                        .offset { IntOffset(x = xOffset.roundToPx(), y = 0) }
-                        .padding(end = 12.dp),
+                        .weight(0.58f)
+                        .offset { IntOffset(x = -xOffset.roundToPx(), y = 0) }
+                        .padding(start = 12.dp),
                     eventViewModel = eventViewModel,
                     onShareLogs = {
                         val logFile = PathManager.FILE_TERRACOTTA_LOG
@@ -117,6 +108,15 @@ fun MultiplayerScreen(
                             eventViewModel.sendToast(androidText(R.string.terracotta_export_log_share_null))
                         }
                     }
+                )
+            }
+
+            AnimatedItem(scope) { xOffset ->
+                TutorialMenu(
+                    modifier = Modifier
+                        .weight(0.42f)
+                        .offset { IntOffset(x = xOffset.roundToPx(), y = 0) }
+                        .padding(end = 12.dp)
                 )
             }
         }
