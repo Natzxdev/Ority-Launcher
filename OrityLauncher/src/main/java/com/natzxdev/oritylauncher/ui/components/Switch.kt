@@ -20,24 +20,40 @@
 package com.natzxdev.oritylauncher.ui.components
 
 import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentSize
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SwitchColors
 import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.natzxdev.oritylauncher.R
 import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
-import com.natzxdev.oritylauncher.ority.ui.Switch
 
+private val TrackShape = RoundedCornerShape(9.dp)
+private val ThumbShape = RoundedCornerShape(6.dp)
+
+/** Same look, size and motion as the stock switch, only squarer. */
 @Composable
 fun DefaultSwitch(
     checked: Boolean,
@@ -47,18 +63,60 @@ fun DefaultSwitch(
     colors: SwitchColors = SwitchDefaults.colors(),
     interactionSource: MutableInteractionSource? = null
 ) {
-    Switch(
-        checked = checked,
-        onCheckedChange = onCheckedChange,
-        modifier = modifier,
-        enabled = enabled,
-        thumbContent = {
-            val rotation by animateFloatAsState(
-                if (checked) 0.0f else -(180.0f)
+    val source = interactionSource ?: remember { MutableInteractionSource() }
+    val pressed by source.collectIsPressedAsState()
+
+    val trackColor = when {
+        enabled && checked -> colors.checkedTrackColor
+        enabled -> colors.uncheckedTrackColor
+        checked -> colors.disabledCheckedTrackColor
+        else -> colors.disabledUncheckedTrackColor
+    }
+    val borderColor = when {
+        enabled && checked -> colors.checkedBorderColor
+        enabled -> colors.uncheckedBorderColor
+        checked -> colors.disabledCheckedBorderColor
+        else -> colors.disabledUncheckedBorderColor
+    }
+    val thumbColor = when {
+        enabled && checked -> colors.checkedThumbColor
+        enabled -> colors.uncheckedThumbColor
+        checked -> colors.disabledCheckedThumbColor
+        else -> colors.disabledUncheckedThumbColor
+    }
+
+    val thumbSize by animateDpAsState(if (pressed) 28.dp else 24.dp, label = "switch_size")
+    val center by animateDpAsState(if (checked) 36.dp else 16.dp, label = "switch_position")
+    val rotation by animateFloatAsState(if (checked) 0f else -180f, label = "switch_rotation")
+
+    Box(
+        modifier = modifier
+            .minimumInteractiveComponentSize()
+            .toggleable(
+                value = checked,
+                enabled = enabled,
+                role = Role.Switch,
+                interactionSource = source,
+                indication = null,
+                onValueChange = onCheckedChange
             )
+            .wrapContentSize(Alignment.Center)
+            .size(width = 52.dp, height = 32.dp)
+            .background(trackColor, TrackShape)
+            .border(2.dp, borderColor, TrackShape),
+        contentAlignment = Alignment.CenterStart
+    ) {
+        Box(
+            modifier = Modifier
+                .offset { IntOffset((center - thumbSize / 2).roundToPx(), 0) }
+                .size(thumbSize)
+                .background(thumbColor, ThumbShape),
+            contentAlignment = Alignment.Center
+        ) {
             Crossfade(
                 modifier = Modifier.graphicsLayer { rotationZ = rotation },
-                targetState = checked
+                targetState = checked,
+                label = "switch_icon"
             ) {
                 Icon(
                     modifier = Modifier.size(16.dp),
@@ -70,8 +128,6 @@ fun DefaultSwitch(
                     else MaterialTheme.colorScheme.surfaceContainerHighest
                 )
             }
-        },
-        colors = colors,
-        interactionSource = interactionSource
-    )
+        }
+    }
 }
