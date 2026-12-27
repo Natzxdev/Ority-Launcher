@@ -20,6 +20,22 @@
 package com.natzxdev.oritylauncher.ui.screens.content.settings.layouts
 
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Text
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.res.painterResource
+import com.natzxdev.oritylauncher.R
+import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -40,11 +56,13 @@ import androidx.compose.ui.unit.sp
 import com.natzxdev.oritylauncher.setting.unit.IntSettingUnit
 import com.natzxdev.oritylauncher.setting.unit.NullableIntSettingUnit
 import com.natzxdev.oritylauncher.setting.unit.min
-import com.natzxdev.oritylauncher.ui.components.SimpleTextSlider
+import com.natzxdev.oritylauncher.ui.components.IndicatorSlider
+import com.natzxdev.oritylauncher.ui.components.OrityGradientTrack
 import com.natzxdev.oritylauncher.ui.components.SliderValueEditDialog
 import com.natzxdev.oritylauncher.ui.components.TitleAndSummary
 import com.natzxdev.oritylauncher.ui.screens.content.elements.DisabledAlpha
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun IntSliderSettingsCard(
     value: Int,
@@ -81,32 +99,89 @@ fun IntSliderSettingsCard(
                 .padding(horizontal = 16.dp, vertical = 13.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            Column(
-                modifier = Modifier.alpha(alpha = if (enabled) 1f else DisabledAlpha)
+            val gradient = LocalOrityGradient.current
+
+            fun change(newValue: Float, finished: Boolean) {
+                onValueChange(newValue.toInt())
+                if (finished) onValueChangeFinished()
+            }
+
+            LaunchedEffect(Unit) {
+                //a stored value outside the range is pulled back into it
+                val current = value.toFloat()
+                if (current !in valueRange) change(current.coerceIn(valueRange), true)
+            }
+
+            //title and summary on the left, the value (tap to type it) on the right
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .alpha(alpha = if (enabled) 1f else DisabledAlpha),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 TitleAndSummary(
+                    modifier = Modifier.weight(1f),
                     title = title,
                     summary = summary,
                     titleStyle = titleStyle,
                     summaryStyle = summaryStyle
                 )
+                Text(
+                    modifier = Modifier
+                        .clip(MaterialTheme.shapes.medium)
+                        .background(gradient.horizontal())
+                        .clickable(enabled = enabled) { showValueEditDialog = true }
+                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                    text = value.toString() + (suffix ?: ""),
+                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
+                    color = gradient.onGradient,
+                    maxLines = 1
+                )
             }
-            SimpleTextSlider(
-                modifier = Modifier.fillMaxWidth(),
-                value = value.toFloat(),
-                shorter = shorter,
-                enabled = enabled,
-                onValueChange = { onValueChange(it.toInt()) },
-                onValueChangeFinished = { onValueChangeFinished() },
-                onTextClick = { showValueEditDialog = true },
-                toInt = true,
-                valueRange = valueRange,
-                steps = steps,
-                suffix = suffix,
-                fineTuningControl = fineTuningControl,
-                fineTuningStep = 1f,
-                appendContent = appendContent
-            )
+
+            //the slider, with the fine tuning buttons at its two ends
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                if (fineTuningControl) {
+                    FineTuningButton(R.drawable.ic_arrow_left_rounded, enabled) {
+                        change((value - 1f).coerceAtLeast(valueRange.start), true)
+                    }
+                }
+                if (shorter) {
+                    IndicatorSlider(
+                        modifier = Modifier.weight(1f),
+                        value = value.toFloat(),
+                        enabled = enabled,
+                        onValueChange = { change(it, false) },
+                        onValueChangeFinished = onValueChangeFinished,
+                        valueRange = valueRange,
+                        steps = steps
+                    )
+                } else {
+                    Slider(
+                        modifier = Modifier.weight(1f),
+                        value = value.toFloat(),
+                        enabled = enabled,
+                        onValueChange = { change(it, false) },
+                        onValueChangeFinished = onValueChangeFinished,
+                        valueRange = valueRange,
+                        steps = steps,
+                        track = { OrityGradientTrack(it, enabled) }
+                    )
+                }
+                if (fineTuningControl) {
+                    FineTuningButton(R.drawable.ic_arrow_right_rounded, enabled) {
+                        change((value + 1f).coerceAtMost(valueRange.endInclusive), true)
+                    }
+                }
+                appendContent()
+            }
             previewContent()
         }
 
@@ -121,6 +196,30 @@ fun IntSliderSettingsCard(
                 intCheck = true
             )
         }
+    }
+}
+
+@Composable
+private fun FineTuningButton(
+    icon: Int,
+    enabled: Boolean,
+    onClick: () -> Unit
+) {
+    val gradient = LocalOrityGradient.current
+    IconButton(
+        modifier = Modifier
+            .alpha(alpha = if (enabled) 1f else DisabledAlpha)
+            .size(32.dp)
+            .clip(MaterialTheme.shapes.medium)
+            .background(Brush.linearGradient(gradient.colors.map { it.copy(alpha = 0.2f) })),
+        enabled = enabled,
+        onClick = onClick
+    ) {
+        Icon(
+            painter = painterResource(icon),
+            contentDescription = null,
+            tint = gradient.primary
+        )
     }
 }
 

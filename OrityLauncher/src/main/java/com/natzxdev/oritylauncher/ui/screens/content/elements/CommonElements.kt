@@ -19,6 +19,11 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.elements
 
+import androidx.compose.foundation.Canvas
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
+import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 import android.net.Uri
 import androidx.activity.compose.ManagedActivityResultLauncher
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -453,11 +458,7 @@ fun MemoryPreview(
     modifier: Modifier = Modifier,
     delay: Long = 1000,
     preview: Double? = null,
-    mainColor: Color = MaterialTheme.colorScheme.primary,
-    backgroundColor: Color = MaterialTheme.colorScheme.surfaceVariant,
     textStyle: TextStyle = MaterialTheme.typography.labelMedium,
-    textColorOnMemory: Color = MaterialTheme.colorScheme.onPrimary,
-    textColorOnBackground: Color = MaterialTheme.colorScheme.onSurface,
     usedText: @Composable (usedMemory: Double, totalMemory: Double) -> String,
     previewText: (@Composable (preview: Double) -> String)? = null
 ) {
@@ -489,113 +490,61 @@ fun MemoryPreview(
         } else 0f
     }
 
-    //内存进度条直观展示
-    Box(
-        modifier = modifier
-            .height(IntrinsicSize.Min)
-            .clip(RoundedCornerShape(12.dp))
-            .background(backgroundColor)
+    //thin bar (used, then what will be allocated) with a legend under it
+    val gradient = LocalOrityGradient.current
+    val trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f)
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        val usedText = usedText(usedMemory, totalMemory)
-
-        @Composable
-        fun UsedMemoryText(
-            modifier: Modifier = Modifier,
-            textColor: Color = textColorOnMemory,
-            marquee: Boolean = true
+        Canvas(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(8.dp)
+                .clip(RoundedCornerShape(50))
         ) {
-            if (marquee) {
-                MarqueeText(
-                    modifier = modifier,
-                    text = usedText,
-                    style = textStyle,
-                    color = textColor
-                )
-            } else {
+            val used = size.width * usedRatio.coerceIn(0f, 1f)
+            val allocated = (size.width - used) * previewRatio.coerceIn(0f, 1f)
+            val brush = Brush.horizontalGradient(gradient.colors, startX = 0f, endX = size.width)
+            drawRect(color = trackColor)
+            drawRect(brush = brush, size = Size(used, size.height), alpha = 0.4f)
+            drawRect(brush = brush, topLeft = Offset(used, 0f), size = Size(allocated, size.height))
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            MemoryLegendDot(gradient.colors.first().copy(alpha = 0.4f))
+            MarqueeText(
+                modifier = Modifier.weight(1f),
+                text = usedText(usedMemory, totalMemory),
+                style = textStyle,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+            val allocationText = preview?.let { previewText?.invoke(it) }
+            if (allocationText != null) {
+                MemoryLegendDot(gradient.primary)
                 Text(
-                    modifier = modifier,
-                    text = usedText,
+                    text = allocationText,
                     style = textStyle,
-                    color = textColor,
-                    softWrap = false,
+                    color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1
                 )
             }
         }
-
-        if (preview == null) {
-            UsedMemoryText(
-                modifier = Modifier.padding(horizontal = 8.dp),
-                textColor = textColorOnBackground,
-                marquee = false,
-            )
-        }
-
-        Row(modifier = Modifier.fillMaxWidth()) {
-            //已使用内存部分
-            if (usedRatio > 0) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxHeight()
-                        .fillMaxWidth(usedRatio)
-                        .clip(
-                            RoundedCornerShape(
-                                topStart = 12.dp,
-                                bottomStart = 12.dp,
-                                topEnd = if (usedRatio == 1f) 12.dp else 0.dp,
-                                bottomEnd = if (usedRatio == 1f) 12.dp else 0.dp
-                            )
-                        )
-                        .background(mainColor),
-                    contentAlignment = Alignment.CenterStart
-                ) {
-                    if (preview != null) {
-                        UsedMemoryText(
-                            modifier = Modifier.padding(horizontal = 8.dp)
-                        )
-                    } else {
-                        UsedMemoryText(
-                            modifier = Modifier
-                                .width(IntrinsicSize.Max)
-                                .padding(start = 8.dp),
-                            textColor = textColorOnMemory,
-                            marquee = false,
-                        )
-                    }
-                }
-            }
-
-            Row(modifier = Modifier.weight(1f)) {
-                //预览内存部分
-                if (preview != null && previewRatio > 0f) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxHeight()
-                            .fillMaxWidth(previewRatio)
-                            .clip(
-                                RoundedCornerShape(
-                                    topStart = if (usedRatio == 0f) 12.dp else 0.dp,
-                                    bottomStart = if (usedRatio == 0f) 12.dp else 0.dp,
-                                    topEnd = if (previewRatio == 1f) 12.dp else 0.dp,
-                                    bottomEnd = if (previewRatio == 1f) 12.dp else 0.dp
-                                )
-                            )
-                            .background(mainColor.copy(alpha = 0.5f)),
-                        contentAlignment = Alignment.CenterStart
-                    ) {
-                        previewText?.invoke(preview)?.let { text ->
-                            MarqueeText(
-                                modifier = Modifier.padding(horizontal = 8.dp),
-                                text = text,
-                                style = textStyle,
-                                color = textColorOnMemory
-                            )
-                        }
-                    }
-                }
-            }
-        }
     }
+}
+
+@Composable
+private fun MemoryLegendDot(color: Color) {
+    Box(
+        modifier = Modifier
+            .size(8.dp)
+            .clip(RoundedCornerShape(50))
+            .background(color)
+    )
 }
 
 private suspend fun infinityCancellableBlock(

@@ -29,20 +29,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import com.natzxdev.oritylauncher.R
-import com.natzxdev.oritylauncher.setting.AllSettings
 import com.natzxdev.oritylauncher.ui.base.BaseScreen
-import com.natzxdev.oritylauncher.ui.components.WarningCard
 import com.natzxdev.oritylauncher.ui.screens.NestedNavKey
 import com.natzxdev.oritylauncher.ui.screens.NormalNavKey
 import com.natzxdev.oritylauncher.ui.screens.TitledNavKey
@@ -164,17 +160,6 @@ private fun NavigationUI(
     }
 
     Column(modifier = modifier) {
-        if (AllSettings.showSettingsTip.state) {
-            WarningCard(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(12.dp),
-                title = stringResource(R.string.generic_info),
-                text = { Text(stringResource(R.string.settings_tip_import_export)) },
-                onDismiss = { AllSettings.showSettingsTip.save(false) }
-            )
-        }
-
         if (backStack.isNotEmpty()) {
             NavDisplay(
                 backStack = backStack,
