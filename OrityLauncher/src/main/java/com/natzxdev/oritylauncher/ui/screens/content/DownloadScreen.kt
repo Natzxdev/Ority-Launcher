@@ -19,40 +19,20 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.draw.clip
-import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
-import com.natzxdev.oritylauncher.ority.ui.orityPill
-import androidx.compose.foundation.basicMarquee
+import com.natzxdev.oritylauncher.ority.ui.OrityCategoryBar
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -62,7 +42,6 @@ import androidx.navigation3.ui.NavDisplay
 import com.natzxdev.oritylauncher.R
 import com.natzxdev.oritylauncher.game.download.assets.platform.PlatformClasses
 import com.natzxdev.oritylauncher.ui.base.BaseScreen
-import com.natzxdev.oritylauncher.ui.components.fadeEdge
 import com.natzxdev.oritylauncher.ui.screens.NestedNavKey
 import com.natzxdev.oritylauncher.ui.screens.NormalNavKey
 import com.natzxdev.oritylauncher.ui.screens.TitledNavKey
@@ -109,9 +88,11 @@ fun DownloadScreen(
         currentKey = backScreenViewModel.mainScreen.currentKey,
         useClassEquality = true
     ) { isVisible: Boolean ->
-        Row(modifier = Modifier.fillMaxSize()) {
+        Column(modifier = Modifier.fillMaxSize()) {
             TabMenu(
-                modifier = Modifier.fillMaxHeight(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(start = 12.dp, end = 12.dp, bottom = 8.dp),
                 isVisible = isVisible,
                 backStack = key.backStack,
                 backScreenViewModel = backScreenViewModel,
@@ -123,7 +104,9 @@ fun DownloadScreen(
                 eventViewModel = eventViewModel,
                 modpackImportViewModel = modpackImportViewModel,
                 submitError = submitError,
-                modifier = Modifier.fillMaxHeight()
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
             )
         }
     }
@@ -146,66 +129,18 @@ private fun TabMenu(
         CategoryItem(NormalNavKey.SearchId, { CategoryIcon(R.drawable.ic_o_id, R.string.download_category_by_id) }, R.string.download_category_by_id, division = true),
     )
 
-    val xOffset by swapAnimateDpAsState(
+    val yOffset by swapAnimateDpAsState(
         targetValue = (-40).dp,
-        swapIn = isVisible,
-        isHorizontal = true
+        swapIn = isVisible
     )
 
-    val scrollState = rememberScrollState()
-    val gradient = LocalOrityGradient.current
-    Column(
-        modifier = modifier
-            .fadeEdge(scrollState)
-            .width(IntrinsicSize.Max)
-            .padding(start = 8.dp)
-            .offset { IntOffset(x = xOffset.roundToPx(), y = 0) }
-            .verticalScroll(scrollState),
-        horizontalAlignment = Alignment.Start
-    ) {
-        Spacer(modifier = Modifier.height(12.dp))
-        downloadsList.forEach { item ->
-            if (item.division) {
-                HorizontalDivider(
-                    modifier = Modifier
-                        .padding(vertical = 12.dp)
-                        .fillMaxWidth(0.4f)
-                        .alpha(0.4f),
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-            }
-
-            val selected = backScreenViewModel.downloadScreen.currentKey == item.key
-            val tint = if (selected) gradient.onGradient else MaterialTheme.colorScheme.onSurface
-            val pillShape = RoundedCornerShape(16.dp)
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(pillShape)
-                    .then(
-                        if (selected) Modifier.background(gradient.horizontal(), pillShape)
-                        else Modifier.orityPill(pillShape)
-                    )
-                    .clickable { backStack.navigateOnce(item.key) }
-                    .padding(horizontal = 14.dp, vertical = 11.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                CompositionLocalProvider(LocalContentColor provides tint) {
-                    item.icon()
-                    Text(
-                        modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
-                        text = stringResource(item.textRes),
-                        maxLines = 1,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = tint
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-        }
-    }
+    val currentKey = backScreenViewModel.downloadScreen.currentKey
+    OrityCategoryBar(
+        items = downloadsList,
+        selectedIndex = downloadsList.indexOfFirst { it.key == currentKey },
+        onSelect = { backStack.navigateOnce(it.key) },
+        modifier = modifier.offset { IntOffset(x = 0, y = yOffset.roundToPx()) }
+    )
 }
 
 @Composable

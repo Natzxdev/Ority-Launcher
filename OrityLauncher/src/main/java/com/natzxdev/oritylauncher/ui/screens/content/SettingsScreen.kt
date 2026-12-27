@@ -19,22 +19,9 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content
 
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.text.font.FontWeight
-import com.natzxdev.oritylauncher.ority.ui.orityPill
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.draw.clip
-import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
+import com.natzxdev.oritylauncher.ority.ui.OrityCategoryBar
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -145,54 +132,17 @@ private fun SettingsTopBar(
     settingsScreenKey: TitledNavKey?,
     navigateTo: (TitledNavKey) -> Unit
 ) {
-    val gradient = LocalOrityGradient.current
-    val pillShape = CircleShape
-    val listState = rememberLazyListState()
     val selectedIndex = settingItems.indexOfFirst { it.key == settingsScreenKey }.let { index ->
         //the Turnip driver page is opened from Renderer, so keep Renderer marked
         if (index < 0 && settingsScreenKey is NormalNavKey.Settings.TurnipDrivers) settingItems.indexOfFirst { it.key == NormalNavKey.Settings.Renderer } else index
     }
 
-    //keep the open category in view when the bar is scrolled
-    LaunchedEffect(selectedIndex) {
-        if (selectedIndex >= 0) listState.animateScrollToItem(selectedIndex)
-    }
-
-    LazyRow(
-        modifier = modifier,
-        state = listState,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        itemsIndexed(settingItems) { index, item ->
-            val selected = index == selectedIndex
-            val tint = if (selected) gradient.onGradient else MaterialTheme.colorScheme.onSurface
-            Row(
-                modifier = Modifier
-                    .height(38.dp)
-                    .clip(pillShape)
-                    .then(
-                        if (selected) Modifier.background(gradient.horizontal(), pillShape)
-                        else Modifier.orityPill(pillShape)
-                    )
-                    .clickable { navigateTo(item.key) }
-                    .padding(horizontal = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                CompositionLocalProvider(LocalContentColor provides tint) {
-                    item.icon()
-                    Text(
-                        text = stringResource(item.textRes),
-                        maxLines = 1,
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                        color = tint
-                    )
-                }
-            }
-        }
-    }
+    OrityCategoryBar(
+        items = settingItems,
+        selectedIndex = selectedIndex,
+        onSelect = { navigateTo(it.key) },
+        modifier = modifier
+    )
 }
 
 @Composable
