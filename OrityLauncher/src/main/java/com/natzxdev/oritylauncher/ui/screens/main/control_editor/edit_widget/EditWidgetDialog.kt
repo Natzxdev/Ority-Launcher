@@ -19,11 +19,11 @@
 
 package com.natzxdev.oritylauncher.ui.screens.main.control_editor.edit_widget
 
+import com.natzxdev.oritylauncher.ority.ui.OrityCategoryBar
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -35,17 +35,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import com.natzxdev.oritylauncher.ority.ui.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -73,7 +69,6 @@ import com.natzxdev.oritylauncher.ui.components.fadeEdge
 import com.natzxdev.oritylauncher.ui.components.layerAlpha
 import com.natzxdev.oritylauncher.ui.screens.TitledNavKey
 import com.natzxdev.oritylauncher.ui.screens.clearWith
-import com.natzxdev.oritylauncher.ui.screens.content.elements.CategoryItem
 import com.natzxdev.oritylauncher.ui.screens.rememberSwapTween
 import com.natzxdev.oritylauncher.ui.screens.rememberTitledNavBackStack
 import com.natzxdev.oritylauncher.ui.screens.rememberTransitionSpec
@@ -182,38 +177,43 @@ fun EditWidgetDialog(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .weight(1f)
+                                .padding(start = 8.dp, end = 8.dp, top = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
-                            EditWidgetTabLayout(
-                                modifier = Modifier.fillMaxHeight(),
+                            OrityCategoryBar(
+                                modifier = Modifier.weight(1f),
                                 items = categories,
-                                currentKey = backStack.lastOrNull(),
-                                navigateTo = { key ->
-                                    backStack.clearWith(key)
-                                }
+                                selectedIndex = categories.indexOfFirst { it.key == backStack.lastOrNull() },
+                                onSelect = { backStack.clearWith(it.key) }
                             )
-
-                            EditWidgetNavigation(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .fillMaxHeight(),
-                                backStack = backStack,
-                                data = data.data,
-                                styles = styles,
-                                switchControlLayers = switchControlLayers,
-                                sendText = sendText,
-                                openStyleList = openStyleList,
-                                onEditWidgetText = onEditWidgetText,
-                                onPreviewRequested = {
-                                    if (dialogTransparent == EditWidgetDialogState.SEMI_TRANSPARENT_USER) return@EditWidgetNavigation
-                                    dialogTransparent = EditWidgetDialogState.SEMI_TRANSPARENT
-                                },
-                                onDismissRequested = {
-                                    if (dialogTransparent == EditWidgetDialogState.SEMI_TRANSPARENT_USER) return@EditWidgetNavigation
-                                    dialogTransparent = EditWidgetDialogState.OPAQUE
-                                }
-                            )
+                            Button(
+                                onClick = onDismissRequest
+                            ) {
+                                MarqueeText(text = stringResource(R.string.generic_close))
+                            }
                         }
+
+                        EditWidgetNavigation(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxWidth(),
+                            backStack = backStack,
+                            data = data.data,
+                            styles = styles,
+                            switchControlLayers = switchControlLayers,
+                            sendText = sendText,
+                            openStyleList = openStyleList,
+                            onEditWidgetText = onEditWidgetText,
+                            onPreviewRequested = {
+                                if (dialogTransparent == EditWidgetDialogState.SEMI_TRANSPARENT_USER) return@EditWidgetNavigation
+                                dialogTransparent = EditWidgetDialogState.SEMI_TRANSPARENT
+                            },
+                            onDismissRequested = {
+                                if (dialogTransparent == EditWidgetDialogState.SEMI_TRANSPARENT_USER) return@EditWidgetNavigation
+                                dialogTransparent = EditWidgetDialogState.OPAQUE
+                            }
+                        )
                         //底部操作栏
                         Row(
                             modifier = Modifier
@@ -263,53 +263,11 @@ fun EditWidgetDialog(
                                 ) {
                                     MarqueeText(text = stringResource(R.string.control_editor_edit_dialog_clone_widget))
                                 }
-
-                                Button(
-                                    onClick = onDismissRequest
-                                ) {
-                                    MarqueeText(text = stringResource(R.string.generic_close))
-                                }
                             }
                         }
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun EditWidgetTabLayout(
-    modifier: Modifier = Modifier,
-    items: List<CategoryItem>,
-    currentKey: TitledNavKey?,
-    navigateTo: (TitledNavKey) -> Unit
-) {
-    Column(
-        modifier = modifier.verticalScroll(rememberScrollState()),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Spacer(modifier = Modifier.height(12.dp))
-        items.forEach { item ->
-            NavigationRailItem(
-                selected = currentKey == item.key,
-                onClick = {
-                    navigateTo(item.key)
-                },
-                icon = {
-                    item.icon()
-                },
-                label = {
-                    Text(
-                        modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
-                        text = stringResource(item.textRes),
-                        maxLines = 1,
-                        style = MaterialTheme.typography.labelMedium
-                    )
-                }
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
         }
     }
 }

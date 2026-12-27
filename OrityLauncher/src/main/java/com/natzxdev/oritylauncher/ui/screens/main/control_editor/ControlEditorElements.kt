@@ -19,6 +19,21 @@
 
 package com.natzxdev.oritylauncher.ui.screens.main.control_editor
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FilledTonalButton
+import com.natzxdev.oritylauncher.utils.animation.getAnimateTweenJellyBounce
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
@@ -77,7 +92,6 @@ import com.natzxdev.oritylauncher.R
 import com.natzxdev.oritylauncher.bridge.CURSOR_DISABLED
 import com.natzxdev.oritylauncher.bridge.CURSOR_ENABLED
 import com.natzxdev.oritylauncher.setting.AllSettings
-import com.natzxdev.oritylauncher.ui.components.DualMenuSubscreen
 import com.natzxdev.oritylauncher.ui.components.FloatingBall
 import com.natzxdev.oritylauncher.ui.components.MarqueeText
 import com.natzxdev.oritylauncher.ui.components.MenuListLayout
@@ -241,17 +255,22 @@ fun EditorMenu(
     saveAndExit: () -> Unit,
     onExit: () -> Unit
 ) {
-    DualMenuSubscreen(
+    EditorPanel(
         state = state,
         closeScreen = closeScreen,
-        leftMenuTitle = {
-            Text(
-                modifier = Modifier.padding(all = 8.dp),
-                text = stringResource(R.string.control_editor_menu_title),
-                style = MaterialTheme.typography.titleMedium
-            )
+        title = stringResource(R.string.control_editor_menu_title),
+        headerActions = {
+            FilledTonalButton(onClick = onSave) {
+                Text(text = stringResource(R.string.generic_save), maxLines = 1)
+            }
+            FilledTonalButton(onClick = saveAndExit) {
+                Text(text = stringResource(R.string.control_editor_menu_save_and_exit), maxLines = 1)
+            }
+            FilledTonalButton(onClick = onExit) {
+                Text(text = stringResource(R.string.control_editor_exit_confirm), maxLines = 1)
+            }
         },
-        leftMenuContent = {
+        options = { contentColor ->
             EditorMenuContent(
                 modifier = Modifier.weight(1f),
                 closeScreen = closeScreen,
@@ -268,20 +287,17 @@ fun EditorMenu(
                 enableJoystick = enableJoystick,
                 onJoystickSwitch = onJoystickSwitch,
                 onJoystickTip = onJoystickTip,
-                onSave = onSave,
-                saveAndExit = saveAndExit,
-                onExit = onExit
+                contentColor = contentColor
             )
         },
-        rightMenuTitle = {
+        layersHeader = {
             Text(
-                modifier = Modifier.padding(all = 8.dp),
+                modifier = Modifier.weight(1f),
                 text = stringResource(R.string.control_editor_layers_title),
-                style = MaterialTheme.typography.titleMedium
+                style = MaterialTheme.typography.titleSmall
             )
             //切换控件层聚焦
             IconButton(
-                modifier = Modifier.align(Alignment.CenterEnd),
                 onClick = {
                     onLayerFocusChanged(isLayerFocus.not())
                 },
@@ -303,7 +319,7 @@ fun EditorMenu(
                 }
             }
         },
-        rightMenuContent = {
+        layersContent = { contentColor ->
             ControlLayerMenu(
                 layers = layers,
                 onReorder = onReorder,
@@ -312,10 +328,116 @@ fun EditorMenu(
                 createLayer = createLayer,
                 onAttribute = onAttribute,
                 onHideSwitch = onHideSwitch,
-                enabled = isPreviewMode.not()
+                enabled = isPreviewMode.not(),
+                contentColor = contentColor
             )
         }
     )
+}
+
+/**
+ * Ority editor menu: one centered, nearly opaque sheet that rises from the bottom.
+ * Actions sit in the header, options in a two column grid and the layers beside them.
+ */
+@Composable
+private fun EditorPanel(
+    state: MenuState,
+    closeScreen: () -> Unit,
+    title: String,
+    headerActions: @Composable RowScope.() -> Unit,
+    options: @Composable ColumnScope.(Color) -> Unit,
+    layersHeader: @Composable RowScope.() -> Unit,
+    layersContent: @Composable ColumnScope.(Color) -> Unit
+) {
+    val visible = state == MenuState.SHOW
+    //mostly solid, so the labels stay readable over the buttons of the layout
+    val container = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.94f)
+    val contentColor = MaterialTheme.colorScheme.onSurface
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        AnimatedVisibility(
+            visible = visible,
+            enter = fadeIn(),
+            exit = fadeOut()
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(color = Color.Black.copy(alpha = 0.35f))
+                    .clickable(
+                        indication = null,
+                        interactionSource = remember { MutableInteractionSource() },
+                        onClick = closeScreen
+                    )
+            )
+        }
+
+        AnimatedVisibility(
+            modifier = Modifier
+                .align(Alignment.Center)
+                .fillMaxWidth(0.88f)
+                .fillMaxHeight()
+                .padding(all = 12.dp),
+            visible = visible,
+            enter = fadeIn() + slideInVertically(animationSpec = getAnimateTweenJellyBounce()) { 60 },
+            exit = fadeOut() + slideOutVertically { 60 }
+        ) {
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                shape = MaterialTheme.shapes.extraLarge,
+                color = container,
+                contentColor = contentColor,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+            ) {
+                Column(modifier = Modifier.fillMaxSize()) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        MarqueeText(
+                            modifier = Modifier.weight(1f),
+                            text = title,
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        headerActions()
+                    }
+                    Box(
+                        modifier = Modifier
+                            .padding(horizontal = 16.dp)
+                            .fillMaxWidth()
+                            .height(2.dp)
+                            .background(LocalOrityGradient.current.horizontal(), RoundedCornerShape(1.dp))
+                    )
+                    Row(modifier = Modifier.weight(1f)) {
+                        Column(
+                            modifier = Modifier
+                                .weight(0.62f)
+                                .fillMaxHeight()
+                        ) {
+                            options(contentColor)
+                        }
+                        Column(
+                            modifier = Modifier
+                                .weight(0.38f)
+                                .fillMaxHeight()
+                        ) {
+                            Row(
+                                modifier = Modifier
+                                    .height(48.dp)
+                                    .padding(start = 16.dp, end = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                content = layersHeader
+                            )
+                            layersContent(contentColor)
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -334,9 +456,6 @@ private fun EditorMenuContent(
     enableJoystick: Boolean,
     onJoystickSwitch: (Boolean) -> Unit,
     onJoystickTip: () -> Unit,
-    onSave: () -> Unit,
-    saveAndExit: () -> Unit,
-    onExit: () -> Unit,
     modifier: Modifier = Modifier,
     contentColor: Color = onBackgroundColor(),
     color: Color = contentColor.copy(alpha = 0.10f)
@@ -348,242 +467,179 @@ private fun EditorMenuContent(
         contentPadding = PaddingValues(all = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        //添加按钮
         item {
-            MenuTextButton(
-                modifier = Modifier.fillMaxWidth(),
-                enabled = isPreviewMode.not(),
-                text = stringResource(R.string.control_editor_menu_new_widget_button),
-                onClick = addNewButton,
-                color = color,
-                contentColor = contentColor,
-            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                MenuTextButton(
+                    modifier = Modifier.weight(1f),
+                    enabled = isPreviewMode.not(),
+                    text = stringResource(R.string.control_editor_menu_new_widget_button),
+                    onClick = addNewButton,
+                    color = color,
+                    contentColor = contentColor,
+                )
+                MenuTextButton(
+                    modifier = Modifier.weight(1f),
+                    enabled = isPreviewMode.not(),
+                    text = stringResource(R.string.control_editor_menu_new_widget_text),
+                    onClick = addNewText,
+                    color = color,
+                    contentColor = contentColor,
+                )
+            }
         }
 
-        //添加文本框
         item {
-            MenuTextButton(
-                modifier = Modifier.fillMaxWidth(),
-                enabled = isPreviewMode.not(),
-                text = stringResource(R.string.control_editor_menu_new_widget_text),
-                onClick = addNewText,
-                color = color,
-                contentColor = contentColor,
-            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                MenuSwitchButton(
+                    modifier = Modifier.weight(1f),
+                    text = stringResource(R.string.game_styles_joystick_enable),
+                    switch = enableJoystick,
+                    onSwitch = { value ->
+                        onJoystickSwitch(value)
+                    },
+                    color = color,
+                    contentColor = contentColor,
+                    enabled = true
+                )
+                MenuTextButton(
+                    modifier = Modifier.weight(1f),
+                    text = stringResource(R.string.control_editor_special_joystick_style),
+                    enabled = isPreviewMode.not(),
+                    appendLayout = {
+                        //摇杆提示弹窗
+                        IconButton(
+                            onClick = {
+                                onJoystickTip()
+                                closeScreen()
+                            },
+                            enabled = isPreviewMode.not()
+                        ) {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_help_outlined),
+                                contentDescription = stringResource(R.string.generic_tip)
+                            )
+                        }
+                    },
+                    onClick = {
+                        onEditJoystickStyle()
+                        closeScreen()
+                    },
+                    color = color,
+                    contentColor = contentColor,
+                )
+            }
         }
 
-        //控件外观列表
         item {
-            MenuTextButton(
-                modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.control_editor_edit_style_config),
-                enabled = isPreviewMode.not(),
-                onClick = {
-                    openStyleList()
-                    closeScreen()
-                },
-                color = color,
-                contentColor = contentColor,
-            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                MenuTextButton(
+                    modifier = Modifier.weight(1f),
+                    text = stringResource(R.string.control_editor_edit_style_config),
+                    enabled = isPreviewMode.not(),
+                    onClick = {
+                        openStyleList()
+                        closeScreen()
+                    },
+                    color = color,
+                    contentColor = contentColor,
+                )
+                MenuSwitchButton(
+                    modifier = Modifier.weight(1f),
+                    text = stringResource(R.string.control_editor_menu_preview_mode),
+                    switch = isPreviewMode,
+                    onSwitch = { onPreviewChanged(it) },
+                    color = color,
+                    contentColor = contentColor,
+                )
+            }
         }
 
-        //摇杆样式
         item {
-            MenuTextButton(
-                modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.control_editor_special_joystick_style),
-                enabled = isPreviewMode.not(),
-                appendLayout = {
-                    //摇杆提示弹窗
-                    IconButton(
-                        onClick = {
-                            onJoystickTip()
-                            closeScreen()
-                        },
-                        enabled = isPreviewMode.not()
-                    ) {
-                        Icon(
-                            painter = painterResource(R.drawable.ic_help_outlined),
-                            contentDescription = stringResource(R.string.generic_tip)
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                MenuListLayout(
+                    modifier = Modifier.weight(1f),
+                    title = stringResource(R.string.control_editor_menu_preview_mode_scenario),
+                    items = PreviewScenario.entries,
+                    currentItem = previewScenario,
+                    onItemChange = onPreviewScenarioChanged,
+                    getItemText = { scenario ->
+                        stringResource(scenario.textRes)
+                    },
+                    color = color,
+                    contentColor = contentColor,
+                    enabled = isPreviewMode
+                )
+                MenuSwitchButton(
+                    modifier = Modifier.weight(1f),
+                    text = stringResource(R.string.control_editor_menu_preview_is_mouse),
+                    switch = previewHideLayerWhen == HideLayerWhen.WhenMouse,
+                    onSwitch = { value ->
+                        onPreviewHideLayerChanged(
+                            if (value) HideLayerWhen.WhenMouse
+                            else HideLayerWhen.None
                         )
-                    }
-                },
-                onClick = {
-                    onEditJoystickStyle()
-                    closeScreen()
-                },
-                color = color,
-                contentColor = contentColor,
-            )
+                    },
+                    color = color,
+                    contentColor = contentColor,
+                    enabled = isPreviewMode
+                )
+            }
         }
 
         item {
-            Spacer(modifier = Modifier.height(8.dp))
-        }
-
-        //预览控制布局
-        item {
-            MenuSwitchButton(
-                modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.control_editor_menu_preview_mode),
-                switch = isPreviewMode,
-                onSwitch = { onPreviewChanged(it) },
-                color = color,
-                contentColor = contentColor,
-            )
-        }
-
-        //预览场景
-        item {
-            MenuListLayout(
-                modifier = Modifier.fillMaxWidth(),
-                title = stringResource(R.string.control_editor_menu_preview_mode_scenario),
-                items = PreviewScenario.entries,
-                currentItem = previewScenario,
-                onItemChange = onPreviewScenarioChanged,
-                getItemText = { scenario ->
-                    stringResource(scenario.textRes)
-                },
-                color = color,
-                contentColor = contentColor,
-                enabled = isPreviewMode
-            )
-        }
-
-        //正在使用实体鼠标
-        item {
-            MenuSwitchButton(
-                modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.control_editor_menu_preview_is_mouse),
-                switch = previewHideLayerWhen == HideLayerWhen.WhenMouse,
-                onSwitch = { value ->
-                    onPreviewHideLayerChanged(
-                        if (value) HideLayerWhen.WhenMouse
-                        else HideLayerWhen.None
-                    )
-                },
-                color = color,
-                contentColor = contentColor,
-                enabled = isPreviewMode
-            )
-        }
-
-        //正在使用手柄
-        item {
-            MenuSwitchButton(
-                modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.control_editor_menu_preview_is_gamepad),
-                switch = previewHideLayerWhen == HideLayerWhen.WhenGamepad,
-                onSwitch = { value ->
-                    onPreviewHideLayerChanged(
-                        if (value) HideLayerWhen.WhenGamepad
-                        else HideLayerWhen.None
-                    )
-                },
-                color = color,
-                contentColor = contentColor,
-                enabled = isPreviewMode
-            )
-        }
-
-        //启用摇杆
-        item {
-            MenuSwitchButton(
-                modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.game_styles_joystick_enable),
-                switch = enableJoystick,
-                onSwitch = { value ->
-                    onJoystickSwitch(value)
-                },
-                color = color,
-                contentColor = contentColor,
-                enabled = true
-            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                MenuSwitchButton(
+                    modifier = Modifier.weight(1f),
+                    text = stringResource(R.string.control_editor_menu_preview_is_gamepad),
+                    switch = previewHideLayerWhen == HideLayerWhen.WhenGamepad,
+                    onSwitch = { value ->
+                        onPreviewHideLayerChanged(
+                            if (value) HideLayerWhen.WhenGamepad
+                            else HideLayerWhen.None
+                        )
+                    },
+                    color = color,
+                    contentColor = contentColor,
+                    enabled = isPreviewMode
+                )
+                MenuSwitchButton(
+                    modifier = Modifier.weight(1f),
+                    text = stringResource(R.string.control_editor_menu_widget_snap),
+                    switch = AllSettings.editorEnableWidgetSnap.state,
+                    onSwitch = { AllSettings.editorEnableWidgetSnap.save(it) },
+                    color = color,
+                    contentColor = contentColor,
+                )
+            }
         }
 
         item {
-            Spacer(modifier = Modifier.height(8.dp))
-        }
-
-        //控件吸附
-        item {
-            MenuSwitchButton(
-                modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.control_editor_menu_widget_snap),
-                switch = AllSettings.editorEnableWidgetSnap.state,
-                onSwitch = { AllSettings.editorEnableWidgetSnap.save(it) },
-                color = color,
-                contentColor = contentColor,
-            )
-        }
-
-        //所有控制层范围吸附
-        item {
-            MenuSwitchButton(
-                modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.control_editor_menu_widget_snap_all_layers),
-                switch = AllSettings.editorSnapInAllLayers.state,
-                onSwitch = { AllSettings.editorSnapInAllLayers.save(it) },
-                color = color,
-                contentColor = contentColor,
-            )
-        }
-
-        //控件吸附模式
-        item {
-            MenuListLayout(
-                modifier = Modifier.fillMaxWidth(),
-                title = stringResource(R.string.control_editor_menu_widget_snap_mode),
-                items = SnapMode.entries,
-                currentItem = AllSettings.editorWidgetSnapMode.state,
-                onItemChange = { AllSettings.editorWidgetSnapMode.save(it) },
-                getItemText = { mode ->
-                    val textRes = when (mode) {
-                        SnapMode.FullScreen -> R.string.control_editor_menu_widget_snap_mode_fullscreen
-                        SnapMode.Local -> R.string.control_editor_menu_widget_snap_mode_local
-                    }
-                    stringResource(textRes)
-                },
-                color = color,
-                contentColor = contentColor,
-            )
-        }
-
-        item {
-            Spacer(modifier = Modifier.height(8.dp))
-        }
-
-        //保存
-        item {
-            MenuTextButton(
-                modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.generic_save),
-                onClick = onSave,
-                color = color,
-                contentColor = contentColor,
-            )
-        }
-
-        //保存并退出
-        item {
-            MenuTextButton(
-                modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.control_editor_menu_save_and_exit),
-                onClick = saveAndExit,
-                color = color,
-                contentColor = contentColor,
-            )
-        }
-
-        //直接退出
-        item {
-            MenuTextButton(
-                modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.control_editor_exit_confirm),
-                onClick = onExit,
-                color = color,
-                contentColor = contentColor,
-            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                MenuSwitchButton(
+                    modifier = Modifier.weight(1f),
+                    text = stringResource(R.string.control_editor_menu_widget_snap_all_layers),
+                    switch = AllSettings.editorSnapInAllLayers.state,
+                    onSwitch = { AllSettings.editorSnapInAllLayers.save(it) },
+                    color = color,
+                    contentColor = contentColor,
+                )
+                MenuListLayout(
+                    modifier = Modifier.weight(1f),
+                    title = stringResource(R.string.control_editor_menu_widget_snap_mode),
+                    items = SnapMode.entries,
+                    currentItem = AllSettings.editorWidgetSnapMode.state,
+                    onItemChange = { AllSettings.editorWidgetSnapMode.save(it) },
+                    getItemText = { mode ->
+                        val textRes = when (mode) {
+                            SnapMode.FullScreen -> R.string.control_editor_menu_widget_snap_mode_fullscreen
+                            SnapMode.Local -> R.string.control_editor_menu_widget_snap_mode_local
+                        }
+                        stringResource(textRes)
+                    },
+                    color = color,
+                    contentColor = contentColor,
+                )
+            }
         }
     }
 }

@@ -19,6 +19,16 @@
 
 package com.natzxdev.oritylauncher.ui.screens.main.control_editor
 
+import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.absoluteOffset
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import com.natzxdev.layer_controller.observable.ObservableJoystickStyle
+import com.natzxdev.layer_controller.utils.widgetPosition
+import com.natzxdev.oritylauncher.ui.control.joystick.StyleableJoystick
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Row
@@ -178,6 +188,12 @@ fun BoxWithConstraintsScope.ControlEditor(
             focusedLayer = viewModel.selectedLayer?.takeIf { viewModel.isLayerFocus },
             isDark = isLauncherInDarkTheme()
         )
+        if (viewModel.enableJoystick) {
+            EditorJoystick(
+                screenSize = screenSize,
+                style = joystickStyle ?: DefaultObservableJoystickStyle
+            )
+        }
     }
 
     EditorMenu(
@@ -741,5 +757,64 @@ private fun EditorWarningOperation(
                 changeOperation(EditorWarningOperation.None)
             }
         }
+    }
+}
+
+/** The joystick on the editing canvas: shown where it will be in game, drag to move it. */
+@Composable
+private fun EditorJoystick(
+    screenSize: IntSize,
+    style: ObservableJoystickStyle
+) {
+    val size = AllSettings.joystickControlSize.state.dp
+    val sizePx = with(LocalDensity.current) { size.roundToPx() }
+    val widgetSize = IntSize(sizePx, sizePx)
+
+    fun position(): Offset = widgetPosition(
+        xPercentage = AllSettings.joystickControlX.state / 10000f,
+        yPercentage = AllSettings.joystickControlY.state / 10000f,
+        widgetSize = widgetSize,
+        screenSize = screenSize
+    )
+
+    Box(
+        modifier = Modifier.absoluteOffset {
+            val offset = position()
+            IntOffset(x = offset.x.toInt(), y = offset.y.toInt())
+        }
+    ) {
+        StyleableJoystick(
+            style = style,
+            size = size,
+            deadZoneRatio = AllSettings.joystickDeadZoneRatio.state / 100f,
+            canLock = false
+        )
+        //takes the touches, so dragging moves the joystick instead of pushing its stick
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .pointerInput(screenSize, sizePx) {
+                    var dragged = Offset.Zero
+                    val width = (screenSize.width - sizePx).coerceAtLeast(1)
+                    val height = (screenSize.height - sizePx).coerceAtLeast(1)
+                    fun store() {
+                        AllSettings.joystickControlX.save(AllSettings.joystickControlX.state)
+                        AllSettings.joystickControlY.save(AllSettings.joystickControlY.state)
+                    }
+                    detectDragGestures(
+                        onDragStart = { dragged = position() },
+                        onDragEnd = ::store,
+                        onDragCancel = ::store
+                    ) { change, amount ->
+                        change.consume()
+                        dragged = Offset(
+                            x = (dragged.x + amount.x).coerceIn(0f, width.toFloat()),
+                            y = (dragged.y + amount.y).coerceIn(0f, height.toFloat())
+                        )
+                        AllSettings.joystickControlX.updateState((dragged.x / width * 10000).toInt())
+                        AllSettings.joystickControlY.updateState((dragged.y / height * 10000).toInt())
+                    }
+                }
+        )
     }
 }

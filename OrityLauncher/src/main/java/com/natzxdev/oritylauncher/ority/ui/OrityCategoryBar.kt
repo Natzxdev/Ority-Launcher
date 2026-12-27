@@ -18,7 +18,10 @@
 
 package com.natzxdev.oritylauncher.ority.ui
 
-import androidx.compose.foundation.background
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.runtime.getValue
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -76,15 +79,14 @@ fun OrityCategoryBar(
     ) {
         itemsIndexed(items) { index, item ->
             val selected = index == selectedIndex
-            val tint = if (selected) gradient.onGradient else MaterialTheme.colorScheme.onSurface
+            val fill by animateFloatAsState(if (selected) 1f else 0f, label = "category_fill")
+            val tint = lerp(MaterialTheme.colorScheme.onSurface, gradient.onGradient, fill)
             Row(
                 modifier = Modifier
                     .height(38.dp)
                     .clip(CircleShape)
-                    .then(
-                        if (selected) Modifier.background(gradient.horizontal(), CircleShape)
-                        else Modifier.orityPill(CircleShape)
-                    )
+                    .orityPill(CircleShape)
+                    .drawBehind { if (fill > 0f) drawRect(gradient.horizontal(), alpha = fill) }
                     .clickable { onSelect(item) }
                     .padding(horizontal = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,

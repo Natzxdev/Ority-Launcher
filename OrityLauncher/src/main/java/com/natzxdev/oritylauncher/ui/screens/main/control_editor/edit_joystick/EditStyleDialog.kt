@@ -155,39 +155,9 @@ fun EditJoystickStyleDialog(
                     ) {
                         Column(
                             modifier = Modifier
-                                .fillMaxHeight()
-                                .padding(all = 12.dp)
-                                .weight(0.4f),
-                            verticalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            RenderBox(
-                                modifier = Modifier.weight(1f),
-                                style = style,
-                                isDarkMode = selectedTabIndex == 1
-                            )
-
-                            val buttonText = when (mode) {
-                                EditJoystickStyleMode.ControlLayout -> {
-                                    //在编辑控制布局独立样式时，这里是删除样式按钮
-                                    stringResource(R.string.generic_delete)
-                                }
-                                EditJoystickStyleMode.Launcher -> {
-                                    //在编辑启动器默认样式时，这里是保存按钮
-                                    stringResource(R.string.generic_save)
-                                }
-                            }
-                            InfoLayoutTextItem(
-                                modifier = Modifier.fillMaxWidth(),
-                                title = buttonText,
-                                onClick = onInfoButtonClick,
-                                showArrow = false
-                            )
-                        }
-
-                        Column(
-                            modifier = Modifier
                                 .weight(0.6f)
                                 .fillMaxHeight()
+                                .padding(start = 12.dp)
                         ) {
                             //顶贴标签栏
                             SecondaryTabRow(
@@ -229,6 +199,37 @@ fun EditJoystickStyleDialog(
                                     }
                                 }
                             }
+                        }
+
+                        Column(
+                            modifier = Modifier
+                                .fillMaxHeight()
+                                .padding(all = 12.dp)
+                                .weight(0.4f),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            RenderBox(
+                                modifier = Modifier.weight(1f),
+                                style = style,
+                                isDarkMode = selectedTabIndex == 1
+                            )
+
+                            val buttonText = when (mode) {
+                                EditJoystickStyleMode.ControlLayout -> {
+                                    //在编辑控制布局独立样式时，这里是删除样式按钮
+                                    stringResource(R.string.generic_delete)
+                                }
+                                EditJoystickStyleMode.Launcher -> {
+                                    //在编辑启动器默认样式时，这里是保存按钮
+                                    stringResource(R.string.generic_save)
+                                }
+                            }
+                            InfoLayoutTextItem(
+                                modifier = Modifier.fillMaxWidth(),
+                                title = buttonText,
+                                onClick = onInfoButtonClick,
+                                showArrow = false
+                            )
                         }
                     }
                 }

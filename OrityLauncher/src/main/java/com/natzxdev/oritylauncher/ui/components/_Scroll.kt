@@ -66,7 +66,11 @@ fun Modifier.fadeEdge(
     //Scroll state is read inside draw, so scrolling only redraws and never recomposes the list
     return this
         //使用离屏合成，让混合模式只影响当前组件，不污染父级与同级元素
-        .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
+        .graphicsLayer {
+            compositingStrategy =
+                if (state.canScrollBackward || state.canScrollForward) CompositingStrategy.Offscreen
+                else CompositingStrategy.Auto
+        }
         .drawWithContent {
             val topDistance = state.value.toFloat()
             val startFade = if (state.canScrollBackward) {
@@ -107,7 +111,11 @@ fun Modifier.fadeEdge(
     //Scroll state is read inside draw, so scrolling only redraws and never recomposes the list
     return this
         //使用离屏合成，让混合模式只影响当前组件，不污染父级与同级元素
-        .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
+        .graphicsLayer {
+            compositingStrategy =
+                if (state.canScrollBackward || state.canScrollForward) CompositingStrategy.Offscreen
+                else CompositingStrategy.Auto
+        }
         .drawWithContent {
             val layoutInfo = state.layoutInfo
 

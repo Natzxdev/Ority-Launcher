@@ -19,6 +19,9 @@
 
 package com.natzxdev.oritylauncher.ui.components
 
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.graphics.Color
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -53,7 +56,7 @@ import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 private val TrackShape = RoundedCornerShape(9.dp)
 private val ThumbShape = RoundedCornerShape(6.dp)
 
-/** Same look, size and motion as the stock switch, only squarer. */
+/** Size and motion of the stock switch, squarer, with the Ority gradient when on. */
 @Composable
 fun DefaultSwitch(
     checked: Boolean,
@@ -79,12 +82,14 @@ fun DefaultSwitch(
         else -> colors.disabledUncheckedBorderColor
     }
     val thumbColor = when {
-        enabled && checked -> colors.checkedThumbColor
+        //dark thumb reads on every stop of the gradient
+        enabled && checked -> LocalOrityGradient.current.onGradient
         enabled -> colors.uncheckedThumbColor
         checked -> colors.disabledCheckedThumbColor
         else -> colors.disabledUncheckedThumbColor
     }
 
+    val gradient = LocalOrityGradient.current
     val thumbSize by animateDpAsState(if (pressed) 28.dp else 24.dp, label = "switch_size")
     val center by animateDpAsState(if (checked) 36.dp else 16.dp, label = "switch_position")
     val rotation by animateFloatAsState(if (checked) 0f else -180f, label = "switch_rotation")
@@ -102,14 +107,21 @@ fun DefaultSwitch(
             )
             .wrapContentSize(Alignment.Center)
             .size(width = 52.dp, height = 32.dp)
-            .background(trackColor, TrackShape)
-            .border(2.dp, borderColor, TrackShape),
+            .then(
+                if (checked) Modifier.background(gradient.horizontal(), TrackShape, alpha = if (enabled) 1f else 0.4f)
+                else Modifier.background(trackColor, TrackShape).border(2.dp, borderColor, TrackShape)
+            ),
         contentAlignment = Alignment.CenterStart
     ) {
         Box(
             modifier = Modifier
                 .offset { IntOffset((center - thumbSize / 2).roundToPx(), 0) }
-                .size(thumbSize)
+                .layout { measurable, _ ->
+                    //the animated size is read here, so pressing only relayouts instead of recomposing every frame
+                    val px = thumbSize.roundToPx()
+                    val placeable = measurable.measure(Constraints.fixed(px, px))
+                    layout(px, px) { placeable.place(0, 0) }
+                }
                 .background(thumbColor, ThumbShape),
             contentAlignment = Alignment.Center
         ) {
@@ -124,7 +136,7 @@ fun DefaultSwitch(
                         if (it) R.drawable.ic_check else R.drawable.ic_close
                     ),
                     contentDescription = null,
-                    tint = if (checked) LocalOrityGradient.current.onGradient
+                    tint = if (checked) Color.White
                     else MaterialTheme.colorScheme.surfaceContainerHighest
                 )
             }

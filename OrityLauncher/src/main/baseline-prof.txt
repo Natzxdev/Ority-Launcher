@@ -1,0 +1,3 @@
+# Compile the launcher UI ahead of time, so screens and animations do not stutter while the code is still being JIT compiled
+HSPLcom/natzxdev/**->**(**)**
+Lcom/natzxdev/**;
