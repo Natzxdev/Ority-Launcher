@@ -66,6 +66,8 @@ import com.natzxdev.oritylauncher.utils.string.isBiggerTo
 import com.natzxdev.oritylauncher.utils.string.isEqualTo
 import com.natzxdev.oritylauncher.utils.string.isLowerTo
 import kotlinx.parcelize.Parcelize
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.lwjgl.glfw.CallbackBridge
 import java.io.File
 import javax.microedition.khronos.egl.EGL10
@@ -99,6 +101,11 @@ class GameLauncher(
         )
     } else {
         config.account
+    }
+
+    /** Read ahead of [launch], the game surface has to be prepared for SDL before the JVM starts */
+    val usesSdl: Boolean by lazy {
+        runCatching { SdlLwjgl.isRequired(VersionInfoParser(version).build()) }.getOrDefault(false)
     }
 
     override fun exit() {
@@ -139,6 +146,10 @@ class GameLauncher(
             javaArguments = customArgs.takeIf { it.isNotEmpty() } ?: "NONE",
             javaRuntime = javaRuntime,
         )
+
+        if (SdlLwjgl.isRequired(gameManifest)) {
+            lwjglNativesDir = withContext(Dispatchers.IO) { SdlLwjgl.unpack(activity) }
+        }
 
         return launchGame(
             screenSize = screenSize,
@@ -250,6 +261,8 @@ class GameLauncher(
         if (args.none { it.startsWith("-Djava.library.path=") }) {
             args.add("-Djava.library.path=${PathManager.DIR_NATIVE_LIB}")
         }
+
+        lwjglNativesDir?.let { args.add("-Dorg.lwjgl.librarypath=$it") }
 
         val mcVer = version.getVersionInfo()?.minecraftVersion
         if (mcVer != null && isPre16Version(mcVer)) {
@@ -452,6 +465,15 @@ private fun setRendererEnv(envMap: MutableMap<String, String>) {
     }
 
     envMap["POJAV_RENDERER"] = rendererId
+
+    //Only read by SDL (Minecraft 26.3+)
+    envMap["SDL_OPENGL_LIBRARY"] = renderer.getRendererLibrary()
+    renderer.getRendererEGL()?.let { eglName ->
+        val egl = if (eglName.startsWith("/")) eglName else {
+            "${RendererPluginManager.selectedRendererPlugin?.path ?: PathManager.DIR_NATIVE_LIB}/$eglName"
+        }
+        if (File(egl).isFile) envMap["SDL_EGL_LIBRARY"] = egl
+    }
 
     if (RendererPluginManager.selectedRendererPlugin != null) return
 
