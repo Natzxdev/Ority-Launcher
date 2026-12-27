@@ -174,14 +174,6 @@ androidComponents {
                         val jreList = listOf("jre-8", "jre-17", "jre-21", "jre-25")
                         val tag = "JREAssetsCleanup"
                         logger.lifecycle("[$tag] arch: $projectArch")
-                        val abiName = when (projectArch) {
-                            "arm" -> "armeabi-v7a"
-                            "arm64" -> "arm64-v8a"
-                            else -> projectArch
-                        }
-                        File(assetsDir, "app_runtime/lwjgl/3.4.1/natives").listFiles()?.forEach { dir ->
-                            if (projectArch != "all" && dir.name != abiName) dir.deleteRecursively()
-                        }
                         jreList.forEach { jreVersion ->
                             val runtimeDir = File("$assetsDir/runtimes/$jreVersion")
                             logger.lifecycle("[$tag] runtimeDir: ${runtimeDir.absolutePath}")

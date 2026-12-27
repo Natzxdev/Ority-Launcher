@@ -1,7 +1,6 @@
 # Ority Launcher 1.2.4
 
 ### Ditambahkan
-- Minecraft 26.3 ke atas sekarang bisa dijalankan (SDL3 / LWJGL 3.4.1)
 - Saklar refresh rate maksimum di menu dalam game, di bawah Skala Resolusi (bawaan mati)
 
 ### Diubah

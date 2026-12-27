@@ -157,8 +157,7 @@ class LaunchArgs(
     }
 
     private fun getLWJGL3ClassPath(): String =
-        if (SdlLwjgl.isRequired(gameManifest)) SdlLwjgl.classPath()
-        else File(PathManager.DIR_COMPONENTS, "lwjgl3")
+        File(PathManager.DIR_COMPONENTS, "lwjgl3")
             .listFiles { file -> file.name.endsWith(".jar") }
             ?.joinToString(":") { it.absolutePath }
             ?: ""
