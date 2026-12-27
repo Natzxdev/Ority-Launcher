@@ -19,6 +19,10 @@
 
 package com.natzxdev.oritylauncher.ui.screens.main.control_editor
 
+import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.absoluteOffset
@@ -120,6 +124,21 @@ fun BoxWithConstraintsScope.ControlEditor(
     val density = LocalDensity.current
     val screenSize = rememberBoxSize()
 
+    /** The joystick on the canvas is selected, so it shows its actions like any other control */
+    var joystickSelected by remember { mutableStateOf(false) }
+    var confirmJoystickDelete by remember { mutableStateOf(false) }
+    val editJoystickStyle = {
+        viewModel.editorOperation =
+            if (joystickStyle == null) EditorOperation.CreateJoystickStyle
+            else EditorOperation.EditJoystickStyle
+    }
+    fun setJoystick(enabled: Boolean) {
+        viewModel.enableJoystick = enabled
+        //this is the joystick of the game itself, so adding / removing it applies in game too
+        AllSettings.enableJoystickControl.save(enabled)
+        joystickSelected = enabled
+    }
+
     if (viewModel.isPreviewMode) {
         PreviewControlBox(
             modifier = Modifier.fillMaxSize(),
@@ -133,6 +152,7 @@ fun BoxWithConstraintsScope.ControlEditor(
             observedLayout = viewModel.observableLayout,
             selectedWidget = viewModel.selectedWidget?.data,
             onButtonTap = { data, layer ->
+                joystickSelected = false
                 val current = viewModel.selectedWidget?.data
                 viewModel.selectedWidget = SelectedWidgetData(data, layer)
                 if (current == data) {
@@ -143,6 +163,7 @@ fun BoxWithConstraintsScope.ControlEditor(
             onBackgroundClick = {
                 //点击背景层时清除选中的控件
                 viewModel.selectedWidget = null
+                joystickSelected = false
             },
             floatingButtons = {
                 //设置属性
@@ -191,7 +212,14 @@ fun BoxWithConstraintsScope.ControlEditor(
         if (viewModel.enableJoystick) {
             EditorJoystick(
                 screenSize = screenSize,
-                style = joystickStyle ?: DefaultObservableJoystickStyle
+                style = joystickStyle ?: DefaultObservableJoystickStyle,
+                selected = joystickSelected,
+                onTap = {
+                    viewModel.selectedWidget = null
+                    joystickSelected = true
+                },
+                onSettings = editJoystickStyle,
+                onDelete = { confirmJoystickDelete = true }
             )
         }
     }
@@ -265,12 +293,9 @@ fun BoxWithConstraintsScope.ControlEditor(
         openStyleList = {
             viewModel.editorOperation = EditorOperation.OpenStyleList
         },
-        onEditJoystickStyle = {
-            if (joystickStyle == null) {
-                viewModel.editorOperation = EditorOperation.CreateJoystickStyle
-            } else {
-                viewModel.editorOperation = EditorOperation.EditJoystickStyle
-            }
+        onAddJoystick = {
+            viewModel.selectedWidget = null
+            setJoystick(true)
         },
         isLayerFocus = viewModel.isLayerFocus,
         onLayerFocusChanged = { viewModel.isLayerFocus = it },
@@ -287,15 +312,6 @@ fun BoxWithConstraintsScope.ControlEditor(
         onPreviewHideLayerChanged = { hideWhen ->
             viewModel.previewHideLayerWhen = hideWhen
         },
-        enableJoystick = viewModel.enableJoystick,
-        onJoystickSwitch = { value ->
-            viewModel.enableJoystick = value
-            //The joystick is the universal joystick: the switch really turns it on / off for the game
-            AllSettings.enableJoystickControl.save(value)
-        },
-        onJoystickTip = {
-            viewModel.editorOperation = EditorOperation.TipJoystick
-        },
         onSave = {
             viewModel.save(targetFile, onSaved = {})
         },
@@ -304,6 +320,18 @@ fun BoxWithConstraintsScope.ControlEditor(
         },
         onExit = menuExit,
     )
+
+    if (confirmJoystickDelete) {
+        SimpleAlertDialog(
+            title = stringResource(R.string.generic_delete),
+            text = stringResource(R.string.control_editor_edit_dialog_delete_widget),
+            onDismiss = { confirmJoystickDelete = false },
+            onConfirm = {
+                setJoystick(false)
+                confirmJoystickDelete = false
+            }
+        )
+    }
 
     MenuBox(
         position = viewModel.editorBallPosition,
@@ -412,9 +440,6 @@ fun BoxWithConstraintsScope.ControlEditor(
             special.setJoystickStyle(DefaultObservableJoystickStyle)
             viewModel.editorOperation = EditorOperation.EditJoystickStyle
         },
-        onEnableJoystick = {
-            viewModel.enableJoystick = true
-        },
         onDeleteJoystickStyle = {
             special.setJoystickStyle(null)
             viewModel.editorOperation = EditorOperation.None
@@ -490,7 +515,6 @@ private fun EditorOperation(
     onCloneStyle: (ObservableButtonStyle) -> Unit,
     onDeleteStyle: (ObservableButtonStyle) -> Unit,
     onCreateJoystickStyle: () -> Unit,
-    onEnableJoystick: () -> Unit,
     onDeleteJoystickStyle: () -> Unit,
     styles: List<ObservableButtonStyle>
 ) {
@@ -579,21 +603,6 @@ private fun EditorOperation(
                 },
                 onConfirm = {
                     onDeleteStyle(style)
-                    changeOperation(EditorOperation.None)
-                }
-            )
-        }
-        is EditorOperation.TipJoystick -> {
-            SimpleAlertDialog(
-                title = stringResource(R.string.ority_joystick_tip_title),
-                text = stringResource(R.string.ority_joystick_tip_summary),
-                confirmText = stringResource(R.string.ority_joystick_tip_enable),
-                onConfirm = {
-                    AllSettings.enableJoystickControl.save(true)
-                    onEnableJoystick()
-                    changeOperation(EditorOperation.None)
-                },
-                onDismiss = {
                     changeOperation(EditorOperation.None)
                 }
             )
@@ -760,15 +769,23 @@ private fun EditorWarningOperation(
     }
 }
 
-/** The joystick on the editing canvas: shown where it will be in game, drag to move it. */
+/**
+ * The joystick on the editing canvas: shown where it will be in game, drag to move it,
+ * tap to select it and get the same actions as other controls.
+ */
 @Composable
 private fun EditorJoystick(
     screenSize: IntSize,
-    style: ObservableJoystickStyle
+    style: ObservableJoystickStyle,
+    selected: Boolean,
+    onTap: () -> Unit,
+    onSettings: () -> Unit,
+    onDelete: () -> Unit
 ) {
     val size = AllSettings.joystickControlSize.state.dp
     val sizePx = with(LocalDensity.current) { size.roundToPx() }
     val widgetSize = IntSize(sizePx, sizePx)
+    val currentOnTap by rememberUpdatedState(onTap)
 
     fun position(): Offset = widgetPosition(
         xPercentage = AllSettings.joystickControlX.state / 10000f,
@@ -793,6 +810,12 @@ private fun EditorJoystick(
         Box(
             modifier = Modifier
                 .matchParentSize()
+                .then(
+                    if (selected) Modifier.border(2.dp, MaterialTheme.colorScheme.primary) else Modifier
+                )
+                .pointerInput(Unit) {
+                    detectTapGestures { currentOnTap() }
+                }
                 .pointerInput(screenSize, sizePx) {
                     var dragged = Offset.Zero
                     val width = (screenSize.width - sizePx).coerceAtLeast(1)
@@ -802,7 +825,10 @@ private fun EditorJoystick(
                         AllSettings.joystickControlY.save(AllSettings.joystickControlY.state)
                     }
                     detectDragGestures(
-                        onDragStart = { dragged = position() },
+                        onDragStart = {
+                            currentOnTap()
+                            dragged = position()
+                        },
                         onDragEnd = ::store,
                         onDragCancel = ::store
                     ) { change, amount ->
@@ -816,5 +842,36 @@ private fun EditorJoystick(
                     }
                 }
         )
+    }
+
+    if (selected) {
+        var actionsSize by remember { mutableStateOf(IntSize.Zero) }
+        val gap = with(LocalDensity.current) { 8.dp.roundToPx() }
+        Row(
+            modifier = Modifier
+                .absoluteOffset {
+                    val offset = position()
+                    val x = (offset.x + (sizePx - actionsSize.width) / 2f).toInt()
+                        .coerceIn(0, (screenSize.width - actionsSize.width).coerceAtLeast(0))
+                    val below = offset.y.toInt() + sizePx + gap
+                    //above the joystick when there is no room under it
+                    val y = if (below + actionsSize.height <= screenSize.height) below
+                    else offset.y.toInt() - actionsSize.height - gap
+                    IntOffset(x = x, y = y)
+                }
+                .onSizeChanged { actionsSize = it },
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            ActionButton(
+                painter = painterResource(R.drawable.ic_settings_filled),
+                text = stringResource(R.string.generic_setting),
+                onClick = onSettings
+            )
+            ActionButton(
+                painter = painterResource(R.drawable.ic_delete_filled),
+                text = stringResource(R.string.generic_delete),
+                onClick = onDelete
+            )
+        }
     }
 }

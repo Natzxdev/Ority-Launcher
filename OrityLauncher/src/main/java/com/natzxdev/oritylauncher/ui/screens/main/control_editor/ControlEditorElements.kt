@@ -19,6 +19,8 @@
 
 package com.natzxdev.oritylauncher.ui.screens.main.control_editor
 
+import androidx.compose.ui.graphics.Brush
+import com.natzxdev.oritylauncher.ority.theme.LocalOrityGlass
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -127,8 +129,6 @@ sealed interface EditorOperation {
     data class DeleteButtonStyle(val style: ObservableButtonStyle) : EditorOperation
     /** 创建摇杆样式独立设定 */
     data object CreateJoystickStyle : EditorOperation
-    /** 关于摇杆的提醒 */
-    data object TipJoystick : EditorOperation
     /** 打开摇杆样式独立设定页面 */
     data object EditJoystickStyle : EditorOperation
     /** 删除摇杆样式独立设定 */
@@ -239,7 +239,7 @@ fun EditorMenu(
     addNewButton: () -> Unit,
     addNewText: () -> Unit,
     openStyleList: () -> Unit,
-    onEditJoystickStyle: () -> Unit,
+    onAddJoystick: () -> Unit,
     isLayerFocus: Boolean,
     onLayerFocusChanged: (Boolean) -> Unit,
     isPreviewMode: Boolean,
@@ -248,9 +248,6 @@ fun EditorMenu(
     onPreviewScenarioChanged: (PreviewScenario) -> Unit,
     previewHideLayerWhen: HideLayerWhen,
     onPreviewHideLayerChanged: (HideLayerWhen) -> Unit,
-    enableJoystick: Boolean,
-    onJoystickSwitch: (Boolean) -> Unit,
-    onJoystickTip: () -> Unit,
     onSave: () -> Unit,
     saveAndExit: () -> Unit,
     onExit: () -> Unit
@@ -277,16 +274,13 @@ fun EditorMenu(
                 addNewButton = addNewButton,
                 addNewText = addNewText,
                 openStyleList = openStyleList,
-                onEditJoystickStyle = onEditJoystickStyle,
+                onAddJoystick = onAddJoystick,
                 isPreviewMode = isPreviewMode,
                 onPreviewChanged = onPreviewChanged,
                 previewScenario = previewScenario,
                 onPreviewScenarioChanged = onPreviewScenarioChanged,
                 previewHideLayerWhen = previewHideLayerWhen,
                 onPreviewHideLayerChanged = onPreviewHideLayerChanged,
-                enableJoystick = enableJoystick,
-                onJoystickSwitch = onJoystickSwitch,
-                onJoystickTip = onJoystickTip,
                 contentColor = contentColor
             )
         },
@@ -350,9 +344,19 @@ private fun EditorPanel(
     layersContent: @Composable ColumnScope.(Color) -> Unit
 ) {
     val visible = state == MenuState.SHOW
-    //mostly solid, so the labels stay readable over the buttons of the layout
-    val container = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.94f)
-    val contentColor = MaterialTheme.colorScheme.onSurface
+    //liquid glass, kept dense enough that the labels stay readable over the buttons of the layout
+    val glass = LocalOrityGlass.current
+    val container = if (glass) Color(0xC20A0E1A) else MaterialTheme.colorScheme.surfaceContainerHigh
+    val contentColor = if (glass) Color.White else MaterialTheme.colorScheme.onSurface
+    //light catching the edge and the top of the pane
+    val edge = Brush.linearGradient(
+        listOf(Color.White.copy(alpha = 0.55f), Color.White.copy(alpha = 0.10f), Color.White.copy(alpha = 0.32f))
+    )
+    val sheen = Brush.verticalGradient(
+        0f to Color.White.copy(alpha = 0.16f),
+        0.35f to Color.White.copy(alpha = 0.03f),
+        1f to Color.Transparent
+    )
 
     Box(modifier = Modifier.fillMaxSize()) {
         AnimatedVisibility(
@@ -387,9 +391,13 @@ private fun EditorPanel(
                 shape = MaterialTheme.shapes.extraLarge,
                 color = container,
                 contentColor = contentColor,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                border = if (glass) BorderStroke(1.2.dp, edge) else null
             ) {
-                Column(modifier = Modifier.fillMaxSize()) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .then(if (glass) Modifier.background(sheen) else Modifier)
+                ) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -446,16 +454,13 @@ private fun EditorMenuContent(
     addNewButton: () -> Unit,
     addNewText: () -> Unit,
     openStyleList: () -> Unit,
-    onEditJoystickStyle: () -> Unit,
+    onAddJoystick: () -> Unit,
     isPreviewMode: Boolean,
     onPreviewChanged: (Boolean) -> Unit,
     previewScenario: PreviewScenario,
     onPreviewScenarioChanged: (PreviewScenario) -> Unit,
     previewHideLayerWhen: HideLayerWhen,
     onPreviewHideLayerChanged: (HideLayerWhen) -> Unit,
-    enableJoystick: Boolean,
-    onJoystickSwitch: (Boolean) -> Unit,
-    onJoystickTip: () -> Unit,
     modifier: Modifier = Modifier,
     contentColor: Color = onBackgroundColor(),
     color: Color = contentColor.copy(alpha = 0.10f)
@@ -490,48 +495,17 @@ private fun EditorMenuContent(
 
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                MenuSwitchButton(
-                    modifier = Modifier.weight(1f),
-                    text = stringResource(R.string.game_styles_joystick_enable),
-                    switch = enableJoystick,
-                    onSwitch = { value ->
-                        onJoystickSwitch(value)
-                    },
-                    color = color,
-                    contentColor = contentColor,
-                    enabled = true
-                )
                 MenuTextButton(
                     modifier = Modifier.weight(1f),
-                    text = stringResource(R.string.control_editor_special_joystick_style),
+                    text = stringResource(R.string.ority_joystick_tip_title),
                     enabled = isPreviewMode.not(),
-                    appendLayout = {
-                        //摇杆提示弹窗
-                        IconButton(
-                            onClick = {
-                                onJoystickTip()
-                                closeScreen()
-                            },
-                            enabled = isPreviewMode.not()
-                        ) {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_help_outlined),
-                                contentDescription = stringResource(R.string.generic_tip)
-                            )
-                        }
-                    },
                     onClick = {
-                        onEditJoystickStyle()
+                        onAddJoystick()
                         closeScreen()
                     },
                     color = color,
                     contentColor = contentColor,
                 )
-            }
-        }
-
-        item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 MenuTextButton(
                     modifier = Modifier.weight(1f),
                     text = stringResource(R.string.control_editor_edit_style_config),
@@ -543,6 +517,11 @@ private fun EditorMenuContent(
                     color = color,
                     contentColor = contentColor,
                 )
+            }
+        }
+
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 MenuSwitchButton(
                     modifier = Modifier.weight(1f),
                     text = stringResource(R.string.control_editor_menu_preview_mode),
@@ -551,11 +530,6 @@ private fun EditorMenuContent(
                     color = color,
                     contentColor = contentColor,
                 )
-            }
-        }
-
-        item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 MenuListLayout(
                     modifier = Modifier.weight(1f),
                     title = stringResource(R.string.control_editor_menu_preview_mode_scenario),
@@ -569,6 +543,11 @@ private fun EditorMenuContent(
                     contentColor = contentColor,
                     enabled = isPreviewMode
                 )
+            }
+        }
+
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 MenuSwitchButton(
                     modifier = Modifier.weight(1f),
                     text = stringResource(R.string.control_editor_menu_preview_is_mouse),
@@ -583,11 +562,6 @@ private fun EditorMenuContent(
                     contentColor = contentColor,
                     enabled = isPreviewMode
                 )
-            }
-        }
-
-        item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 MenuSwitchButton(
                     modifier = Modifier.weight(1f),
                     text = stringResource(R.string.control_editor_menu_preview_is_gamepad),
@@ -602,6 +576,11 @@ private fun EditorMenuContent(
                     contentColor = contentColor,
                     enabled = isPreviewMode
                 )
+            }
+        }
+
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 MenuSwitchButton(
                     modifier = Modifier.weight(1f),
                     text = stringResource(R.string.control_editor_menu_widget_snap),
@@ -610,11 +589,6 @@ private fun EditorMenuContent(
                     color = color,
                     contentColor = contentColor,
                 )
-            }
-        }
-
-        item {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 MenuSwitchButton(
                     modifier = Modifier.weight(1f),
                     text = stringResource(R.string.control_editor_menu_widget_snap_all_layers),
@@ -623,6 +597,11 @@ private fun EditorMenuContent(
                     color = color,
                     contentColor = contentColor,
                 )
+            }
+        }
+
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 MenuListLayout(
                     modifier = Modifier.weight(1f),
                     title = stringResource(R.string.control_editor_menu_widget_snap_mode),
@@ -639,6 +618,7 @@ private fun EditorMenuContent(
                     color = color,
                     contentColor = contentColor,
                 )
+                Spacer(modifier = Modifier.weight(1f))
             }
         }
     }
