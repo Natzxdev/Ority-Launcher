@@ -196,9 +196,7 @@ class GameLauncher(
         }
         envMap["ORITY_VERSION_CODE"] = BuildConfig.VERSION_CODE.toString()
         val mcVer = version.getVersionInfo()?.minecraftVersion
-        if (lwjglNativesDir != null) {
-            args.add("-Dorg.lwjgl.openal.libname=${PathManager.DIR_NATIVE_LIB}/libopenal.so")
-        } else if (mcVer != null && isPre16Version(mcVer)) {
+        if (mcVer != null && isPre16Version(mcVer)) {
             envMap["ALSOFT_LOGLEVEL"] = "3"
         }
 

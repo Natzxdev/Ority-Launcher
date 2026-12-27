@@ -48,7 +48,12 @@ object SdlLwjgl {
 
         if (!stampFile.isFile || stampFile.readText() != stamp) {
             root.deleteRecursively()
-            val abi = Architecture.archAsStringAndroid(Architecture.getDeviceArchitecture())
+            val abi = when (Architecture.getDeviceArchitecture()) {
+                Architecture.ARCH_ARM64 -> "arm64-v8a"
+                Architecture.ARCH_ARM -> "armeabi-v7a"
+                Architecture.ARCH_X86_64 -> "x86_64"
+                else -> "x86"
+            }
             copyAssets(context, ASSET_JARS, root)
             copyAssets(context, "$ASSET_NATIVES/$abi", nativesDir)
             stampFile.writeText(stamp)
