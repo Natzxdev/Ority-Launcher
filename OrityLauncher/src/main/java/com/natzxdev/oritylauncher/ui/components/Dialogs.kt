@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.components
 
+import com.natzxdev.oritylauncher.ority.ui.OrityDialogTitle
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -93,10 +94,7 @@ fun SimpleAlertDialog(
             if (dismissByDialog) onDismiss()
         },
         title = {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleLarge
-            )
+            OrityDialogTitle(title)
         },
         text = {
             val scrollState = rememberScrollState()
@@ -142,10 +140,7 @@ fun SimpleAlertDialog(
             if (dismissByDialog) onDismiss()
         },
         title = {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleLarge
-            )
+            OrityDialogTitle(title)
         },
         text = {
             val scrollState = rememberScrollState()
@@ -178,10 +173,7 @@ fun SimpleAlertDialog(
     AlertDialog(
         onDismissRequest = onDismissRequest,
         title = {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleLarge
-            )
+            OrityDialogTitle(title)
         },
         text = {
             val scrollState = rememberScrollState()

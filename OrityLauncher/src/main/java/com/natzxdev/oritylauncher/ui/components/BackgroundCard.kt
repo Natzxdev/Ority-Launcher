@@ -18,6 +18,14 @@
 
 package com.natzxdev.oritylauncher.ui.components
 
+import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
+import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -26,7 +34,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardColors
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CardElevation
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -48,7 +55,7 @@ import com.natzxdev.oritylauncher.ority.ui.orityGlassBorder
 fun BackgroundCard(
     modifier: Modifier = Modifier,
     influencedByBackground: Boolean = true,
-    shape: Shape = CardDefaults.shape,
+    shape: Shape = MaterialTheme.shapes.large,
     colors: CardColors = CardDefaults.cardColors(
         containerColor = cardColor(influencedByBackground),
         contentColor = onCardColor()
@@ -80,7 +87,7 @@ fun BackgroundCard(
 fun BackgroundCard(
     modifier: Modifier = Modifier,
     influencedByBackground: Boolean = true,
-    shape: Shape = CardDefaults.shape,
+    shape: Shape = MaterialTheme.shapes.large,
     colors: CardColors = CardDefaults.cardColors(
         containerColor = cardColor(influencedByBackground),
         contentColor = onCardColor(),
@@ -139,6 +146,13 @@ fun CardTitleLayout(
                 content = content
             )
         }
-        HorizontalDivider(modifier = Modifier.fillMaxWidth())
+        //short gradient underline instead of a full divider
+        Box(
+            modifier = Modifier
+                .padding(start = 12.dp)
+                .width(32.dp)
+                .height(2.dp)
+                .background(LocalOrityGradient.current.horizontal())
+        )
     }
 }

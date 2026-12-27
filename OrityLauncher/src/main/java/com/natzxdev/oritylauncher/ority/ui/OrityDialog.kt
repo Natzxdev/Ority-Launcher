@@ -18,6 +18,10 @@
 
 package com.natzxdev.oritylauncher.ority.ui
 
+import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -59,7 +63,7 @@ fun OrityDialog(
             border = orityGlassBorder()
         ) {
             Column(modifier = Modifier.padding(24.dp)) {
-                Text(text = title, style = MaterialTheme.typography.titleLarge)
+                OrityDialogTitle(title)
                 Column(
                     modifier = Modifier
                         .weight(1f, fill = false)
@@ -80,5 +84,21 @@ fun OrityDialog(
                 }
             }
         }
+    }
+}
+
+/** Dialog heading: title with a gradient bar in front. */
+@Composable
+fun OrityDialogTitle(title: String) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(width = 4.dp, height = 22.dp)
+                .background(LocalOrityGradient.current.horizontal(), MaterialTheme.shapes.extraSmall)
+        )
+        Text(text = title, style = MaterialTheme.typography.titleLarge)
     }
 }
