@@ -17,6 +17,7 @@ LOCAL_LDLIBS := -ldl -llog -landroid
 LOCAL_MODULE := pojavexec
 LOCAL_SHARED_LIBRARIES := driver_helper
 LOCAL_CFLAGS += -rdynamic
+LOCAL_C_INCLUDES := $(LOCAL_PATH)
 LOCAL_SRC_FILES := \
     bigcoreaffinity.c \
     egl_bridge.c \
@@ -28,6 +29,8 @@ LOCAL_SRC_FILES := \
     ctxbridges/swap_interval_no_egl.c \
     ctxbridges/virgl_bridge.c \
     environ/environ.c \
+    glfw/event_wait.c \
+    glfw/glfw_event_wait.c \
     logger/logger.c \
     input_bridge_v3.c \
     jre_launcher.c \
@@ -38,7 +41,7 @@ LOCAL_SRC_FILES := \
     framegen/fps_limit.c
 
 ifeq ($(TARGET_ARCH_ABI),arm64-v8a)
-LOCAL_CFLAGS += -DADRENO_POSSIBLE
+LOCAL_CFLAGS += -DCUSTOM_VKDRIVER_POSSIBLE
 LOCAL_LDLIBS += -lEGL -lGLESv2
 endif
 include $(BUILD_SHARED_LIBRARY)
@@ -49,18 +52,20 @@ LOCAL_LDLIBS := -ldl -llog
 LOCAL_MODULE := vulkan_check
 LOCAL_SHARED_LIBRARIES := driver_helper
 LOCAL_SRC_FILES := vulkan_checker.c
-include $(BUILD_SHARED_LIBRARY)
 
 ifeq ($(TARGET_ARCH_ABI),arm64-v8a)
-LOCAL_CFLAGS += -DADRENO_POSSIBLE
+LOCAL_CFLAGS += -DCUSTOM_VKDRIVER_POSSIBLE
 endif
+include $(BUILD_SHARED_LIBRARY)
 
 
 include $(CLEAR_VARS)
 LOCAL_MODULE := exithook
 LOCAL_LDLIBS := -ldl -llog
 LOCAL_SHARED_LIBRARIES := bytehook pojavexec
-LOCAL_SRC_FILES := exit_hook.c
+LOCAL_SRC_FILES := exit_hook.c \
+    sdl_hook.c \
+    sdl_dlopen_hook.c
 include $(BUILD_SHARED_LIBRARY)
 
 
@@ -73,7 +78,7 @@ LOCAL_SRC_FILES := \
 LOCAL_CFLAGS += -g -rdynamic
 
 ifeq ($(TARGET_ARCH_ABI),arm64-v8a)
-LOCAL_CFLAGS += -DADRENO_POSSIBLE
+LOCAL_CFLAGS += -DCUSTOM_VKDRIVER_POSSIBLE
 LOCAL_LDLIBS += -lEGL -lGLESv2
 endif
 include $(BUILD_SHARED_LIBRARY)

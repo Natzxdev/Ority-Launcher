@@ -74,3 +74,6 @@
 
 # Libraries
 -keep class com.github.steveice10.opennbt.** { *; }
+# SDL (Minecraft 26.3+): called by name from native code
+-keep class org.libsdl.app.** { *; }
+-keep class com.natzxdev.oritylauncher.game.sdl.** { *; }
