@@ -563,7 +563,7 @@ fun GameScreen(
     }
     val editorViewModel = rememberEditorViewModel("ControlEditor_Times=${viewModel.editorRefresh}")
     val recordingState by GameRecorder.state.collectAsStateWithLifecycle()
-    val elapsedMs by GameRecorder.elapsedMs.collectAsStateWithLifecycle()
+    val elapsedMs = GameRecorder.elapsedMs.collectAsStateWithLifecycle()
     val recorderToast: (Int) -> Unit = { res ->
         eventViewModel.sendToast(androidText(res), Toast.LENGTH_SHORT)
     }
@@ -885,8 +885,9 @@ fun GameScreen(
                     }
                 }
 
-                val gameFps: Int? = if (showFps) {
-                    viewModel.gameFps
+                //read by the FPS label itself, so a new reading does not recompose this whole block
+                val gameFps: (() -> Int)? = if (showFps) {
+                    remember(viewModel) { { viewModel.gameFps } }
                 } else {
                     null
                 }
@@ -907,7 +908,7 @@ fun GameScreen(
                         viewModel.switchMenu()
                     },
                     recordingState = recordingState,
-                    elapsedMs = elapsedMs,
+                    elapsedMs = { elapsedMs.value },
                     onPauseRecording = { GameRecorder.pause() },
                     onResumeRecording = { GameRecorder.resume() },
                     onStopRecording = {

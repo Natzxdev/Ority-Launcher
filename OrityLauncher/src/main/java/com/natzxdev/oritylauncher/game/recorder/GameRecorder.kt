@@ -19,6 +19,8 @@
 
 package com.natzxdev.oritylauncher.game.recorder
 
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
 import android.annotation.SuppressLint
 import android.content.ContentValues
 import android.content.Context
@@ -85,7 +87,12 @@ object GameRecorder {
     @Volatile private var outWidth = 0
     @Volatile private var outHeight = 0
     private var frameBitmap: Bitmap? = null
-    private val scalePaint = Paint(Paint.FILTER_BITMAP_FLAG)
+    //The game frame carries leftover alpha (sky, leaves, translucent HUD) that the screen ignores. Blending it
+    //into the encoder surface piles those pixels up frame after frame until they turn white, so overwrite instead.
+    private val scalePaint = Paint(Paint.FILTER_BITMAP_FLAG).apply {
+        xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC)
+    }
+    private val outRect = Rect()
     @Volatile private var outputPfd: ParcelFileDescriptor? = null
     @Volatile private var appContext: Context? = null
 
@@ -340,7 +347,9 @@ object GameRecorder {
             } catch (_: Exception) {
                 surface.lockCanvas(null)
             }
-            canvas.drawBitmap(bmp, null, Rect(0, 0, canvas.width, canvas.height), scalePaint)
+            bmp.setHasAlpha(false)
+            outRect.set(0, 0, canvas.width, canvas.height)
+            canvas.drawBitmap(bmp, null, outRect, scalePaint)
             surface.unlockCanvasAndPost(canvas)
         }.onFailure { Log.w(TAG, "drawToSurface failed: ${it.message}") }
     }

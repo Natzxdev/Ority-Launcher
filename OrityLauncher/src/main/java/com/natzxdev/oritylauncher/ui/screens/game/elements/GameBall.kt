@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.game.elements
 
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.ui.graphics.graphicsLayer
 import com.natzxdev.oritylauncher.ority.ui.OrityHudFps
 import com.natzxdev.oritylauncher.ority.ui.OrityHudMemory
@@ -65,13 +66,13 @@ fun DraggableGameBall(
     position: Offset,
     onPositionChanged: (Offset) -> Unit,
     onSavePos: () -> Unit,
-    gameFps: Int?,
+    gameFps: (() -> Int)?,
     showMemory: Boolean,
     opened: Boolean,
     alpha: Float = 1f,
     onClick: () -> Unit = {},
     recordingState: RecordingState = RecordingState.IDLE,
-    elapsedMs: Long = 0L,
+    elapsedMs: () -> Long = { 0L },
     onPauseRecording: () -> Unit = {},
     onResumeRecording: () -> Unit = {},
     onStopRecording: () -> Unit = {}
@@ -106,7 +107,7 @@ fun DraggableGameBall(
 @Composable
 private fun RecordingControlContent(
     isPaused: Boolean,
-    elapsedMs: Long,
+    elapsedMs: () -> Long,
     onPause: () -> Unit,
     onResume: () -> Unit,
     onStop: () -> Unit
@@ -123,10 +124,7 @@ private fun RecordingControlContent(
                    else Color.Red
         )
         Spacer(Modifier.width(3.dp))
-        Text(
-            text = elapsedMs.formatElapsedTime(),
-            style = MaterialTheme.typography.labelSmall,
-        )
+        RecordingTime(elapsedMs)
         IconButton(
             onClick = if (isPaused) onResume else onPause,
             modifier = Modifier.size(28.dp)
@@ -156,6 +154,16 @@ private fun RecordingControlContent(
     }
 }
 
+/** Its own scope: the timer tick redraws this text only, and only when the shown second changes. */
+@Composable
+private fun RecordingTime(elapsedMs: () -> Long) {
+    val seconds by remember(elapsedMs) { derivedStateOf { elapsedMs() / 1000L } }
+    Text(
+        text = (seconds * 1000L).formatElapsedTime(),
+        style = MaterialTheme.typography.labelSmall,
+    )
+}
+
 private fun Long.formatElapsedTime(): String {
     val totalSeconds = this / 1000L
     val hours = totalSeconds / 3600
@@ -170,12 +178,12 @@ private fun Long.formatElapsedTime(): String {
 
 @Composable
 private fun GameBallContent(
-    gameFps: Int?,
+    gameFps: (() -> Int)?,
     showMemory: Boolean,
     opened: Boolean,
     isRecordingActive: Boolean = false,
     isPaused: Boolean = false,
-    elapsedMs: Long = 0L,
+    elapsedMs: () -> Long = { 0L },
     onPauseRecording: () -> Unit = {},
     onResumeRecording: () -> Unit = {},
     onStopRecording: () -> Unit = {},
@@ -227,7 +235,7 @@ private fun GameBallContent(
                 visible = showFps
             ) {
                 OrityHudFps(
-                    fps = gameFps ?: 0,
+                    fps = gameFps?.invoke() ?: 0,
                     modifier = Modifier.padding(end = 6.dp)
                 )
             }

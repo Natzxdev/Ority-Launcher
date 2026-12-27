@@ -18,6 +18,8 @@
 
 package com.natzxdev.oritylauncher.game.versioninfo
 
+import java.io.File
+import kotlin.coroutines.cancellation.CancellationException
 import com.google.gson.reflect.TypeToken
 import com.natzxdev.oritylauncher.game.addons.mirror.mapBMCLMirrorUrls
 import com.natzxdev.oritylauncher.game.versioninfo.models.VersionManifest
@@ -76,8 +78,17 @@ object MinecraftVersions {
                     //一天更新一次版本信息列表
                     localManifestFile.lastModified() + TimeUnit.DAYS.toMillis(1) < System.currentTimeMillis()
 
-            val newManifest = if (force || isOutdated) {
+            val newManifest = if (force) {
                 downloadVersionManifest()
+            } else if (isOutdated) {
+                //offline or the server is down: an older list on disk is better than none
+                try {
+                    downloadVersionManifest()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    readLocalManifest(localManifestFile) ?: throw e
+                }
             } else {
                 try {
                     GSON.fromJson(localManifestFile.readText(), VersionManifest::class.java)
@@ -95,6 +106,10 @@ object MinecraftVersions {
             manifest = newManifest
         }
     }
+
+    private fun readLocalManifest(file: File): VersionManifest? = runCatching {
+        GSON.fromJson(file.readText(), VersionManifest::class.java)
+    }.getOrNull()
 
     /**
      * 从官方版本仓库获取版本信息
