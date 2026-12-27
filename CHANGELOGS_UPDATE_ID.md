@@ -5,7 +5,6 @@
 - Saklar refresh rate maksimum di menu dalam game, di bawah Skala Resolusi (bawaan mati)
 
 ### Diubah
-- Tampilan baru khas Ority: sudut potong, kartu setelan terpisah dengan garis gradien, desain saklar baru, dan judul dialog baru
 - Download, Setelan Versi, dan Setelan sekarang memakai bar kategori di atas, jadi halamannya selebar layar
 - Multiplayer: posisi dan lebar kedua kolom ditukar
 - Warna aksen dan label sekarang mengikuti gradien kamu, tidak lagi biru terus

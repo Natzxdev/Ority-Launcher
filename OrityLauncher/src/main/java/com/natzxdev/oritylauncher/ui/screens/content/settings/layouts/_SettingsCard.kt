@@ -19,14 +19,6 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.settings.layouts
 
-import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.draw.drawWithContent
-import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
-import com.natzxdev.oritylauncher.ority.ui.orityBlade
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -168,7 +160,7 @@ private fun CardPosition.startsGroup(): Boolean =
         this == CardPosition.TopEnd || this == CardPosition.Single
 
 private fun Modifier.sectionGap(position: CardPosition): Modifier =
-    if (position.startsGroup()) this.padding(top = 16.dp) else this
+    if (position.startsGroup()) this.padding(top = 12.dp) else this
 
 @Composable
 fun rememberSettingsCardShape(
@@ -176,25 +168,47 @@ fun rememberSettingsCardShape(
     outerShape: Dp = 20.dp,
     innerShape: Dp = 6.dp
 ): Shape {
-    //every card stands on its own, the position only decides where a new group starts
-    return remember(outerShape, innerShape) { orityBlade(outerShape, innerShape.coerceAtMost(4.dp)) }
-}
-
-/** Short gradient mark on the leading edge, drawn over the card so it costs no extra layout. */
-@Composable
-private fun Modifier.spine(): Modifier {
-    val gradient = LocalOrityGradient.current
-    val brush = remember(gradient) { Brush.verticalGradient(gradient.colors) }
-    return drawWithContent {
-        drawContent()
-        val width = 3.dp.toPx()
-        val height = minOf(size.height * 0.5f, 28.dp.toPx())
-        drawRoundRect(
-            brush = brush,
-            topLeft = Offset(if (layoutDirection == LayoutDirection.Ltr) 0f else size.width - width, (size.height - height) / 2f),
-            size = Size(width, height),
-            cornerRadius = CornerRadius(width / 2f)
-        )
+    return remember(position, outerShape, innerShape) {
+        when (position) {
+            CardPosition.Top -> RoundedCornerShape(
+                topStart = outerShape,
+                topEnd = outerShape,
+                bottomStart = innerShape,
+                bottomEnd = innerShape
+            )
+            CardPosition.TopStart -> RoundedCornerShape(
+                topStart = outerShape,
+                topEnd = innerShape,
+                bottomStart = innerShape,
+                bottomEnd = innerShape
+            )
+            CardPosition.TopEnd -> RoundedCornerShape(
+                topStart = innerShape,
+                topEnd = outerShape,
+                bottomStart = innerShape,
+                bottomEnd = innerShape
+            )
+            CardPosition.Middle -> RoundedCornerShape(innerShape)
+            CardPosition.Bottom -> RoundedCornerShape(
+                topStart = innerShape,
+                topEnd = innerShape,
+                bottomStart = outerShape,
+                bottomEnd = outerShape
+            )
+            CardPosition.BottomStart -> RoundedCornerShape(
+                topStart = innerShape,
+                topEnd = innerShape,
+                bottomStart = outerShape,
+                bottomEnd = innerShape
+            )
+            CardPosition.BottomEnd -> RoundedCornerShape(
+                topStart = innerShape,
+                topEnd = innerShape,
+                bottomStart = innerShape,
+                bottomEnd = outerShape
+            )
+            CardPosition.Single -> RoundedCornerShape(outerShape)
+        }
     }
 }
 
@@ -209,7 +223,7 @@ fun SettingsCard(
     val shape = rememberSettingsCardShape(position, outerShape, innerShape)
 
     BackgroundCard(
-        modifier = modifier.sectionGap(position).spine(),
+        modifier = modifier.sectionGap(position),
         shape = shape,
         content = content
     )
@@ -228,7 +242,7 @@ fun SettingsCard(
     val shape = rememberSettingsCardShape(position, outerShape, innerShape)
 
     BackgroundCard(
-        modifier = modifier.sectionGap(position).spine(),
+        modifier = modifier.sectionGap(position),
         shape = shape,
         onClick = onClick,
         enabled = enabled,
@@ -254,7 +268,7 @@ fun SettingsCard(
     val shape = rememberSettingsCardShape(position, outerShape, innerShape)
 
     BackgroundCard(
-        modifier = modifier.sectionGap(position).spine(),
+        modifier = modifier.sectionGap(position),
         shape = shape,
         onClick = onClick,
         enabled = enabled
@@ -289,7 +303,7 @@ fun SettingsCardColumn(
 ) {
     Column(
         modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
         content = content
     )
 }

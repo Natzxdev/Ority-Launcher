@@ -18,23 +18,15 @@
 
 package com.natzxdev.oritylauncher.ority.ui
 
-import androidx.compose.ui.unit.Dp
 import androidx.compose.material3.Shapes
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
 
-/** Ority's "blade" corner: two opposite corners stay sharp, the other two are cut round. */
-fun orityBlade(round: Dp, sharp: Dp = 4.dp) = RoundedCornerShape(
-    topStart = sharp,
-    topEnd = round,
-    bottomEnd = sharp,
-    bottomStart = round
-)
-
+/** Ority corner scale: slightly blunt corners, tighter than the stock pill look. */
 val OrityShapes = Shapes(
-    extraSmall = orityBlade(10.dp, 3.dp),
-    small = orityBlade(12.dp, 3.dp),
-    medium = orityBlade(16.dp),
-    large = orityBlade(20.dp, 5.dp),
-    extraLarge = orityBlade(30.dp, 6.dp)
+    extraSmall = RoundedCornerShape(6.dp),
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(14.dp),
+    large = RoundedCornerShape(18.dp),
+    extraLarge = RoundedCornerShape(22.dp)
 )

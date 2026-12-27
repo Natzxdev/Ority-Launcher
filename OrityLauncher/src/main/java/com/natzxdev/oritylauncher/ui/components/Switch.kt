@@ -19,80 +19,59 @@
 
 package com.natzxdev.oritylauncher.ui.components
 
+import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.toggleable
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.material3.SwitchColors
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import com.natzxdev.oritylauncher.R
 import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
+import com.natzxdev.oritylauncher.ority.ui.Switch
 
-/**
- * Ority's switch: a thin rail with a diamond knob that turns as it slides.
- * Everything is drawn in one Canvas from a single animated value, so toggling never recomposes a subtree.
- */
 @Composable
 fun DefaultSwitch(
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    colors: SwitchColors = SwitchDefaults.colors(),
     interactionSource: MutableInteractionSource? = null
 ) {
-    val source = interactionSource ?: remember { MutableInteractionSource() }
-    val progress = animateFloatAsState(if (checked) 1f else 0f, tween(180), label = "ority_switch")
-    val gradient = LocalOrityGradient.current
-    val brush = remember(gradient) { Brush.horizontalGradient(gradient.colors) }
-    val off = MaterialTheme.colorScheme.outline
-    val knobOff = MaterialTheme.colorScheme.onSurfaceVariant
-
-    Canvas(
-        modifier = modifier
-            .minimumInteractiveComponentSize()
-            .toggleable(
-                value = checked,
-                enabled = enabled,
-                role = Role.Switch,
-                interactionSource = source,
-                indication = null,
-                onValueChange = onCheckedChange
+    Switch(
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        modifier = modifier,
+        enabled = enabled,
+        thumbContent = {
+            val rotation by animateFloatAsState(
+                if (checked) 0.0f else -(180.0f)
             )
-            .size(width = 48.dp, height = 26.dp)
-    ) {
-        //read in the draw phase only
-        val t = progress.value
-        val alpha = if (enabled) 1f else 0.38f
-        val railHeight = 10.dp.toPx()
-        val railTop = (size.height - railHeight) / 2f
-        val radius = CornerRadius(3.dp.toPx())
-        val knob = 16.dp.toPx()
-        val inset = 5.dp.toPx()
-        val travel = size.width - knob - inset * 2
-        val x = inset + travel * (if (layoutDirection == LayoutDirection.Ltr) t else 1f - t)
-
-        drawRoundRect(off, Offset(0f, railTop), Size(size.width, railHeight), radius, alpha = alpha * 0.55f, style = Stroke(1.5.dp.toPx()))
-        drawRoundRect(brush, Offset(0f, railTop), Size(size.width, railHeight), radius, alpha = alpha * t)
-
-        val center = Offset(x + knob / 2f, size.height / 2f)
-        val corner = Offset(center.x - knob / 2f, center.y - knob / 2f)
-        rotate(degrees = 45f + 90f * t, pivot = center) {
-            drawRoundRect(knobOff, corner, Size(knob, knob), radius, alpha = alpha * (1f - t))
-            drawRoundRect(brush, corner, Size(knob, knob), radius, alpha = alpha * t)
-        }
-    }
+            Crossfade(
+                modifier = Modifier.graphicsLayer { rotationZ = rotation },
+                targetState = checked
+            ) {
+                Icon(
+                    modifier = Modifier.size(16.dp),
+                    painter = painterResource(
+                        if (it) R.drawable.ic_check else R.drawable.ic_close
+                    ),
+                    contentDescription = null,
+                    tint = if (checked) LocalOrityGradient.current.onGradient
+                    else MaterialTheme.colorScheme.surfaceContainerHighest
+                )
+            }
+        },
+        colors = colors,
+        interactionSource = interactionSource
+    )
 }

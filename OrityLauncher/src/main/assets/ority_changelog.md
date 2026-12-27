@@ -5,7 +5,6 @@
 - Maximum refresh rate switch in the in-game menu, under Resolution Scale (off by default)
 
 ### Changed
-- New Ority look: blade-cut corners, separate settings cards with a gradient mark, a new switch design and new dialog headings
 - Download, Version Settings and Settings now use a category bar on top, so the page gets the full width
 - Multiplayer: the two columns swapped places and were resized
 - Accent colors and labels now follow your gradient instead of staying blue
