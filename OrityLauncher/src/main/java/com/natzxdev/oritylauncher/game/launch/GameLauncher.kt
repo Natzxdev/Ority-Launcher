@@ -43,6 +43,7 @@ import com.natzxdev.oritylauncher.game.path.GamePathManager
 import com.natzxdev.oritylauncher.game.plugin.driver.DriverPluginManager
 import com.natzxdev.oritylauncher.game.plugin.renderer.RendererPluginManager
 import com.natzxdev.oritylauncher.game.renderer.Renderers
+import com.natzxdev.oritylauncher.game.renderer.renderers.MobileGluesRenderer
 import com.natzxdev.oritylauncher.game.renderer.renderers.GL4ESRenderer
 import com.natzxdev.oritylauncher.game.renderer.renderers.NGGL4ESRenderer
 import com.natzxdev.oritylauncher.game.support.touch_controller.ControllerProxy
@@ -473,6 +474,13 @@ private fun setRendererEnv(envMap: MutableMap<String, String>) {
             "${RendererPluginManager.selectedRendererPlugin?.path ?: PathManager.DIR_NATIVE_LIB}/$eglName"
         }
         if (File(egl).isFile) envMap["SDL_EGL_LIBRARY"] = egl
+    }
+    //MobileGlues brings its own EGL: SDL has to take EGL and GL from that one library,
+    //the system EGL offers no config for the desktop GL that Minecraft asks for
+    if (renderer.getRendererLibrary() == MobileGluesRenderer.getRendererLibrary()) {
+        val mobileGlues = "${PathManager.DIR_NATIVE_LIB}/${MobileGluesRenderer.getRendererLibrary()}"
+        envMap["SDL_OPENGL_LIBRARY"] = mobileGlues
+        envMap["SDL_EGL_LIBRARY"] = mobileGlues
     }
 
     if (RendererPluginManager.selectedRendererPlugin != null) return

@@ -1,5 +1,6 @@
 // Reference AAMC: https://github.com/AngelAuraMC/Amethyst-Android/blob/360d708262ff703d9b52782d20cd348410a33df5/app_pojavlauncher/src/main/jni/native_hooks/sdl_hook.c
 
+#include <strings.h>
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -172,10 +173,12 @@ static int normalizeEglContextAttribs(const EGLint *attrib_list, EGLint *fixed, 
 }
 
 static bool isMobileGluesEgl(void) {
-    const char *egl = getenv("POJAVEXEC_EGL");
+    // SDL 路径下 MobileGlues 通过 SDL_EGL_LIBRARY 指定（本启动器的文件名是 libMobileGlues.so）
+    const char *egl = getenv("SDL_EGL_LIBRARY");
+    if (egl == NULL) egl = getenv("POJAVEXEC_EGL");
     if (egl == NULL) return false;
     const char *base = strrchr(egl, '/');
-    return strcmp(base != NULL ? base + 1 : egl, "libmobileglues.so") == 0;
+    return strcasecmp(base != NULL ? base + 1 : egl, "libmobileglues.so") == 0;
 }
 
 // GLES 兼容仅用于移动 ES 渲染器，桌面 GL 和 OSMesa 保持原始请求
