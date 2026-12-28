@@ -28,6 +28,8 @@
 > Forks must use their own name, logo, app icon and application id. Read [TRADEMARK.md](TRADEMARK.md) before you fork or redistribute.
 >
 > **Nama dan logo Ority milik NatzxDev**, dilarang dipakai untuk launcher lain. Baca [TRADEMARK.md](TRADEMARK.md).
+>
+> **OrityRust Launcher** is an official Ority Launcher product: the Rust version, by NatzxDev. / Produk resmi Ority Launcher versi Rust.
 
 > Ority Launcher is an unofficial community project. It is not affiliated with or endorsed by Mojang or Microsoft.
 > Minecraft is a trademark of Mojang AB. You need your own copy of Minecraft: Java Edition for online play.

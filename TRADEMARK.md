@@ -8,6 +8,13 @@ licensed with it**: as allowed by section 7(e) of the GPL-3.0, no right to use t
 "Ority", "Ority Launcher", the Ority logo and the Ority app icon belong to NatzxDev. Only NatzxDev may use them
 to name or brand a launcher or app.
 
+## Official products
+
+**OrityRust Launcher is an official Ority Launcher product by NatzxDev: the Rust version of Ority Launcher.**
+It may use the Ority name and logo.
+
+**OrityRust Launcher adalah produk resmi Ority Launcher versi Rust, buatan NatzxDev.**
+
 ## Not allowed without written permission from NatzxDev
 
 - Naming a launcher or app "Ority" or "Ority Launcher", or a look-alike such as "Ority Plus" or "0rity".
