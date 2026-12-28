@@ -6,6 +6,8 @@ public class GLFWWindowProperties {
     public int width = GLFW.mGLFWWindowWidth;
     public int height = GLFW.mGLFWWindowHeight;
     public int x, y;
+    public int lastDispatchedWidth = -1;
+    public int lastDispatchedHeight = -1;
     public CharSequence title;
     public boolean shouldClose, isInitialSizeCalled, isCursorEntered;
     public Map<Integer, Integer> inputModes = new HashMap<>();
