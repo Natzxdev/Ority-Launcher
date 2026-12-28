@@ -69,6 +69,9 @@ abstract class Launcher(
 
     private fun getJavaHome() = if (runtime.isJDK8) "$runtimeHome/jre" else runtimeHome
 
+    /** Natives of LWJGL 3.4.1, only set for versions rendering through SDL */
+    protected var lwjglNativesDir: String? = null
+
     abstract suspend fun launch(screenSize: IntSize): Int
     abstract fun chdir(): String
     abstract fun getLogFile(): File
@@ -286,7 +289,7 @@ abstract class Launcher(
 
         // Force LWJGL to use the Freetype library intended for it, instead of using the one
         // that we ship with Java (since it may be older than what's needed)
-        args.add("-Dorg.lwjgl.freetype.libname=${PathManager.DIR_NATIVE_LIB}/libfreetype.so")
+        args.add("-Dorg.lwjgl.freetype.libname=${lwjglNativesDir ?: PathManager.DIR_NATIVE_LIB}/libfreetype.so")
 
         // Our spirv-cross is compiled shared, so it gets named shared.
         args.add("-Dorg.lwjgl.spvc.libname=spirv-cross-c-shared")
@@ -347,6 +350,7 @@ abstract class Launcher(
             add("/system_ext/$libName")
             add(LibPath.JNA.absolutePath)
             PathManager.DIR_RUNTIME_MOD?.absolutePath?.let { add(it) }
+            lwjglNativesDir?.let { add(it) }
             add(PathManager.DIR_NATIVE_LIB)
         }
         return paths.joinToString(":")
@@ -355,6 +359,8 @@ abstract class Launcher(
     protected fun getLibraryPath(): String {
         val libDirName = if (is64BitsDevice) "lib64" else "lib"
         val path = listOfNotNull(
+            //must come before the APK libraries, which hold the older LWJGL
+            lwjglNativesDir,
             "/system/$libDirName",
             "/vendor/$libDirName",
             "/vendor/$libDirName/hw",

@@ -483,7 +483,7 @@ public class GLFW
     /* volatile */ public static GLFWCursorPosCallback mGLFWCursorPosCallback;
     /* volatile */ public static GLFWDropCallback mGLFWDropCallback;
     /* volatile */ public static GLFWErrorCallback mGLFWErrorCallback;
-    /* volatile */ public static GLFWFramebufferSizeCallback mGLFWFramebufferSizeCallback;
+    @Nullable public static GLFWFramebufferSizeCallbackI mGLFWFramebufferSizeCallbackI;
     /* volatile */ public static GLFWJoystickCallback mGLFWJoystickCallback;
     /* volatile */ public static GLFWKeyCallback mGLFWKeyCallback;
     /* volatile */ public static GLFWMonitorCallback mGLFWMonitorCallback;
@@ -496,7 +496,7 @@ public class GLFW
     /* volatile */ public static GLFWWindowMaximizeCallback mGLFWWindowMaximizeCallback;
     /* volatile */ public static GLFWWindowPosCallback mGLFWWindowPosCallback;
     /* volatile */ public static GLFWWindowRefreshCallback mGLFWWindowRefreshCallback;
-    /* volatile */ public static GLFWWindowSizeCallback mGLFWWindowSizeCallback;
+    @Nullable public static GLFWWindowSizeCallbackI mGLFWWindowSizeCallbackI;
     public static GLFWPreeditCallback mGLFWPreeditCallback;
     public static GLFWIMEStatusCallback mGLFWIMEStatusCallback;
     public static GLFWPreeditCandidateCallback mGLFWPreeditCandidateCallback;
@@ -521,6 +521,7 @@ public class GLFW
     private static final String PROP_WINDOW_HEIGHT= "glfwstub.windowHeight";
     public static long mainContext = 0;
 
+    private static native void nativeInitializeGLFWNativeBridge();
     static {
         String windowWidth = System.getProperty(PROP_WINDOW_WIDTH);
         String windowHeight = System.getProperty(PROP_WINDOW_HEIGHT);
@@ -540,6 +541,7 @@ public class GLFW
 
         try {
             System.loadLibrary("pojavexec");
+            nativeInitializeGLFWNativeBridge();
         } catch (UnsatisfiedLinkError e) {
             e.printStackTrace();
         }
@@ -708,11 +710,9 @@ public class GLFW
     }
 
     public static GLFWFramebufferSizeCallback glfwSetFramebufferSizeCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWframebuffersizefun") GLFWFramebufferSizeCallbackI cbfun) {
-        GLFWFramebufferSizeCallback lastCallback = mGLFWFramebufferSizeCallback;
-        if (cbfun == null) mGLFWFramebufferSizeCallback = null;
-        else mGLFWFramebufferSizeCallback = GLFWFramebufferSizeCallback.createSafe(nglfwSetFramebufferSizeCallback(window, memAddressSafe(cbfun)));
-
-        return lastCallback;
+        GLFWFramebufferSizeCallback previous = mGLFWFramebufferSizeCallbackI == null ? null : GLFWFramebufferSizeCallback.create(mGLFWFramebufferSizeCallbackI);
+        mGLFWFramebufferSizeCallbackI = cbfun;
+        return previous;
     }
 
     public static GLFWJoystickCallback glfwSetJoystickCallback(/* @NativeType("GLFWwindow *") long window, */ @Nullable @NativeType("GLFWjoystickfun") GLFWJoystickCallbackI cbfun) {
@@ -833,11 +833,9 @@ public class GLFW
     }
 
     public static GLFWWindowSizeCallback glfwSetWindowSizeCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWwindowsizefun") GLFWWindowSizeCallbackI cbfun) {
-        GLFWWindowSizeCallback lastCallback = mGLFWWindowSizeCallback;
-        if (cbfun == null) mGLFWWindowSizeCallback = null;
-        else mGLFWWindowSizeCallback = GLFWWindowSizeCallback.createSafe(nglfwSetWindowSizeCallback(window, memAddressSafe(cbfun)));
-
-        return lastCallback;
+        GLFWWindowSizeCallback previous = mGLFWWindowSizeCallbackI == null ? null : GLFWWindowSizeCallback.create(mGLFWWindowSizeCallbackI);
+        mGLFWWindowSizeCallbackI = cbfun;
+        return previous;
     }
 
     static boolean isGLFWReady;
@@ -1190,11 +1188,18 @@ public class GLFW
         mGLFWInputPumping = false;
     }
 
-    public static void internalWindowSizeChanged(long window, int w, int h) {
+    @SuppressWarnings("unused") // Used by pojavexec
+    public static void internalWindowSizeChanged(long window) {
         try {
-            internalChangeMonitorSize(w, h);
+            GLFWWindowProperties win = internalGetWindow(window);
+            // only when the size really changed
+            if (win.lastDispatchedWidth == mGLFWWindowWidth && win.lastDispatchedHeight == mGLFWWindowHeight) return;
+            win.lastDispatchedWidth = mGLFWWindowWidth;
+            win.lastDispatchedHeight = mGLFWWindowHeight;
             glfwSetWindowSize(window, mGLFWWindowWidth, mGLFWWindowHeight);
-        }catch (Exception e) {
+            if (mGLFWFramebufferSizeCallbackI != null) mGLFWFramebufferSizeCallbackI.invoke(window, mGLFWWindowWidth, mGLFWWindowHeight);
+            if (mGLFWWindowSizeCallbackI != null) mGLFWWindowSizeCallbackI.invoke(window, mGLFWWindowWidth, mGLFWWindowHeight);
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }

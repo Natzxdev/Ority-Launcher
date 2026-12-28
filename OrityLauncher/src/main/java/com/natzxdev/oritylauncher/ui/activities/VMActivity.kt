@@ -34,6 +34,11 @@ import android.view.SurfaceView
 import android.view.TextureView
 import android.view.TextureView.SurfaceTextureListener
 import android.view.WindowManager
+import org.libsdl.app.SDLSurface
+import org.libsdl.app.SDLActivity
+import com.natzxdev.oritylauncher.game.sdl.SdlBridge
+import android.view.ViewGroup
+import android.view.View
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.compose.setContent
@@ -344,6 +349,32 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
 
     private var applySizeToSurface: ((width: Int, height: Int) -> Unit)? = null
 
+    /** The game view, SDL attaches its text input next to it */
+    private var gameView: View? = null
+    private var textureSurface: Surface? = null
+
+    private val usesSdl: Boolean
+        get() = (vmViewModel.session.launcher as? GameLauncher)?.usesSdl == true
+
+    private fun prepareSdlSurface(surface: Surface, source: Any) {
+        if (!usesSdl) return
+        SdlBridge.prepareSurface(this, surface, gameView?.parent as? ViewGroup, source)
+    }
+
+    private fun destroySdlSurface(source: Any) {
+        if (!usesSdl) return
+        val surface = SDLSurface.getNativeSurface()
+        if (SdlBridge.beginSurfaceDestroy(source, surface)) {
+            if (SdlBridge.sdlEnabled) SDLActivity.getSDLSurface()?.surfaceDestroyed()
+            SdlBridge.unregisterSurface(surface)
+        }
+    }
+
+    //SDL asks for an orientation from the window size, which could turn the game to portrait
+    override fun setRequestedOrientation(requestedOrientation: Int) {
+        super.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE)
+    }
+
     private inline fun <T> withHandler(block: AbstractHandler.() -> T): T {
         return vmViewModel.session.handler.block()
     }
@@ -589,6 +620,12 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
         applySizeToSurface?.invoke(windowWidth, windowHeight)
         ZLBridgeStates.onWindowChange()
         CallbackBridge.sendUpdateWindowSize(windowWidth, windowHeight)
+        if (SdlBridge.sdlEnabled) {
+            SDLActivity.getSDLSurface()?.let { surface ->
+                surface.surfaceChanged()
+                surface.nativeResize(windowWidth, windowHeight)
+            }
+        }
 
         return IntSize(windowWidth, windowHeight)
     }
@@ -598,6 +635,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
         GameSurfaceRegistry.unregister()
         stopAllService()
         withHandler { onDestroy() }
+        if (usesSdl) SdlBridge.reset()
         super.onDestroy()
     }
 
@@ -663,8 +701,11 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
     }
 
     override fun onSurfaceTextureAvailable(surface: SurfaceTexture, width: Int, height: Int) {
+        val nativeSurface = Surface(surface)
+        textureSurface = nativeSurface
+        prepareSdlSurface(nativeSurface, surface)
         if (vmViewModel.isRunning) {
-            ZLBridge.setupBridgeWindow(Surface(surface))
+            ZLBridge.setupBridgeWindow(nativeSurface)
             return
         }
         vmViewModel.isRunning = true
@@ -677,7 +718,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
             }
             withHandler {
                 execute(
-                    surface = Surface(surface),
+                    surface = nativeSurface,
                     screenSize = currentSize,
                     scope = lifecycleScope
                 )
@@ -689,6 +730,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
     }
 
     override fun onSurfaceTextureDestroyed(surface: SurfaceTexture): Boolean {
+        destroySdlSurface(surface)
         withHandler { mIsSurfaceDestroyed = true }
         return true
     }
@@ -705,6 +747,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
     override fun surfaceCreated(holder: SurfaceHolder) {
         surfaceGeneration++
         pendingNewSurface?.complete(holder.surface)
+        prepareSdlSurface(holder.surface, holder)
         if (vmViewModel.isRunning) {
             ZLBridge.setupBridgeWindow(holder.surface)
             return
@@ -743,6 +786,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
     }
 
     override fun surfaceDestroyed(holder: SurfaceHolder) {
+        destroySdlSurface(holder)
         withHandler { mIsSurfaceDestroyed = true }
     }
 
@@ -789,6 +833,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
                             holder.addCallback(this@VMActivity)
                         }.also { view ->
                             GameSurfaceRegistry.register(view)
+                            gameView = view
                             applySizeToSurface = { width, height ->
                                 view.holder.setFixedSize(width, height)
                             }
@@ -801,6 +846,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
                             surfaceTextureListener = this@VMActivity
                         }.also { view ->
                             GameSurfaceRegistry.register(view)
+                            gameView = view
                             applySizeToSurface = { width, height ->
                                 view.surfaceTexture?.setDefaultBufferSize(width, height)
                             }

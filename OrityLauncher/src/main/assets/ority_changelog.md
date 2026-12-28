@@ -1,6 +1,7 @@
 # Ority Launcher 1.2.4
 
 ### Added
+- Minecraft 26.3 and newer can now be launched (SDL3 / LWJGL 3.4.1)
 - Maximum refresh rate switch in the in-game menu, under Resolution Scale (off by default)
 
 ### Changed
