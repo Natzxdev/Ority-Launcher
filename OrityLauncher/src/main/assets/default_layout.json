@@ -20,6 +20,8 @@
             "name": "gui",
             "uuid": "6df122c8cbf3",
             "hide": false,
+            "hideWhenMouse": false,
+            "hideWhenGamepad": false,
             "visibilityType": "always",
             "normalButtons": [
                 {
@@ -68,9 +70,83 @@
             ]
         },
         {
+            "name": "control",
+            "uuid": "9cad88ccdb1c",
+            "hide": false,
+            "hideWhenMouse": false,
+            "hideWhenGamepad": false,
+            "visibilityType": "always",
+            "normalButtons": [
+                {
+                    "text": {
+                        "default": "CTRL",
+                        "matchQueue": []
+                    },
+                    "uuid": "7cbfd1caa467471fb4",
+                    "position": {
+                        "x": 9084,
+                        "y": 8
+                    },
+                    "buttonSize": {
+                        "type": "percentage",
+                        "widthDp": 50.0,
+                        "heightDp": 50.0,
+                        "widthPercentage": 2347,
+                        "heightPercentage": 1097,
+                        "widthReference": "screen_height",
+                        "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "a5824dc0029d",
+                    "visibilityType": "always",
+                    "clickEvents": [
+                        {
+                            "type": "key",
+                            "key": "GLFW_KEY_LEFT_CONTROL"
+                        }
+                    ],
+                    "isSwipple": false,
+                    "isPenetrable": false,
+                    "isToggleable": false
+                },
+                {
+                    "text": {
+                        "default": "ENTER",
+                        "matchQueue": []
+                    },
+                    "uuid": "a8a214d7929543e494",
+                    "position": {
+                        "x": 4456,
+                        "y": 8
+                    },
+                    "buttonSize": {
+                        "type": "percentage",
+                        "widthDp": 50.0,
+                        "heightDp": 50.0,
+                        "widthPercentage": 2297,
+                        "heightPercentage": 1097,
+                        "widthReference": "screen_height",
+                        "heightReference": "screen_height"
+                    },
+                    "buttonStyle": "ea3ab7bc621f",
+                    "visibilityType": "always",
+                    "clickEvents": [
+                        {
+                            "type": "key",
+                            "key": "GLFW_KEY_ENTER"
+                        }
+                    ],
+                    "isSwipple": false,
+                    "isPenetrable": false,
+                    "isToggleable": false
+                }
+            ]
+        },
+        {
             "name": "tab",
             "uuid": "b7859a69d0d3",
             "hide": false,
+            "hideWhenMouse": false,
+            "hideWhenGamepad": false,
             "visibilityType": "always",
             "normalButtons": [
                 {
@@ -344,82 +420,8 @@
                     "visibilityType": "always",
                     "clickEvents": [
                         {
-                            "type": "launcher_event",
-                            "key": "launcher.event.switch_ime"
-                        },
-                        {
                             "type": "key",
                             "key": "GLFW_KEY_Q"
-                        }
-                    ],
-                    "isSwipple": false,
-                    "isPenetrable": false,
-                    "isToggleable": false
-                }
-            ]
-        },
-        {
-            "name": "control",
-            "uuid": "9cad88ccdb1c",
-            "hide": false,
-            "visibilityType": "in_game",
-            "normalButtons": [
-                {
-                    "text": {
-                        "default": "CTRL",
-                        "matchQueue": []
-                    },
-                    "uuid": "7cbfd1caa467471fb4",
-                    "position": {
-                        "x": 9084,
-                        "y": 8
-                    },
-                    "buttonSize": {
-                        "type": "percentage",
-                        "widthDp": 50.0,
-                        "heightDp": 50.0,
-                        "widthPercentage": 2347,
-                        "heightPercentage": 1097,
-                        "widthReference": "screen_height",
-                        "heightReference": "screen_height"
-                    },
-                    "buttonStyle": "a5824dc0029d",
-                    "visibilityType": "always",
-                    "clickEvents": [
-                        {
-                            "type": "key",
-                            "key": "GLFW_KEY_LEFT_CONTROL"
-                        }
-                    ],
-                    "isSwipple": false,
-                    "isPenetrable": false,
-                    "isToggleable": false
-                },
-                {
-                    "text": {
-                        "default": "ENTER",
-                        "matchQueue": []
-                    },
-                    "uuid": "a8a214d7929543e494",
-                    "position": {
-                        "x": 4456,
-                        "y": 8
-                    },
-                    "buttonSize": {
-                        "type": "percentage",
-                        "widthDp": 50.0,
-                        "heightDp": 50.0,
-                        "widthPercentage": 2297,
-                        "heightPercentage": 1097,
-                        "widthReference": "screen_height",
-                        "heightReference": "screen_height"
-                    },
-                    "buttonStyle": "ea3ab7bc621f",
-                    "visibilityType": "always",
-                    "clickEvents": [
-                        {
-                            "type": "key",
-                            "key": "GLFW_KEY_ENTER"
                         }
                     ],
                     "isSwipple": false,
@@ -432,6 +434,8 @@
             "name": "layer2",
             "uuid": "81548d8b5adb",
             "hide": false,
+            "hideWhenMouse": false,
+            "hideWhenGamepad": false,
             "visibilityType": "always",
             "normalButtons": [
                 {
@@ -441,7 +445,7 @@
                     },
                     "uuid": "90dd63546ff14a92be",
                     "position": {
-                        "x": 8009,
+                        "x": 7755,
                         "y": 5280
                     },
                     "buttonSize": {
@@ -453,7 +457,7 @@
                         "widthReference": "screen_height",
                         "heightReference": "screen_height"
                     },
-                    "buttonStyle": "ea3ab7bc621f",
+                    "buttonStyle": "43f4fb63f80a",
                     "visibilityType": "always",
                     "clickEvents": [
                         {
@@ -472,7 +476,7 @@
                     },
                     "uuid": "96e156843d754adda4",
                     "position": {
-                        "x": 9053,
+                        "x": 8799,
                         "y": 5280
                     },
                     "buttonSize": {
@@ -484,7 +488,7 @@
                         "widthReference": "screen_height",
                         "heightReference": "screen_height"
                     },
-                    "buttonStyle": "d8cd25b80d5d",
+                    "buttonStyle": "21b054786830",
                     "visibilityType": "always",
                     "clickEvents": [
                         {
@@ -503,19 +507,19 @@
                     },
                     "uuid": "ece30bbe48204713ae",
                     "position": {
-                        "x": 8579,
-                        "y": 7036
+                        "x": 8802,
+                        "y": 6841
                     },
                     "buttonSize": {
                         "type": "percentage",
                         "widthDp": 50.0,
                         "heightDp": 50.0,
-                        "widthPercentage": 2150,
-                        "heightPercentage": 1380,
+                        "widthPercentage": 2100,
+                        "heightPercentage": 1330,
                         "widthReference": "screen_height",
                         "heightReference": "screen_height"
                     },
-                    "buttonStyle": "cac8c754ffa0",
+                    "buttonStyle": "0fa337d97f90",
                     "visibilityType": "always",
                     "clickEvents": [
                         {
@@ -533,273 +537,9 @@
             "name": "move",
             "uuid": "befebb63d5bf",
             "hide": false,
-            "hideWhenJoystick": true,
-            "visibilityType": "in_game",
+            "hideWhenMouse": false,
+            "visibilityType": "always",
             "normalButtons": [
-                {
-                    "text": {
-                        "default": "◸",
-                        "matchQueue": []
-                    },
-                    "uuid": "34491c2810e349eabc",
-                    "position": {
-                        "x": 794,
-                        "y": 5411
-                    },
-                    "buttonSize": {
-                        "type": "percentage",
-                        "widthDp": 50.0,
-                        "heightDp": 50.0,
-                        "widthPercentage": 1380,
-                        "heightPercentage": 1380,
-                        "widthReference": "screen_height",
-                        "heightReference": "screen_height"
-                    },
-                    "buttonStyle": "43f4fb63f80a",
-                    "visibilityType": "always",
-                    "clickEvents": [
-                        {
-                            "type": "key",
-                            "key": "GLFW_KEY_W"
-                        },
-                        {
-                            "type": "key",
-                            "key": "GLFW_KEY_A"
-                        }
-                    ],
-                    "isSwipple": true,
-                    "isPenetrable": false,
-                    "isToggleable": false
-                },
-                {
-                    "text": {
-                        "default": " △",
-                        "matchQueue": []
-                    },
-                    "uuid": "d619389a54c2492da5",
-                    "position": {
-                        "x": 1474,
-                        "y": 5410
-                    },
-                    "buttonSize": {
-                        "type": "percentage",
-                        "widthDp": 50.0,
-                        "heightDp": 50.0,
-                        "widthPercentage": 1380,
-                        "heightPercentage": 1380,
-                        "widthReference": "screen_height",
-                        "heightReference": "screen_height"
-                    },
-                    "buttonStyle": "d1096cf91caa",
-                    "visibilityType": "always",
-                    "clickEvents": [
-                        {
-                            "type": "key",
-                            "key": "GLFW_KEY_W"
-                        }
-                    ],
-                    "isSwipple": true,
-                    "isPenetrable": false,
-                    "isToggleable": false
-                },
-                {
-                    "text": {
-                        "default": "◹",
-                        "matchQueue": []
-                    },
-                    "uuid": "6405ab1234dc4dd196",
-                    "position": {
-                        "x": 2154,
-                        "y": 5410
-                    },
-                    "buttonSize": {
-                        "type": "percentage",
-                        "widthDp": 50.0,
-                        "heightDp": 50.0,
-                        "widthPercentage": 1380,
-                        "heightPercentage": 1380,
-                        "widthReference": "screen_height",
-                        "heightReference": "screen_height"
-                    },
-                    "buttonStyle": "21b054786830",
-                    "visibilityType": "always",
-                    "clickEvents": [
-                        {
-                            "type": "key",
-                            "key": "GLFW_KEY_W"
-                        },
-                        {
-                            "type": "key",
-                            "key": "GLFW_KEY_D"
-                        }
-                    ],
-                    "isSwipple": true,
-                    "isPenetrable": false,
-                    "isToggleable": false
-                },
-                {
-                    "text": {
-                        "default": "▷",
-                        "matchQueue": []
-                    },
-                    "uuid": "e3e53f4bd0294dfd81",
-                    "position": {
-                        "x": 2154,
-                        "y": 7011
-                    },
-                    "buttonSize": {
-                        "type": "percentage",
-                        "widthDp": 50.0,
-                        "heightDp": 50.0,
-                        "widthPercentage": 1380,
-                        "heightPercentage": 1380,
-                        "widthReference": "screen_height",
-                        "heightReference": "screen_height"
-                    },
-                    "buttonStyle": "d1096cf91caa",
-                    "visibilityType": "always",
-                    "clickEvents": [
-                        {
-                            "type": "key",
-                            "key": "GLFW_KEY_D"
-                        }
-                    ],
-                    "isSwipple": true,
-                    "isPenetrable": false,
-                    "isToggleable": false
-                },
-                {
-                    "text": {
-                        "default": "◿",
-                        "matchQueue": []
-                    },
-                    "uuid": "e7371c2e87984cd398",
-                    "position": {
-                        "x": 2154,
-                        "y": 8611
-                    },
-                    "buttonSize": {
-                        "type": "percentage",
-                        "widthDp": 50.0,
-                        "heightDp": 50.0,
-                        "widthPercentage": 1380,
-                        "heightPercentage": 1380,
-                        "widthReference": "screen_height",
-                        "heightReference": "screen_height"
-                    },
-                    "buttonStyle": "0fa337d97f90",
-                    "visibilityType": "always",
-                    "clickEvents": [
-                        {
-                            "type": "key",
-                            "key": "GLFW_KEY_S"
-                        },
-                        {
-                            "type": "key",
-                            "key": "GLFW_KEY_D"
-                        }
-                    ],
-                    "isSwipple": true,
-                    "isPenetrable": false,
-                    "isToggleable": false
-                },
-                {
-                    "text": {
-                        "default": "▽",
-                        "matchQueue": []
-                    },
-                    "uuid": "66af107363814fefa3",
-                    "position": {
-                        "x": 1474,
-                        "y": 8611
-                    },
-                    "buttonSize": {
-                        "type": "percentage",
-                        "widthDp": 50.0,
-                        "heightDp": 50.0,
-                        "widthPercentage": 1380,
-                        "heightPercentage": 1380,
-                        "widthReference": "screen_height",
-                        "heightReference": "screen_height"
-                    },
-                    "buttonStyle": "d1096cf91caa",
-                    "visibilityType": "always",
-                    "clickEvents": [
-                        {
-                            "type": "key",
-                            "key": "GLFW_KEY_S"
-                        }
-                    ],
-                    "isSwipple": true,
-                    "isPenetrable": false,
-                    "isToggleable": false
-                },
-                {
-                    "text": {
-                        "default": "◺",
-                        "matchQueue": []
-                    },
-                    "uuid": "23779a4bd30445d798",
-                    "position": {
-                        "x": 794,
-                        "y": 8611
-                    },
-                    "buttonSize": {
-                        "type": "percentage",
-                        "widthDp": 50.0,
-                        "heightDp": 50.0,
-                        "widthPercentage": 1380,
-                        "heightPercentage": 1380,
-                        "widthReference": "screen_height",
-                        "heightReference": "screen_height"
-                    },
-                    "buttonStyle": "a5824dc0029d",
-                    "visibilityType": "always",
-                    "clickEvents": [
-                        {
-                            "type": "key",
-                            "key": "GLFW_KEY_S"
-                        },
-                        {
-                            "type": "key",
-                            "key": "GLFW_KEY_A"
-                        }
-                    ],
-                    "isSwipple": true,
-                    "isPenetrable": false,
-                    "isToggleable": false
-                },
-                {
-                    "text": {
-                        "default": "◁",
-                        "matchQueue": []
-                    },
-                    "uuid": "573d5f14535a4a15b2",
-                    "position": {
-                        "x": 794,
-                        "y": 7011
-                    },
-                    "buttonSize": {
-                        "type": "percentage",
-                        "widthDp": 50.0,
-                        "heightDp": 50.0,
-                        "widthPercentage": 1380,
-                        "heightPercentage": 1380,
-                        "widthReference": "screen_height",
-                        "heightReference": "screen_height"
-                    },
-                    "buttonStyle": "d1096cf91caa",
-                    "visibilityType": "always",
-                    "clickEvents": [
-                        {
-                            "type": "key",
-                            "key": "GLFW_KEY_A"
-                        }
-                    ],
-                    "isSwipple": true,
-                    "isPenetrable": false,
-                    "isToggleable": false
-                },
                 {
                     "text": {
                         "default": "□",
@@ -807,19 +547,19 @@
                     },
                     "uuid": "0abd99dce6344565b0",
                     "position": {
-                        "x": 1474,
-                        "y": 7011
+                        "x": 7772,
+                        "y": 6837
                     },
                     "buttonSize": {
                         "type": "percentage",
                         "widthDp": 50.0,
                         "heightDp": 50.0,
-                        "widthPercentage": 1380,
-                        "heightPercentage": 1380,
+                        "widthPercentage": 2203,
+                        "heightPercentage": 1330,
                         "widthReference": "screen_height",
                         "heightReference": "screen_height"
                     },
-                    "buttonStyle": "d1096cf91caa",
+                    "buttonStyle": "a5824dc0029d",
                     "visibilityType": "always",
                     "clickEvents": [
                         {
@@ -1268,34 +1008,5 @@
             }
         }
     ],
-    "special": {
-        "joystickStyle": {
-            "uuid": "966dcf0e5040",
-            "lightStyle": {
-                "alpha": 1.0,
-                "backgroundColor": 2147483648,
-                "joystickColor": 2164260863,
-                "joystickCanLockColor": 2164260608,
-                "joystickLockedColor": 2147548928,
-                "lockMarkColor": 4294967295,
-                "borderColor": 4294967295,
-                "backgroundShape": 50,
-                "joystickShape": 50,
-                "joystickSize": 0.5
-            },
-            "darkStyle": {
-                "alpha": 1.0,
-                "backgroundColor": 2147483648,
-                "joystickColor": 2164260863,
-                "joystickCanLockColor": 2164260608,
-                "joystickLockedColor": 2147548928,
-                "lockMarkColor": 4294967295,
-                "borderColor": 4294967295,
-                "backgroundShape": 50,
-                "joystickShape": 50,
-                "joystickSize": 0.5
-            }
-        }
-    },
     "editorVersion": 11
 }
