@@ -5,150 +5,150 @@
 <h1 align="center">Ority Launcher</h1>
 
 <p align="center">
-  A light and beautiful Minecraft: Java Edition launcher for Android: no blur, no heavy effects, plus gradient themes, clean liquid glass and a home screen you can make your own.
+  Launcher Minecraft: Java Edition untuk Android yang ringan dan cantik: tanpa blur, tanpa efek berat, dengan tema gradien, liquid glass yang bersih, dan layar utama yang bisa kamu atur sendiri.
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-blue"></a>
+  <a href="LICENSE"><img alt="Lisensi: GPL-3.0" src="https://img.shields.io/badge/lisensi-GPL--3.0-blue"></a>
   <img alt="Platform: Android 8.0+" src="https://img.shields.io/badge/platform-Android%208.0%2B-3DDC84">
   <img alt="Language: Kotlin" src="https://img.shields.io/badge/built%20with-Kotlin%20%2B%20Compose-7F52FF">
 </p>
 
 <p align="center">
   <a href="https://ority.site">Website</a> ·
-  <a href="#features">Features</a> ·
-  <a href="#installation">Installation</a> ·
-  <a href="#documentation">Wiki</a> ·
-  <a href="#building-from-source">Build</a> ·
-  <a href="#credits">Credits</a>
+  <a href="#fitur">Fitur</a> ·
+  <a href="#instalasi">Instalasi</a> ·
+  <a href="#dokumentasi">Wiki</a> ·
+  <a href="#build-dari-source">Build</a> ·
+  <a href="#-ucapan-terima-kasih--kredit">Kredit</a>
 </p>
 
-> Ority Launcher is an unofficial community project. It is not affiliated with or endorsed by Mojang or Microsoft.
-> Minecraft is a trademark of Mojang AB. You need your own copy of Minecraft: Java Edition for online play.
+> Ority Launcher adalah proyek komunitas tidak resmi. Proyek ini tidak berafiliasi dengan dan tidak didukung oleh Mojang atau Microsoft.
+> Minecraft adalah merek dagang Mojang AB. Untuk bermain online, kamu harus punya salinan Minecraft: Java Edition sendiri.
 
-## Highlights
+## Sorotan
 
-- **Light**: no blur anywhere, short and cheap animations, lazy lists, downscaled images, a cached game classpath and a minified release build
-- **Beautiful**: gradient themes, a clean liquid glass look and a home screen you can make your own
-- **Free and open source**: GPL-3.0, no ads
+- **Ringan**: tidak ada blur sama sekali, animasi singkat dan murah, daftar lazy, gambar yang diperkecil, classpath game yang di-cache, dan build rilis yang di-minify
+- **Cantik**: tema gradien, tampilan liquid glass yang bersih, dan layar utama yang bisa kamu atur sendiri
+- **Gratis dan open source**: GPL-3.0, tanpa iklan
 
-## Features
+## Fitur
 
-Ority keeps the full feature set of the launcher it is built on and changes how it looks, feels and is laid out.
+Ority mempertahankan semua fitur launcher dasarnya, lalu mengubah tampilan, rasa, dan tata letaknya.
 
-### Look and layout
+### Tampilan dan tata letak
 
 | | |
 |---|---|
-| **Icon side rail** | A slim rail on the left (Home, Download, Files, Recordings, Multiplayer, Settings). The active item is marked with your gradient. |
-| **Gradient themes** | Blue (default), Pink, Purple, Green, Yellow, or three colors of your own. Main buttons and the active menu item follow the gradient. |
-| **Gradient controls** | Switches, radio buttons, checkboxes and selection chips are filled with your gradient when on, and follow liquid glass mode when off. The pre-record dialog uses the same look. |
-| **Liquid glass mode** | Almost clear cards with a thin white edge and **no blur**, so your wallpaper stays sharp. |
-| **Clean home screen** | An account pill, a Latest log button and a big Launch panel over your wallpaper. The changelog lives in About. |
-| **Settings as top tabs** | Renderer, Game, Control, Launcher and the other categories sit in a scrollable tab row above the content. |
-| **Ority touches** | Ring loading animation tinted by your theme, black splash screen, the Ority ring as the in-game menu button, bundled default wallpaper. |
-| **Bilingual** | Indonesian and English. |
+| **Rail ikon di samping** | Rail ramping di kiri (Home, Download, Files, Recordings, Multiplayer, Settings). Menu yang aktif ditandai dengan gradienmu. |
+| **Tema gradien** | Biru (bawaan), Pink, Ungu, Hijau, Kuning, atau tiga warna pilihanmu. Tombol utama dan menu aktif mengikuti gradien. |
+| **Kontrol bergradien** | Saklar, radio button, checkbox, dan chip pilihan terisi gradien saat aktif, dan mengikuti mode liquid glass saat nonaktif. Dialog sebelum merekam memakai tampilan yang sama. |
+| **Mode liquid glass** | Kartu hampir bening dengan tepi putih tipis dan **tanpa blur**, jadi wallpaper tetap tajam. |
+| **Layar utama bersih** | Pil akun, tombol log terbaru, dan panel Launch besar di atas wallpaper. Changelog ada di About. |
+| **Settings dengan tab atas** | Renderer, Game, Control, Launcher, dan kategori lain ada di baris tab yang bisa digeser di atas konten. |
+| **Sentuhan Ority** | Animasi loading cincin sesuai warna tema, splash screen hitam, cincin Ority sebagai tombol menu dalam game, dan wallpaper bawaan. |
+| **Dua bahasa** | Indonesia dan Inggris. |
 
-### Launcher features
+### Fitur launcher
 
-- Install and manage game versions, mod loaders, mods and modpacks
-- Multiple renderers and Java runtimes
-- On-screen controls with an editor, gamepad support
-- Screen recordings
-- Built-in file manager
-- Multiplayer helper
-- Account support (Microsoft, offline and more, as in the base launcher)
+- Pasang dan kelola versi game, mod loader, mod, dan modpack
+- Banyak pilihan renderer dan runtime Java
+- Kontrol di layar lengkap dengan editor, serta dukungan gamepad
+- Rekam layar
+- File manager bawaan
+- Pembantu multiplayer
+- Dukungan akun (Microsoft, offline, dan lainnya seperti di launcher dasar)
 
-### Smart features
+### Fitur pintar
 
-#### Automatic renderer
+#### Renderer otomatis
 
-**Settings > Renderer > Auto** is the default. It picks the best renderer for your phone and game version, with safe,
-low-bug settings. You can still choose another renderer yourself.
+**Settings > Renderer > Auto** adalah pilihan bawaan. Mode ini memilih renderer terbaik untuk HP dan versi gamemu dengan
+pengaturan yang aman dan minim bug. Kamu tetap bisa memilih renderer lain sendiri.
 
 #### AI Crash Analyzer
 
-When the game crashes, the analyzer shows the likely cause, how to fix it and a confidence score, with one-tap actions:
+Saat game crash, penganalisis menampilkan kemungkinan penyebab, cara memperbaikinya, dan skor keyakinan, lengkap dengan aksi sekali ketuk:
 
-- Install the missing or correct mod version
-- Disable a problem mod (moved to `mods_backup`, never deleted)
-- Open the Renderer, Game or Java settings
-- Turn off Experimental Mode, or restart the game
+- Pasang mod yang kurang atau versi mod yang benar
+- Nonaktifkan mod bermasalah (dipindahkan ke `mods_backup`, tidak pernah dihapus)
+- Buka pengaturan Renderer, Game, atau Java
+- Matikan Experimental Mode, atau mulai ulang game
 
-If one AI service is busy or out of quota, a backup is tried automatically. You can turn the analyzer off or use your own
-API keys in **Settings > Launcher**.
+Kalau satu layanan AI sibuk atau kehabisan kuota, cadangannya dicoba otomatis. Kamu bisa mematikan penganalisis atau memakai
+API key sendiri di **Settings > Launcher**.
 
-**Privacy:** to analyze a crash, a short digest of it (environment, error lines, end of the log and mod list) is sent
-to the AI provider, through the Ority proxy unless you use your own keys. AI answers can be wrong.
+**Privasi:** untuk menganalisis crash, ringkasan singkatnya (lingkungan, baris error, bagian akhir log, dan daftar mod) dikirim
+ke penyedia AI melalui proxy Ority, kecuali kamu memakai key sendiri. Jawaban AI bisa saja salah.
 
 #### AI Auto Custom JVM
 
-**Settings > Game > AI Auto Custom JVM** lets AI build JVM arguments and a RAM size for your phone.
+**Settings > Game > AI Auto Custom JVM** membuat AI menyusun argumen JVM dan ukuran RAM untuk HP-mu.
 
-- Pick **Power saver**, **Balanced** or **Performance**, then check the preview before you apply it
-- It applies to every version that has no JVM arguments of its own
-- The result is locked against accidental edits; you can still delete it, edit manually and restore it later
-- One result every 90 hours; a failed or rejected request does not use your quota
-- Only options from a safe list are accepted
+- Pilih **Power saver**, **Balanced**, atau **Performance**, lalu cek pratinjaunya sebelum diterapkan
+- Berlaku untuk semua versi yang tidak punya argumen JVM sendiri
+- Hasilnya dikunci agar tidak teredit tak sengaja; kamu tetap bisa menghapusnya, mengedit manual, lalu memulihkannya
+- Satu hasil setiap 90 jam; permintaan yang gagal atau ditolak tidak mengurangi kuota
+- Hanya opsi dari daftar aman yang diterima
 
-**Privacy:** only device and game specs are sent (such as RAM, CPU, GPU, Android, Java, Minecraft version, loader and
-renderer) with an anonymous install code. No account or file paths.
+**Privasi:** hanya spesifikasi perangkat dan game yang dikirim (seperti RAM, CPU, GPU, Android, Java, versi Minecraft, loader, dan
+renderer) beserta kode instalasi anonim. Tanpa akun atau path file.
 
-### Built to stay light
+### Dirancang agar tetap ringan
 
-- No blur effects anywhere
-- Short, cheap animations
-- Lazy lists and downscaled images
-- The game classpath of a version is cached between launches and rebuilt automatically when anything changes
+- Tidak ada efek blur di mana pun
+- Animasi singkat dan murah
+- Daftar lazy dan gambar yang diperkecil
+- Classpath game tiap versi di-cache antar peluncuran dan dibangun ulang otomatis saat ada perubahan
 
-## Gradient themes
+## Tema gradien
 
-Pick one in **Settings > Launcher**. Every theme uses three colors, strong to soft.
+Pilih di **Settings > Launcher**. Setiap tema memakai tiga warna, dari yang pekat ke lembut.
 
-| Theme | Colors |
+| Tema | Warna |
 |---|---|
-| Blue (default) | `#00AEFF` `#4DDDEE` `#D8FFFF` |
+| Biru (bawaan) | `#00AEFF` `#4DDDEE` `#D8FFFF` |
 | Pink | `#FF0044` `#EE5C8C` `#FFD0F0` |
-| Purple | `#B000FF` `#DC5AE8` `#F6D8FF` |
-| Green | `#00FF66` `#88F59A` `#D2FFE4` |
-| Yellow | `#FFFC00` `#EFF788` `#FFFCD1` |
-| Custom | any 3 colors in `#RRGGBB` |
+| Ungu | `#B000FF` `#DC5AE8` `#F6D8FF` |
+| Hijau | `#00FF66` `#88F59A` `#D2FFE4` |
+| Kuning | `#FFFC00` `#EFF788` `#FFFCD1` |
+| Custom | 3 warna bebas dalam format `#RRGGBB` |
 
-## Home screen
+## Layar utama
 
-- **Account pill** (top left): tap to switch or add an account.
-- **Latest log** and **About (i)** (top right): the log of the selected version, and About with Overview, What's new, Libraries and GPL-3.0.
-- **Active instance** (bottom right): game version and loader, the version settings gear and a wide **Launch** button.
-- The Ority wallpaper is installed on first launch. Change it any time in **Settings > Launcher**.
+- **Pil akun** (kiri atas): ketuk untuk ganti atau tambah akun.
+- **Log terbaru** dan **About (i)** (kanan atas): log versi yang dipilih, serta About berisi Overview, What's new, Libraries, dan GPL-3.0.
+- **Instance aktif** (kanan bawah): versi game dan loader, ikon gear pengaturan versi, dan tombol **Launch** lebar.
+- Wallpaper Ority terpasang saat pertama kali dibuka. Bisa diganti kapan saja di **Settings > Launcher**.
 
-## Installation
+## Instalasi
 
-1. Open the [Releases](https://github.com/Natzxdev/Ority-Launcher/releases) page.
-2. Download the APK that matches your phone (most modern phones use `arm64-v8a`).
-3. Allow "Install unknown apps" for your browser or file manager, then open the APK.
-4. Allow storage access when asked, add an account, then install a game version from **Download**.
+1. Buka halaman [Releases](https://github.com/Natzxdev/Ority-Launcher/releases).
+2. Unduh APK yang cocok dengan HP-mu (kebanyakan HP modern memakai `arm64-v8a`).
+3. Izinkan "Instal aplikasi tidak dikenal" untuk browser atau file manager, lalu buka APK-nya.
+4. Berikan izin penyimpanan saat diminta, tambahkan akun, lalu pasang versi game dari menu **Download**.
 
-Requirements: Android 8.0 (API 26) or newer. Large modpacks need more RAM and free storage.
-Only download Ority from this repository's Releases page.
+Syarat: Android 8.0 (API 26) atau lebih baru. Modpack besar butuh RAM dan ruang kosong lebih banyak.
+Unduh Ority hanya dari halaman Releases repositori ini.
 
-## Support the project
+## Dukung proyek ini
 
-Ority Launcher is free. If you like it, you can support development:
+Ority Launcher gratis. Kalau kamu suka, kamu bisa mendukung pengembangannya:
 
-- https://sociabuzz.com/natzxdev/tribe (works for everyone, including international supporters)
+- https://sociabuzz.com/natzxdev/tribe (bisa untuk siapa saja, termasuk pendukung dari luar negeri)
 
-## Documentation
+## Dokumentasi
 
 - Website: https://ority.site
-- Whatsapp Channel: https://channel.ority.site
-- Guides and FAQ: https://github.com/Natzxdev/Ority-Launcher/wiki
+- Saluran WhatsApp: https://channel.ority.site
+- Panduan dan FAQ: https://github.com/Natzxdev/Ority-Launcher/wiki
 
-Found a bug or have an idea? Open an [issue](https://github.com/Natzxdev/Ority-Launcher/issues).
-See [CONTRIBUTING.md](CONTRIBUTING.md) before sending a pull request.
+Menemukan bug atau punya ide? Buka [issue](https://github.com/Natzxdev/Ority-Launcher/issues).
+Baca [CONTRIBUTING.md](CONTRIBUTING.md) sebelum mengirim pull request.
 
-## Building from source
+## Build dari source
 
-Requirements: Android Studio (recent), JDK 17, Android SDK 37, NDK 25.2.9519653.
+Syarat: Android Studio (terbaru), JDK 17, Android SDK 37, NDK 25.2.9519653.
 
 ```bash
 git clone https://github.com/Natzxdev/Ority-Launcher.git
@@ -156,35 +156,35 @@ cd Ority-Launcher
 ./gradlew OrityLauncher:assembleDebug
 ```
 
-The APK is written to `OrityLauncher/build/outputs/apk/`.
+APK hasil build ada di `OrityLauncher/build/outputs/apk/`.
 
-### Project layout
+### Struktur proyek
 
-| Path | What it is |
+| Path | Isi |
 |---|---|
-| `OrityLauncher/` | Main Android app |
-| `OrityLauncher/src/main/java/com/natzxdev/oritylauncher/ority/` | Ority-specific code: themes, side rail, glass, home panels, gradient button, ring loader |
-| `LWJGL/`, `LayerController/`, `ColorPicker/`, `Terracotta/` | Supporting modules |
+| `OrityLauncher/` | Aplikasi Android utama |
+| `OrityLauncher/src/main/java/com/natzxdev/oritylauncher/ority/` | Kode khas Ority: tema, rail samping, glass, panel layar utama, tombol gradien, ring loader |
+| `LWJGL/`, `LayerController/`, `ColorPicker/`, `Terracotta/` | Modul pendukung |
 
-Namespace and application id: `com.natzxdev.oritylauncher`.
+Namespace dan application id: `com.natzxdev.oritylauncher`.
 
-### Microsoft login
+### Login Microsoft
 
-Microsoft sign-in is supported and works in the official releases. If you build the launcher yourself, you need your
-own OAuth client ID (other account types work without it).
+Login Microsoft didukung dan berfungsi di rilis resmi. Kalau kamu build launcher sendiri, kamu butuh OAuth client ID
+sendiri (jenis akun lain tetap jalan tanpa itu).
 
-1. In the Microsoft Entra admin center, register an app for **personal Microsoft accounts** and enable
+1. Di Microsoft Entra admin center, daftarkan aplikasi untuk **personal Microsoft accounts** dan aktifkan
    **Allow public client flows**.
-2. Request approval for the app from Mojang (the "Minecraft app ID review" form), otherwise the sign-in fails at
-   the Minecraft step.
-3. Provide the client ID as the GitHub Actions secret `OAUTH_CLIENT_ID`, or put it in a local `.oauth_client_id.txt`
-   file (ignored by git) for local builds.
+2. Minta persetujuan aplikasi ke Mojang (formulir "Minecraft app ID review"). Tanpa itu, login akan gagal di
+   tahap Minecraft.
+3. Isi client ID sebagai secret GitHub Actions `OAUTH_CLIENT_ID`, atau simpan di file lokal `.oauth_client_id.txt`
+   (diabaikan git) untuk build lokal.
 
-### Signing a release
+### Menandatangani rilis
 
-Without signing secrets, release builds are signed with the standard Android debug key. That is fine for testing but
-not for distribution. To sign a real release, set these environment variables (or the matching GitHub Actions
-secrets) and keep the keystore out of git:
+Tanpa secret signing, build rilis ditandatangani dengan debug key bawaan Android. Cukup untuk tes, tapi bukan untuk
+distribusi. Untuk rilis sungguhan, isi environment variable berikut (atau secret GitHub Actions yang sesuai) dan
+jangan masukkan keystore ke git:
 
 ```
 ORITY_KEYSTORE_FILE=/path/to/ority-release.jks
@@ -193,35 +193,46 @@ KEY_ALIAS=...
 KEY_PASSWORD=...
 ```
 
-On GitHub Actions the keystore is the secret `KEYSTORE_BASE64`. Optional: `oauth_client_id` and `curseforge_api_key`
-go in your local `~/.gradle/gradle.properties`, never in the repository.
+Di GitHub Actions, keystore disimpan di secret `KEYSTORE_BASE64`. Opsional: `oauth_client_id` dan `curseforge_api_key`
+disimpan di `~/.gradle/gradle.properties` lokal, jangan pernah di repositori.
 
-## Security
+## Keamanan
 
-- No keystore, password or API key is stored in this repository
-- App data backup is disabled so saved account tokens are not copied to cloud backups
-- The in-app update check only reads releases from this repository
+- Tidak ada keystore, password, atau API key yang disimpan di repositori ini
+- Backup data aplikasi dinonaktifkan agar token akun tersimpan tidak ikut ke cadangan cloud
+- Pengecekan update dalam aplikasi hanya membaca rilis dari repositori ini
 
-Report vulnerabilities privately, see [SECURITY.md](SECURITY.md).
+Laporkan celah keamanan secara privat, lihat [SECURITY.md](SECURITY.md).
 
-## License
+## Lisensi
 
-Ority Launcher is free software licensed under the **GNU General Public License v3.0 or later**.
-See [LICENSE](LICENSE). If you distribute a modified build, you must publish its source under the same license and
-keep the original copyright notices.
+Ority Launcher adalah perangkat lunak bebas berlisensi **GNU General Public License v3.0 atau yang lebih baru**.
+Lihat [LICENSE](LICENSE). Kalau kamu mendistribusikan build yang dimodifikasi, kamu wajib mempublikasikan source-nya
+dengan lisensi yang sama dan mempertahankan notice copyright asli.
 
-Third-party libraries and other licensed components are listed in [LIBRARY.md](LIBRARY.md).
+Library pihak ketiga dan komponen berlisensi lainnya terdaftar di [LIBRARY.md](LIBRARY.md).
 
-## Credits
+## 💖 Ucapan Terima Kasih & Kredit
 
-Ority Launcher is based on [ZalithLauncher2Plus](https://github.com/Star1xr/ZalithLauncher2Plus),
-which is based on [ZalithLauncher2](https://github.com/ZalithLauncher/ZalithLauncher2) and
-[PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher).
+Terima kasih sebesar-besarnya kepada para pengembang open source yang membuat Ority Launcher bisa ada:
 
-Ority Launcher is an unofficial project and is not affiliated with Zalith or PojavLauncher.
+- [**ZalithLauncher2Plus**](https://github.com/Star1xr/ZalithLauncher2Plus) — Dibuat oleh **Star1xr** dan para kontributor. Basis langsung Ority Launcher. Berlisensi **GNU GPL-3.0**.
+- [**ZalithLauncher2**](https://github.com/ZalithLauncher/ZalithLauncher2) — Dibuat oleh **MovTery** dan para kontributor. Basis arsitektur dan sistem runtime. Berlisensi **GNU GPL-3.0**.
+- [**PojavLauncher**](https://github.com/PojavLauncherTeam/PojavLauncher) — Dibuat oleh **PojavLauncher Team**. Proyek pionir untuk menjalankan Minecraft: Java Edition di Android. Berlisensi **GNU LGPL-3.0**.
+- [**Fold Craft Launcher**](https://github.com/FCL-Team/FoldCraftLauncher) — Dibuat oleh **FCL Team**. Berlisensi **GNU GPL-3.0**.
+- [**Hello Minecraft! Launcher**](https://github.com/HMCL-dev/HMCL) — Dibuat oleh tim **HMCL**. Berlisensi **GNU GPL-3.0**.
+- [**Plain Craft Launcher 2**](https://github.com/Meloong-Git/PCL) — Lisensinya sendiri, lihat halaman proyeknya.
+- [**MobileGlues**](https://github.com/MobileGL-Dev/MobileGlues-release) — Dibuat oleh **MobileGL-Dev**. Penerjemah OpenGL ke OpenGL ES untuk Minecraft versi modern. Berlisensi **GNU LGPL-2.1**.
+- [**gl4es_extra_extra**](https://github.com/PojavLauncherTeam/gl4es_extra_extra) dan [**NG-GL4ES**](https://github.com/BZLZHH/NG-GL4ES) — Turunan GL4ES karya **Sebastien Chevalier (ptitSeb)**, **Ryan Hileman**, dan **BZLZHH**. Berlisensi **MIT**.
+- [**Mesa**](https://mesa3d.org/) — Dibuat oleh **The Mesa Authors**. Pustaka grafis untuk renderer. Berlisensi **MIT**.
+- [**LWJGL**](https://github.com/LWJGL/lwjgl3) — Pustaka game Java yang dipakai Minecraft. Berlisensi **BSD 3-Clause**.
+- [**authlib-injector**](https://github.com/yushijinhun/authlib-injector) — Dibuat oleh **yushijinhun** dan para kontributor. Untuk login server autentikasi alternatif. Berlisensi **AGPL-3.0**.
+- [**Terracotta**](https://github.com/burningtnt/Terracotta) — Dibuat oleh **Burning_TNT**. Pembantu multiplayer. Berlisensi **AGPL-3.0**.
+- [**Ely.by**](https://ely.by) — Layanan skin dan autentikasi alternatif.
+- [**Modrinth**](https://modrinth.com) — API publik untuk mencari dan mengunduh mod serta konten komunitas.
 
-Thanks to the authors and contributors of those projects. Full attribution and third-party licenses are in
-[NOTICE.md](NOTICE.md) and in **Settings > About** inside the app.
+Ority Launcher adalah proyek tidak resmi dan tidak berafiliasi dengan Zalith maupun PojavLauncher.
 
-<h2 align="center">Developed And Maintained By Natzxdev</h2>
+Atribusi lengkap dan lisensi pihak ketiga ada di [NOTICE.md](NOTICE.md) dan di **Settings > About** dalam aplikasi.
 
+<h2 align="center">Dikembangkan dan Dipelihara oleh Natzxdev</h2>
