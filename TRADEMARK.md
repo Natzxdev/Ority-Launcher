@@ -22,8 +22,10 @@ else's application, launcher, mod or server plugin may not.
 
 ## Any modification means a new name and logo
 
-**If you change the code at all, even a single line, and even if the build is only for your own use, you must
-replace the Ority name, logo, app icon and application id with your own.** Only NatzxDev's own products are exempt.
+**If you change the code at all, even a single line, you must change the name and icon (and the logo and
+application id).** This applies to every use: for yourself only, shared with others, distributed, public or any
+other way. It keeps people from mistaking a modified app, or changed features, for the official one.
+Only NatzxDev's own products are exempt.
 
 ## Not allowed without written permission from NatzxDev
 
@@ -55,8 +57,9 @@ and it claims nothing over the names of the projects Ority is based on (see [NOT
 
 Kode Ority Launcher bebas dipakai sesuai GPL-3.0, tetapi **nama dan logo Ority milik NatzxDev**. Selain NatzxDev,
 tidak boleh ada yang memakai nama "Ority" / "Ority Launcher" (termasuk yang mirip) atau logo dan ikonnya untuk
-launcher atau aplikasi lain tanpa izin tertulis. **Kode diubah sedikit pun, walaupun cuma sebaris dan
-walaupun cuma dipakai sendiri, wajib ganti nama, logo, ikon, dan application id.** Pengecualian hanya untuk produk
+launcher atau aplikasi lain tanpa izin tertulis. Kode diubah sedikit pun, walaupun cuma sebaris, baik dipakai sendiri, dibagikan, didistribusikan, dipublikasikan,
+atau cara apa pun, **wajib ganti nama dan ikon** (juga logo dan application id), supaya orang tidak bingung dan mengira
+aplikasi atau fitur yang sudah diubah itu yang resmi. Pengecualian hanya untuk produk
 buatan NatzxDev.
 
 **Hanya aplikasi, launcher, mod, dan plugin server buatan NatzxDev yang boleh memakai nama dan logo ini.**
