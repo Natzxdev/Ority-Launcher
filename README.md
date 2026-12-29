@@ -25,9 +25,9 @@
 
 > [!IMPORTANT]
 > **The Ority name and logo belong to NatzxDev and may not be used for any other launcher or app.**
-> Forks must use their own name, logo, app icon and application id. Read [TRADEMARK.md](TRADEMARK.md) before you fork or redistribute.
+> Any modified version, even by a single line and even for personal use, must use its own name, logo, app icon and application id. Read [TRADEMARK.md](TRADEMARK.md) before you fork or redistribute.
 >
-> **Nama dan logo Ority milik NatzxDev**, dilarang dipakai untuk launcher lain. Baca [TRADEMARK.md](TRADEMARK.md).
+> **Nama dan logo Ority milik NatzxDev**, dilarang dipakai untuk launcher lain. Kode diubah walau cuma sebaris, termasuk untuk dipakai sendiri, wajib ganti nama dan logo. Baca [TRADEMARK.md](TRADEMARK.md).
 >
 > **OrityRust Launcher** is an official Ority Launcher product: the Rust version, by NatzxDev. / Produk resmi Ority Launcher versi Rust.
 
