@@ -7,6 +7,11 @@ on:
       variant:
         required: true
         type: string
+      public:
+        description: Upload the APK without a password (official releases only)
+        required: false
+        type: boolean
+        default: false
     secrets:
       KEY_PASSWORD:
         required: false
@@ -25,6 +30,8 @@ on:
       JVM_AI_URL:
         required: false
       AI_APP_TOKEN:
+        required: false
+      APK_PASSWORD:
         required: false
 
 jobs:
@@ -90,13 +97,27 @@ jobs:
           chmod +x gradlew
           ./gradlew OrityLauncher:assemble${{ inputs.variant }} -Darch=${{ matrix.arch }}
 
+      # A public repository's artifacts can be downloaded by any signed-in user, so the APK is locked with
+      # the APK_PASSWORD secret. Without the secret nothing is locked and no APK is uploaded.
+      - name: Lock APK with password
+        if: ${{ !inputs.public && (inputs.variant == 'Release' || inputs.variant == 'Debug') }}
+        env:
+          APK_PASSWORD: ${{ secrets.APK_PASSWORD }}
+        run: |
+          if [ -z "$APK_PASSWORD" ]; then
+            echo "::warning::APK_PASSWORD is not set: the APK is not uploaded."
+            exit 0
+          fi
+          mkdir -p "$GITHUB_WORKSPACE/locked"
+          7z a -p"$APK_PASSWORD" -mhe=on "$GITHUB_WORKSPACE/locked/apk-${{ inputs.variant }}-${{ matrix.arch }}.7z" OrityLauncher/build/outputs/apk/*/*.apk > /dev/null
+
       - name: Upload Release APK for ${{ matrix.arch }}
         if: inputs.variant == 'Release'
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
           name: release apk (${{ matrix.arch }})
-          path: OrityLauncher/build/outputs/apk/release/*.apk
+          path: ${{ inputs.public && 'OrityLauncher/build/outputs/apk/release/*.apk' || 'locked/*.7z' }}
           archive: false
 
       - name: Upload mapping for ${{ matrix.arch }}
@@ -113,5 +134,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: debug apk (${{ matrix.arch }})
-          path: OrityLauncher/build/outputs/apk/debug/*.apk
+          path: ${{ inputs.public && 'OrityLauncher/build/outputs/apk/debug/*.apk' || 'locked/*.7z' }}
           archive: false
