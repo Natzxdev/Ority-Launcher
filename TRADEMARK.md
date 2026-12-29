@@ -15,6 +15,11 @@ It may use the Ority name and logo.
 
 **OrityRust Launcher adalah produk resmi Ority Launcher versi Rust, buatan NatzxDev.**
 
+## Only Natzxdev's own releases
+
+**Only APKs, launchers, mods and server plugins released by NatzxDev may use these names and logos.** Anyone
+else's APK, launcher, mod or server plugin may not.
+
 ## Any modification means a new name and logo
 
 **If you change the code at all, even a single line, and even if the build is only for your own use, you must
@@ -53,3 +58,5 @@ tidak boleh ada yang memakai nama "Ority" / "Ority Launcher" (termasuk yang miri
 launcher atau aplikasi lain tanpa izin tertulis. **Kode diubah sedikit pun, walaupun cuma sebaris dan
 walaupun cuma dipakai sendiri, wajib ganti nama, logo, ikon, dan application id.** Pengecualian hanya untuk produk
 buatan NatzxDev.
+
+**Hanya APK, launcher, mod, dan plugin server buatan NatzxDev yang boleh memakai nama dan logo ini.**
