@@ -1,7 +1,5 @@
 # Notice and attribution
 
-**The Ority name and logo are not licensed with the code. See [TRADEMARK.md](TRADEMARK.md).**
-
 Ority Launcher, Copyright (C) 2026 NatzxDev, is free software under the GNU General Public License v3.0 or later.
 
 It is based on:

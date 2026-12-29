@@ -15,8 +15,6 @@ plugins {
     id("com.movtery.buildkeys")
 }
 
-// The Ority name and logo belong to NatzxDev and are NOT licensed with the code.
-// A modified build must use its own name, logo, app icon and application id. See TRADEMARK.md.
 // Namespace (Kotlin/JNI package) and public application id of Ority Launcher
 val orityPackageName = "com.natzxdev.oritylauncher"
 val orityApplicationId = "com.natzxdev.oritylauncher"

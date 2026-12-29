@@ -23,14 +23,6 @@
   <a href="#credits">Credits</a>
 </p>
 
-> [!IMPORTANT]
-> **The Ority name and logo belong to NatzxDev and may not be used for any other launcher or app.**
-> Any modified version, even by a single line, that is shared, distributed or published must use its own name, logo, app icon and application id. Read [TRADEMARK.md](TRADEMARK.md) before you fork or redistribute.
->
-> **Nama dan logo Ority milik NatzxDev**, dilarang dipakai untuk launcher lain. Kode diubah walau cuma sebaris, lalu dibagikan atau dipublikasikan, wajib ganti nama dan ikon. Baca [TRADEMARK.md](TRADEMARK.md).
->
-> **OrityRust Launcher** is an official Ority Launcher product: the Rust version, by NatzxDev. / Produk resmi Ority Launcher versi Rust.
-
 > Ority Launcher is an unofficial community project. It is not affiliated with or endorsed by Mojang or Microsoft.
 > Minecraft is a trademark of Mojang AB. You need your own copy of Minecraft: Java Edition for online play.
 
@@ -217,7 +209,6 @@ Report vulnerabilities privately, see [SECURITY.md](SECURITY.md).
 Ority Launcher is free software licensed under the **GNU General Public License v3.0 or later**.
 See [LICENSE](LICENSE). If you distribute a modified build, you must publish its source under the same license and
 keep the original copyright notices.
-The Ority **name and logo are not part of that license**: see [TRADEMARK.md](TRADEMARK.md).
 
 Third-party libraries and other licensed components are listed in [LIBRARY.md](LIBRARY.md).
 
