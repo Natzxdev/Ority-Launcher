@@ -4,7 +4,7 @@ Thank you for your interest in contributing to **Ority Launcher**! This is a com
 
 ## Before You Start
 
-- **The Ority name and logo belong to NatzxDev.** Any modified version, even for personal use, needs its own name and logo: read [TRADEMARK.md](TRADEMARK.md)
+- **The Ority name and logo belong to NatzxDev.** A modified version you share or publish needs its own name and logo: read [TRADEMARK.md](TRADEMARK.md)
 - This is an **unofficial fork** of [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2)
 - Please review the [upstream projects](https://github.com/Star1xr/ZalithLauncher2Plus) to understand the original codebase
 - All contributions are governed by the **[GPL-3.0 license](LICENSE)**
