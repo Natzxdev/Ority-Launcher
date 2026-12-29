@@ -17,8 +17,8 @@ It may use the Ority name and logo.
 
 ## Only Natzxdev's own releases
 
-**Only APKs, applications, launchers, mods and server plugins released by NatzxDev may use these names and logos.** Anyone
-else's APK, application, launcher, mod or server plugin may not.
+**Only applications, launchers, mods and server plugins released by NatzxDev may use these names and logos.** Anyone
+else's application, launcher, mod or server plugin may not.
 
 ## Any modification means a new name and logo
 
@@ -59,4 +59,4 @@ launcher atau aplikasi lain tanpa izin tertulis. **Kode diubah sedikit pun, wala
 walaupun cuma dipakai sendiri, wajib ganti nama, logo, ikon, dan application id.** Pengecualian hanya untuk produk
 buatan NatzxDev.
 
-**Hanya APK, aplikasi, launcher, mod, dan plugin server buatan NatzxDev yang boleh memakai nama dan logo ini.**
+**Hanya aplikasi, launcher, mod, dan plugin server buatan NatzxDev yang boleh memakai nama dan logo ini.**
