@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.theme
 
+import androidx.compose.material3.MaterialTheme
 import android.os.Build
 import com.natzxdev.oritylauncher.ority.theme.OrityGradient
 import androidx.compose.ui.graphics.lerp
@@ -741,5 +742,22 @@ fun OrityLauncherTheme(
             typography = appTypography,
             content = content
         )
+    }
+}
+
+/**
+ * Dark colors for the dense glass panes, so their text stays readable while the launcher is in light mode.
+ * In dark mode the content is emitted as is.
+ */
+@Composable
+fun OrityPaneTheme(content: @Composable () -> Unit) {
+    if (!LocalOrityGlass.current || MaterialTheme.colorScheme.surface.luminance() < 0.5f) {
+        content()
+    } else {
+        val gradient = LocalOrityGradient.current
+        val dark = remember(gradient) {
+            customDark(gradient.primary, PaletteStyle.Vibrant).withGradientAccent(gradient, true)
+        }
+        MaterialTheme(colorScheme = dark, content = content)
     }
 }

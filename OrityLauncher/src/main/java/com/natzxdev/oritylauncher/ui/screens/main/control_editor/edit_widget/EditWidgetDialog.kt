@@ -19,6 +19,8 @@
 
 package com.natzxdev.oritylauncher.ui.screens.main.control_editor.edit_widget
 
+import com.natzxdev.oritylauncher.ority.ui.orityGlassPane
+import androidx.compose.foundation.background
 import com.natzxdev.oritylauncher.ority.ui.OrityCategoryBar
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
@@ -153,17 +155,17 @@ fun EditWidgetDialog(
                     }
                 }
 
+                //the same liquid glass as the editor menu, solid when glass is off
+                val pane = orityGlassPane()
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth(0.75f)
                         .fillMaxHeight()
                         .padding(all = 16.dp),
                     shadowElevation = 6.dp,
-                    //solid surface: the glass-style card color is nearly clear, so the buttons of the layout
-                    //behind it showed through the text and sliders
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    contentColor = MaterialTheme.colorScheme.onSurface,
-                    border = androidx.compose.foundation.BorderStroke(
+                    color = pane?.container ?: MaterialTheme.colorScheme.surfaceContainerHigh,
+                    contentColor = pane?.contentColor ?: MaterialTheme.colorScheme.onSurface,
+                    border = pane?.border ?: androidx.compose.foundation.BorderStroke(
                         1.dp,
                         MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f)
                     ),
@@ -172,6 +174,7 @@ fun EditWidgetDialog(
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
+                            .then(if (pane != null) Modifier.background(pane.sheen) else Modifier)
                             .padding(horizontal = 4.dp)
                     ) {
                         Row(

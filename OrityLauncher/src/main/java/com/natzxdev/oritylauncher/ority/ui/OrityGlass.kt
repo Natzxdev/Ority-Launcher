@@ -77,3 +77,28 @@ fun Modifier.orityPill(shape: Shape): Modifier =
     } else {
         this.background(MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.8f), shape)
     }
+
+/** The dense glass of the large panels that sit over the game (editor menu, game menu, widget editor). */
+class OrityPane(val container: Color, val contentColor: Color, val border: BorderStroke, val sheen: Brush)
+
+private val PANE = OrityPane(
+    //dense enough that the labels stay readable over the buttons of the layout
+    container = Color(0xC20A0E1A),
+    contentColor = Color.White,
+    //light catching the edge and the top of the pane
+    border = BorderStroke(
+        1.2.dp,
+        Brush.linearGradient(
+            listOf(Color.White.copy(alpha = 0.55f), Color.White.copy(alpha = 0.10f), Color.White.copy(alpha = 0.32f))
+        )
+    ),
+    sheen = Brush.verticalGradient(
+        0f to Color.White.copy(alpha = 0.16f),
+        0.35f to Color.White.copy(alpha = 0.03f),
+        1f to Color.Transparent
+    )
+)
+
+/** `null` when liquid glass is off. */
+@Composable
+fun orityGlassPane(): OrityPane? = if (LocalOrityGlass.current) PANE else null

@@ -66,6 +66,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 import com.natzxdev.oritylauncher.ui.components.BackgroundCard
+import com.natzxdev.oritylauncher.ui.theme.onCardColor
+import com.natzxdev.oritylauncher.ui.theme.cardColor
+import androidx.compose.material3.CardDefaults
 import com.natzxdev.oritylauncher.ui.components.MenuState
 
 /** One page of the in-game menu: an icon and a short name, shown on the left rail. */
@@ -93,6 +96,15 @@ fun OrityGameDeck(
     val gradient = LocalOrityGradient.current
     val onSurface = MaterialTheme.colorScheme.onSurface
     val hairline = BorderStroke(1.dp, onSurface.copy(alpha = 0.14f))
+
+    //the same liquid glass as the editor menu
+    val pane = orityGlassPane()
+    val cardColors = CardDefaults.cardColors(
+        containerColor = pane?.container ?: cardColor(false),
+        contentColor = pane?.contentColor ?: onCardColor()
+    )
+    val cardBorder = pane?.border ?: hairline
+    val cardSheen = if (pane != null) Modifier.background(pane.sheen) else Modifier
 
     Box(modifier = Modifier.fillMaxSize()) {
         AnimatedVisibility(visible = visible, enter = fadeIn(tween(120)), exit = fadeOut(tween(100))) {
@@ -138,11 +150,13 @@ fun OrityGameDeck(
                     .fillMaxHeight(),
                 shape = RoundedCornerShape(26.dp),
                 influencedByBackground = false,
-                border = hairline
+                colors = cardColors,
+                border = cardBorder
             ) {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
+                        .then(cardSheen)
                         .padding(10.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
@@ -187,9 +201,10 @@ fun OrityGameDeck(
                     .fillMaxHeight(),
                 shape = RoundedCornerShape(26.dp),
                 influencedByBackground = false,
-                border = hairline
+                colors = cardColors,
+                border = cardBorder
             ) {
-                Column(modifier = Modifier.fillMaxSize()) {
+                Column(modifier = Modifier.fillMaxSize().then(cardSheen)) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()

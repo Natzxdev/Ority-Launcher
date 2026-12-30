@@ -20,7 +20,6 @@
 package com.natzxdev.oritylauncher.ui.screens.main.control_editor
 
 import androidx.compose.ui.graphics.Brush
-import com.natzxdev.oritylauncher.ority.theme.LocalOrityGlass
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -42,6 +41,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.graphicsLayer
 import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
+import com.natzxdev.oritylauncher.ority.ui.orityGlassPane
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.border
@@ -344,19 +344,9 @@ private fun EditorPanel(
     layersContent: @Composable ColumnScope.(Color) -> Unit
 ) {
     val visible = state == MenuState.SHOW
-    //liquid glass, kept dense enough that the labels stay readable over the buttons of the layout
-    val glass = LocalOrityGlass.current
-    val container = if (glass) Color(0xC20A0E1A) else MaterialTheme.colorScheme.surfaceContainerHigh
-    val contentColor = if (glass) Color.White else MaterialTheme.colorScheme.onSurface
-    //light catching the edge and the top of the pane
-    val edge = Brush.linearGradient(
-        listOf(Color.White.copy(alpha = 0.55f), Color.White.copy(alpha = 0.10f), Color.White.copy(alpha = 0.32f))
-    )
-    val sheen = Brush.verticalGradient(
-        0f to Color.White.copy(alpha = 0.16f),
-        0.35f to Color.White.copy(alpha = 0.03f),
-        1f to Color.Transparent
-    )
+    val pane = orityGlassPane()
+    val container = pane?.container ?: MaterialTheme.colorScheme.surfaceContainerHigh
+    val contentColor = pane?.contentColor ?: MaterialTheme.colorScheme.onSurface
 
     Box(modifier = Modifier.fillMaxSize()) {
         AnimatedVisibility(
@@ -391,12 +381,12 @@ private fun EditorPanel(
                 shape = MaterialTheme.shapes.extraLarge,
                 color = container,
                 contentColor = contentColor,
-                border = if (glass) BorderStroke(1.2.dp, edge) else null
+                border = pane?.border
             ) {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .then(if (glass) Modifier.background(sheen) else Modifier)
+                        .then(if (pane != null) Modifier.background(pane.sheen) else Modifier)
                 ) {
                     Row(
                         modifier = Modifier

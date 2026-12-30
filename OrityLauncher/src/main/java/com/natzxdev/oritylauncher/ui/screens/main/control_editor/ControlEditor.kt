@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.main.control_editor
 
+import com.natzxdev.oritylauncher.ui.theme.OrityPaneTheme
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.runtime.rememberUpdatedState
@@ -341,32 +342,34 @@ fun BoxWithConstraintsScope.ControlEditor(
         viewModel.switchMenu()
     }
 
-    EditWidgetDialog(
-        data = viewModel.selectedWidget,
-        visible = viewModel.editorOperation == EditorOperation.SelectButton,
-        styles = styles,
-        onDismissRequest = {
-            viewModel.editorOperation = EditorOperation.None
-        },
-        onDelete = { data, layer ->
-            viewModel.editorWidgetOperation = EditorWidgetOperation.DeleteButton(data, layer)
-        },
-        onClone = { data, layer ->
-            viewModel.editorWidgetOperation = EditorWidgetOperation.CloneButton(data, layer)
-        },
-        onEditWidgetText = { string ->
-            viewModel.editorWidgetOperation = EditorWidgetOperation.EditWidgetText(string)
-        },
-        switchControlLayers = { data, type ->
-            viewModel.editorWidgetOperation = EditorWidgetOperation.SwitchLayersVisibility(data, type)
-        },
-        sendText = { data ->
-            viewModel.editorWidgetOperation = EditorWidgetOperation.SendText(data)
-        },
-        openStyleList = {
-            viewModel.editorOperation = EditorOperation.OpenStyleList
-        }
-    )
+    OrityPaneTheme {
+        EditWidgetDialog(
+            data = viewModel.selectedWidget,
+            visible = viewModel.editorOperation == EditorOperation.SelectButton,
+            styles = styles,
+            onDismissRequest = {
+                viewModel.editorOperation = EditorOperation.None
+            },
+            onDelete = { data, layer ->
+                viewModel.editorWidgetOperation = EditorWidgetOperation.DeleteButton(data, layer)
+            },
+            onClone = { data, layer ->
+                viewModel.editorWidgetOperation = EditorWidgetOperation.CloneButton(data, layer)
+            },
+            onEditWidgetText = { string ->
+                viewModel.editorWidgetOperation = EditorWidgetOperation.EditWidgetText(string)
+            },
+            switchControlLayers = { data, type ->
+                viewModel.editorWidgetOperation = EditorWidgetOperation.SwitchLayersVisibility(data, type)
+            },
+            sendText = { data ->
+                viewModel.editorWidgetOperation = EditorWidgetOperation.SendText(data)
+            },
+            openStyleList = {
+                viewModel.editorOperation = EditorOperation.OpenStyleList
+            }
+        )
+    }
 
     EditButtonStyleDialog(
         visible = viewModel.editorOperation == EditorOperation.EditButtonStyle,
