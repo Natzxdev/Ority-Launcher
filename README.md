@@ -5,7 +5,8 @@
 <h1 align="center">Ority Launcher</h1>
 
 <p align="center">
-  <b>Bahasa Indonesia</b> · <a href="README_EN.md">English</a>
+  <img alt="Bahasa Indonesia" src="https://img.shields.io/badge/Bahasa-Indonesia-blue">
+  <a href="README_EN.md"><img alt="English" src="https://img.shields.io/badge/Language-English-lightgrey"></a>
 </p>
 
 <p align="center">
