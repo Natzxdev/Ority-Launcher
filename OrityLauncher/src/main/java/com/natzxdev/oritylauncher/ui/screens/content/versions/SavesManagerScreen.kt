@@ -599,7 +599,7 @@ private fun SaveItemLayout(
     }
 
     Surface(
-        modifier = modifier.graphicsLayer(scaleY = scale.value, scaleX = scale.value),
+        modifier = modifier.graphicsLayer { scaleX = scale.value; scaleY = scale.value },
         onClick = onClick,
         shape = shape,
         color = itemColor,

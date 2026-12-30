@@ -714,7 +714,7 @@ fun VersionItemLayout(
         Brush.horizontalGradient(gradient.colors.map { it.copy(alpha = 0.14f) })
     }
     Surface(
-        modifier = modifier.graphicsLayer(scaleY = scale.value, scaleX = scale.value),
+        modifier = modifier.graphicsLayer { scaleX = scale.value; scaleY = scale.value },
         color = color,
         contentColor = contentColor,
         shape = cardShape,

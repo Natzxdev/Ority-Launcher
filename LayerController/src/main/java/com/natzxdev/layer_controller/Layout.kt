@@ -335,26 +335,27 @@ private fun collectVisibleWidgets(
     isUsingJoystick: Boolean,
     isCursorGrabbing: Boolean,
 ): List<ObservableWidget> {
-    return layers
-        .filter { layer ->
-            checkLayerVisibility(
-                layer = layer,
-                hideLayerWhen = hideLayerWhen,
-                isUsingJoystick = isUsingJoystick,
-                isCursorGrabbing = isCursorGrabbing,
-                visibilityType = layer.visibilityType,
-            )
+    //one list per touch move instead of several intermediate ones
+    val result = ArrayList<ObservableWidget>()
+    for (layer in layers) {
+        val layerVisible = checkLayerVisibility(
+            layer = layer,
+            hideLayerWhen = hideLayerWhen,
+            isUsingJoystick = isUsingJoystick,
+            isCursorGrabbing = isCursorGrabbing,
+            visibilityType = layer.visibilityType,
+        )
+        if (!layerVisible) continue
+        val buttons = layer.normalButtons.value
+        //反转，从顶到底
+        for (index in buttons.indices.reversed()) {
+            val widget = buttons[index]
+            if (widget.canTouch() && checkVisibility(isCursorGrabbing, widget.onCheckVisibilityType())) {
+                result.add(widget)
+            }
         }
-        .flatMap { layer ->
-            //反转，从顶到底
-            layer.normalButtons.value.reversed()
-        }
-        .filter { widget ->
-            widget.canTouch() && checkVisibility(
-                isCursorGrabbing = isCursorGrabbing,
-                visibilityType = widget.onCheckVisibilityType()
-            )
-        }
+    }
+    return result
 }
 
 private fun checkLayerVisibility(

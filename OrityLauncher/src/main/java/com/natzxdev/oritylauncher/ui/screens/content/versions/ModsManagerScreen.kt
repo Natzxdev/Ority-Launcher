@@ -1251,7 +1251,7 @@ private fun ModItemLayout(
 
     Surface(
         modifier = modifier
-            .graphicsLayer(scaleY = scale.value, scaleX = scale.value)
+            .graphicsLayer { scaleX = scale.value; scaleY = scale.value }
             .border(
                 width = borderWidth,
                 color = borderColor,
@@ -1481,7 +1481,7 @@ private fun WarningItem(
 
     Surface(
         modifier = modifier
-            .graphicsLayer(scaleY = scale.value, scaleX = scale.value),
+            .graphicsLayer { scaleX = scale.value; scaleY = scale.value },
         onClick = {},
         shape = shape,
         color = itemColor,

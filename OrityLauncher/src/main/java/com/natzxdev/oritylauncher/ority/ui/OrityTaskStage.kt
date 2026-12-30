@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ority.ui
 
+import androidx.compose.runtime.remember
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -238,13 +239,14 @@ fun OrityProgressRing(progress: Float, size: Dp, modifier: Modifier = Modifier) 
         label = "progress"
     )
     val indeterminate = progress < 0f
+    //built once per theme instead of once per frame
+    val brush = remember(gradient) { Brush.sweepGradient(gradient.colors + gradient.colors.first()) }
     Box(modifier = modifier.size(size), contentAlignment = Alignment.Center) {
         Canvas(modifier = Modifier.size(size)) {
             val stroke = Stroke(width = this.size.minDimension * 0.11f, cap = StrokeCap.Round)
             val inset = stroke.width / 2f
             val arcSize = Size(this.size.width - stroke.width, this.size.height - stroke.width)
             drawArc(track, 0f, 360f, false, Offset(inset, inset), arcSize, style = stroke)
-            val brush = Brush.sweepGradient(gradient.colors + gradient.colors.first())
             if (indeterminate) {
                 drawArc(brush, spin - 90f, 100f, false, Offset(inset, inset), arcSize, style = stroke)
             } else {

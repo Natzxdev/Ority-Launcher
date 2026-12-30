@@ -1,15 +1,9 @@
-# Ority Launcher 1.2.4
+# Ority Launcher 1.2.5
 
 ### Ditambahkan
-- Minecraft 26.3 ke atas sekarang bisa dijalankan (SDL3 / LWJGL 3.4.1)
-- Saklar refresh rate maksimum di menu dalam game, di bawah Skala Resolusi (bawaan mati)
+- Mode Fokus di Setelan > Experimental: menyematkan layar game saat main (bawaan mati, Android bertanya dulu)
 
 ### Diubah
-- Download, Setelan Versi, dan Setelan sekarang memakai bar kategori di atas, jadi halamannya selebar layar
-- Multiplayer: posisi dan lebar kedua kolom ditukar
-- Warna aksen dan label sekarang mengikuti gradien kamu, tidak lagi biru terus
-- Tata letak kontrol bawaan diperbarui
-- Lebih ringan: thumbnail rekaman lebih kecil, cape diproses di latar belakang, HUD dalam game lebih jarang digambar ulang, dan teks tab yang berjalan dihapus
-
-### Diperbaiki
-- Menu game tidak lagi nyendat saat dibuka, termasuk saat pertama kali
+- Joystick sekarang mengikuti opasitas layout kontrol
+- Menu game dan jendela edit kontrol memakai liquid glass yang sama dengan menu editor
+- Lebih ringan: animasi tekan dan muncul lebih hemat, kerja tiap sentuhan kontrol berkurang, dan beberapa proses saat pasang dan unduh dirapikan

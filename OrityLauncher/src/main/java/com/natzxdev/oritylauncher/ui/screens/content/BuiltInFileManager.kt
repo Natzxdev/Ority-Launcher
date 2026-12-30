@@ -1436,7 +1436,7 @@ private fun FileItemLayout(
 
     Surface(
         modifier = modifier
-            .graphicsLayer(scaleX = scale.value, scaleY = scale.value)
+            .graphicsLayer { scaleX = scale.value; scaleY = scale.value }
             .clip(RoundedCornerShape(20.dp))
             .combinedClickable(onClick = onClick, onLongClick = onLongClick),
         shape = RoundedCornerShape(20.dp),

@@ -842,7 +842,7 @@ private fun ShaderPackItem(
 
     Surface(
         modifier = modifier
-            .graphicsLayer(scaleY = scale.value, scaleX = scale.value)
+            .graphicsLayer { scaleX = scale.value; scaleY = scale.value }
             .border(width = borderWidth, color = borderColor, shape = shape),
         onClick = onClick,
         shape = shape,

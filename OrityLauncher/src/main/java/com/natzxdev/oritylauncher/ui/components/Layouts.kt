@@ -76,7 +76,7 @@ fun ScalingLabel(
         scale.animateTo(targetValue = 1f, animationSpec = getAnimateTween())
     }
     Surface(
-        modifier = modifier.graphicsLayer(scaleY = scale.value, scaleX = scale.value),
+        modifier = modifier.graphicsLayer { scaleX = scale.value; scaleY = scale.value },
         shape = shape,
         color = color,
         contentColor = contentColor
@@ -129,7 +129,7 @@ fun ScalingLabel(
         scale.animateTo(targetValue = 1f, animationSpec = getAnimateTween())
     }
     Surface(
-        modifier = modifier.graphicsLayer(scaleY = scale.value, scaleX = scale.value),
+        modifier = modifier.graphicsLayer { scaleX = scale.value; scaleY = scale.value },
         shape = shape,
         color = color,
         contentColor = contentColor,

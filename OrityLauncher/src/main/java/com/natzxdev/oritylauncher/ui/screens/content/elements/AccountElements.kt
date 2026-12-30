@@ -428,7 +428,7 @@ fun AccountItem(
     }
 
     Surface(
-        modifier = modifier.graphicsLayer(scaleY = scale.value, scaleX = scale.value),
+        modifier = modifier.graphicsLayer { scaleX = scale.value; scaleY = scale.value },
         color = color,
         contentColor = contentColor,
         shape = cardShape,
@@ -973,7 +973,7 @@ fun LocalLoginDialog(
                                     Icon(
                                         modifier = iconModifier
                                             .size(24.dp)
-                                            .rotate(rotate),
+                                            .graphicsLayer { rotationZ = rotate },
                                         painter = painterResource(R.drawable.ic_arrow_drop_up_rounded),
                                         contentDescription = null
                                     )

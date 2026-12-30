@@ -1,15 +1,9 @@
-# Ority Launcher 1.2.4
+# Ority Launcher 1.2.5
 
 ### Added
-- Minecraft 26.3 and newer can now be launched (SDL3 / LWJGL 3.4.1)
-- Maximum refresh rate switch in the in-game menu, under Resolution Scale (off by default)
+- Focus Mode in Settings > Experimental: pins the game screen while you play (off by default, Android asks first)
 
 ### Changed
-- Download, Version Settings and Settings now use a category bar on top, so the page gets the full width
-- Multiplayer: the two columns swapped places and were resized
-- Accent colors and labels now follow your gradient instead of staying blue
-- Updated default control layout
-- Lighter: smaller recording thumbnails, capes are decoded in the background, the in-game HUD redraws less, and the moving tab labels are gone
-
-### Fixed
-- The game menu no longer stalls when it is opened, including the first time
+- The joystick now follows the control layout opacity
+- The game menu and the control editing window use the same liquid glass as the editor menu
+- Lighter: cheaper press and entrance animations, less work on every touch of the controls, and smaller housekeeping while installing and downloading

@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.elements
 
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
@@ -111,7 +112,7 @@ fun SideBar(
         Surface(
             modifier = Modifier
                 .fillMaxSize()
-                .offset(x = contentOffset)
+                .offset { IntOffset(contentOffset.roundToPx(), 0) }
                 .clipToBounds()
                 .backgroundGlass(
                     blur = AllSettings.backgroundBlur.state,
