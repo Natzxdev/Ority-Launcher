@@ -1213,6 +1213,7 @@ private fun JoystickControlLayout(
                 defaultStyle
             },
             size = size,
+            opacity = (AllSettings.controlsOpacity.state.toFloat() / 100f).coerceIn(0f, 1f),
             onDirectionChanged = { direction ->
                 viewModel.onListen(direction)
             },

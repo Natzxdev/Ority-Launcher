@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -124,6 +125,7 @@ suspend fun saveJoystickStyle(
  * @param isDarkTheme 是否处于暗色模式中，用于选择样式
  * @param style 可观察的摇杆样式
  * @param size 组件整体大小
+ * @param opacity 额外的整体不透明度，与样式自身的不透明度相乘
  * @param deadZoneRatio 死区范围，作为半分比，根据组件整体大小计算
  * @param lockThreshold 前进锁判定范围（在组件的外部，正上方），作为百分比，根据组件整体大小计算
  * @param onDirectionChanged 当摇杆的方向变更时，使用这个函数回调
@@ -137,6 +139,8 @@ fun StyleableJoystick(
     isDarkTheme: Boolean = isLauncherInDarkTheme(),
     style: ObservableJoystickStyle,
     size: Dp = 120.dp,
+    @FloatRange(from = 0.0, to = 1.0)
+    opacity: Float = 1f,
     @FloatRange(from = 0.0, to = 1.0)
     deadZoneRatio: Float = 0.5f,
     @FloatRange(from = 0.0, to = 1.0)
@@ -162,7 +166,7 @@ fun StyleableJoystick(
 
     Joystick(
         modifier = modifier,
-        alpha = theme.alpha,
+        alpha = theme.alpha * opacity,
         backgroundColor = theme.backgroundColor,
         joystickColor = theme.joystickColor,
         joystickCanLockColor = theme.joystickCanLockColor,
