@@ -82,6 +82,9 @@ public final class ZLBridge {
     @Keep public static native void fsrSetQuality(int qualityPreset);
     @Keep public static native void fpsLimitSet(int fps);
 
+    /** Gives free native heap pages back to the system. Call only while the game is off screen. */
+    public static native void purgeNativeHeap();
+
     static {
         NativeLibraryLoader.loadExitHookLib();
         NativeLibraryLoader.loadPojavLib();

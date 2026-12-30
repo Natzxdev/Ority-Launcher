@@ -22,6 +22,13 @@ import java.io.File
 import java.util.jar.JarFile
 
 object ModScanner {
+    private val QUILT_ID = Regex("\"id\"\\s*:\\s*\"([^\"]+)\"")
+    private val QUILT_NAME = Regex("\"name\"\\s*:\\s*\"([^\"]+)\"")
+    private val TOML_ID = Regex("modId\\s*=\\s*\"([^\"]+)\"")
+    private val TOML_NAME = Regex("displayName\\s*=\\s*\"([^\"]+)\"")
+    private val TOML_VERSION = Regex("version\\s*=\\s*\"([^\"]+)\"")
+    private val keyPatterns = java.util.concurrent.ConcurrentHashMap<String, Regex>()
+
     fun scanMods(gameHome: String): List<ModInfo> {
         val modsDir = File(gameHome, "mods")
         if (!modsDir.exists() || !modsDir.isDirectory) return emptyList()
@@ -81,28 +88,28 @@ object ModScanner {
     }
 
     private fun parseQuiltModJson(json: String): ModInfo? {
-        val idMatch = Regex("\"id\"\\s*:\\s*\"([^\"]+)\"").find(json)
+        val idMatch = QUILT_ID.find(json)
         val id = idMatch?.groupValues?.get(1) ?: return null
-        val nameMatch = Regex("\"name\"\\s*:\\s*\"([^\"]+)\"").find(json)
+        val nameMatch = QUILT_NAME.find(json)
         val name = nameMatch?.groupValues?.get(1) ?: id
         val version = extractString(json, "\"version\"") ?: "unknown"
         return ModInfo(id, name, version)
     }
 
     private fun parseForgeModToml(toml: String): ModInfo? {
-        val modIdMatch = Regex("modId\\s*=\\s*\"([^\"]+)\"").find(toml)
+        val modIdMatch = TOML_ID.find(toml)
         val id = modIdMatch?.groupValues?.get(1) ?: return null
-        val nameMatch = Regex("displayName\\s*=\\s*\"([^\"]+)\"").find(toml)
+        val nameMatch = TOML_NAME.find(toml)
         val name = nameMatch?.groupValues?.get(1) ?: id
-        val versionMatch = Regex("version\\s*=\\s*\"([^\"]+)\"").find(toml)
+        val versionMatch = TOML_VERSION.find(toml)
         val version = versionMatch?.groupValues?.get(1) ?: "unknown"
         return ModInfo(id, name, version)
     }
 
     private fun extractString(text: String, key: String): String? {
-        val regex = Regex(
-            "$key\\s*:\\s*\"([^\"]+)\"".replace("\"", "\\\"")
-        )
+        val regex = keyPatterns.getOrPut(key) {
+            Regex("$key\\s*:\\s*\"([^\"]+)\"".replace("\"", "\\\""))
+        }
         return regex.find(text)?.groupValues?.get(1)
     }
 }

@@ -18,6 +18,8 @@
 
 package com.natzxdev.oritylauncher.utils.driver
 
+import com.natzxdev.oritylauncher.path.HTTP_DISPATCHER
+import com.natzxdev.oritylauncher.path.HTTP_POOL
 import android.content.Context
 import android.widget.Toast
 import com.natzxdev.oritylauncher.R
@@ -50,7 +52,10 @@ data class TurnipRelease(
 
 object TurnipDownloader {
     private const val TAG = "TurnipDownloader"
-    private val client = OkHttpClient()
+    private val client = OkHttpClient.Builder()
+        .connectionPool(HTTP_POOL)
+        .dispatcher(HTTP_DISPATCHER)
+        .build()
     private val json = Json { ignoreUnknownKeys = true }
 
     fun getRepo(): String = AllSettings.turnipRepo.state ?: "StevenMXZ/Adreno-Tools-Drivers"

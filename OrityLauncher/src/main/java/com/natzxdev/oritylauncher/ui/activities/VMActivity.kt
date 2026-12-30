@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.activities
 
+import com.natzxdev.oritylauncher.ority.OrityFocusMode
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
@@ -559,6 +560,7 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
 
     override fun onResume() {
         super.onResume()
+        if (intent.getBooleanExtra(INTENT_RUN_GAME, false)) OrityFocusMode.enter(this)
         withHandler { onResume() }
         CallbackBridge.nativeSetWindowAttrib(LwjglGlfwKeycode.GLFW_FOCUSED, 1)
         CallbackBridge.nativeSetWindowAttrib(LwjglGlfwKeycode.GLFW_HOVERED, 1)
@@ -574,6 +576,12 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
     override fun onStart() {
         super.onStart()
         CallbackBridge.nativeSetWindowAttrib(LwjglGlfwKeycode.GLFW_HOVERED, 1)
+    }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        //only once the game is off screen, never between frames
+        if (level >= TRIM_MEMORY_UI_HIDDEN) runCatching { ZLBridge.purgeNativeHeap() }
     }
 
     override fun onStop() {

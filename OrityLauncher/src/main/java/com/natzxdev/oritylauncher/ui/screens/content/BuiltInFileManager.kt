@@ -276,7 +276,7 @@ private fun BuiltInFileManagerContent(
             } ?: "ImportedFile"
         val dest = File(currentDirectory, fileName)
         context.contentResolver.openInputStream(uri)?.use { inp ->
-            dest.outputStream().use { out -> inp.copyTo(out) }
+            dest.outputStream().use { out -> inp.copyTo(out, 64 * 1024) }
         }
     }
 

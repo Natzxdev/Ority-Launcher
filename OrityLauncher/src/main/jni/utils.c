@@ -195,3 +195,9 @@ jintArray convertIntArrayJVM(JNIEnv* srcEnv, JNIEnv* dstEnv, jintArray srcIntArr
 	return dstIntArray;
 }
 
+
+JNIEXPORT void JNICALL Java_com_natzxdev_oritylauncher_bridge_ZLBridge_purgeNativeHeap(JNIEnv *env, jclass clazz) {
+	// mallopt(M_PURGE): looked up at runtime because older Android versions do not have it
+	int (*purge)(int, int) = (int (*)(int, int)) dlsym(RTLD_DEFAULT, "mallopt");
+	if (purge != NULL) purge(-101, 0);
+}

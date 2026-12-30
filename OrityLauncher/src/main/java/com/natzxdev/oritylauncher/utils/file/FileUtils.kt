@@ -405,12 +405,7 @@ fun ZipFile.extractEntryToFile(entry: ZipEntry, outputFile: File) {
 
     getInputStream(entry).use { input ->
         outputFile.outputStream().use { output ->
-            input.source().buffer().use { source ->
-                output.sink().buffer().use { sink ->
-                    sink.writeAll(source)
-                    sink.flush()
-                }
-            }
+            input.copyTo(output, 64 * 1024)
         }
     }
 }

@@ -18,6 +18,10 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.settings
 
+import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.SwitchSettingsCard
+import com.natzxdev.oritylauncher.ui.screens.content.settings.layouts.CardPosition
+import com.natzxdev.oritylauncher.setting.AllSettings
+import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
@@ -59,6 +63,19 @@ fun ExperimentalSettingsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .offset { IntOffset(x = 0, y = yOffset.roundToPx()) }
+                )
+            }
+            //Focus Mode, OFF by default
+            AnimatedItem(scope) { yOffset ->
+                SwitchSettingsCard(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 12.dp)
+                        .offset { IntOffset(x = 0, y = yOffset.roundToPx()) },
+                    unit = AllSettings.orityFocusMode,
+                    title = stringResource(R.string.settings_experimental_focus_title),
+                    summary = stringResource(R.string.settings_experimental_focus_summary),
+                    position = CardPosition.Single
                 )
             }
         }

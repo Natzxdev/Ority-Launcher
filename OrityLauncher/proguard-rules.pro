@@ -77,3 +77,9 @@
 # SDL (Minecraft 26.3+): called by name from native code
 -keep class org.libsdl.app.** { *; }
 -keep class com.natzxdev.oritylauncher.game.sdl.** { *; }
+
+# Release builds: drop verbose and debug logcat calls
+-assumenosideeffects class android.util.Log {
+    public static int v(...);
+    public static int d(...);
+}

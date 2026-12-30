@@ -1840,4 +1840,6 @@
     <string name="settings_tab_experimental">Experimental</string>
     <string name="settings_experimental_refresh_rate_title">Maximum refresh rate</string>
     <string name="settings_experimental_refresh_rate_summary">Asks your phone for its highest refresh rate in the launcher and the game. The system can still limit it, and it uses more battery.</string>
+    <string name="settings_experimental_focus_title">Focus Mode</string>
+    <string name="settings_experimental_focus_summary">Pins the game screen while you play, so Home, Recents and notifications do not interrupt. Android asks first. To leave, use your phone\'s unpin gesture.</string>
 </resources>

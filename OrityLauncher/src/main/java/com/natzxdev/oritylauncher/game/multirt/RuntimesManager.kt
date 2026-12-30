@@ -291,7 +291,7 @@ object RuntimesManager {
         updateProgress: (Int, Array<Any>) -> Unit = { _, _ -> }
     ) = withContext(Dispatchers.IO) {
         dest.ensureDirectory()
-        val buffer = ByteArray(8192)
+        val buffer = ByteArray(64 * 1024)
 
         TarArchiveInputStream(XZCompressorInputStream(inputStream)).use { tarIn ->
             generateSequence { tarIn.nextEntry }.forEach { tarEntry ->

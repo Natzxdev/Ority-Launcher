@@ -44,6 +44,9 @@ import java.time.ZoneId
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 
+private val DISPLAY_TIME: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm")
+private val HTML_TIME: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
+
 /**
  * [Reference PCL2](https://github.com/Hex-Dragon/PCL2/blob/44aea3e/Plain%20Craft%20Launcher%202/Modules/Minecraft/ModDownload.vb#L626-L697)
  */
@@ -143,7 +146,7 @@ object ForgeVersions {
                 val (hash, category) = determinePreferredFile(token.files)
                 val formattedDate = ZonedDateTime.parse(token.modified, DateTimeFormatter.ISO_ZONED_DATE_TIME)
                     .withZoneSameInstant(ZoneId.systemDefault())
-                    .format(DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm"))
+                    .format(DISPLAY_TIME)
 
                 ForgeVersion(
                     versionName = token.version,
@@ -208,10 +211,10 @@ object ForgeVersions {
             val branch = Regex("""(?<=-$name-)[^-"]+(?=-[a-z]+\.[a-z]{3})""").find(html)?.value
             val timeStr = Regex("""(?<="download-time" title=")[^"]+""").find(html)?.value ?: return null
             
-            val dateTime = LocalDateTime.parse(timeStr, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
+            val dateTime = LocalDateTime.parse(timeStr, HTML_TIME)
                 .atZone(ZoneId.of("UTC"))
                 .withZoneSameInstant(ZoneId.systemDefault())
-                .format(DateTimeFormatter.ofPattern("yyyy/MM/dd HH:mm"))
+                .format(DISPLAY_TIME)
             
             val (category, hash) = when {
                 html.contains("classifier-installer") -> parseInstaller(html)

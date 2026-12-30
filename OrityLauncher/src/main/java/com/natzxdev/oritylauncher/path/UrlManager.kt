@@ -18,6 +18,8 @@
 
 package com.natzxdev.oritylauncher.path
 
+import okhttp3.Dispatcher
+import okhttp3.ConnectionPool
 import com.natzxdev.oritylauncher.BuildConfig
 import com.natzxdev.oritylauncher.BuildKeys
 import com.natzxdev.oritylauncher.utils.network.ResilientDns
@@ -114,6 +116,10 @@ val GLOBAL_JSON = Json {
     coerceInputValues = true
 }
 
+//shared by every OkHttp client; declared first because GLOBAL_CLIENT needs them
+val HTTP_POOL = ConnectionPool()
+val HTTP_DISPATCHER = Dispatcher()
+
 val GLOBAL_CLIENT = HttpClient(OkHttp) {
     install(HttpTimeout) {
         requestTimeoutMillis = TIME_OUT
@@ -154,13 +160,17 @@ fun createRequestBuilder(url: String, body: RequestBody?): Request.Builder {
     return request
 }
 
-fun createOkHttpClient(): OkHttpClient = createOkHttpClientBuilder().build()
+private val SHARED_OKHTTP_CLIENT: OkHttpClient by lazy { createOkHttpClientBuilder().build() }
+
+fun createOkHttpClient(): OkHttpClient = SHARED_OKHTTP_CLIENT
 
 /**
  * 创建一个OkHttpClient，可自定义一些内容
  */
 fun createOkHttpClientBuilder(action: (OkHttpClient.Builder) -> Unit = { }): OkHttpClient.Builder {
     return OkHttpClient.Builder()
+        .connectionPool(HTTP_POOL)
+        .dispatcher(HTTP_DISPATCHER)
         .dns(ResilientDns) //系统 DNS 解析失败时，自动回退到 DoH 解析
         .callTimeout(TIME_OUT, TimeUnit.MILLISECONDS)
         .addInterceptor(CURSEFORGE_INTERCEPTOR)
@@ -179,6 +189,8 @@ fun createOkHttpClientBuilder(action: (OkHttpClient.Builder) -> Unit = { }): OkH
  */
 val DOWNLOAD_OKHTTP_CLIENT: OkHttpClient by lazy {
     OkHttpClient.Builder()
+        .connectionPool(HTTP_POOL)
+        .dispatcher(HTTP_DISPATCHER)
         .dns(ResilientDns) //系统 DNS 解析失败时，自动回退到 DoH 解析
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)

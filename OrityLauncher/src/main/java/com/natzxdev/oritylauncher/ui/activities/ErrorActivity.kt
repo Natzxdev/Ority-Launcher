@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.activities
 
+import com.natzxdev.oritylauncher.ority.OrityFocusMode
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -112,6 +113,7 @@ fun showExitMessage(
     renderer: String = "",
     javaVersion: String = System.getProperty("java.version") ?: ""
 ) {
+    OrityFocusMode.release()
     val intent = Intent(context, ErrorActivity::class.java).apply {
         addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
@@ -642,6 +644,7 @@ enum class CrashType(val textRes: Int) {
  * 启动软件崩溃信息页面
  */
 fun showLauncherCrash(context: Context, throwable: Throwable, canRestart: Boolean = true) {
+    OrityFocusMode.release()
     val intent = Intent(context, ErrorActivity::class.java).apply {
         addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
