@@ -5,6 +5,10 @@
 <h1 align="center">Ority Launcher</h1>
 
 <p align="center">
+  <b>Bahasa Indonesia</b> · <a href="README_EN.md">English</a>
+</p>
+
+<p align="center">
   Launcher Minecraft: Java Edition untuk Android yang ringan dan cantik: tanpa blur, tanpa efek berat, dengan tema gradien, liquid glass yang bersih, dan layar utama yang bisa kamu atur sendiri.
 </p>
 
