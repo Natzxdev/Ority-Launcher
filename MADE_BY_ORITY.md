@@ -23,7 +23,7 @@ What Natzxdev built in this repository and the license it falls under.
 | Optimizations and classpath/natives caches | `ority/perf/`, `ority/Ority*Cache.kt` |
 | SDL3 / LWJGL 3.4.1 support (Minecraft 26.3+) | `game/launch/SdlLwjgl.kt` |
 | `default` (joystick) and `WASD_default` control layouts | `OrityLauncher/src/main/assets/` |
-| In-game resource pack downloads (still being tested on branch `test/ingame-resourcepack`) | `ui/screens/game/elements/GameResourcePackStore.kt` |
+| In-game resource pack downloads | `ui/screens/game/elements/GameResourcePackStore.kt` |
 
 Code paths are relative to `OrityLauncher/src/main/java/com/natzxdev/oritylauncher/`.
 Full list of original files: `grep -rlE "^ \* Copyright \(C\) 2026 Natzxdev" --include=*.kt .`

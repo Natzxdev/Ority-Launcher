@@ -346,4 +346,14 @@
     <string name="settings_tab_experimental">Sperimentale</string>
     <string name="settings_experimental_refresh_rate_title">Frequenza di aggiornamento massima</string>
     <string name="settings_experimental_refresh_rate_summary">Chiede al telefono la frequenza più alta nel launcher e nel gioco. Il sistema può comunque limitarla e consuma più batteria.</string>
+    <string name="ority_pack_store_button">Pacchetti risorse</string>
+    <string name="ority_pack_store_title">Pacchetti risorse (Modrinth)</string>
+    <string name="ority_pack_store_loading">Caricamento…</string>
+    <string name="ority_pack_store_error">Impossibile caricare. Controlla la connessione e cerca di nuovo.</string>
+    <string name="ority_pack_store_empty">Nessun risultato</string>
+    <string name="ority_pack_store_downloading">Download…</string>
+    <string name="ority_pack_store_installed">Installato</string>
+    <string name="ority_pack_store_no_version">Nessuna versione compatibile</string>
+    <string name="ority_pack_store_retry">Riprova</string>
+    <string name="ority_pack_store_hint">Dopo il download, attiva il pacchetto in Options > Resource Packs. La chiusura di questa pagina interrompe i download non completati.</string>
 </resources>

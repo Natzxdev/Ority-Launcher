@@ -1487,4 +1487,14 @@
     <string name="settings_tab_experimental">實驗功能</string>
     <string name="settings_experimental_refresh_rate_title">最高更新率</string>
     <string name="settings_experimental_refresh_rate_summary">在啟動器和遊戲中向手機要求最高更新率。系統仍可能限制，且更耗電。</string>
+    <string name="ority_pack_store_button">資源包</string>
+    <string name="ority_pack_store_title">資源包 (Modrinth)</string>
+    <string name="ority_pack_store_loading">載入中…</string>
+    <string name="ority_pack_store_error">載入失敗，請檢查網路後重新搜尋。</string>
+    <string name="ority_pack_store_empty">找不到任何內容</string>
+    <string name="ority_pack_store_downloading">下載中…</string>
+    <string name="ority_pack_store_installed">已安裝</string>
+    <string name="ority_pack_store_no_version">沒有相符的版本</string>
+    <string name="ority_pack_store_retry">重試</string>
+    <string name="ority_pack_store_hint">下載後請在 Options > Resource Packs 中啟用。關閉此頁面會停止未完成的下載。</string>
 </resources>

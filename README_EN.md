@@ -60,7 +60,7 @@ Ority keeps all the features of its base launcher, then changes the look, the fe
 - Many renderer and Java runtime choices
 - Full on-screen controls with an editor, plus gamepad support
 - Screen recording
-- Download resource packs from Modrinth inside the game, with search, filters and pages (still being tested, not in the main version yet)
+- Download resource packs from Modrinth inside the game, with search, filters and pages
 - Built-in file manager
 - Multiplayer helper
 - Account support (Microsoft, offline, and others as in the base launcher)

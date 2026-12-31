@@ -1,5 +1,8 @@
 # Ority Launcher 1.2.5
 
+### Ditambahkan
+- Unduh resource pack dari Modrinth di dalam game lewat menu game, dengan pencarian, urutan, kategori, dan halaman
+
 ### Diubah
 - Joystick sekarang mengikuti opasitas layout kontrol
 - Menu game, jendela edit kontrol, serta semua popup dan menu dropdown memakai liquid glass yang sama dengan menu editor

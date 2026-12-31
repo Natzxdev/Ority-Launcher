@@ -1361,4 +1361,14 @@
     <string name="settings_tab_experimental">実験的</string>
     <string name="settings_experimental_refresh_rate_title">最大リフレッシュレート</string>
     <string name="settings_experimental_refresh_rate_summary">ランチャーとゲームで端末の最大リフレッシュレートを要求します。システムが制限する場合があり、バッテリー消費が増えます。</string>
+    <string name="ority_pack_store_button">リソースパック</string>
+    <string name="ority_pack_store_title">リソースパック (Modrinth)</string>
+    <string name="ority_pack_store_loading">読み込み中…</string>
+    <string name="ority_pack_store_error">読み込めませんでした。接続を確認してもう一度検索してください。</string>
+    <string name="ority_pack_store_empty">見つかりません</string>
+    <string name="ority_pack_store_downloading">ダウンロード中…</string>
+    <string name="ority_pack_store_installed">インストール済み</string>
+    <string name="ority_pack_store_no_version">対応バージョンなし</string>
+    <string name="ority_pack_store_retry">再試行</string>
+    <string name="ority_pack_store_hint">ダウンロード後、Options > Resource Packs で有効にしてください。このページを閉じると未完了のダウンロードは中止されます。</string>
 </resources>

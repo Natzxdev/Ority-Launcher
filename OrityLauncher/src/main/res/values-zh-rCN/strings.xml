@@ -1822,4 +1822,14 @@
     <string name="settings_tab_experimental">实验功能</string>
     <string name="settings_experimental_refresh_rate_title">最高刷新率</string>
     <string name="settings_experimental_refresh_rate_summary">在启动器和游戏中向手机请求最高刷新率。系统仍可能限制，且更耗电。</string>
+    <string name="ority_pack_store_button">资源包</string>
+    <string name="ority_pack_store_title">资源包 (Modrinth)</string>
+    <string name="ority_pack_store_loading">加载中…</string>
+    <string name="ority_pack_store_error">加载失败，请检查网络后重新搜索。</string>
+    <string name="ority_pack_store_empty">未找到任何内容</string>
+    <string name="ority_pack_store_downloading">下载中…</string>
+    <string name="ority_pack_store_installed">已安装</string>
+    <string name="ority_pack_store_no_version">没有匹配的版本</string>
+    <string name="ority_pack_store_retry">重试</string>
+    <string name="ority_pack_store_hint">下载后请在 Options > Resource Packs 中启用。关闭此页面会停止未完成的下载。</string>
 </resources>

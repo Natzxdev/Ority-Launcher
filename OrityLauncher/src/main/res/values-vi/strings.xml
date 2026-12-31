@@ -1821,4 +1821,14 @@
     <string name="settings_tab_experimental">Thử nghiệm</string>
     <string name="settings_experimental_refresh_rate_title">Tần số quét tối đa</string>
     <string name="settings_experimental_refresh_rate_summary">Yêu cầu điện thoại dùng tần số quét cao nhất trong trình khởi chạy và trò chơi. Hệ thống vẫn có thể giới hạn, và tốn pin hơn.</string>
+    <string name="ority_pack_store_button">Gói tài nguyên</string>
+    <string name="ority_pack_store_title">Gói tài nguyên (Modrinth)</string>
+    <string name="ority_pack_store_loading">Đang tải…</string>
+    <string name="ority_pack_store_error">Không tải được. Kiểm tra kết nối rồi tìm lại.</string>
+    <string name="ority_pack_store_empty">Không tìm thấy gì</string>
+    <string name="ority_pack_store_downloading">Đang tải xuống…</string>
+    <string name="ority_pack_store_installed">Đã cài</string>
+    <string name="ority_pack_store_no_version">Không có phiên bản phù hợp</string>
+    <string name="ority_pack_store_retry">Thử lại</string>
+    <string name="ority_pack_store_hint">Sau khi tải xuống, bật gói trong Options > Resource Packs. Đóng trang này sẽ dừng các lượt tải chưa xong.</string>
 </resources>

@@ -1408,4 +1408,14 @@
     <string name="settings_tab_experimental">Эксперименты</string>
     <string name="settings_experimental_refresh_rate_title">Максимальная частота обновления</string>
     <string name="settings_experimental_refresh_rate_summary">Запрашивает у телефона максимальную частоту обновления в лаунчере и игре. Система может её ограничить, расход батареи выше.</string>
+    <string name="ority_pack_store_button">Наборы ресурсов</string>
+    <string name="ority_pack_store_title">Наборы ресурсов (Modrinth)</string>
+    <string name="ority_pack_store_loading">Загрузка…</string>
+    <string name="ority_pack_store_error">Не удалось загрузить. Проверьте подключение и повторите поиск.</string>
+    <string name="ority_pack_store_empty">Ничего не найдено</string>
+    <string name="ority_pack_store_downloading">Скачивание…</string>
+    <string name="ority_pack_store_installed">Установлен</string>
+    <string name="ority_pack_store_no_version">Нет подходящей версии</string>
+    <string name="ority_pack_store_retry">Повторить</string>
+    <string name="ority_pack_store_hint">После скачивания включите набор в Options > Resource Packs. Закрытие этой страницы останавливает незавершённые загрузки.</string>
 </resources>

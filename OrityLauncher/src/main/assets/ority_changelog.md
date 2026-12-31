@@ -1,5 +1,8 @@
 # Ority Launcher 1.2.5
 
+### Added
+- Download resource packs from Modrinth inside the game, from the in-game menu, with search, sorting, categories and pages
+
 ### Changed
 - The joystick now follows the control layout opacity
 - The game menu, the control editing window and all popups and dropdown menus use the same liquid glass as the editor menu
