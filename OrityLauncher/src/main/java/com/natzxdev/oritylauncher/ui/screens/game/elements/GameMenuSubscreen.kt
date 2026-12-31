@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.game.elements
 
+import com.natzxdev.oritylauncher.ority.OrityFocusMode
 import com.natzxdev.oritylauncher.ui.theme.OrityPaneTheme
 import android.app.Activity
 import androidx.compose.foundation.layout.Row
@@ -337,6 +338,22 @@ private fun GameActionContent(
                 color = color,
                 contentColor = contentColor
             )
+        }
+        //only while Focus Mode is on: turns it off and unpins the screen right away
+        if (AllSettings.orityFocusMode.state) {
+            item {
+                MenuTextButton(
+                    modifier = Modifier.fillMaxWidth(),
+                    text = stringResource(R.string.game_menu_option_focus_off),
+                    onClick = {
+                        AllSettings.orityFocusMode.save(false)
+                        OrityFocusMode.release()
+                    },
+                    color = color,
+                    contentColor = contentColor,
+                    alignStart = true
+                )
+            }
         }
 
         //multiplayer menu, only when enabled
