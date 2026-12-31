@@ -1,5 +1,7 @@
 package com.natzxdev.oritylauncher.ui.screens.content.elements
 
+import com.natzxdev.oritylauncher.ority.ui.OrityAlertDialog
+import com.natzxdev.oritylauncher.ority.ui.OrityPopupCard
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
@@ -136,10 +138,18 @@ fun CapeSelectorDialog(
                 .fillMaxWidth(0.7f)
                 .fillMaxSize()
         ) {
-            androidx.compose.material3.Card(
+            val cardShape = MaterialTheme.shapes.extraLarge
+            OrityPopupCard(
                 modifier = Modifier.fillMaxSize(),
-                shape = MaterialTheme.shapes.extraLarge,
-                elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+                shape = cardShape,
+                plain = {
+                    androidx.compose.material3.Card(
+                        modifier = Modifier.fillMaxSize(),
+                        shape = cardShape,
+                        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
+                        content = it
+                    )
+                }
             ) {
                 Column(
                     modifier = Modifier
@@ -239,7 +249,7 @@ fun CapeSelectorDialog(
 
     confirmDeleteId?.let { id ->
         val entry = manifest.capes.find { it.id == id }
-        androidx.compose.material3.AlertDialog(
+        OrityAlertDialog(
             onDismissRequest = { confirmDeleteId = null },
             title = { Text(stringResource(R.string.account_capes_delete_title)) },
             text = {

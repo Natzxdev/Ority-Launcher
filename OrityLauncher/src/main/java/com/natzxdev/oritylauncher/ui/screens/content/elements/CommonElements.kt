@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.elements
 
+import com.natzxdev.oritylauncher.ority.ui.OrityDropdownMenu
 import androidx.compose.foundation.Canvas
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -173,7 +174,7 @@ fun SortByDropdownMenu(
     isAscending: Boolean,
     onToggleSortOrder: () -> Unit
 ) {
-    DropdownMenu(
+    OrityDropdownMenu(
         expanded = expanded,
         onDismissRequest = onClose,
         shape = MaterialTheme.shapes.large

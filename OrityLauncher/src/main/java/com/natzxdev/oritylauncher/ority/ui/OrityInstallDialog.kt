@@ -18,6 +18,7 @@
 
 package com.natzxdev.oritylauncher.ority.ui
 
+import com.natzxdev.oritylauncher.ui.theme.OrityPaneTheme
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -76,7 +77,7 @@ fun OrityInstallDialog(
     tasks: List<TitledTask>,
     onCancel: () -> Unit,
     onMinimize: (() -> Unit)? = null
-) {
+) = OrityPaneTheme {
     val gradient = LocalOrityGradient.current
     val onSurface = MaterialTheme.colorScheme.onSurface
     val stages = tasks.map { it.task.stage.collectAsStateWithLifecycle().value }
@@ -88,7 +89,7 @@ fun OrityInstallDialog(
         properties = DialogProperties(dismissOnClickOutside = false)
     ) {
         BoxWithConstraints(modifier = Modifier.fillMaxHeight(), contentAlignment = Alignment.Center) {
-            Surface(
+            OrityPopupSurface(
                 modifier = Modifier
                     .padding(6.dp)
                     .heightIn(max = maxHeight - 12.dp),

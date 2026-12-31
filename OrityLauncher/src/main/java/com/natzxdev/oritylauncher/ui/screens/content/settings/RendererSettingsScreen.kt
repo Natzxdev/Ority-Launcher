@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.settings
 
+import com.natzxdev.oritylauncher.ority.ui.OrityAlertDialog
 import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -505,7 +506,7 @@ fun RendererSettingsScreen(
                     )
 
                     if (surfaceViewAutoDisabledAlert) {
-                        AlertDialog(
+                        OrityAlertDialog(
                             onDismissRequest = { surfaceViewAutoDisabledAlert = false },
                             title = { Text(stringResource(R.string.generic_warning)) },
                             text = { Text(stringResource(R.string.settings_renderer_surface_kopper_warning)) },

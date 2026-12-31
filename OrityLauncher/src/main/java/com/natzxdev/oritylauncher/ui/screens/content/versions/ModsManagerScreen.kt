@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.versions
 
+import com.natzxdev.oritylauncher.ority.ui.OrityDropdownMenu
 import androidx.compose.material3.LocalTextStyle
 import android.content.Context
 import android.widget.Toast
@@ -897,7 +898,7 @@ private fun ModsActionsHeader(
                             contentDescription = stringResource(R.string.mods_update_task_filter)
                         )
                     }
-                    DropdownMenu(
+                    OrityDropdownMenu(
                         expanded = expanded,
                         onDismissRequest = { expanded = false },
                         shape = MaterialTheme.shapes.large

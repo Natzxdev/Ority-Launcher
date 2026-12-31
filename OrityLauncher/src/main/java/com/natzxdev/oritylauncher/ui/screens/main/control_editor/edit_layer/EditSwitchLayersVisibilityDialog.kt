@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.main.control_editor.edit_layer
 
+import com.natzxdev.oritylauncher.ority.ui.OrityPopupSurface
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -110,7 +111,7 @@ fun EditSwitchLayersVisibilityDialog(
             modifier = Modifier.fillMaxHeight(),
             contentAlignment = Alignment.Center
         ) {
-            Surface(
+            OrityPopupSurface(
                 modifier = Modifier
                     .padding(all = 3.dp)
                     .heightIn(max = maxHeight - 6.dp)

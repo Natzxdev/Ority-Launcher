@@ -19,6 +19,8 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.versions.elements
 
+import com.natzxdev.oritylauncher.ority.ui.OrityAlertDialog
+import com.natzxdev.oritylauncher.ority.ui.OrityPopupSurface
 import android.content.Context
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Arrangement
@@ -207,7 +209,7 @@ fun ModsUpdateOperation(
             val dismiss = {
                 changeOperation(ModsUpdateOperation.None)
             }
-            AlertDialog(
+            OrityAlertDialog(
                 onDismissRequest = dismiss,
                 title = {
                     Text(text = stringResource(R.string.mods_update_failed))
@@ -281,7 +283,7 @@ private fun ModsUpdateListDialog(
             modifier = Modifier.fillMaxHeight(),
             contentAlignment = Alignment.Center
         ) {
-            Surface(
+            OrityPopupSurface(
                 modifier = Modifier
                     .padding(all = 6.dp)
                     .heightIn(max = maxHeight - 12.dp)

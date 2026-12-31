@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.elements
 
+import com.natzxdev.oritylauncher.ority.ui.OrityPopupSurface
 import android.Manifest
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -150,7 +152,7 @@ fun MicrophoneCheckDialog(
             modifier = Modifier.fillMaxHeight(),
             contentAlignment = Alignment.Center
         ) {
-            Surface(
+            OrityPopupSurface(
                 modifier = Modifier
                     .padding(all = 6.dp)
                     .heightIn(max = maxHeight - 12.dp)

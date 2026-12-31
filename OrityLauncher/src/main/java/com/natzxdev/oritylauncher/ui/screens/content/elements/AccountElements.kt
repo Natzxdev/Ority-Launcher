@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.elements
 
+import com.natzxdev.oritylauncher.ority.ui.OrityPopupSurface
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
@@ -576,7 +577,7 @@ fun LoginMenuDialog(
                 .fillMaxWidth(0.6f),
             contentAlignment = Alignment.Center
         ) {
-            Surface(
+            OrityPopupSurface(
                 modifier = Modifier
                     .padding(all = 6.dp)
                     .fillMaxWidth()
@@ -883,7 +884,7 @@ fun LocalLoginDialog(
             modifier = Modifier.fillMaxHeight(),
             contentAlignment = Alignment.Center
         ) {
-            Surface(
+            OrityPopupSurface(
                 modifier = Modifier
                     .padding(all = 6.dp)
                     .heightIn(max = maxHeight - 12.dp)
@@ -1108,7 +1109,7 @@ fun OtherServerLoginDialog(
             modifier = Modifier.fillMaxHeight(),
             contentAlignment = Alignment.Center
         ) {
-            Surface(
+            OrityPopupSurface(
                 modifier = Modifier
                     .padding(all = 6.dp)
                     .heightIn(max = maxHeight - 12.dp)
@@ -1503,7 +1504,7 @@ fun ChangeSkinDialog(
                 .fillMaxWidth(0.6f),
             contentAlignment = Alignment.Center
         ) {
-            Surface(
+            OrityPopupSurface(
                 modifier = Modifier
                     .padding(all = 6.dp)
                     .fillMaxHeight(0.85f)

@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.settings
 
+import com.natzxdev.oritylauncher.ority.ui.OrityPopupSurface
 import android.os.Build
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -774,7 +775,7 @@ private fun CustomThemeDialog(
                 .fillMaxHeight(),
             contentAlignment = Alignment.Center
         ) {
-            Surface(
+            OrityPopupSurface(
                 modifier = Modifier
                     .padding(all = 16.dp)
                     .heightIn(max = maxHeight - 32.dp)

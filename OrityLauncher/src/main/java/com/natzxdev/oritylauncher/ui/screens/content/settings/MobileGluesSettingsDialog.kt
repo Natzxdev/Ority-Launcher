@@ -1,5 +1,8 @@
 package com.natzxdev.oritylauncher.ui.screens.content.settings
 
+import com.natzxdev.oritylauncher.ority.ui.OrityExposedDropdownMenu
+import com.natzxdev.oritylauncher.ority.ui.OrityAlertDialog
+import com.natzxdev.oritylauncher.ority.ui.OrityPopupSurface
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -108,7 +111,7 @@ fun MobileGluesSettingsDialog(onDismissRequest: () -> Unit) {
     var showResetConfirm by remember { mutableStateOf(false) }
 
     Dialog(onDismissRequest = onDismissRequest) {
-        Surface(
+        OrityPopupSurface(
             modifier = Modifier
                 .padding(16.dp)
                 .fillMaxWidth(),
@@ -260,7 +263,7 @@ fun MobileGluesSettingsDialog(onDismissRequest: () -> Unit) {
     }
 
     if (showResetConfirm) {
-        AlertDialog(
+        OrityAlertDialog(
             onDismissRequest = { showResetConfirm = false },
             title = { Text(stringResource(R.string.generic_reset)) },
             text = { Text(stringResource(R.string.mobileglues_reset_confirm_message)) },
@@ -439,7 +442,7 @@ private fun GLVersionDropdown(
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
             singleLine = true
         )
-        ExposedDropdownMenu(
+        OrityExposedDropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false }
         ) {
@@ -484,7 +487,7 @@ private fun DropdownSettingRow(
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
             singleLine = true
         )
-        ExposedDropdownMenu(
+        OrityExposedDropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false }
         ) {

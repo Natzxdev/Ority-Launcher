@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.main.control_editor.edit_style
 
+import com.natzxdev.oritylauncher.ority.ui.OrityPopupSurface
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -101,7 +102,7 @@ fun StyleListDialog(
             //light enter animation: fade + small scale, one short tween
             val enter = remember { Animatable(0f) }
             LaunchedEffect(Unit) { enter.animateTo(1f, tween(220, easing = FastOutSlowInEasing)) }
-            Surface(
+            OrityPopupSurface(
                 modifier = Modifier
                     .padding(all = 3.dp)
                     .heightIn(max = maxHeight - 6.dp)

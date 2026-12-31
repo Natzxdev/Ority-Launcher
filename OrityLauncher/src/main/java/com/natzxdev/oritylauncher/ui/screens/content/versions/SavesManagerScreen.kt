@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.versions
 
+import com.natzxdev.oritylauncher.ority.ui.OrityDropdownMenu
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.basicMarquee
@@ -860,7 +861,7 @@ private fun SaveOperationMenu(
             )
         }
 
-        DropdownMenu(
+        OrityDropdownMenu(
             expanded = menuExpanded,
             shape = MaterialTheme.shapes.large,
             shadowElevation = 3.dp,

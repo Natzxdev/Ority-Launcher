@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.download.assets.elements
 
+import com.natzxdev.oritylauncher.ority.ui.OrityPopupSurface
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -258,7 +259,7 @@ private fun DownloadDialog(
                     .fillMaxHeight(),
                 contentAlignment = Alignment.Center
             ) {
-                Surface(
+                OrityPopupSurface(
                     modifier = Modifier
                         .padding(all = 6.dp)
                         .heightIn(max = maxHeight - 12.dp)

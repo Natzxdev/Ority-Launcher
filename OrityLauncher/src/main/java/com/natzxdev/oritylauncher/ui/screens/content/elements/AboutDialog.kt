@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.elements
 
+import com.natzxdev.oritylauncher.ority.ui.OrityPopupCard
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -49,12 +50,15 @@ fun AboutDialog(
         onDismissRequest = onDismissRequest,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
-        BackgroundCard(
-            modifier = Modifier
-                .fillMaxWidth(0.9f)
-                .fillMaxHeight(0.8f)
-                .padding(16.dp),
-            shape = MaterialTheme.shapes.extraLarge
+        val cardModifier = Modifier
+            .fillMaxWidth(0.9f)
+            .fillMaxHeight(0.8f)
+            .padding(16.dp)
+        val cardShape = MaterialTheme.shapes.extraLarge
+        OrityPopupCard(
+            modifier = cardModifier,
+            shape = cardShape,
+            plain = { BackgroundCard(modifier = cardModifier, shape = cardShape, content = it) }
         ) {
             Column(
                 modifier = Modifier

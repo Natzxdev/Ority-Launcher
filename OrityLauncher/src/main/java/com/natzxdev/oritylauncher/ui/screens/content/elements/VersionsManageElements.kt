@@ -19,6 +19,8 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.elements
 
+import com.natzxdev.oritylauncher.ority.ui.OrityDropdownMenu
+import com.natzxdev.oritylauncher.ority.ui.OrityAlertDialog
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -205,7 +207,7 @@ fun GamePathItemLayout(
                     )
                 }
 
-                DropdownMenu(
+                OrityDropdownMenu(
                     expanded = menuExpanded,
                     shape = MaterialTheme.shapes.large,
                     shadowElevation = 3.dp,
@@ -633,7 +635,7 @@ fun CleanupOperation(
         is CleanupOperation.Error -> {
             val error = operation.error
             if (error is CleanFailedException) {
-                AlertDialog(
+                OrityAlertDialog(
                     onDismissRequest = {},
                     title = {
                         Text(
@@ -814,7 +816,7 @@ fun VersionItemLayout(
                     )
                 }
 
-                DropdownMenu(
+                OrityDropdownMenu(
                     expanded = menuExpanded,
                     shape = MaterialTheme.shapes.large,
                     shadowElevation = 3.dp,

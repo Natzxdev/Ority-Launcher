@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content
 
+import com.natzxdev.oritylauncher.ority.ui.OrityDropdownMenu
 import android.content.Context
 import android.os.Environment
 import androidx.compose.foundation.gestures.Orientation
@@ -618,7 +619,7 @@ private fun GamePathChip(
             }
         }
 
-        DropdownMenu(
+        OrityDropdownMenu(
             expanded = expanded,
             shape = RoundedCornerShape(20.dp),
             onDismissRequest = { expanded = false }

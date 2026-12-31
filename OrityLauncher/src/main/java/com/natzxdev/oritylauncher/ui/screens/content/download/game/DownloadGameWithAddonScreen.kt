@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.download.game
 
+import com.natzxdev.oritylauncher.ority.ui.OrityDropdownMenu
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
@@ -696,7 +697,7 @@ private fun ScreenHeader(
                         )
                     }
 
-                    DropdownMenu(
+                    OrityDropdownMenu(
                         expanded = showMenu,
                         onDismissRequest = { showMenu = false }
                     ) {

@@ -185,7 +185,7 @@ fun OrityVersionCard(
                             contentDescription = stringResource(R.string.generic_more)
                         )
                     }
-                    DropdownMenu(
+                    OrityDropdownMenu(
                         expanded = menuExpanded,
                         shape = RoundedCornerShape(20.dp),
                         shadowElevation = 3.dp,

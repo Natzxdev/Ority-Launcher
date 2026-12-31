@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.download.assets.elements
 
+import com.natzxdev.oritylauncher.ority.ui.OrityExposedDropdownMenu
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
@@ -345,7 +346,7 @@ private fun <E> SuggestionsText(
             interactionSource = interactionSource
         )
 
-        ExposedDropdownMenu(
+        OrityExposedDropdownMenu(
             expanded = showSuggestions,
             onDismissRequest = {
                 focusManager.clearFocus(false)

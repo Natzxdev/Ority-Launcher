@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.control.mouse
 
+import com.natzxdev.oritylauncher.ority.ui.OrityPopupSurface
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -91,7 +92,7 @@ fun MouseHotspotEditorDialog(
                 .fillMaxHeight(),
             contentAlignment = Alignment.Center
         ) {
-            Surface(
+            OrityPopupSurface(
                 modifier = Modifier
                     .padding(all = 3.dp)
                     .heightIn(max = maxHeight - 6.dp)

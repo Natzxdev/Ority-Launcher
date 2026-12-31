@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.control.gamepad
 
+import com.natzxdev.oritylauncher.ority.ui.OrityAlertDialog
 import android.view.KeyEvent
 import android.view.MotionEvent
 import androidx.compose.animation.AnimatedVisibility
@@ -363,7 +365,7 @@ fun GamepadRemapperDialog(
                 stringResource(R.string.settings_gamepad_remapping_finished_saved)
             }
 
-            AlertDialog(
+            OrityAlertDialog(
                 onDismissRequest = {},
                 properties = DialogProperties(
                     dismissOnBackPress = false,

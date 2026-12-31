@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.main.control_editor.edit_translatable
 
+import com.natzxdev.oritylauncher.ority.ui.OrityPopupSurface
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -105,7 +106,7 @@ fun EditTranslatableTextDialog(
             }
         }
     ) {
-        Surface(
+        OrityPopupSurface(
             modifier = Modifier.padding(all = 3.dp),
             shadowElevation = 3.dp,
             color = MaterialTheme.colorScheme.surfaceContainerHigh, //solid: the glass color let the layout show through

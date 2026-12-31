@@ -1,5 +1,7 @@
 package com.natzxdev.oritylauncher.ui.screens.content
 
+import com.natzxdev.oritylauncher.ority.ui.OrityDropdownMenu
+import com.natzxdev.oritylauncher.ority.ui.OrityAlertDialog
 import com.natzxdev.oritylauncher.ority.ui.oritySoftEnter
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.LocalTextStyle
@@ -965,7 +967,7 @@ private fun BuiltInFileManagerContent(
         val dirNotExist = context.getString(R.string.file_manager_dir_not_exist)
         val notADir = context.getString(R.string.file_manager_not_a_dir)
         val cannotAccess = context.getString(R.string.file_manager_cannot_access)
-        AlertDialog(
+        OrityAlertDialog(
             onDismissRequest = { showGoToPathDialog = false },
             title = { Text(stringResource(R.string.file_manager_go_to_path)) },
             text = {
@@ -998,7 +1000,7 @@ private fun BuiltInFileManagerContent(
     }
 
     if (showRenameDialog) {
-        AlertDialog(
+        OrityAlertDialog(
             onDismissRequest = { showRenameDialog = false },
             title = { Text(stringResource(R.string.file_manager_rename)) },
             text = {
@@ -1024,7 +1026,7 @@ private fun BuiltInFileManagerContent(
     }
 
     if (showDeleteDialog) {
-        AlertDialog(
+        OrityAlertDialog(
             onDismissRequest = { showDeleteDialog = false },
             title = { Text(stringResource(R.string.file_manager_delete)) },
             text = { Text(stringResource(R.string.file_manager_delete_confirm_file, fileToDelete?.name ?: "")) },
@@ -1044,7 +1046,7 @@ private fun BuiltInFileManagerContent(
 
     if (showBulkDeleteDialog) {
         val count = selectedPaths.size
-        AlertDialog(
+        OrityAlertDialog(
             onDismissRequest = { showBulkDeleteDialog = false },
             title = { Text(stringResource(R.string.file_manager_delete_items_title)) },
             text = {
@@ -1110,7 +1112,7 @@ private fun BuiltInFileManagerContent(
     }
 
     if (showClipboardDialog && clipboardFiles.isNotEmpty()) {
-        AlertDialog(
+        OrityAlertDialog(
             onDismissRequest = { showClipboardDialog = false },
             icon = {
                 Icon(
@@ -1502,7 +1504,7 @@ private fun FileItemLayout(
                                 contentDescription = stringResource(R.string.file_manager_more_options)
                             )
                         }
-                        DropdownMenu(
+                        OrityDropdownMenu(
                             expanded = menuExpanded,
                             onDismissRequest = { menuExpanded = false },
                             shape = MaterialTheme.shapes.large
@@ -1545,7 +1547,7 @@ private fun FileItemLayout(
 
 @Composable
 private fun PropertiesDialog(files: List<File>, onDismiss: () -> Unit) {
-    AlertDialog(
+    OrityAlertDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(

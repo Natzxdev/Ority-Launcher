@@ -19,6 +19,8 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.versions
 
+import com.natzxdev.oritylauncher.ority.ui.OrityDropdownMenu
+import com.natzxdev.oritylauncher.ority.ui.OrityPopupSurface
 import androidx.compose.material3.LocalTextStyle
 import android.content.Context
 import androidx.compose.animation.core.Animatable
@@ -937,7 +939,7 @@ private fun ServerItem(
                     //当前服务器是否正在加载中
                     val isLoading = ot is ServerData.Operation.Loading
 
-                    DropdownMenu(
+                    OrityDropdownMenu(
                         expanded = expanded,
                         shape = MaterialTheme.shapes.large,
                         shadowElevation = 3.dp,
@@ -1167,7 +1169,7 @@ private fun ServerEditDialog(
             modifier = Modifier.fillMaxHeight(),
             contentAlignment = Alignment.Center
         ) {
-            Surface(
+            OrityPopupSurface(
                 modifier = Modifier
                     .padding(all = 6.dp)
                     .heightIn(max = maxHeight - 12.dp)

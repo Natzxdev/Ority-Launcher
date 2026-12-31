@@ -50,7 +50,7 @@ fun OrityDialog(
     content: @Composable () -> Unit
 ) {
     BasicAlertDialog(onDismissRequest = onDismissRequest) {
-        Surface(
+        OrityPopupSurface(
             modifier = modifier.widthIn(min = 280.dp, max = 560.dp),
             shape = MaterialTheme.shapes.extraLarge,
             color = orityGlassFill(MaterialTheme.colorScheme.surfaceContainerHigh),

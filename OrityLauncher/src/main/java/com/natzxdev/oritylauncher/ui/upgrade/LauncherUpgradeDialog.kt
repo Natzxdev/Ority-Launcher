@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.upgrade
 
+import com.natzxdev.oritylauncher.ority.ui.OrityPopupSurface
 import com.natzxdev.oritylauncher.ui.theme.DefaultFontScope
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -112,7 +113,7 @@ fun UpgradeDialog(
         onDismissRequest = onDismissRequest,
         properties = DialogProperties(usePlatformDefaultWidth = false)
     ) {
-        Surface(
+        OrityPopupSurface(
             modifier = Modifier
                 .fillMaxWidth(0.92f)
                 .widthIn(max = 560.dp)

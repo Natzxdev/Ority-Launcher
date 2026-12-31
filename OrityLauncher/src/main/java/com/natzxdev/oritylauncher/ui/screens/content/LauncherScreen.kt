@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content
 
+import com.natzxdev.oritylauncher.ority.ui.OrityDropdownMenu
 import com.natzxdev.oritylauncher.ority.ui.OrityRoundButton
 import com.natzxdev.oritylauncher.ority.ui.OrityHomeDoll
 import androidx.compose.material3.LocalTextStyle
@@ -504,7 +505,7 @@ private fun HomeOverlay(
                         )
                     }
                 }
-                DropdownMenu(
+                OrityDropdownMenu(
                     expanded = showList,
                     onDismissRequest = { showList = false },
                     modifier = Modifier.width(260.dp),

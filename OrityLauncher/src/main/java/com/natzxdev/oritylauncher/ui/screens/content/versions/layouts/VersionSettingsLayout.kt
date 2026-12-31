@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content.versions.layouts
 
+import com.natzxdev.oritylauncher.ority.ui.OrityDropdownMenu
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -116,7 +117,7 @@ fun StatefulDropdownMenuFollowGlobal(
                     )
                 }
 
-                DropdownMenu(
+                OrityDropdownMenu(
                     expanded = expanded,
                     onDismissRequest = { expanded = false },
                     shape = MaterialTheme.shapes.large,

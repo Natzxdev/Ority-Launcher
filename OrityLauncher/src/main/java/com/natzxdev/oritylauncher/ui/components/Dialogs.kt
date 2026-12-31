@@ -19,6 +19,8 @@
 
 package com.natzxdev.oritylauncher.ui.components
 
+import com.natzxdev.oritylauncher.ority.ui.OrityAlertDialog
+import com.natzxdev.oritylauncher.ority.ui.OrityPopupSurface
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -88,7 +90,7 @@ fun SimpleAlertDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    AlertDialog(
+    OrityAlertDialog(
         onDismissRequest = {
             if (dismissByDialog) onDismiss()
         },
@@ -137,7 +139,7 @@ fun SimpleAlertDialog(
     dismissByDialog: Boolean = true,
     onDismiss: () -> Unit
 ) {
-    AlertDialog(
+    OrityAlertDialog(
         onDismissRequest = {
             if (dismissByDialog) onDismiss()
         },
@@ -175,7 +177,7 @@ fun SimpleAlertDialog(
     onCancel: () -> Unit,
     onDismissRequest: () -> Unit = {}
 ) {
-    AlertDialog(
+    OrityAlertDialog(
         onDismissRequest = onDismissRequest,
         title = {
             Text(
@@ -228,7 +230,7 @@ fun SimpleEditDialog(
             modifier = Modifier.fillMaxHeight(),
             contentAlignment = Alignment.Center
         ) {
-            Surface(
+            OrityPopupSurface(
                 modifier = Modifier
                     .padding(all = 6.dp)
                     .heightIn(max = maxHeight - 12.dp)
@@ -300,7 +302,7 @@ fun SimpleEditDialog(
             modifier = Modifier.fillMaxHeight(),
             contentAlignment = Alignment.Center
         ) {
-            Surface(
+            OrityPopupSurface(
                 modifier = Modifier
                     .padding(all = 6.dp)
                     .heightIn(max = maxHeight - 12.dp)
@@ -492,7 +494,7 @@ fun <T> SimpleListDialog(
             modifier = Modifier.fillMaxHeight(),
             contentAlignment = Alignment.Center
         ) {
-            Surface(
+            OrityPopupSurface(
                 modifier = Modifier
                     .padding(all = 3.dp)
                     .heightIn(max = maxHeight - 6.dp)
@@ -594,7 +596,7 @@ fun ProgressDialog(
     text: String? = null
 ) {
     Dialog(onDismissRequest = {}) {
-        Surface(
+        OrityPopupSurface(
             shape = MaterialTheme.shapes.extraLarge,
             color = cardColor(false),
             contentColor = onCardColor(),

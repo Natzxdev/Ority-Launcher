@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.viewmodel
 
+import com.natzxdev.oritylauncher.ority.ui.OrityAlertDialog
 import android.content.Context
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
@@ -232,7 +234,7 @@ fun ModpackImportOperation(
             }
         }
         is ModpackImportOperation.NotSupport -> {
-            AlertDialog(
+            OrityAlertDialog(
                 onDismissRequest = {},
                 title = {
                     Text(text = stringResource(R.string.import_modpack_not_supported_title))
@@ -299,7 +301,7 @@ fun ModpackImportOperation(
             val dismiss = {
                 changeOperation(ModpackImportOperation.None)
             }
-            AlertDialog(
+            OrityAlertDialog(
                 onDismissRequest = dismiss,
                 title = {
                     Text(text = stringResource(R.string.import_modpack_failed_title))

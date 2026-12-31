@@ -19,6 +19,8 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content
 
+import com.natzxdev.oritylauncher.ority.ui.OrityDropdownMenu
+import com.natzxdev.oritylauncher.ority.ui.OrityAlertDialog
 import com.natzxdev.oritylauncher.ority.ui.oritySoftEnter
 import android.content.ContentUris
 import android.content.ContentValues
@@ -196,7 +198,7 @@ fun RecordingsScreen(backStackViewModel: ScreenBackStackViewModel) {
             var name by remember(entry.id) {
                 mutableStateOf(entry.displayName.removeSuffix(".mp4"))
             }
-            AlertDialog(
+            OrityAlertDialog(
                 onDismissRequest = { renameTarget = null },
                 title = { Text(stringResource(R.string.recordings_rename)) },
                 text = {
@@ -228,7 +230,7 @@ fun RecordingsScreen(backStackViewModel: ScreenBackStackViewModel) {
         }
 
         deleteTarget?.let { entry ->
-            AlertDialog(
+            OrityAlertDialog(
                 onDismissRequest = { deleteTarget = null },
                 title = { Text(stringResource(R.string.recordings_delete_title)) },
                 text = {
@@ -345,7 +347,7 @@ private fun RecordingCard(
                 IconButton(onClick = { menuExpanded = true }) {
                     Icon(painterResource(R.drawable.ic_more_vert), contentDescription = null)
                 }
-                DropdownMenu(
+                OrityDropdownMenu(
                     expanded = menuExpanded,
                     onDismissRequest = { menuExpanded = false }
                 ) {

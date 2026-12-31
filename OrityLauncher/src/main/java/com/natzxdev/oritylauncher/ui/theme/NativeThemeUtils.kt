@@ -23,6 +23,9 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.ColorStateList
 import android.content.res.Configuration
+import android.graphics.drawable.Drawable
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.LayerDrawable
 import android.graphics.drawable.RippleDrawable
 import android.os.Build
 import android.widget.Button
@@ -211,9 +214,33 @@ private fun getPredefinedSeedColor(theme: ColorThemeType, darkTheme: Boolean): I
     }
 }
 
+private fun glassDialogBackground(context: Context): Drawable {
+    val density = context.resources.displayMetrics.density
+    val sheen = GradientDrawable(
+        GradientDrawable.Orientation.TOP_BOTTOM,
+        intArrayOf(0x29FFFFFF, 0x08FFFFFF, 0x00FFFFFF)
+    ).apply { cornerRadius = 28 * density }
+    val pane = GradientDrawable().apply {
+        setColor(0xC20A0E1A.toInt())
+        cornerRadius = 28 * density
+        setStroke((1.2f * density).toInt().coerceAtLeast(1), 0x4DFFFFFF)
+    }
+    return LayerDrawable(arrayOf(pane, sheen))
+}
+
 fun MaterialAlertDialogBuilder.showThemed(): AlertDialog {
-    val colors = getColorScheme(context)
-    background?.setTint(colors.surfaceContainerHigh.toArgb())
+    //the same dense liquid glass as the game menu, with dark-scheme text on it
+    val glass = AllSettings.orityLiquidGlass.getValue()
+    val colors = if (glass) {
+        buildColorScheme(getSeedColor(context, true), true)
+    } else {
+        getColorScheme(context)
+    }
+    if (glass) {
+        background = glassDialogBackground(context)
+    } else {
+        background?.setTint(colors.surfaceContainerHigh.toArgb())
+    }
 
     fun Button.applyThemeColors(
         colors: NativeColorScheme,
@@ -231,8 +258,8 @@ fun MaterialAlertDialogBuilder.showThemed(): AlertDialog {
 
     return create().apply {
         setOnShowListener {
-            findViewById<TextView>(androidx.appcompat.R.id.alertTitle)?.setTextColor(colors.onSurface.toArgb())
-            findViewById<TextView>(android.R.id.message)?.setTextColor(colors.onSurfaceVariant.toArgb())
+            findViewById<TextView>(androidx.appcompat.R.id.alertTitle)?.setTextColor(if (glass) android.graphics.Color.WHITE else colors.onSurface.toArgb())
+            findViewById<TextView>(android.R.id.message)?.setTextColor(if (glass) android.graphics.Color.WHITE else colors.onSurfaceVariant.toArgb())
             getButton(AlertDialog.BUTTON_POSITIVE)?.applyThemeColors(colors)
             getButton(AlertDialog.BUTTON_NEGATIVE)?.applyThemeColors(colors)
             getButton(AlertDialog.BUTTON_NEUTRAL)?.applyThemeColors(colors)

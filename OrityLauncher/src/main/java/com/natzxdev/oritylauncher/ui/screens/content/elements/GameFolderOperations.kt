@@ -1,5 +1,6 @@
 package com.natzxdev.oritylauncher.ui.screens.content.elements
 
+import com.natzxdev.oritylauncher.ority.ui.OrityAlertDialog
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -106,7 +107,7 @@ private fun MoveVersionsSelectStep(
     var selectedVersions by remember { mutableStateOf(setOf<Version>()) }
     var showError by remember { mutableStateOf(false) }
 
-    AlertDialog(
+    OrityAlertDialog(
         onDismissRequest = onCancel,
         title = { Text(stringResource(R.string.versions_manage_move_versions_select_versions)) },
         text = {
@@ -186,7 +187,7 @@ private fun MoveVersionsTargetStep(
         gamePaths.filter { it.path != currentPath }
     }
 
-    AlertDialog(
+    OrityAlertDialog(
         onDismissRequest = onCancel,
         title = { Text(stringResource(R.string.versions_manage_move_versions_select_target)) },
         text = {
@@ -263,7 +264,7 @@ private fun MoveVersionsSummaryStep(
         gamePaths.find { it.path == currentPath }?.title?.ifEmpty { "Default" } ?: currentPath
     }
 
-    AlertDialog(
+    OrityAlertDialog(
         onDismissRequest = onCancel,
         title = { Text(stringResource(R.string.versions_manage_move_versions_summary)) },
         text = {
@@ -323,7 +324,7 @@ private fun MoveVersionsResultDialog(
 
     if (dismissed) return
 
-    AlertDialog(
+    OrityAlertDialog(
         onDismissRequest = {
             dismissed = true
             onDismiss()

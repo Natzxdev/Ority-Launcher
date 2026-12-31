@@ -122,7 +122,7 @@ fun OrityAccountPill(
             }
         }
 
-        DropdownMenu(
+        OrityDropdownMenu(
             expanded = open,
             onDismissRequest = { open = false },
             shape = MaterialTheme.shapes.large

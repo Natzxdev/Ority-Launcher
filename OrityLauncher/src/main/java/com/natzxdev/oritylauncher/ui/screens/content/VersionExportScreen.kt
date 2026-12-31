@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.screens.content
 
+import com.natzxdev.oritylauncher.ority.ui.OrityAlertDialog
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -664,7 +666,7 @@ private fun PackExportOperation(
             val dismiss = {
                 onChange(PackExportOperation.None)
             }
-            AlertDialog(
+            OrityAlertDialog(
                 onDismissRequest = dismiss,
                 title = {
                     Text(text = stringResource(R.string.versions_export_task_error_title))

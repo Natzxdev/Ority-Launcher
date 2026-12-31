@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -18,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.control
 
+import com.natzxdev.oritylauncher.ority.ui.OrityPopupSurface
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
@@ -474,7 +476,7 @@ private fun KeyboardNavDialog(
             usePlatformDefaultWidth = false
         )
     ) {
-        Surface(
+        OrityPopupSurface(
             modifier = Modifier.fillMaxWidth(0.75f),
             shadowElevation = 3.dp,
             shape = MaterialTheme.shapes.extraLarge,
