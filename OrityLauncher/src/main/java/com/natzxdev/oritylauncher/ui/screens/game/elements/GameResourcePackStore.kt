@@ -18,6 +18,21 @@
 
 package com.natzxdev.oritylauncher.ui.screens.game.elements
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import coil3.compose.AsyncImage
+import coil3.request.CachePolicy
+import coil3.request.ImageRequest
+import coil3.request.allowRgb565
+import coil3.request.crossfade
+import com.natzxdev.oritylauncher.game.download.assets.platform.PlatformSortField
+import com.natzxdev.oritylauncher.game.download.assets.platform.modrinth.models.ModrinthResourcePackCategory
+import com.natzxdev.oritylauncher.ority.ui.OrityDropdownMenu
+import com.natzxdev.oritylauncher.utils.formatNumberByLocale
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -77,6 +92,9 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.InterruptedIOException
 
+private const val PAGE_SIZE = 20
+private const val ICON_PIXELS = 96
+
 private enum class PackState { Downloading, Installed, NotFound, Failed }
 
 /**
@@ -84,7 +102,7 @@ private enum class PackState { Downloading, Installed, NotFound, Failed }
  *
  * The caller only composes this while it is open. Everything here (results, searches, downloads)
  * belongs to that composition, so closing it cancels the work and leaves nothing running in the game.
- * It is text only on purpose: no icons to download, decode or keep in memory next to the game.
+ * One page of results at a time, and the icons are tiny and left out of the memory cache.
  */
 @Composable
 fun GameResourcePackStore(
@@ -97,6 +115,10 @@ fun GameResourcePackStore(
 
     var input by remember { mutableStateOf("") }
     var query by remember { mutableStateOf("") }
+    var sort by remember { mutableStateOf(PlatformSortField.RELEVANCE) }
+    var category by remember { mutableStateOf<ModrinthResourcePackCategory?>(null) }
+    /** Zero based, only this one page is ever held */
+    var page by remember { mutableStateOf(0) }
     /** Counts the search presses, so searching the same words again retries */
     var request by remember { mutableStateOf(0) }
     var loading by remember { mutableStateOf(true) }
@@ -106,10 +128,11 @@ fun GameResourcePackStore(
 
     val search = {
         query = input.trim()
+        page = 0
         request++
     }
 
-    LaunchedEffect(request) {
+    LaunchedEffect(request, sort, category, page) {
         loading = true
         failed = false
         try {
@@ -119,7 +142,14 @@ fun GameResourcePackStore(
             ) { searcher ->
                 searcher.searchAssets(
                     query = query,
-                    searchFilter = PlatformSearchFilter(searchName = query, gameVersion = minecraftVersion),
+                    searchFilter = PlatformSearchFilter(
+                        searchName = query,
+                        gameVersion = minecraftVersion,
+                        sortField = sort,
+                        categories = listOfNotNull(category),
+                        index = page * PAGE_SIZE,
+                        limit = PAGE_SIZE
+                    ),
                     platformClasses = PlatformClasses.RESOURCE_PACK
                 )
             } as ModrinthSearchResult
@@ -191,6 +221,25 @@ fun GameResourcePackStore(
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         keyboardActions = KeyboardActions(onSearch = { search() })
                     )
+                    FilterMenu(
+                        label = stringResource(sort.getDisplayName()),
+                        options = PlatformSortField.entries,
+                        optionLabel = { stringResource(it.getDisplayName()) },
+                        onSelect = {
+                            sort = it
+                            page = 0
+                        }
+                    )
+                    FilterMenu(
+                        label = category?.let { stringResource(it.getDisplayName()) }
+                            ?: stringResource(R.string.download_assets_filter_category),
+                        options = listOf(null) + ModrinthResourcePackCategory.entries,
+                        optionLabel = { stringResource(it?.getDisplayName() ?: R.string.generic_all) },
+                        onSelect = {
+                            category = it
+                            page = 0
+                        }
+                    )
                     OutlinedButton(onClick = { search() }) {
                         Icon(
                             painter = painterResource(R.drawable.ic_search),
@@ -206,57 +255,150 @@ fun GameResourcePackStore(
                         loading -> CenterText(stringResource(R.string.ority_pack_store_loading))
                         failed -> CenterText(stringResource(R.string.ority_pack_store_error))
                         hits.isNullOrEmpty() -> CenterText(stringResource(R.string.ority_pack_store_empty))
-                        else -> LazyColumn(
-                            modifier = Modifier.fillMaxSize(),
-                            verticalArrangement = Arrangement.spacedBy(6.dp)
-                        ) {
-                            items(hits.toList(), key = { it.projectId }) { pack ->
-                                val state = states[pack.projectId]
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                                ) {
-                                    Column(modifier = Modifier.weight(1f)) {
-                                        Text(
-                                            text = pack.title.orEmpty(),
-                                            style = MaterialTheme.typography.titleSmall,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                        Text(
-                                            text = pack.description.orEmpty(),
-                                            style = MaterialTheme.typography.bodySmall,
-                                            maxLines = 2,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                    }
-                                    OutlinedButton(
-                                        onClick = { download(pack.projectId) },
-                                        enabled = state != PackState.Downloading && state != PackState.Installed
-                                    ) {
-                                        Text(
-                                            stringResource(
-                                                when (state) {
-                                                    null -> R.string.generic_download
-                                                    PackState.Downloading -> R.string.ority_pack_store_downloading
-                                                    PackState.Installed -> R.string.ority_pack_store_installed
-                                                    PackState.NotFound -> R.string.ority_pack_store_no_version
-                                                    PackState.Failed -> R.string.ority_pack_store_retry
-                                                }
-                                            )
-                                        )
-                                    }
+                        else -> {
+                            //a new page starts at its top
+                            val listState = remember(result) { LazyListState() }
+                            LazyColumn(
+                                modifier = Modifier.fillMaxSize(),
+                                state = listState,
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                items(hits.toList(), key = { it.projectId }) { pack ->
+                                    PackRow(
+                                        pack = pack,
+                                        state = states[pack.projectId],
+                                        onDownload = { download(pack.projectId) }
+                                    )
                                 }
                             }
                         }
                     }
                 }
 
-                Text(
-                    text = stringResource(R.string.ority_pack_store_hint),
-                    style = MaterialTheme.typography.labelSmall
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        modifier = Modifier.weight(1f),
+                        text = stringResource(R.string.ority_pack_store_hint),
+                        style = MaterialTheme.typography.labelSmall,
+                        maxLines = 2
+                    )
+                    val totalPages = result?.let { (it.totalHits + PAGE_SIZE - 1) / PAGE_SIZE }?.coerceAtLeast(1) ?: 1
+                    IconButton(onClick = { page-- }, enabled = !loading && page > 0) {
+                        Icon(painterResource(R.drawable.ic_arrow_left_rounded), contentDescription = null)
+                    }
+                    Text(
+                        text = "${page + 1} / $totalPages",
+                        style = MaterialTheme.typography.labelMedium
+                    )
+                    IconButton(onClick = { page++ }, enabled = !loading && page + 1 < totalPages) {
+                        Icon(painterResource(R.drawable.ic_arrow_right_rounded), contentDescription = null)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun <T> FilterMenu(
+    label: String,
+    options: List<T>,
+    optionLabel: @Composable (T) -> String,
+    onSelect: (T) -> Unit
+) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        OutlinedButton(onClick = { expanded = true }) {
+            Text(text = label, maxLines = 1)
+            Icon(painterResource(R.drawable.ic_arrow_drop_down_rounded), contentDescription = null)
+        }
+        OrityDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            options.forEach { option ->
+                DropdownMenuItem(
+                    text = { Text(optionLabel(option)) },
+                    onClick = {
+                        expanded = false
+                        onSelect(option)
+                    }
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun PackRow(
+    pack: ModrinthSearchResult.ModrinthProject,
+    state: PackState?,
+    onDownload: () -> Unit
+) {
+    val context = LocalContext.current
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        //small, and never kept in memory: it is gone as soon as its row is
+        val icon = remember(pack.iconUrl) {
+            ImageRequest.Builder(context)
+                .data(pack.iconUrl)
+                .size(ICON_PIXELS)
+                .allowRgb565(true)
+                .memoryCachePolicy(CachePolicy.DISABLED)
+                .crossfade(false)
+                .build()
+        }
+        AsyncImage(
+            model = icon,
+            contentDescription = null,
+            modifier = Modifier
+                .size(48.dp)
+                .clip(RoundedCornerShape(10.dp)),
+            placeholder = painterResource(R.drawable.ic_image_outlined),
+            error = painterResource(R.drawable.ic_image_outlined),
+            contentScale = ContentScale.Crop
+        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = pack.title.orEmpty(),
+                style = MaterialTheme.typography.titleSmall,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            Text(
+                text = pack.description.orEmpty(),
+                style = MaterialTheme.typography.bodySmall,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+            val categories = ModrinthResourcePackCategory.entries
+                .filter { pack.categories?.contains(it.facetValue()) == true }
+                .map { stringResource(it.getDisplayName()) }
+            val downloads = remember(pack.downloads) { formatNumberByLocale(context, pack.downloads) }
+            Text(
+                text = (listOf(pack.author, "⬇ $downloads") + categories).joinToString("  •  "),
+                style = MaterialTheme.typography.labelSmall,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+        OutlinedButton(
+            onClick = onDownload,
+            enabled = state != PackState.Downloading && state != PackState.Installed
+        ) {
+            Text(
+                stringResource(
+                    when (state) {
+                        null -> R.string.generic_download
+                        PackState.Downloading -> R.string.ority_pack_store_downloading
+                        PackState.Installed -> R.string.ority_pack_store_installed
+                        PackState.NotFound -> R.string.ority_pack_store_no_version
+                        PackState.Failed -> R.string.ority_pack_store_retry
+                    }
+                )
+            )
         }
     }
 }
