@@ -209,7 +209,9 @@ val mobileGluesLibs by tasks.registering {
     doLast {
         val jniLibsDir = file("src/main/jniLibs")
 
-        val apiUrl = URL("https://api.github.com/repos/MobileGL-Dev/MobileGlues-release/releases/latest")
+        //pinned on purpose: a new MobileGlues release must not slip into a build by itself. Change the tag to update.
+        val mobileGluesTag = "V2.0.1.1"
+        val apiUrl = URL("https://api.github.com/repos/MobileGL-Dev/MobileGlues-release/releases/tags/$mobileGluesTag")
         val releaseJson = retryWithBackoff(maxRetries = 5, initialDelayMs = 2000) { attempt ->
             val conn = apiUrl.openConnection() as java.net.HttpURLConnection
             conn.setRequestProperty("Accept", "application/json")
