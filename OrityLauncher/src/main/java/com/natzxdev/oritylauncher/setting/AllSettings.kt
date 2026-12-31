@@ -688,6 +688,9 @@ object AllSettings : SettingsRegistry() {
      */
     val enableJoystickControl = boolSetting("enableJoystickControl", false)
 
+    /** Whether the bundled WASD_default control layout has been added already */
+    val orityWasdLayoutAdded = boolSetting("orityWasdLayoutAdded", false)
+
     /**
      * 游戏中摇杆移动组件的 X 坐标 0~10000
      */

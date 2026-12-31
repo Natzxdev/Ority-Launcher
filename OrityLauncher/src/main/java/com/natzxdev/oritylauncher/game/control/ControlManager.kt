@@ -1,6 +1,7 @@
 /*
  * Zalith Launcher 2
  * Copyright (C) 2025 MovTery <movtery228@qq.com> and contributors
+ * Modifications Copyright (C) 2026 Natzxdev
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -84,6 +85,7 @@ object ControlManager {
             if (files.isEmpty()) {
                 unpackDefaultControl(context)
             }
+            addWasdControl(context)
             refresh()
         }
     }
@@ -147,8 +149,26 @@ object ControlManager {
         try {
             val file = getNewRandomFile()
             context.copyAssetFile(fileName = "default_layout.json", output = file, overwrite = false)
+            //the joystick layout stays the selected one, whatever else gets added next to it
+            AllSettings.controlLayout.save(file.name)
         } catch (e: Exception) {
             Logger.warning(TAG, "Failed to unpack default control layout", e)
+        }
+    }
+
+    /**
+     * Adds the WASD button layout once, without selecting it. If the player deletes it, it stays deleted.
+     */
+    private suspend fun addWasdControl(
+        context: Context
+    ) = withContext(Dispatchers.IO) {
+        if (AllSettings.orityWasdLayoutAdded.getValue()) return@withContext
+        try {
+            val file = File(PathManager.DIR_CONTROL_LAYOUTS, "WASD_default.json")
+            context.copyAssetFile(fileName = "wasd_default_layout.json", output = file, overwrite = false)
+            AllSettings.orityWasdLayoutAdded.save(true)
+        } catch (e: Exception) {
+            Logger.warning(TAG, "Failed to unpack the WASD control layout", e)
         }
     }
 
