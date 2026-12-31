@@ -2,6 +2,7 @@
 
 ### Ditambahkan
 - Unduh resource pack dari Modrinth di dalam game lewat menu game, dengan pencarian, urutan, kategori, dan halaman
+- Layout kontrol WASD_default dengan tombol arah, di samping layout bawaan joystick
 
 ### Diubah
 - Joystick sekarang mengikuti opasitas layout kontrol
