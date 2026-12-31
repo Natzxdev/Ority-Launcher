@@ -127,6 +127,10 @@ static jint launchJVM(int margc, char** margv) {
 
    for (int sigid = SIGHUP; sigid < NSIG; sigid++)
    {
+       //32 up to SIGRTMIN belong to Android itself. Its runtime sends 34 to wake a thread blocked on I/O;
+       //with the default action that signal kills the whole game.
+       if (sigid >= 32 && sigid < SIGRTMIN) continue;
+
        if (sigid == SIGSEGV)
            clean_sa.sa_handler = SIG_IGN;
        else clean_sa.sa_handler = SIG_DFL;
