@@ -37,15 +37,6 @@
 - **Beautiful**: gradient themes, a clean liquid glass look, and a home screen you can arrange yourself
 - **Free and open source**: GPL-3.0, no ads
 
-## What's new in 1.2.5
-
-> Version 1.2.5 is not released yet.
-
-#### Changed
-- The joystick now follows the control layout opacity
-- The game menu, the control editing window and all popups and dropdown menus use the same liquid glass as the editor menu
-- Lighter: cheaper press and entrance animations, less work on every touch of the controls, and smaller housekeeping while installing and downloading
-
 ## Features
 
 Ority keeps all the features of its base launcher, then changes the look, the feel, and the layout.

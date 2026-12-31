@@ -37,15 +37,6 @@
 - **Cantik**: tema gradien, tampilan liquid glass yang bersih, dan layar utama yang bisa kamu atur sendiri
 - **Gratis dan open source**: GPL-3.0, tanpa iklan
 
-## Yang baru di 1.2.5
-
-> Versi 1.2.5 belum dirilis.
-
-#### Diubah
-- Joystick sekarang mengikuti opasitas layout kontrol
-- Menu game, jendela edit kontrol, serta semua popup dan menu dropdown memakai liquid glass yang sama dengan menu editor
-- Lebih ringan: animasi tekan dan muncul lebih hemat, kerja tiap sentuhan kontrol berkurang, dan beberapa proses saat pasang dan unduh dirapikan
-
 ## Fitur
 
 Ority mempertahankan semua fitur launcher dasarnya, lalu mengubah tampilan, rasa, dan tata letaknya.
