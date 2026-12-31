@@ -1,6 +1,6 @@
-# Aturan dan karya Ority
+# Karya Ority
 
-File ini untuk siapa pun (orang atau asisten) yang melanjutkan pengerjaan repo ini. **Baca dulu sebelum mengubah apa pun.**
+Daftar karya Natzxdev di repo ini beserta lisensi dan aturannya, untuk pemegang handoff selanjutnya. **Baca dulu sebelum mengubah apa pun.**
 
 ## Lisensi
 
