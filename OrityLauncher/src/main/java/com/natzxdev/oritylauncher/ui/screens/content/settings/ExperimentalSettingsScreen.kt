@@ -65,19 +65,6 @@ fun ExperimentalSettingsScreen(
                         .offset { IntOffset(x = 0, y = yOffset.roundToPx()) }
                 )
             }
-            //Focus Mode, OFF by default
-            AnimatedItem(scope) { yOffset ->
-                SwitchSettingsCard(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 12.dp)
-                        .offset { IntOffset(x = 0, y = yOffset.roundToPx()) },
-                    unit = AllSettings.orityFocusMode,
-                    title = stringResource(R.string.settings_experimental_focus_title),
-                    summary = stringResource(R.string.settings_experimental_focus_summary),
-                    position = CardPosition.Single
-                )
-            }
         }
     }
 }

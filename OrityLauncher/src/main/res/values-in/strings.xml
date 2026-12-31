@@ -1768,7 +1768,4 @@
     <string name="settings_tab_experimental">Eksperimental</string>
     <string name="settings_experimental_refresh_rate_title">Refresh rate maksimal</string>
     <string name="settings_experimental_refresh_rate_summary">Meminta refresh rate tertinggi ke HP di launcher dan game. Sistem masih bisa membatasinya, dan baterai lebih boros.</string>
-    <string name="settings_experimental_focus_title">Mode Fokus</string>
-    <string name="settings_experimental_focus_summary">Menyematkan layar game saat main, jadi tombol Home, aplikasi terbaru, dan notifikasi tidak mengganggu. Android akan bertanya dulu. Untuk keluar, pakai gestur lepas sematan di HP-mu.</string>
-    <string name="game_menu_option_focus_off">Matikan Mode Fokus</string>
 </resources>

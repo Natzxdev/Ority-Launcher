@@ -19,7 +19,7 @@ What Natzxdev built in this repository and the license it falls under.
 | In-game menu (game deck) and HUD | `ority/ui/OrityGameDeck.kt`, `ority/ui/OrityHud.kt` |
 | AI Crash Analyzer and AI Auto Custom JVM | `ority/ai/`, `game/crash_analysis/` |
 | Automatic renderer | `game/renderer/renderers/OrityAutoRenderer.kt` |
-| Focus Mode, Experimental Mode, maximum refresh rate | `ority/`, `ui/screens/content/settings/ExperimentalSettingsScreen.kt` |
+| Experimental Mode, maximum refresh rate | `ority/`, `ui/screens/content/settings/ExperimentalSettingsScreen.kt` |
 | Optimizations and classpath/natives caches | `ority/perf/`, `ority/Ority*Cache.kt` |
 | SDL3 / LWJGL 3.4.1 support (Minecraft 26.3+) | `game/launch/SdlLwjgl.kt` |
 | `default` (joystick) and `WASD_default` control layouts | `OrityLauncher/src/main/assets/` |

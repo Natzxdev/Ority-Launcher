@@ -156,9 +156,6 @@ object AllSettings : SettingsRegistry() {
      */
     val experimentalMode = boolSetting("experimentalMode", false)
 
-    /** Focus Mode: pin the game screen while playing */
-    val orityFocusMode = boolSetting("orityFocusMode", false)
-
     /**
      * 版本自定义信息
      */
