@@ -1,6 +1,6 @@
 # Made by Ority
 
-What Natzxdev built in this repository, the license it falls under, and the rules for whoever takes over the handoff. **Read this before changing anything.**
+What Natzxdev built in this repository and the license it falls under.
 
 ## License
 
@@ -27,30 +27,3 @@ What Natzxdev built in this repository, the license it falls under, and the rule
 
 Code paths are relative to `OrityLauncher/src/main/java/com/natzxdev/oritylauncher/`.
 Full list of original files: `grep -rlE "^ \* Copyright \(C\) 2026 Natzxdev" --include=*.kt .`
-
-## Working rules
-
-1. Reply to Natzxdev in Indonesian, short and casual.
-2. Finish everything that was asked. Do not add or change anything else without asking first.
-3. Be honest: say when something has not been tested or compiled.
-4. Do not remove animations. A layout redesign means the layout only.
-5. Keep it light: no blur, no stutter on taps or when opening menus, and in-game features cost nothing while closed.
-6. Optimizations: no change to looks or behavior, no new dependencies, no writes to saves/mods/assets/version.json, no resetting player preferences.
-7. The default control layout stays the joystick one.
-
-## Git and releases
-
-- Normal changes: push to `main` after checking. Never force-push. Features to be tested first go on a `test/...` branch.
-- Commit author: `Natzxdev <itzmeraxz@gmail.com>`, with no AI tool attribution lines.
-- Documentation-only commits end with `[skip ci]`.
-- Builds and compile checks run in GitHub Actions (Build CI).
-- Version bumps, tags and releases only when asked. Natzxdev publishes releases.
-- Changelog only when asked, listing only what is new since the previous version: `CHANGELOGS_UPDATE.md`, `CHANGELOGS_UPDATE_ID.md`, `OrityLauncher/src/main/assets/ority_changelog.md`.
-
-## Other
-
-- New strings go into every language folder (`res/values*`).
-- UI, strings and changelogs never name an AI provider.
-- Never ask for or show tokens, API keys or passwords.
-- Adding or replacing a library, binary, font or image: update `library/_Libraries.kt`, `res/raw/` and `LIBRARY.md`, and check its license.
-- Worker changes must stay compatible with released versions of the app (v1.2.2 and up).
