@@ -115,6 +115,7 @@ fun GameMenuSubscreen(
     closeScreen: () -> Unit,
     onForceClose: () -> Unit,
     onSwitchLog: () -> Unit,
+    onOpenResourcePacks: () -> Unit,
     onOpenPerformanceFps: () -> Unit,
     onOpenPerformanceRam: () -> Unit,
     enableTerracotta: Boolean,
@@ -159,6 +160,11 @@ fun GameMenuSubscreen(
                 )
             },
             topActions = {
+                DeckPill(
+                    icon = R.drawable.ic_o_download,
+                    text = stringResource(R.string.ority_pack_store_button),
+                    onClick = onOpenResourcePacks
+                )
                 DeckPill(
                     icon = R.drawable.ic_o_terminal,
                     text = stringResource(R.string.game_menu_option_switch_log),
