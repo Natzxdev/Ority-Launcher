@@ -19,6 +19,7 @@
 
 package com.natzxdev.oritylauncher.ui.activities
 
+import com.natzxdev.oritylauncher.ority.OrityExitReason
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
@@ -216,6 +217,13 @@ class MainActivity : BaseAppCompatActivity() {
         lifecycleScope.launch {
             VersionsManager.currentVersion.collect { version ->
                 if (version != null) ExperimentalModeManager.prewarm(version)
+            }
+        }
+
+        //test build: report why the game process died, every time the launcher comes back
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                OrityExitReason.check(this@MainActivity)
             }
         }
 
