@@ -19,7 +19,6 @@
 
 package com.natzxdev.oritylauncher.ui.screens.game.elements
 
-import com.natzxdev.oritylauncher.ui.theme.OrityPaneTheme
 import android.app.Activity
 import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.text.font.FontWeight
@@ -115,7 +114,6 @@ fun GameMenuSubscreen(
     closeScreen: () -> Unit,
     onForceClose: () -> Unit,
     onSwitchLog: () -> Unit,
-    onOpenResourcePacks: () -> Unit,
     onOpenPerformanceFps: () -> Unit,
     onOpenPerformanceRam: () -> Unit,
     enableTerracotta: Boolean,
@@ -140,70 +138,63 @@ fun GameMenuSubscreen(
         DeckTab(R.drawable.ic_o_rotate, stringResource(R.string.ority_deck_tab_gyro))
     )
 
-    OrityPaneTheme {
-        OrityGameDeck(
-            state = state,
-            closeScreen = closeScreen,
-            title = stringResource(R.string.game_menu_title),
-            tabs = deckTabs,
-            selectedTab = deckTab,
-            onSelectTab = { tab ->
-                deckTab = tab
-                if (tab >= 1) onControlMenuTabChange(tab - 1)
-            },
-            quickActions = {
-                DeckPill(
-                    modifier = Modifier.fillMaxWidth(),
-                    icon = R.drawable.ic_o_record,
-                    text = stringResource(R.string.game_menu_option_screen_recorder),
-                    onClick = onStartRecording
-                )
-            },
-            topActions = {
-                DeckPill(
-                    icon = R.drawable.ic_o_download,
-                    text = stringResource(R.string.ority_pack_store_button),
-                    onClick = onOpenResourcePacks
-                )
-                DeckPill(
-                    icon = R.drawable.ic_o_terminal,
-                    text = stringResource(R.string.game_menu_option_switch_log),
-                    onClick = onSwitchLog
-                )
-                DeckPill(
-                    icon = R.drawable.ic_o_stop,
-                    text = stringResource(R.string.game_button_force_close),
-                    onClick = onForceClose,
-                    danger = true
-                )
-                DeckCloseButton(onClick = closeScreen)
-            }
-        ) { tab ->
-            when (tab) {
-                0 -> GameActionContent(
-                    modifier = Modifier.fillMaxSize(),
-                    enableTerracotta = enableTerracotta,
-                    onOpenTerracottaMenu = onOpenTerracottaMenu,
-                    onRefreshWindowSize = onRefreshWindowSize,
-                    onShowToast = onShowToast
-                )
-                1 -> ControlOverview(
-                    modifier = Modifier.fillMaxSize(),
-                    closeScreen = closeScreen,
-                    onInputMethod = onInputMethod,
-                    onSendKeycode = onSendKeycode,
-                    onReplacementControl = onReplacementControl,
-                    onManageJoystick = onManageJoystick,
-                    onEditLayout = onEditLayout
-                )
-                2 -> ControlMouse(modifier = Modifier.fillMaxSize())
-                3 -> ControlGamepad(
-                    modifier = Modifier.fillMaxSize(),
-                    gamepadViewModel = gamepadViewModel
-                )
-                4 -> ControlGesture(modifier = Modifier.fillMaxSize())
-                5 -> ControlGyroscope(modifier = Modifier.fillMaxSize())
-            }
+    OrityGameDeck(
+        state = state,
+        closeScreen = closeScreen,
+        title = stringResource(R.string.game_menu_title),
+        tabs = deckTabs,
+        selectedTab = deckTab,
+        onSelectTab = { tab ->
+            deckTab = tab
+            if (tab >= 1) onControlMenuTabChange(tab - 1)
+        },
+        quickActions = {
+            DeckPill(
+                modifier = Modifier.fillMaxWidth(),
+                icon = R.drawable.ic_o_record,
+                text = stringResource(R.string.game_menu_option_screen_recorder),
+                onClick = onStartRecording
+            )
+        },
+        topActions = {
+            DeckPill(
+                icon = R.drawable.ic_o_terminal,
+                text = stringResource(R.string.game_menu_option_switch_log),
+                onClick = onSwitchLog
+            )
+            DeckPill(
+                icon = R.drawable.ic_o_stop,
+                text = stringResource(R.string.game_button_force_close),
+                onClick = onForceClose,
+                danger = true
+            )
+            DeckCloseButton(onClick = closeScreen)
+        }
+    ) { tab ->
+        when (tab) {
+            0 -> GameActionContent(
+                modifier = Modifier.fillMaxSize(),
+                enableTerracotta = enableTerracotta,
+                onOpenTerracottaMenu = onOpenTerracottaMenu,
+                onRefreshWindowSize = onRefreshWindowSize,
+                onShowToast = onShowToast
+            )
+            1 -> ControlOverview(
+                modifier = Modifier.fillMaxSize(),
+                closeScreen = closeScreen,
+                onInputMethod = onInputMethod,
+                onSendKeycode = onSendKeycode,
+                onReplacementControl = onReplacementControl,
+                onManageJoystick = onManageJoystick,
+                onEditLayout = onEditLayout
+            )
+            2 -> ControlMouse(modifier = Modifier.fillMaxSize())
+            3 -> ControlGamepad(
+                modifier = Modifier.fillMaxSize(),
+                gamepadViewModel = gamepadViewModel
+            )
+            4 -> ControlGesture(modifier = Modifier.fillMaxSize())
+            5 -> ControlGyroscope(modifier = Modifier.fillMaxSize())
         }
     }
 }

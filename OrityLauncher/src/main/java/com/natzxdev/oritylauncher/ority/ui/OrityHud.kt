@@ -34,7 +34,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -45,15 +44,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.natzxdev.oritylauncher.ority.theme.LocalOrityGradient
 import com.natzxdev.oritylauncher.utils.platform.bytesToMB
-import com.natzxdev.oritylauncher.utils.platform.getFreeMemory
 import com.natzxdev.oritylauncher.utils.platform.getTotalMemory
+import com.natzxdev.oritylauncher.utils.platform.getUsedMemory
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -103,11 +101,11 @@ fun OrityHudMemory(
     var label by remember { mutableStateOf("") }
     var barTarget by remember { mutableFloatStateOf(0f) }
     LaunchedEffect(Unit) {
-        //the device's total never changes, so it is asked for once
-        val total = withContext(Dispatchers.Default) { getTotalMemory(context).bytesToMB() }
         while (true) {
             //system service call, keep it off the main thread
-            val used = total - withContext(Dispatchers.Default) { getFreeMemory(context).bytesToMB() }
+            val (total, used) = withContext(Dispatchers.Default) {
+                getTotalMemory(context).bytesToMB() to getUsedMemory(context).bytesToMB()
+            }
             fun format(mb: Double): String =
                 if (total >= 1024) "%.1f".format(mb / 1024.0) else "%d".format(mb.toInt())
             val unit = if (total >= 1024) "GB" else "MB"
@@ -117,14 +115,12 @@ fun OrityHudMemory(
             delay(1000L)
         }
     }
-    //read at layout time only: the bar's animation no longer recomposes the readout every frame
-    val ratio = animateFloatAsState(
+    val ratio by animateFloatAsState(
         targetValue = barTarget,
         label = "ority_hud_memory"
     )
     val gradient = LocalOrityGradient.current
-    val nearlyFull by remember { derivedStateOf { ratio.value > 0.88f } }
-    val barBrush = if (nearlyFull) {
+    val barBrush = if (ratio > 0.88f) {
         androidx.compose.ui.graphics.Brush.horizontalGradient(listOf(HudOk, HudBad))
     } else {
         gradient.horizontal()
@@ -161,12 +157,7 @@ fun OrityHudMemory(
             Box(
                 modifier = Modifier
                     .fillMaxHeight()
-                    .layout { measurable, constraints ->
-                        val width = (constraints.maxWidth * ratio.value).roundToInt()
-                            .coerceIn(constraints.minWidth, constraints.maxWidth)
-                        val bar = measurable.measure(constraints.copy(minWidth = width, maxWidth = width))
-                        layout(bar.width, bar.height) { bar.place(0, 0) }
-                    }
+                    .fillMaxWidth(ratio)
                     .background(barBrush, CircleShape)
             )
         }
