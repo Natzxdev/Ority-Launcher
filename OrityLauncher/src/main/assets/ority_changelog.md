@@ -2,6 +2,7 @@
 
 ### Added
 - Download resource packs from Modrinth inside the game, from the in-game menu, with search, sorting, categories and pages
+- WASD_default control layout with arrow buttons, alongside the default joystick layout
 
 ### Changed
 - The joystick now follows the control layout opacity
