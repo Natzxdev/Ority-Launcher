@@ -60,7 +60,7 @@ Ority mempertahankan semua fitur launcher dasarnya, lalu mengubah tampilan, rasa
 - Banyak pilihan renderer dan runtime Java
 - Kontrol di layar lengkap dengan editor, serta dukungan gamepad
 - Rekam layar
-- Unduh resource pack dari Modrinth langsung di dalam game, lengkap dengan pencarian, filter, dan halaman
+- Unduh resource pack dari Modrinth langsung dari menu game, tanpa keluar dari game atau kembali ke launcher, lengkap dengan pencarian, filter, dan halaman
 - File manager bawaan
 - Pembantu multiplayer
 - Dukungan akun (Microsoft, offline, dan lainnya seperti di launcher dasar)
