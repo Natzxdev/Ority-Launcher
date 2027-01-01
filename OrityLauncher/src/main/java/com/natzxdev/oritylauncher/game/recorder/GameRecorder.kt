@@ -184,6 +184,8 @@ object GameRecorder {
                 @Suppress("DEPRECATION")
                 MediaRecorder()
             }
+            //kept right away, so a failure while preparing still releases it
+            recorder = rec
             rec.apply {
                 if (withMic) setAudioSource(MediaRecorder.AudioSource.MIC)
                 setVideoSource(MediaRecorder.VideoSource.SURFACE)
@@ -217,7 +219,6 @@ object GameRecorder {
             }
 
             inputSurface = rec.surface
-            recorder = rec
             rec.start()
 
             if (useGameAudio && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
@@ -388,6 +389,11 @@ object GameRecorder {
         } catch (e: Exception) {
             Log.e(TAG, "Finalise error: ${e.message}")
         } finally {
+            //stop() throws on a very short recording, which skips the releases above
+            runCatching { recorder?.release() }
+            recorder = null
+            runCatching { inputSurface?.release() }
+            inputSurface = null
             releaseGameAudioResources(context)
             captureThread?.quit()
             captureThread = null

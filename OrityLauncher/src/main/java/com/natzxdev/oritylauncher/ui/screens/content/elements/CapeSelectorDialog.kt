@@ -100,13 +100,16 @@ fun CapeSelectorDialog(
     ) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
         isImporting = true
+        var tempFile: File? = null
         try {
             val inputStream = context.contentResolver.openInputStream(uri) ?: return@rememberLauncherForActivityResult
-            val tempFile = File(context.cacheDir, "import_cape_${System.currentTimeMillis()}")
-            FileOutputStream(tempFile).use { output ->
-                inputStream.copyTo(output)
+            val file = File(context.cacheDir, "import_cape_${System.currentTimeMillis()}")
+            tempFile = file
+            inputStream.use { input ->
+                FileOutputStream(file).use { output ->
+                    input.copyTo(output)
+                }
             }
-            inputStream.close()
             val ext = when {
                 uri.toString().endsWith(".webp", true) -> "webp"
                 uri.toString().endsWith(".jpg", true) || uri.toString().endsWith(".jpeg", true) -> "jpg"
@@ -114,17 +117,17 @@ fun CapeSelectorDialog(
             }
             AccountCapeCollection.addCape(
                 accountUUID = accountUUID,
-                textureFile = tempFile,
-                name = tempFile.nameWithoutExtension,
+                textureFile = file,
+                name = file.nameWithoutExtension,
                 source = "Imported",
                 ext = ext
             )
-            tempFile.delete()
             manifest = AccountCapeCollection.loadManifest(accountUUID)
             Toast.makeText(context, context.getString(R.string.account_capes_saved_toast), Toast.LENGTH_SHORT).show()
         } catch (e: Exception) {
             Toast.makeText(context, context.getString(R.string.account_change_cape_failed_to_import, e.message ?: ""), Toast.LENGTH_SHORT).show()
         } finally {
+            runCatching { tempFile?.delete() }
             isImporting = false
         }
     }

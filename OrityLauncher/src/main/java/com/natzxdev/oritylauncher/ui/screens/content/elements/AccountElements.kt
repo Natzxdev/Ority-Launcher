@@ -1459,6 +1459,7 @@ fun ChangeSkinDialog(
         }
 
         if (isReset) {
+            runCatching { capeStream?.close() }
             playerSkin.resetSkin()
         } else if (skinStream != null && (capeStream != null || capeState == ChangeCape.ResetCape)) {
             skinStream.use { ss ->
@@ -2004,9 +2005,7 @@ private fun getDefaultAvatar(
     density: Density
 ): Bitmap {
     return getSkinAvatar(
-        skin = BitmapFactory.decodeStream(
-            context.assets.open("steve.png")
-        ),
+        skin = context.assets.open("steve.png").use { BitmapFactory.decodeStream(it) },
         size = size,
         density = density
     )
