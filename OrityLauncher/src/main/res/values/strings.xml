@@ -1840,8 +1840,6 @@
     <string name="settings_tab_experimental">Experimental</string>
     <string name="settings_experimental_refresh_rate_title">Maximum refresh rate</string>
     <string name="settings_experimental_refresh_rate_summary">Asks your phone for its highest refresh rate in the launcher and the game. The system can still limit it, and it uses more battery.</string>
-    <string name="ority_pack_store_button">Resource Packs</string>
-    <string name="ority_pack_store_title">Resource Packs (Modrinth)</string>
     <string name="ority_pack_store_loading">Loading…</string>
     <string name="ority_pack_store_error">Could not load. Check the connection and search again.</string>
     <string name="ority_pack_store_empty">Nothing found</string>
@@ -1849,5 +1847,5 @@
     <string name="ority_pack_store_installed">Installed</string>
     <string name="ority_pack_store_no_version">No matching version</string>
     <string name="ority_pack_store_retry">Retry</string>
-    <string name="ority_pack_store_hint">After downloading, turn the pack on in Options > Resource Packs. Closing this page stops unfinished downloads.</string>
+    <string name="ority_pack_store_hint">After downloading: resource packs are in Options &gt; Resource Packs, worlds in Singleplayer, shaders in the shader menu. Closing this page stops unfinished downloads.</string>
 </resources>

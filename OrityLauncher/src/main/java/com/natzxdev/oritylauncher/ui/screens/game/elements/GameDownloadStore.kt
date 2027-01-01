@@ -20,7 +20,6 @@ package com.natzxdev.oritylauncher.ui.screens.game.elements
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -29,9 +28,6 @@ import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import coil3.request.allowRgb565
 import coil3.request.crossfade
-import com.natzxdev.oritylauncher.game.download.assets.platform.PlatformSortField
-import com.natzxdev.oritylauncher.game.download.assets.platform.modrinth.models.ModrinthResourcePackCategory
-import com.natzxdev.oritylauncher.ority.ui.OrityDropdownMenu
 import com.natzxdev.oritylauncher.utils.formatNumberByLocale
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -71,16 +67,22 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.natzxdev.oritylauncher.R
+import com.natzxdev.oritylauncher.game.download.assets.platform.Platform
 import com.natzxdev.oritylauncher.game.download.assets.platform.PlatformClasses
 import com.natzxdev.oritylauncher.game.download.assets.platform.PlatformReleaseType
 import com.natzxdev.oritylauncher.game.download.assets.platform.PlatformSearchFilter
 import com.natzxdev.oritylauncher.game.download.assets.platform.mirroredModrinthSource
 import com.natzxdev.oritylauncher.game.download.assets.platform.mirroredPlatformSearcher
-import com.natzxdev.oritylauncher.game.download.assets.platform.modrinth.ModrinthSearchResult
-import com.natzxdev.oritylauncher.game.download.assets.platform.modrinth.models.getPrimary
 import com.natzxdev.oritylauncher.game.version.installed.VersionFolders
 import com.natzxdev.oritylauncher.ority.ui.OrityPopupSurface
 import com.natzxdev.oritylauncher.utils.network.downloadFileSuspend
+import androidx.compose.material3.Button
+import com.natzxdev.oritylauncher.game.download.assets.platform.AbstractPlatformSearcher
+import com.natzxdev.oritylauncher.game.download.assets.platform.PlatformSearchData
+import com.natzxdev.oritylauncher.game.download.assets.platform.mirroredCurseForgeSource
+import com.natzxdev.oritylauncher.game.version.saves.unpackSaveZip
+import com.natzxdev.oritylauncher.ui.screens.content.download.assets.elements.AssetsPage
+import com.natzxdev.oritylauncher.utils.file.FileUtils
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -95,36 +97,50 @@ import java.io.InterruptedIOException
 private const val PAGE_SIZE = 20
 private const val ICON_PIXELS = 96
 
-private enum class PackState { Downloading, Installed, NotFound, Failed }
+private enum class ItemState { Downloading, Installed, NotFound, Failed }
+
+private enum class StoreTab(val classes: PlatformClasses, val folder: VersionFolders, val label: Int) {
+    ResourcePacks(PlatformClasses.RESOURCE_PACK, VersionFolders.RESOURCE_PACK, R.string.download_category_resource_pack),
+    Worlds(PlatformClasses.SAVES, VersionFolders.SAVES, R.string.download_category_saves),
+    Shaders(PlatformClasses.SHADERS, VersionFolders.SHADERS, R.string.download_category_shaders)
+}
+
+private suspend fun <T> withSearcher(platform: Platform, block: suspend (AbstractPlatformSearcher) -> T): T =
+    if (platform == Platform.CURSEFORGE) {
+        mirroredPlatformSearcher(searchers = mirroredCurseForgeSource(), printLog = false) { block(it) }
+    } else {
+        mirroredPlatformSearcher(searchers = mirroredModrinthSource(), printLog = false) { block(it) }
+    }
 
 /**
- * Resource packs from Modrinth, without leaving the game.
+ * Resource packs, worlds and shaders, without leaving the game.
  *
  * The caller only composes this while it is open. Everything here (results, searches, downloads)
  * belongs to that composition, so closing it cancels the work and leaves nothing running in the game.
  * One page of results at a time, and the icons are tiny and left out of the memory cache.
  */
 @Composable
-fun GameResourcePackStore(
+fun GameDownloadStore(
     gameDir: File,
     minecraftVersion: String?,
     onClose: () -> Unit
 ) {
     val scope = rememberCoroutineScope()
-    val folder = remember(gameDir) { File(gameDir, VersionFolders.RESOURCE_PACK.folderName) }
 
+    var tab by remember { mutableStateOf(StoreTab.ResourcePacks) }
+    var chosenPlatform by remember { mutableStateOf(Platform.MODRINTH) }
+    //worlds only exist on CurseForge
+    val platform = if (tab == StoreTab.Worlds) Platform.CURSEFORGE else chosenPlatform
     var input by remember { mutableStateOf("") }
     var query by remember { mutableStateOf("") }
-    var sort by remember { mutableStateOf(PlatformSortField.RELEVANCE) }
-    var category by remember { mutableStateOf<ModrinthResourcePackCategory?>(null) }
     /** Zero based, only this one page is ever held */
     var page by remember { mutableStateOf(0) }
     /** Counts the search presses, so searching the same words again retries */
     var request by remember { mutableStateOf(0) }
     var loading by remember { mutableStateOf(true) }
     var failed by remember { mutableStateOf(false) }
-    var result by remember { mutableStateOf<ModrinthSearchResult?>(null) }
-    val states = remember { mutableStateMapOf<String, PackState>() }
+    var result by remember { mutableStateOf<AssetsPage?>(null) }
+    val states = remember { mutableStateMapOf<String, ItemState>() }
 
     val search = {
         query = input.trim()
@@ -132,27 +148,24 @@ fun GameResourcePackStore(
         request++
     }
 
-    LaunchedEffect(request, sort, category, page) {
+    LaunchedEffect(tab, platform, request, page) {
         loading = true
         failed = false
         try {
-            result = mirroredPlatformSearcher(
-                searchers = mirroredModrinthSource(),
-                printLog = false
-            ) { searcher ->
+            val found = withSearcher(platform) { searcher ->
                 searcher.searchAssets(
                     query = query,
                     searchFilter = PlatformSearchFilter(
                         searchName = query,
-                        gameVersion = minecraftVersion,
-                        sortField = sort,
-                        categories = listOfNotNull(category),
+                        //a world made for another version still opens, so worlds are not narrowed down
+                        gameVersion = minecraftVersion.takeIf { tab != StoreTab.Worlds },
                         index = page * PAGE_SIZE,
                         limit = PAGE_SIZE
                     ),
-                    platformClasses = PlatformClasses.RESOURCE_PACK
+                    platformClasses = tab.classes
                 )
-            } as ModrinthSearchResult
+            }
+            result = withContext(Dispatchers.Default) { found.getAssetsPage(tab.classes) }
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
@@ -161,14 +174,15 @@ fun GameResourcePackStore(
         loading = false
     }
 
-    fun download(projectId: String): Job = scope.launch {
-        states[projectId] = PackState.Downloading
-        states[projectId] = try {
-            downloadPack(projectId, minecraftVersion, folder)
+    fun download(item: PlatformSearchData, into: StoreTab): Job = scope.launch {
+        val key = item.stateKey()
+        states[key] = ItemState.Downloading
+        states[key] = try {
+            downloadItem(into, item.platform(), item.platformId(), minecraftVersion, gameDir)
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
-            PackState.Failed
+            ItemState.Failed
         }
     }
 
@@ -179,8 +193,8 @@ fun GameResourcePackStore(
     ) {
         OrityPopupSurface(
             modifier = Modifier
-                .fillMaxWidth(0.9f)
-                .fillMaxHeight(0.92f),
+                .fillMaxWidth(0.94f)
+                .fillMaxHeight(0.97f),
             shape = RoundedCornerShape(26.dp),
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
             contentColor = MaterialTheme.colorScheme.onSurface
@@ -188,16 +202,32 @@ fun GameResourcePackStore(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
+                    .padding(horizontal = 16.dp, vertical = 6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    StoreTab.entries.forEach { entry ->
+                        val select = {
+                            if (entry != tab) {
+                                tab = entry
+                                page = 0
+                                result = null
+                                loading = true
+                            }
+                        }
+                        if (entry == tab) {
+                            Button(onClick = select) { Text(stringResource(entry.label), maxLines = 1) }
+                        } else {
+                            OutlinedButton(onClick = select) { Text(stringResource(entry.label), maxLines = 1) }
+                        }
+                    }
                     Text(
                         modifier = Modifier.weight(1f),
-                        text = stringResource(R.string.ority_pack_store_title) +
-                                minecraftVersion?.let { "  •  $it" }.orEmpty(),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold,
+                        text = minecraftVersion.orEmpty(),
+                        style = MaterialTheme.typography.labelMedium,
                         maxLines = 1
                     )
                     IconButton(onClick = onClose) {
@@ -221,25 +251,16 @@ fun GameResourcePackStore(
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                         keyboardActions = KeyboardActions(onSearch = { search() })
                     )
-                    FilterMenu(
-                        label = stringResource(sort.getDisplayName()),
-                        options = PlatformSortField.entries,
-                        optionLabel = { stringResource(it.getDisplayName()) },
-                        onSelect = {
-                            sort = it
+                    //tapping switches between the two platforms
+                    OutlinedButton(
+                        enabled = tab != StoreTab.Worlds,
+                        onClick = {
+                            chosenPlatform = if (chosenPlatform == Platform.MODRINTH) Platform.CURSEFORGE else Platform.MODRINTH
                             page = 0
+                            result = null
+                            loading = true
                         }
-                    )
-                    FilterMenu(
-                        label = category?.let { stringResource(it.getDisplayName()) }
-                            ?: stringResource(R.string.download_assets_filter_category),
-                        options = listOf(null) + ModrinthResourcePackCategory.entries,
-                        optionLabel = { stringResource(it?.getDisplayName() ?: R.string.generic_all) },
-                        onSelect = {
-                            category = it
-                            page = 0
-                        }
-                    )
+                    ) { Text(platform.displayName, maxLines = 1) }
                     OutlinedButton(onClick = { search() }) {
                         Icon(
                             painter = painterResource(R.drawable.ic_search),
@@ -248,7 +269,7 @@ fun GameResourcePackStore(
                     }
                 }
 
-                val hits = result?.hits
+                val hits = result?.data
                 Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
                     when {
                         //no spinner: it would redraw every frame on top of the running game
@@ -263,11 +284,11 @@ fun GameResourcePackStore(
                                 state = listState,
                                 verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                items(hits.toList(), key = { it.projectId }) { pack ->
-                                    PackRow(
-                                        pack = pack,
-                                        state = states[pack.projectId],
-                                        onDownload = { download(pack.projectId) }
+                                items(hits, key = { it.first.platformId() }) { (item, _) ->
+                                    ItemRow(
+                                        item = item,
+                                        state = states[item.stateKey()],
+                                        onDownload = { download(item, tab) }
                                     )
                                 }
                             }
@@ -285,7 +306,7 @@ fun GameResourcePackStore(
                         style = MaterialTheme.typography.labelSmall,
                         maxLines = 2
                     )
-                    val totalPages = result?.let { (it.totalHits + PAGE_SIZE - 1) / PAGE_SIZE }?.coerceAtLeast(1) ?: 1
+                    val totalPages = result?.totalPage?.coerceAtLeast(1) ?: 1
                     IconButton(onClick = { page-- }, enabled = !loading && page > 0) {
                         Icon(painterResource(R.drawable.ic_arrow_left_rounded), contentDescription = null)
                     }
@@ -293,7 +314,7 @@ fun GameResourcePackStore(
                         text = "${page + 1} / $totalPages",
                         style = MaterialTheme.typography.labelMedium
                     )
-                    IconButton(onClick = { page++ }, enabled = !loading && page + 1 < totalPages) {
+                    IconButton(onClick = { page++ }, enabled = !loading && result?.isLastPage == false) {
                         Icon(painterResource(R.drawable.ic_arrow_right_rounded), contentDescription = null)
                     }
                 }
@@ -302,37 +323,13 @@ fun GameResourcePackStore(
     }
 }
 
-@Composable
-private fun <T> FilterMenu(
-    label: String,
-    options: List<T>,
-    optionLabel: @Composable (T) -> String,
-    onSelect: (T) -> Unit
-) {
-    var expanded by remember { mutableStateOf(false) }
-    Box {
-        OutlinedButton(onClick = { expanded = true }) {
-            Text(text = label, maxLines = 1)
-            Icon(painterResource(R.drawable.ic_arrow_drop_down_rounded), contentDescription = null)
-        }
-        OrityDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            options.forEach { option ->
-                DropdownMenuItem(
-                    text = { Text(optionLabel(option)) },
-                    onClick = {
-                        expanded = false
-                        onSelect(option)
-                    }
-                )
-            }
-        }
-    }
-}
+/** The two platforms number their projects on their own, so the platform is part of the key. */
+private fun PlatformSearchData.stateKey() = "${platform()}:${platformId()}"
 
 @Composable
-private fun PackRow(
-    pack: ModrinthSearchResult.ModrinthProject,
-    state: PackState?,
+private fun ItemRow(
+    item: PlatformSearchData,
+    state: ItemState?,
     onDownload: () -> Unit
 ) {
     val context = LocalContext.current
@@ -341,9 +338,10 @@ private fun PackRow(
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         //small, and never kept in memory: it is gone as soon as its row is
-        val icon = remember(pack.iconUrl) {
+        val url = item.platformIconUrl()
+        val icon = remember(url) {
             ImageRequest.Builder(context)
-                .data(pack.iconUrl)
+                .data(url)
                 .size(ICON_PIXELS)
                 .allowRgb565(true)
                 .memoryCachePolicy(CachePolicy.DISABLED)
@@ -361,24 +359,22 @@ private fun PackRow(
             contentScale = ContentScale.Crop
         )
         Column(modifier = Modifier.weight(1f)) {
+            //long names wrap instead of being cut off
             Text(
-                text = pack.title.orEmpty(),
+                text = item.platformTitle(),
                 style = MaterialTheme.typography.titleSmall,
-                maxLines = 1,
+                maxLines = 3,
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = pack.description.orEmpty(),
+                text = item.platformDescription(),
                 style = MaterialTheme.typography.bodySmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            val categories = ModrinthResourcePackCategory.entries
-                .filter { pack.categories?.contains(it.facetValue()) == true }
-                .map { stringResource(it.getDisplayName()) }
-            val downloads = remember(pack.downloads) { formatNumberByLocale(context, pack.downloads) }
+            val downloads = remember(item) { formatNumberByLocale(context, item.platformDownloadCount()) }
             Text(
-                text = (listOf(pack.author, "⬇ $downloads") + categories).joinToString("  •  "),
+                text = "${item.platformAuthor()}  •  ⬇ $downloads",
                 style = MaterialTheme.typography.labelSmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -386,16 +382,16 @@ private fun PackRow(
         }
         OutlinedButton(
             onClick = onDownload,
-            enabled = state != PackState.Downloading && state != PackState.Installed
+            enabled = state != ItemState.Downloading && state != ItemState.Installed
         ) {
             Text(
                 stringResource(
                     when (state) {
                         null -> R.string.generic_download
-                        PackState.Downloading -> R.string.ority_pack_store_downloading
-                        PackState.Installed -> R.string.ority_pack_store_installed
-                        PackState.NotFound -> R.string.ority_pack_store_no_version
-                        PackState.Failed -> R.string.ority_pack_store_retry
+                        ItemState.Downloading -> R.string.ority_pack_store_downloading
+                        ItemState.Installed -> R.string.ority_pack_store_installed
+                        ItemState.NotFound -> R.string.ority_pack_store_no_version
+                        ItemState.Failed -> R.string.ority_pack_store_retry
                     }
                 )
             )
@@ -411,42 +407,61 @@ private fun CenterText(text: String) {
 }
 
 /** Downloads the newest file of the project that fits this Minecraft version, releases first. */
-private suspend fun downloadPack(
+private suspend fun downloadItem(
+    tab: StoreTab,
+    platform: Platform,
     projectId: String,
     minecraftVersion: String?,
-    folder: File
-): PackState {
-    val versions = mirroredPlatformSearcher(
-        searchers = mirroredModrinthSource(),
-        printLog = false
-    ) { it.getVersions(projectId) { _, _ -> } }
+    gameDir: File
+): ItemState {
+    val versions = withSearcher(platform) { it.getVersions(projectId) { _, _ -> } }
+        .filter { it.initFile(projectId) }
 
-    val fitting = versions.filter { minecraftVersion == null || minecraftVersion in it.gameVersions }
+    val fitting = versions
+        .filter { minecraftVersion == null || minecraftVersion in it.platformGameVersion() }
+        //a world saved by another version is still offered
+        .ifEmpty { if (tab == StoreTab.Worlds) versions else emptyList() }
     val newest = fitting
-        .filter { it.versionType == PlatformReleaseType.RELEASE }
+        .filter { it.platformReleaseType() == PlatformReleaseType.RELEASE }
         .ifEmpty { fitting }
         .maxByOrNull { it.platformDatePublished() }
-    val file = newest?.files?.getPrimary() ?: return PackState.NotFound
+        ?: return ItemState.NotFound
 
     return withContext(Dispatchers.IO) {
         //only the name: the server never decides where the file lands
-        val target = File(folder, File(file.fileName).name)
-        if (target.exists()) return@withContext PackState.Installed
+        val name = File(newest.platformFileName()).name
+        val folder = File(gameDir, tab.folder.folderName)
+        val isWorld = tab == StoreTab.Worlds
+        val targetName = if (isWorld) name.substringBeforeLast('.') else name
+        if (targetName.isBlank() || targetName.startsWith(".")) return@withContext ItemState.Failed
+        val target = File(folder, targetName)
+        if (target.exists()) return@withContext ItemState.Installed
 
-        val part = File(folder, "${target.name}.part")
+        //everything is built here first, so a cancelled download never leaves half a file behind
+        val work = File(gameDir, ".ority_download/${platform.name}_$projectId")
         val job = currentCoroutineContext().job
         try {
+            val part = File(work, name)
             downloadFileSuspend(
-                url = file.url,
+                url = newest.platformDownloadUrl(),
                 outputFile = part,
-                sha1 = file.hashes.sha1,
+                sha1 = newest.platformSha1(),
                 //closing the page stops the transfer here
                 sizeCallback = { bytes -> if (bytes > 0 && !job.isActive) throw InterruptedIOException() }
             )
             ensureActive()
-            if (part.renameTo(target)) PackState.Installed else PackState.Failed
+            val ready = if (isWorld) {
+                val unpacked = File(work, "world")
+                unpackSaveZip(part, unpacked)
+                File(unpacked, part.nameWithoutExtension)
+            } else part
+            ensureActive()
+            folder.mkdirs()
+            if (ready.renameTo(target)) ItemState.Installed else ItemState.Failed
         } finally {
-            part.delete()
+            FileUtils.deleteQuietly(work)
+            //only goes away once no other download is using it
+            work.parentFile?.delete()
         }
     }
 }

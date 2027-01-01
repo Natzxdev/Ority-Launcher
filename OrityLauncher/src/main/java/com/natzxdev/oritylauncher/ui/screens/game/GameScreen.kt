@@ -149,7 +149,7 @@ import com.natzxdev.oritylauncher.ui.screens.game.elements.DraggableGameBall
 import com.natzxdev.oritylauncher.ui.screens.game.elements.ForceCloseOperation
 import com.natzxdev.oritylauncher.ui.screens.game.elements.RecorderOptionsDialog
 import com.natzxdev.oritylauncher.ui.screens.game.elements.GameMenuSubscreen
-import com.natzxdev.oritylauncher.ui.screens.game.elements.GameResourcePackStore
+import com.natzxdev.oritylauncher.ui.screens.game.elements.GameDownloadStore
 import com.natzxdev.oritylauncher.ui.screens.game.elements.JoystickManageOperation
 import com.natzxdev.oritylauncher.ui.screens.game.elements.LogBox
 import com.natzxdev.oritylauncher.ui.screens.game.elements.LogState
@@ -559,7 +559,7 @@ fun GameScreen(
     submitError: (ErrorViewModel.ThrowableMessage) -> Unit
 ) {
     val context = LocalContext.current
-    var showResourcePackStore by remember { mutableStateOf(false) }
+    var showDownloadStore by remember { mutableStateOf(false) }
     val viewModel = rememberGameViewModel(version) { mode ->
         eventViewModel.sendEvent(EventViewModel.Event.Game.SwitchIme(mode))
     }
@@ -815,11 +815,11 @@ fun GameScreen(
         )
 
         //composed only while open, so it costs nothing the rest of the time
-        if (showResourcePackStore) {
-            GameResourcePackStore(
+        if (showDownloadStore) {
+            GameDownloadStore(
                 gameDir = remember(version) { version.getGameDir() },
                 minecraftVersion = remember(version) { version.getVersionInfo()?.minecraftVersion },
-                onClose = { showResourcePackStore = false }
+                onClose = { showDownloadStore = false }
             )
         }
 
@@ -831,10 +831,10 @@ fun GameScreen(
             closeScreen = { viewModel.gameMenuState = MenuState.HIDE },
             onForceClose = { viewModel.forceCloseState = ForceCloseOperation.Show },
             onSwitchLog = { onLogStateChange(logState.next()) },
-            onOpenResourcePacks = {
+            onOpenDownloads = {
                 //the menu closes first, the two pages never sit on top of each other
                 viewModel.gameMenuState = MenuState.HIDE
-                showResourcePackStore = true
+                showDownloadStore = true
             },
             onOpenPerformanceFps = { viewModel.performanceSettingsState = PerformanceSettingsOperation.Fps },
             onOpenPerformanceRam = { viewModel.performanceSettingsState = PerformanceSettingsOperation.Ram },

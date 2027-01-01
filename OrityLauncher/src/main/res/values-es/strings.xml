@@ -1200,8 +1200,6 @@
     <string name="settings_tab_experimental">Experimental</string>
     <string name="settings_experimental_refresh_rate_title">Frecuencia de actualización máxima</string>
     <string name="settings_experimental_refresh_rate_summary">Pide al teléfono su frecuencia más alta en el launcher y el juego. El sistema aún puede limitarla y consume más batería.</string>
-    <string name="ority_pack_store_button">Paquetes de recursos</string>
-    <string name="ority_pack_store_title">Paquetes de recursos (Modrinth)</string>
     <string name="ority_pack_store_loading">Cargando…</string>
     <string name="ority_pack_store_error">No se pudo cargar. Revisa la conexión y busca de nuevo.</string>
     <string name="ority_pack_store_empty">No se encontró nada</string>
@@ -1209,5 +1207,5 @@
     <string name="ority_pack_store_installed">Instalado</string>
     <string name="ority_pack_store_no_version">Sin versión compatible</string>
     <string name="ority_pack_store_retry">Reintentar</string>
-    <string name="ority_pack_store_hint">Después de descargar, activa el paquete en Options > Resource Packs. Cerrar esta página detiene las descargas sin terminar.</string>
+    <string name="ority_pack_store_hint">Tras descargar: los paquetes de recursos están en Opciones &gt; Paquetes de recursos, los mundos en Un jugador y los shaders en el menú de shaders. Cerrar esta página detiene las descargas sin terminar.</string>
 </resources>

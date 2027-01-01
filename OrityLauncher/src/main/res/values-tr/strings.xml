@@ -1760,8 +1760,6 @@
     <string name="settings_tab_experimental">Deneysel</string>
     <string name="settings_experimental_refresh_rate_title">En yüksek yenileme hızı</string>
     <string name="settings_experimental_refresh_rate_summary">Başlatıcıda ve oyunda telefondan en yüksek yenileme hızını ister. Sistem yine de sınırlayabilir ve daha fazla pil harcar.</string>
-    <string name="ority_pack_store_button">Kaynak Paketleri</string>
-    <string name="ority_pack_store_title">Kaynak Paketleri (Modrinth)</string>
     <string name="ority_pack_store_loading">Yükleniyor…</string>
     <string name="ority_pack_store_error">Yüklenemedi. Bağlantıyı kontrol edip tekrar arayın.</string>
     <string name="ority_pack_store_empty">Sonuç bulunamadı</string>
@@ -1769,5 +1767,5 @@
     <string name="ority_pack_store_installed">Yüklü</string>
     <string name="ority_pack_store_no_version">Uygun sürüm yok</string>
     <string name="ority_pack_store_retry">Tekrar dene</string>
-    <string name="ority_pack_store_hint">İndirdikten sonra paketi Options > Resource Packs bölümünden açın. Bu sayfayı kapatmak tamamlanmamış indirmeleri durdurur.</string>
+    <string name="ority_pack_store_hint">İndirdikten sonra: kaynak paketleri Ayarlar &gt; Kaynak Paketleri’nde, dünyalar Tek Oyunculu’da, shader’lar shader menüsünde. Bu sayfayı kapatmak tamamlanmamış indirmeleri durdurur.</string>
 </resources>

@@ -983,8 +983,6 @@
     <string name="settings_tab_experimental">Experimental</string>
     <string name="settings_experimental_refresh_rate_title">Taxa de atualização máxima</string>
     <string name="settings_experimental_refresh_rate_summary">Pede ao telemóvel a taxa de atualização mais alta no launcher e no jogo. O sistema ainda pode limitá-la e gasta mais bateria.</string>
-    <string name="ority_pack_store_button">Pacotes de recursos</string>
-    <string name="ority_pack_store_title">Pacotes de recursos (Modrinth)</string>
     <string name="ority_pack_store_loading">A carregar…</string>
     <string name="ority_pack_store_error">Não foi possível carregar. Verifique a ligação e pesquise novamente.</string>
     <string name="ority_pack_store_empty">Nada encontrado</string>
@@ -992,5 +990,5 @@
     <string name="ority_pack_store_installed">Instalado</string>
     <string name="ority_pack_store_no_version">Sem versão compatível</string>
     <string name="ority_pack_store_retry">Tentar novamente</string>
-    <string name="ority_pack_store_hint">Depois de transferir, ative o pacote em Options > Resource Packs. Fechar esta página interrompe as transferências não concluídas.</string>
+    <string name="ority_pack_store_hint">Depois de transferir: os pacotes de recursos estão em Opções &gt; Pacotes de recursos, os mundos em Um jogador e os shaders no menu de shaders. Fechar esta página interrompe as transferências incompletas.</string>
 </resources>

@@ -545,8 +545,6 @@
     <string name="settings_tab_experimental">ทดลอง</string>
     <string name="settings_experimental_refresh_rate_title">อัตรารีเฟรชสูงสุด</string>
     <string name="settings_experimental_refresh_rate_summary">ขออัตรารีเฟรชสูงสุดจากโทรศัพท์ทั้งในลอนเชอร์และเกม ระบบยังจำกัดได้ และใช้แบตเตอรี่มากขึ้น</string>
-    <string name="ority_pack_store_button">รีซอร์สแพ็ก</string>
-    <string name="ority_pack_store_title">รีซอร์สแพ็ก (Modrinth)</string>
     <string name="ority_pack_store_loading">กำลังโหลด…</string>
     <string name="ority_pack_store_error">โหลดไม่สำเร็จ ตรวจสอบการเชื่อมต่อแล้วค้นหาอีกครั้ง</string>
     <string name="ority_pack_store_empty">ไม่พบผลลัพธ์</string>
@@ -554,5 +552,5 @@
     <string name="ority_pack_store_installed">ติดตั้งแล้ว</string>
     <string name="ority_pack_store_no_version">ไม่มีเวอร์ชันที่ตรงกัน</string>
     <string name="ority_pack_store_retry">ลองอีกครั้ง</string>
-    <string name="ority_pack_store_hint">เมื่อดาวน์โหลดแล้ว ให้เปิดใช้ที่ Options > Resource Packs การปิดหน้านี้จะหยุดการดาวน์โหลดที่ยังไม่เสร็จ</string>
+    <string name="ority_pack_store_hint">หลังดาวน์โหลด: รีซอร์สแพ็กอยู่ที่ Options &gt; Resource Packs โลกอยู่ใน Singleplayer และเชเดอร์อยู่ในเมนูเชเดอร์ การปิดหน้านี้จะหยุดการดาวน์โหลดที่ยังไม่เสร็จ</string>
 </resources>

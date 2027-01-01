@@ -422,8 +422,6 @@
     <string name="settings_tab_experimental">Eksperimental</string>
     <string name="settings_experimental_refresh_rate_title">Pinakamataas na refresh rate</string>
     <string name="settings_experimental_refresh_rate_summary">Hinihiling sa telepono ang pinakamataas nitong refresh rate sa launcher at laro. Maaari pa rin itong limitahan ng system, at mas malakas sa baterya.</string>
-    <string name="ority_pack_store_button">Resource Pack</string>
-    <string name="ority_pack_store_title">Resource Pack (Modrinth)</string>
     <string name="ority_pack_store_loading">Naglo-load…</string>
     <string name="ority_pack_store_error">Hindi ma-load. Suriin ang koneksyon at maghanap muli.</string>
     <string name="ority_pack_store_empty">Walang nakita</string>
@@ -431,5 +429,5 @@
     <string name="ority_pack_store_installed">Naka-install</string>
     <string name="ority_pack_store_no_version">Walang tugmang bersyon</string>
     <string name="ority_pack_store_retry">Subukan muli</string>
-    <string name="ority_pack_store_hint">Pagkatapos mag-download, i-on ang pack sa Options > Resource Packs. Kapag isinara ang pahinang ito, titigil ang mga hindi pa tapos na download.</string>
+    <string name="ority_pack_store_hint">Pagkatapos mag-download: ang resource pack ay nasa Options &gt; Resource Packs, ang world sa Singleplayer, at ang shader sa shader menu. Ititigil ng pagsara ng pahinang ito ang mga hindi tapos na download.</string>
 </resources>

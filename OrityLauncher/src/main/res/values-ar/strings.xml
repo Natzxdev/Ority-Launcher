@@ -701,8 +701,6 @@
     <string name="settings_tab_experimental">تجريبي</string>
     <string name="settings_experimental_refresh_rate_title">أقصى معدل تحديث</string>
     <string name="settings_experimental_refresh_rate_summary">يطلب من هاتفك أعلى معدل تحديث في المشغّل واللعبة. قد يحدّه النظام، ويستهلك بطارية أكثر.</string>
-    <string name="ority_pack_store_button">حزم الموارد</string>
-    <string name="ority_pack_store_title">حزم الموارد (Modrinth)</string>
     <string name="ority_pack_store_loading">جارٍ التحميل…</string>
     <string name="ority_pack_store_error">تعذّر التحميل. تحقّق من الاتصال وابحث مجددًا.</string>
     <string name="ority_pack_store_empty">لم يُعثر على شيء</string>
@@ -710,5 +708,5 @@
     <string name="ority_pack_store_installed">مثبّتة</string>
     <string name="ority_pack_store_no_version">لا يوجد إصدار مناسب</string>
     <string name="ority_pack_store_retry">إعادة المحاولة</string>
-    <string name="ority_pack_store_hint">بعد التنزيل، فعّل الحزمة من Options > Resource Packs. إغلاق هذه الصفحة يوقف التنزيلات غير المكتملة.</string>
+    <string name="ority_pack_store_hint">بعد التنزيل: حزم الموارد في الخيارات &gt; حزم الموارد، والعوالم في اللعب الفردي، والتظليلات في قائمة التظليل. إغلاق هذه الصفحة يوقف التنزيلات غير المكتملة.</string>
 </resources>

@@ -115,7 +115,7 @@ fun GameMenuSubscreen(
     closeScreen: () -> Unit,
     onForceClose: () -> Unit,
     onSwitchLog: () -> Unit,
-    onOpenResourcePacks: () -> Unit,
+    onOpenDownloads: () -> Unit,
     onOpenPerformanceFps: () -> Unit,
     onOpenPerformanceRam: () -> Unit,
     enableTerracotta: Boolean,
@@ -154,6 +154,12 @@ fun GameMenuSubscreen(
             quickActions = {
                 DeckPill(
                     modifier = Modifier.fillMaxWidth(),
+                    icon = R.drawable.ic_o_terminal,
+                    text = stringResource(R.string.game_menu_option_switch_log),
+                    onClick = onSwitchLog
+                )
+                DeckPill(
+                    modifier = Modifier.fillMaxWidth(),
                     icon = R.drawable.ic_o_record,
                     text = stringResource(R.string.game_menu_option_screen_recorder),
                     onClick = onStartRecording
@@ -162,13 +168,8 @@ fun GameMenuSubscreen(
             topActions = {
                 DeckPill(
                     icon = R.drawable.ic_o_download,
-                    text = stringResource(R.string.ority_pack_store_button),
-                    onClick = onOpenResourcePacks
-                )
-                DeckPill(
-                    icon = R.drawable.ic_o_terminal,
-                    text = stringResource(R.string.game_menu_option_switch_log),
-                    onClick = onSwitchLog
+                    text = stringResource(R.string.generic_download),
+                    onClick = onOpenDownloads
                 )
                 DeckPill(
                     icon = R.drawable.ic_o_stop,

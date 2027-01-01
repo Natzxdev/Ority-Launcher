@@ -1768,8 +1768,6 @@
     <string name="settings_tab_experimental">Eksperimental</string>
     <string name="settings_experimental_refresh_rate_title">Refresh rate maksimal</string>
     <string name="settings_experimental_refresh_rate_summary">Meminta refresh rate tertinggi ke HP di launcher dan game. Sistem masih bisa membatasinya, dan baterai lebih boros.</string>
-    <string name="ority_pack_store_button">Resource Pack</string>
-    <string name="ority_pack_store_title">Resource Pack (Modrinth)</string>
     <string name="ority_pack_store_loading">Memuat…</string>
     <string name="ority_pack_store_error">Gagal memuat. Cek koneksi lalu cari lagi.</string>
     <string name="ority_pack_store_empty">Tidak ada hasil</string>
@@ -1777,5 +1775,5 @@
     <string name="ority_pack_store_installed">Terpasang</string>
     <string name="ority_pack_store_no_version">Tak ada versi cocok</string>
     <string name="ority_pack_store_retry">Coba lagi</string>
-    <string name="ority_pack_store_hint">Setelah diunduh, aktifkan di Options > Resource Packs. Menutup halaman ini menghentikan unduhan yang belum selesai.</string>
+    <string name="ority_pack_store_hint">Setelah diunduh: resource pack ada di Options &gt; Resource Packs, world di Singleplayer, shader di menu shader. Menutup halaman ini menghentikan unduhan yang belum selesai.</string>
 </resources>

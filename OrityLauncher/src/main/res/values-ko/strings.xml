@@ -910,8 +910,6 @@
     <string name="settings_tab_experimental">실험실</string>
     <string name="settings_experimental_refresh_rate_title">최대 주사율</string>
     <string name="settings_experimental_refresh_rate_summary">런처와 게임에서 휴대폰의 최대 주사율을 요청합니다. 시스템이 제한할 수 있으며 배터리를 더 사용합니다.</string>
-    <string name="ority_pack_store_button">리소스 팩</string>
-    <string name="ority_pack_store_title">리소스 팩 (Modrinth)</string>
     <string name="ority_pack_store_loading">불러오는 중…</string>
     <string name="ority_pack_store_error">불러오지 못했습니다. 연결을 확인하고 다시 검색하세요.</string>
     <string name="ority_pack_store_empty">검색 결과 없음</string>
@@ -919,5 +917,5 @@
     <string name="ority_pack_store_installed">설치됨</string>
     <string name="ority_pack_store_no_version">맞는 버전 없음</string>
     <string name="ority_pack_store_retry">다시 시도</string>
-    <string name="ority_pack_store_hint">다운로드한 뒤 Options > Resource Packs에서 팩을 켜세요. 이 페이지를 닫으면 끝나지 않은 다운로드가 중단됩니다.</string>
+    <string name="ority_pack_store_hint">다운로드 후 리소스 팩은 설정 &gt; 리소스 팩, 월드는 싱글플레이, 셰이더는 셰이더 메뉴에 있습니다. 이 페이지를 닫으면 완료되지 않은 다운로드가 중지됩니다.</string>
 </resources>

@@ -220,8 +220,6 @@
     <string name="settings_tab_experimental">Experimental</string>
     <string name="settings_experimental_refresh_rate_title">Maximum refresh rate</string>
     <string name="settings_experimental_refresh_rate_summary">Asks your phone for its highest refresh rate in the launcher and the game. The system can still limit it, and it uses more battery.</string>
-    <string name="ority_pack_store_button">مەنبە بوغچىلىرى</string>
-    <string name="ority_pack_store_title">مەنبە بوغچىلىرى (Modrinth)</string>
     <string name="ority_pack_store_loading">يۈكلىنىۋاتىدۇ…</string>
     <string name="ority_pack_store_error">يۈكلىگىلى بولمىدى. ئۇلىنىشنى تەكشۈرۈپ قايتا ئىزدەڭ.</string>
     <string name="ority_pack_store_empty">ھېچنېمە تېپىلمىدى</string>
@@ -229,5 +227,5 @@
     <string name="ority_pack_store_installed">قاچىلاندى</string>
     <string name="ority_pack_store_no_version">ماس نەشرى يوق</string>
     <string name="ority_pack_store_retry">قايتا سىناش</string>
-    <string name="ority_pack_store_hint">چۈشۈرگەندىن كېيىن Options > Resource Packs دىن بوغچىنى قوزغىتىڭ. بۇ بەتنى تاقىسىڭىز تاماملانمىغان چۈشۈرۈشلەر توختايدۇ.</string>
+    <string name="ority_pack_store_hint">چۈشۈرگەندىن كېيىن: مەنبە بوغچىسى Options &gt; Resource Packs دا، دۇنيا Singleplayer دا، shader بولسا shader تىزىملىكىدە. بۇ بەتنى تاقىسىڭىز تاماملانمىغان چۈشۈرۈش توختايدۇ.</string>
 </resources>
