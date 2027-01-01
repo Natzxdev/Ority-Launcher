@@ -150,7 +150,7 @@ Ority Launcher is free. If you like it, you can support its development:
 - Guides and FAQ: https://github.com/Natzxdev/Ority-Launcher/wiki
 
 Found a bug or have an idea? Open an [issue](https://github.com/Natzxdev/Ority-Launcher/issues).
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before sending a pull request.
+This launcher does not accept contributors or pull requests, only bug reports through Issues. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Build from source
 

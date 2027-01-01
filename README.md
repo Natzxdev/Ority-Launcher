@@ -150,7 +150,7 @@ Ority Launcher gratis. Kalau kamu suka, kamu bisa mendukung pengembangannya:
 - Panduan dan FAQ: https://github.com/Natzxdev/Ority-Launcher/wiki
 
 Menemukan bug atau punya ide? Buka [issue](https://github.com/Natzxdev/Ority-Launcher/issues).
-Baca [CONTRIBUTING.md](CONTRIBUTING.md) sebelum mengirim pull request.
+Launcher ini tidak menerima kontributor atau pull request, hanya laporan bug lewat Issues. Lihat [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Build dari source
 
