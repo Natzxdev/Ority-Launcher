@@ -152,6 +152,33 @@ Ority Launcher gratis. Kalau kamu suka, kamu bisa mendukung pengembangannya:
 Menemukan bug? Buka [issue](https://github.com/Natzxdev/Ority-Launcher/issues).
 Launcher ini tidak menerima kontributor atau pull request, hanya laporan bug lewat Issues. Lihat [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Peta proyek
+
+Susunan folder utama:
+
+```
+Ority-Launcher/
+├── OrityLauncher/          Aplikasi utama
+│   ├── libs/               Pustaka native siap pakai (.aar)
+│   └── src/main/
+│       ├── java/com/natzxdev/oritylauncher/
+│       │   ├── ui/         Layar, dialog, dan menu di dalam game
+│       │   ├── ority/      Fitur dan tampilan khas Ority
+│       │   ├── game/       Versi, mod, akun, unduhan, dan proses menjalankan game
+│       │   ├── bridge/     Penghubung Java/Kotlin dengan kode native
+│       │   ├── setting/    Pengaturan launcher
+│       │   ├── components/ Pemasangan komponen dan Java runtime
+│       │   └── utils/      Alat bantu umum
+│       ├── jni/            Kode native C/C++ (JVM, input, grafis)
+│       ├── assets/         Runtime, layout bawaan, dan changelog
+│       └── res/            Teks terjemahan, ikon, dan tema
+├── LayerController/        Tombol kontrol layar dan editornya
+├── ColorPicker/            Pemilih warna
+├── LWJGL/                  LWJGL yang disesuaikan untuk Android
+├── Terracotta/             Multiplayer lewat Terracotta
+└── .github/workflows/      Build otomatis
+```
+
 ## Build dari source
 
 Syarat: Android Studio (terbaru), JDK 17, Android SDK 37, NDK 25.2.9519653.
