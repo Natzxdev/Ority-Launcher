@@ -14,7 +14,7 @@ The only thing accepted from others is a **bug report** through [GitHub Issues](
 
 ## License
 
-Ority Launcher is an **unofficial fork** of [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2), licensed under **[GPL-3.0](LICENSE)**.
+Ority Launcher is an **unofficial fork** of [ZalithLauncher2Plus](https://github.com/Star1xr/ZalithLauncher2Plus), which is based on [Zalith Launcher 2](https://github.com/ZalithLauncher/ZalithLauncher2). It is licensed under **[GPL-3.0](LICENSE)**.
 
 ## Licensed Components
 
