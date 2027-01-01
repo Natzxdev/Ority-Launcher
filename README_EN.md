@@ -149,8 +149,35 @@ Ority Launcher is free. If you like it, you can support its development:
 - WhatsApp channel: https://channel.ority.site
 - Guides and FAQ: https://github.com/Natzxdev/Ority-Launcher/wiki
 
-Found a bug or have an idea? Open an [issue](https://github.com/Natzxdev/Ority-Launcher/issues).
-Read [CONTRIBUTING.md](CONTRIBUTING.md) before sending a pull request.
+Found a bug? Open an [issue](https://github.com/Natzxdev/Ority-Launcher/issues).
+This launcher does not accept contributors or pull requests, only bug reports through Issues. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Project map
+
+Main folder layout:
+
+```
+Ority-Launcher/
+├── OrityLauncher/          The main app
+│   ├── libs/               Prebuilt native libraries (.aar)
+│   └── src/main/
+│       ├── java/com/natzxdev/oritylauncher/
+│       │   ├── ui/         Screens, dialogs and the in-game menu
+│       │   ├── ority/      Ority's own features and look
+│       │   ├── game/       Versions, mods, accounts, downloads and game launching
+│       │   ├── bridge/     Link between Java/Kotlin and native code
+│       │   ├── setting/    Launcher settings
+│       │   ├── components/ Component and Java runtime installation
+│       │   └── utils/      General helpers
+│       ├── jni/            Native C/C++ code (JVM, input, graphics)
+│       ├── assets/         Runtimes, default layouts and changelog
+│       └── res/            Translated text, icons and themes
+├── LayerController/        On-screen control buttons and their editor
+├── ColorPicker/            Color picker
+├── LWJGL/                  LWJGL adapted for Android
+├── Terracotta/             Multiplayer through Terracotta
+└── .github/workflows/      Automated builds
+```
 
 ## Build from source
 

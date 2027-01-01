@@ -149,8 +149,35 @@ Ority Launcher gratis. Kalau kamu suka, kamu bisa mendukung pengembangannya:
 - Saluran WhatsApp: https://channel.ority.site
 - Panduan dan FAQ: https://github.com/Natzxdev/Ority-Launcher/wiki
 
-Menemukan bug atau punya ide? Buka [issue](https://github.com/Natzxdev/Ority-Launcher/issues).
-Baca [CONTRIBUTING.md](CONTRIBUTING.md) sebelum mengirim pull request.
+Menemukan bug? Buka [issue](https://github.com/Natzxdev/Ority-Launcher/issues).
+Launcher ini tidak menerima kontributor atau pull request, hanya laporan bug lewat Issues. Lihat [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Peta proyek
+
+Susunan folder utama:
+
+```
+Ority-Launcher/
+├── OrityLauncher/          Aplikasi utama
+│   ├── libs/               Pustaka native siap pakai (.aar)
+│   └── src/main/
+│       ├── java/com/natzxdev/oritylauncher/
+│       │   ├── ui/         Layar, dialog, dan menu di dalam game
+│       │   ├── ority/      Fitur dan tampilan khas Ority
+│       │   ├── game/       Versi, mod, akun, unduhan, dan proses menjalankan game
+│       │   ├── bridge/     Penghubung Java/Kotlin dengan kode native
+│       │   ├── setting/    Pengaturan launcher
+│       │   ├── components/ Pemasangan komponen dan Java runtime
+│       │   └── utils/      Alat bantu umum
+│       ├── jni/            Kode native C/C++ (JVM, input, grafis)
+│       ├── assets/         Runtime, layout bawaan, dan changelog
+│       └── res/            Teks terjemahan, ikon, dan tema
+├── LayerController/        Tombol kontrol layar dan editornya
+├── ColorPicker/            Pemilih warna
+├── LWJGL/                  LWJGL yang disesuaikan untuk Android
+├── Terracotta/             Multiplayer lewat Terracotta
+└── .github/workflows/      Build otomatis
+```
 
 ## Build dari source
 
