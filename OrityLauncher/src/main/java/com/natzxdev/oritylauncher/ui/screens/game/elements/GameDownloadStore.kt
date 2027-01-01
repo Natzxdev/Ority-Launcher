@@ -82,7 +82,7 @@ import com.natzxdev.oritylauncher.game.download.assets.platform.PlatformSearchDa
 import com.natzxdev.oritylauncher.game.download.assets.platform.mirroredCurseForgeSource
 import com.natzxdev.oritylauncher.game.version.saves.unpackSaveZip
 import com.natzxdev.oritylauncher.ui.screens.content.download.assets.elements.AssetsPage
-import com.natzxdev.oritylauncher.utils.file.FileUtils
+import org.apache.commons.io.FileUtils
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
