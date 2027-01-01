@@ -149,7 +149,7 @@ Ority Launcher gratis. Kalau kamu suka, kamu bisa mendukung pengembangannya:
 - Saluran WhatsApp: https://channel.ority.site
 - Panduan dan FAQ: https://github.com/Natzxdev/Ority-Launcher/wiki
 
-Menemukan bug atau punya ide? Buka [issue](https://github.com/Natzxdev/Ority-Launcher/issues).
+Menemukan bug? Buka [issue](https://github.com/Natzxdev/Ority-Launcher/issues).
 Launcher ini tidak menerima kontributor atau pull request, hanya laporan bug lewat Issues. Lihat [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Build dari source
